@@ -5,6 +5,7 @@
    Prints the poster's share of frame height (Rick payoff frames hold the poster large: target >= 35 %).
 2. SET LINT: >= 1 motivated key light named *_CHR (rule 723 / lightonchar_pass), env FX present (envfx hosts),
    no visible mesh without a node-textured material (kit rule 1: no plain blocks), front wall camera-invisible.
+3. COLLIDE: shot-only props (S2_S19_* collections, shown for the test) must not intersect any set mesh.
 Exit code 1 on any FAIL. Pure geometry: no render, runs in seconds (cloud or PC)."""
 import bpy, sys, mathutils
 from bpy_extras.object_utils import world_to_camera_view as w2c
@@ -34,7 +35,34 @@ if not fx: fails.append("no env FX")
 if plain: fails.append(f"{len(plain)} plain meshes")
 if front: fails.append(f"front wall visible to camera: {front}")
 
-# ---- 1. poster
+# ---- 3. COLLIDE: every movable story prop (hidden shot collections included) must not cut into the set.
+# Mesh-vs-mesh triangle overlap (BVH) between each object of the shot collections (S2_S19_*) and every static set mesh
+# (floor excluded: wheels rest on it). Also catches a prop placed inside a counter, shelf, wall or the poster frame.
+from mathutils.bvhtree import BVHTree
+movable_colls = [c for c in bpy.data.collections if c.name.startswith("S2_S19")]
+for c in movable_colls: c.hide_render = False; c.hide_viewport = False
+dg = bpy.context.evaluated_depsgraph_get()
+mov = [o for c in movable_colls for o in c.all_objects if o.type == "MESH" and not o.hide_render]
+movset = {o.name for o in mov}
+static = [o for o in bpy.data.objects if o.type == "MESH" and o.name not in movset and not o.hide_render and o.visible_camera
+          and not o.get("envfx") and not o.name.endswith("_src") and "floor" not in o.name and not o.name.startswith("S2_poster_light")]
+def bvh(o):
+    return BVHTree.FromObject(o, dg)
+def aabb(o):
+    pts = [o.matrix_world @ mathutils.Vector(v) for v in o.bound_box]
+    return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
+hits = []
+for m in mov:
+    lo, hi = aabb(m); tm = None
+    for s_ in static:
+        l2, h2 = aabb(s_)
+        if any(hi[i] < l2[i] - 0.001 or lo[i] > h2[i] + 0.001 for i in range(3)): continue
+        tm = tm or bvh(m)
+        if tm.overlap(bvh(s_)): hits.append((m.name, s_.name))
+print(f"COLLIDE movable meshes {len(mov)} vs static {len(static)}: {len(hits)} contacts {hits[:8]}")
+if hits: fails.append(f"{len(hits)} prop collisions")
+
+# ---- 1. poster (checked with every shot collection shown, so a hidden prop can't cover it in any shot)
 P = bpy.data.objects.get("S2_POSTER")
 if P is not None:
     parts = [o for o in bpy.data.objects if o.name.startswith("S2_poster_frame") or o.name.startswith("S2_poster_mat") or o == P]

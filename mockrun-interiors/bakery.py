@@ -241,7 +241,7 @@ def sack(loc, P, h=0.55, r=0.24, rz=0.0, flour=True):
 def barrel(loc, P, h=0.75, r=0.27):
     """Poly Haven Barrel_01 (CC0) when the cache has it, else an own lathe barrel."""
     g = os.path.join(M.PH, "model", "Barrel_01_1k", "Barrel_01_1k.gltf") if M.PH else ""
-    if g and os.path.exists(g) and M.SCAN:
+    if g and os.path.exists(g) and M.SCAN and E("S2_PHBARREL") == "1":   # off: Barrel_01 is a modern red oil drum (owner-visible, wrong for 1830s)
         before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=g); new = [o for o in bpy.data.objects if o not in before]
         root = empty("S2_ph_barrel", loc, size=0.2); top = [o for o in new if o.parent is None]
         for o in new:
@@ -351,22 +351,27 @@ def dome_oven(name, loc, P, facing=0.0, r=0.95, fire=True, cam=None):
         add(sm, (r * 0.98, 0, 1.5))
     return root, lights
 
+def attach(child, par, loc):
+    """parent with an identity parent-inverse so `loc` (and the parent's rotation) apply in the parent's space."""
+    child.parent = par; child.matrix_parent_inverse.identity(); child.location = loc; return child
+
 def big_oven(name, loc, P, rz=0.0):
-    """S19 'Big ones. Hot ones.': square brick oven on iron wheels, iron door on a hinge pivot (animate rotation Z of *_door_pv)."""
+    """S19 'Big ones. Hot ones.': square brick oven on iron wheels, iron door on a hinge pivot (animate rotation Z of *_door_pv).
+    Local +X = front (door). All parts attached in the root's space, so turning the root turns the whole oven."""
     root = empty(name, loc, size=0.3); root.rotation_euler.z = rz
-    body = box(name + "_body", (0, 0, 0.85), (1.2, 1.0, 1.3), P["brick"], 0.03); parent(body, root); body.location = (0, 0, 0.85)
-    top = box(name + "_top", (0, 0, 0), (1.3, 1.1, 0.08), P["iron"], 0.01); parent(top, root); top.location = (0, 0, 1.54)
-    pipe = cyl(name + "_flue", (0, 0, 0), 0.09, 1.2, P["iron"], v=16); parent(pipe, root); pipe.location = (-0.3, 0.2, 2.15)
+    attach(box(name + "_body", (0, 0, 0), (1.2, 1.0, 1.3), P["brick"], 0.03), root, (0, 0, 0.85))
+    attach(box(name + "_top", (0, 0, 0), (1.3, 1.1, 0.08), P["iron"], 0.01), root, (0, 0, 1.54))
+    attach(cyl(name + "_flue", (0, 0, 0), 0.09, 1.2, P["iron"], v=16), root, (-0.3, 0.2, 2.15))
     for sx in (-0.5, 0.5):
         for sy in (-0.4, 0.4):
-            w = cyl(name + "_wheel", (0, 0, 0), 0.14, 0.05, P["iron"], rot=(0, math.pi / 2, 0), v=16); parent(w, root); w.location = (sx, sy, 0.14)
-    frame = box(name + "_doorframe", (0, 0, 0), (0.04, 0.62, 0.5), P["iron"], 0.008); parent(frame, root); frame.location = (0.6, 0, 0.95)
-    glow = box(name + "_mouthglow", (0, 0, 0), (0.01, 0.5, 0.4), P["ember"], 0); parent(glow, root); glow.location = (0.585, 0, 0.95)
-    pv = empty(name + "_door_pv", (0, 0, 0), size=0.1); parent(pv, root); pv.location = (0.63, -0.31, 0.95)
-    door = box(name + "_door", (0, 0, 0), (0.035, 0.6, 0.48), P["iron"], 0.006); parent(door, pv); door.location = (0, 0.3, 0)
-    knob = cyl(name + "_handle", (0, 0, 0), 0.015, 0.14, P["brass"], v=10); parent(knob, door); knob.location = (0.04, 0.22, 0)
+            attach(cyl(name + "_wheel", (0, 0, 0), 0.14, 0.05, P["iron"], rot=(math.pi / 2, 0, 0), v=16), root, (sx, sy, 0.14))
+    attach(box(name + "_doorframe", (0, 0, 0), (0.04, 0.62, 0.5), P["iron"], 0.008), root, (0.6, 0, 0.95))
+    attach(box(name + "_mouthglow", (0, 0, 0), (0.01, 0.5, 0.4), P["ember"], 0), root, (0.585, 0, 0.95))
+    pv = attach(empty(name + "_door_pv", (0, 0, 0), size=0.1), root, (0.63, -0.31, 0.95))
+    door = attach(box(name + "_door", (0, 0, 0), (0.035, 0.6, 0.48), P["iron"], 0.006), pv, (0, 0.31, 0))
+    attach(cyl(name + "_handle", (0, 0, 0), 0.015, 0.14, P["brass"], v=10), door, (0.03, 0.22, 0))
     # named *_CHR_S19 so lightonchar ignores it while the collection is hidden; the S19 shot renames it to *_fire_CHR
-    Lf = light(name + "_fire_CHR_S19", "POINT", (0, 0, 0), 300.0, (1.0, .40, .08), size=0.2); parent(Lf, root); Lf.location = (0.75, 0, 0.95)
+    Lf = attach(light(name + "_fire_CHR_S19", "POINT", (0, 0, 0), float(E("BIGOVENW", "120")), (1.0, .40, .08), size=0.2), root, (0.75, 0, 0.95))
     flicker(Lf, 0.2, 1.4, 17)
     return root
 
@@ -557,16 +562,19 @@ def build_shop(variant="SHOP"):
     oil_lamp("S2_oil_lamp", (0.4, 3.6, 2.55), P, 0.75)
     # --- fills (not _CHR)
     bnc = light("S2_bounce", "AREA", (0, 2.5, 3.1), float(E("BOUNCEW", "80")), (1.0, .9, .78), size=4.0)
-    # --- S19 new ovens (hidden in SHOP/PAY by default; the S19 shot enables the collection)
-    C19 = coll("S2_S19_new_ovens", C); CUR[0] = C19
-    big_oven("S2_bigoven1", (-1.8, 4.9, 0), P, -math.pi / 2); big_oven("S2_bigoven2", (-0.3, 4.9, 0), P, -math.pi / 2)
-    C19.hide_render = True; C19.hide_viewport = True; CUR[0] = C
+    # --- S19 new ovens: SHOP only (never in PAY: the poster wall stays clear). Hidden by default; the S19 shot shows the
+    # collection. Positions = END marks on free floor in front of the counter (no contact with any set piece, s2check
+    # COLLIDE); the build track wheels the roots in from the street door (front right) to these marks.
+    if not late:
+        C19 = coll("S2_S19_new_ovens", C); CUR[0] = C19
+        big_oven("S2_bigoven1", (0.85, 2.95, 0), P, -math.pi / 2); big_oven("S2_bigoven2", (2.25, 2.95, 0), P, -math.pi / 2)
+        C19.hide_render = True; C19.hide_viewport = True; CUR[0] = C
     # --- cameras (stations; track K owns moves)
     tgt_table = (tx, ty, 1.0)
     cams = [cam("S2_CAM_S10_A", (0.9, 0.3, 1.55), tgt_table, 30),
             cam("S2_CAM_S10_B_topdown", (tx - 0.3, ty - 0.05, 1.75), (tx - 0.3, ty + 0.001, 0.9), 50),
             cam("S2_CAM_S11", (-0.5, 1.8, 1.25), (-2.2, 3.0, 1.05), 32, 4.0),
-            cam("S2_CAM_S19", (1.8, 0.4, 1.7), (-1.0, 4.6, 1.1), 24),
+            cam("S2_CAM_S19", (0.9, -0.2, 1.6), (1.55, 3.0, 1.0), 20),
             cam("S2_CAM_S21", (0.9, cy - 1.9, 1.45), (0.4, cy - 0.5, 1.4), 50, 2.8),
             cam("S2_CAM_WIDE", (1.6, 0.2, 1.45), (-0.6, 4.6, 1.15), 22),
             cam("S2_CAM_WINDOW", (0.8, 0.4, 1.5), (2.6, 3.6, 1.1), 24)]   # establishing toward the window: sun shafts + motes read

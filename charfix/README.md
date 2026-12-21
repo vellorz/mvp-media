@@ -67,3 +67,6 @@ evidence/*.json (toy before/after), stills in /mnt/project-files/mock-run-2026-1
 | moustache.py | shop man front cards: standard face marks + one clean moustache, mouth below it (then turncards, browfix). Q79 |
 | armycap.py | soldier kit only, LAST step: army cap + short hair on every view (needs the bald cards: git show 2b2d012a) |
 | facevariants.CLOSED | faces with shut eyes: no blink (cards are copies, bl_facealive skips them). Q78 |
+| `stancecards.py`, `stances.json`, `bl_stance.py` | Standing legs: nine stances drawn from Rick (assets/rick_stances.csv), one per character and mood, swapped into a finished blend after turnsync. Env BODYDIRS. Hip ends and ground row never move. |
+| `checks/stancevary.py` | Owner issue 17: nobody rests on a walk frame, no two people in a shot stand alike. `--rick` = proof on Rick, `--all` = whole video. |
+| `checks/exitface.py` | Owner issue 3: the face is seen between an action and the walk-out. |

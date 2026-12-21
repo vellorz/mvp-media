@@ -1,0 +1,22 @@
+{
+ "_about": "Resting stance per character (track C). legs = a stancecards.py drawing; arms = [his left on screen, his right on screen] for the arm posing (track M): down, hip, front, behind, crossed, hold, lean. rest = the everyday stance; other keys are moods. Rick source stills are in assets/rick_stances.csv; who gets which is INFERRED from the script.",
+ "kinds": {
+  "monk":     {"rest": ["tired", "front", "front"], "sad": ["close", "down", "down"], "proud": ["planted", "hip", "hip"], "happy": ["hipshot", "down", "front"], "sly": ["easy", "behind", "behind"]},
+  "soldier":  {"rest": ["attention", "down", "down"], "bored": ["hipshot", "hip", "down"], "stern": ["planted", "behind", "behind"]},
+  "shopman":  {"rest": ["planted", "hip", "hip"], "busy": ["plain", "hold", "down"], "sly": ["hipshot", "front", "front"], "worried": ["close", "front", "front"]},
+  "boyL":     {"rest": ["close", "behind", "behind"], "eager": ["easy", "front", "front"]},
+  "kidS":     {"rest": ["easy", "down", "behind"]},
+  "girl":     {"rest": ["close", "front", "front"]},
+  "womanS":   {"rest": ["hipshot", "hold", "down"], "proud": ["plain", "hip", "down"]},
+  "teacher":  {"rest": ["plain", "down", "hip"]},
+  "grandma":  {"rest": ["bowed", "front", "front"]},
+  "baker":    {"rest": ["plain", "crossed", "crossed"]},
+  "guestW":   {"rest": ["easy", "hold", "down"]},
+  "fishwife": {"rest": ["planted", "hip", "hip"]},
+  "sailor":   {"rest": ["bowed", "down", "hip"]},
+  "organbuilder": {"rest": ["hipshot", "down", "behind"]},
+  "choirman": {"rest": ["attention", "behind", "behind"]}
+ },
+ "alias": {"mum": "womanS", "dad": "teacher", "gran": "grandma", "kid1": "girl", "kid2": "kidS", "customer": "guestW", "extra1": "fishwife", "extra2": "sailor", "extra3": "choirman"},
+ "spare": [["plain", "down", "down"], ["hipshot", "hip", "down"], ["easy", "down", "hip"], ["planted", "behind", "behind"], ["plain", "front", "front"], ["bowed", "down", "behind"], ["attention", "down", "hip"], ["tired", "down", "down"], ["easy", "crossed", "crossed"], ["close", "front", "front"], ["hipshot", "behind", "behind"], ["planted", "hip", "hip"]]
+}

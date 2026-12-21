@@ -1,0 +1,29 @@
+[
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h31",
+  "prop": "egg_S10",
+  "grab": 778,
+  "release": 796,
+  "kind": "hold"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h31",
+  "prop": "whisk_S10",
+  "grab": 804,
+  "release": 836,
+  "kind": "hold"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h3-1",
+  "prop": "S10_tray_sheet",
+  "grab": 868,
+  "release": 881,
+  "kind": "push"
+ }
+]

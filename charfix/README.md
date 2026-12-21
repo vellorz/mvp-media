@@ -62,3 +62,5 @@ evidence/*.json (toy before/after), stills in /mnt/project-files/mock-run-2026-1
 | edgefill.py | same gap on the library heads: hair is filled up to the outline |
 | checks/headedge.py | gate for a doubled head outline |
 | kit_draft.py | draft cast from library heads and bodies; always built whole |
+| kit_blinks.py | blinks and glances for a kit_draft cast (run after kit_draft.py) |
+| safekeys.py | swaps the few face keys that break on some heads (rage_red, rage with glasses, cheesy_grin, cool_shades) for a clean face of the same mood; run last |

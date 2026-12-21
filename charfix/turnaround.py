@@ -16,7 +16,7 @@ YAWS = [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, -45, -90]
 HEAD_RATIO = (1.27 / 1024) / (2.4 / 1050)       # head px -> body px (pilot build: head 1.27 m card, body 2.4 m card)
 INK = (50, 28, 42)
 ARM_W, HAND_R = 26, 40
-KIDS = {'kidS', 'girl', 'boyF', 'girlF', 'boyL'}   # production cast.json body class 'kid'
+KIDS = {'kidS', 'girl', 'boyF', 'girlF', 'boyL', 'kid1', 'kid2'}   # production cast.json body class 'kid'
 KIDSCALE = 0.72                                  # bean16.py: kids are the adult build scaled whole
 LEG_HW = float(os.environ.get('LEG_HW', '1.25'))   # hem-to-sole in head widths; track M walkrig LEGL 1.25 (Dec 20, rule 336 1.20-1.30); 0 = card as drawn
 LEGPAD = 120                                     # canvas rows added below for the longer legs

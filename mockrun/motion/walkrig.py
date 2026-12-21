@@ -30,6 +30,7 @@ def _lin(fc, f, v):   # Blender 4.2: keyframe_points.insert can return None (Rey
 def kv(s): return {k: float(v) for k, v in (x.split(':') for x in s.split(','))}
 PER = kv(E('P', 'st:12,nm:10,br:8')); BOBA = kv(E('BOB', 'st:.12,nm:.18,br:.22')); LIFT = kv(E('LIFT', 'st:.45,nm:.7,br:1.0'))
 # LEGL Dec 20: legs 1.25 HW (rule 336 1.20-1.30; track C measured ours 1.09 = 12 % short)
+AUTOWALK = E('AUTOWALK', '1') != '0'; AUTOV = float(E('AUTOV', .004))
 STAIRS = E('STAIRS', '1') != '0'; STEPMAX = float(E('STEPMAX', .5))   # max riser per step, HW (~.22 m)
 # Rick #24: legs and arms both .062 HW thick (stroke = outline), so LEGR (radius) .031; both legs the same ink (FARGREY 0)
 LEGL = float(E('LEGL', 1.25)); LEGR = float(E('LEGR', .031)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', 0.0))
@@ -162,8 +163,15 @@ if E('WALKRIG', '1') != '0':
         for ch in [o.name for o in O if re.match(S + r'_[^_]+$', o.name) and O.get(o.name + '_hp')]:
             if CHS and ch not in CHS: continue
             wk = [o for o in O if o.name.startswith(ch + '_') and 'blegswk' in o.name and not o.name.endswith('_SHW')]
-            if not wk: continue
-            on = sorted(f for f in range(a, b + 1) if any(not hid(o, f) for o in wk))
+            if wk: on = sorted(f for f in range(a, b + 1) if any(not hid(o, f) for o in wk))
+            elif AUTOWALK and O[ch].animation_data and O[ch].animation_data.action:
+                # AUTOWALK (owner Dec 21 07:09Z "sliding across the pavement ... feet don't move"): no walk cards, but the root
+                # travels -> walk wherever it moves faster than AUTOV m/f (footlock.py TRAVEL lists these)
+                rc_ = [O[ch].animation_data.action.fcurves.find('location', index=i) for i in range(2)]
+                if not all(rc_): continue
+                def rp(f): return Vector((rc_[0].evaluate(f), rc_[1].evaluate(f), 0))
+                on = sorted(f for f in range(a, b + 1) if (rp(f + 1) - rp(f - 1)).length / 2 > AUTOV and not O[ch].hide_render)
+            else: continue
             if len(on) < 8: continue
             spans = []; s0 = on[0]; pv = on[0]
             for f in on[1:] + [None]:
@@ -171,7 +179,7 @@ if E('WALKRIG', '1') != '0':
                     if pv - s0 >= 7: spans.append((s0, pv))
                     if f is not None: s0 = f
                 if f is not None: pv = f
-            gm = re.search(r'blegswk[LR](st|nm|br)', wk[0].name); gait = gm.group(1) if gm else 'nm'
+            gm = re.search(r'blegswk[LR](st|nm|br)', wk[0].name) if wk else None; gait = gm.group(1) if gm else 'nm'
             root = O[ch]; bl = O.get(ch + '_body_blegs'); bt = O.get(ch + '_btop')
             d = next((x for x in O if x.name.startswith(ch + '_d_') and x.type == 'MESH'), None)
             HW = d.dimensions.x * 810 / 1024 if d else .3

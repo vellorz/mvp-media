@@ -27,7 +27,7 @@ from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 SHOTS = set(filter(None, (arg('--shots', '') or '').split(','))); FIX = arg('--fix'); CJ = arg('--contacts')
-E = os.environ.get; MAXS, EPS, DZ = int(E('MAXS', 30)), float(E('EPS', .002)), float(E('DZ', .01)); KINK = float(E('KINK', 70)); ARMW = float(E('ARMW', .062))
+E = os.environ.get; MAXS, EPS, DZ = int(E('MAXS', 30)), float(E('EPS', .002)), float(E('DZ', .01)); KINK = float(E('KINK', 70)); ARMW = float(E('ARMW', .062)); SWAY = float(E('SWAY', 0))
 BAND = dict(adult=(1.0, 1.25, 1.19), kid=(.85, 1.05, .95)); KIDRE = re.compile(E('KIDS', r'kid|girl|boy'), re.I)
 def arc_len(o):
     d = o.data; bd = d.bevel_depth; d.bevel_depth = 0; bpy.context.view_layer.update()
@@ -192,8 +192,10 @@ if FIX and (legfix or armfix or shapefix or limbw):
                     w = min(1.0, (f - a_ + 4) / 4, (b + 4 - f) / 4)
                     if w <= 0: continue
                     sc.frame_set(f); r1 = lean.rotation_euler[1]; sc.frame_set(f - lag); r0 = lean.rotation_euler[1]
-                    dx = -(r1 - r0) * 1.5 * u + amp * u * math.sin(2 * math.pi * (f - a_) / per + ph)
-                    dzz = amp * .4 * u * math.sin(2 * math.pi * (f - a_) / (per * .5) + ph * 2)
+                    # owner Dec 21 07:13Z ("arms move back and forth for no reason"): no pendulum sway by default (SWAY 0); Rick's
+                    # hands hold and change on snapped beats (the gestures below), handjitter.py gates the drift
+                    dx = -(r1 - r0) * 1.5 * u + SWAY * amp * u * math.sin(2 * math.pi * (f - a_) / per + ph)
+                    dzz = SWAY * amp * .4 * u * math.sin(2 * math.pi * (f - a_) / (per * .5) + ph * 2)
                     for gf in gests:      # small gesture: snap up/out 2 f, hold, settle 4 f (Rick snaps, M-A2)
                         k = f - gf; hold = rr.randint(5, 9)
                         e = (k + 2) / 2 if -2 <= k < 0 else 1 if 0 <= k <= hold else max(0, 1 - (k - hold) / 4) if k > hold else 0

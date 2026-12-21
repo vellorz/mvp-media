@@ -72,7 +72,7 @@ def wloc(name): return M(name).matrix_world.translation.copy()
 TL0 = SH['S17'][0]; TL1 = TL0 + 20
 POPS = [TL1 - 4, TL1, TL1 + 4, TL1 + 8]           # lantern0, lantern1, lantern2, post lamp: quick Rick pops
 with bpy.data.libraries.load(DUSK, link=False) as (src, dst):
-    want = [n for n in src.objects if re.match(r'(ST_lantern\d_CHR|fx_lmotes\d(_src)?|fx_rays_window)$', n)]
+    want = [n for n in src.objects if re.match(r'(ST_lantern\d_CHR|fx_lmotes\d(_src)?)$', n)]
     dst.objects = want
     dst.materials = [n for n in src.materials if n in ('st_flame_on', 'st_lanternglass_on')]
     dst.worlds = list(src.worlds)[:1]
@@ -471,7 +471,7 @@ kloc(ws, f_stop, s0 + 0.7 * Vector((0, 0, 0.03))); kloc(ws, f_stop + 6, s0)   # 
 
 # ---- S13 insert (cam_S13): shop man leans in, peers at a tart, deadpan "Burnt."; monk side-eye ----
 col13 = bpy.data.collections.get('CHR_S13')
-shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.30, -0.25, 0)), FS)
+shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.52, -0.25, 0)), FS)
 shop13['root'].location.z = ground(shop13['root'].location.x, shop13['root'].location.y)
 monk13 = add_char('S13_monk', 'monk', 'S13', P_MONK, FM)
 show_char(shop13, [(a13, b13)]); show_char(monk13, [(a13, b13)])
@@ -568,13 +568,14 @@ CROWD = []
 qt = bpy.data.objects.new('queue_tracker', None); col12.objects.link(qt)
 for i in range(10):
     kind = f'crowd{i % 6 + 1}'; p = G(Q[i].x, Q[i].y)
-    ch = add_char(f'S12_crowd_{i + 1}', kind, 'S12', p, ['neutral', 'content', 'blink', 'back'])
+    ch = add_char(f'S12_crowd_{i + 1}', kind, 'S12', p, ['neutral', 'content', 'happy', 'smile', 'eager', 'side_eye', 'blink', 'back'])
     show_char(ch, [(a17, b18)])
     y = -75 if i % 2 == 0 else -60                     # facing the door down the line, 3/4 so faces read
     turn_keys(ch, [(a17, y), (b18, y)], 'B')
-    sq = [(a17, 'content')]
+    hf = ('happy', 'neutral', 'smile', 'eager', 'side_eye', 'happy', 'neutral')[i % 7]; hf2 = ('smile', 'eager', 'happy', 'neutral', 'happy')[i % 5]
+    sq = [(a17, hf)]
     g = random.Random(1700 + i); f = a17 + g.randint(6, 30)
-    while f < b18 - 4: sq += [(f, 'blink'), (f + 3, 'content')]; f += g.randint(40, 70)
+    while f < b18 - 4: sq += [(f, 'blink'), (f + 3, hf2 if len(sq) % 4 == 1 else hf)]; f += g.randint(40, 70)
     face_seq(ch, sq, F1); CROWD.append(ch)
 for f, i in ((a17, 0), (a17 + 5, 0), (b17 - 5, 9), (b17, 9), (b18, 9)):
     kloc(qt, f, Q[i] + Vector((0, 0, 0.9)))

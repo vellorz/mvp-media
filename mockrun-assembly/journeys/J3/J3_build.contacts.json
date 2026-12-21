@@ -4,8 +4,8 @@
   "char": "S10_monk",
   "hand": "h31",
   "prop": "egg_S10",
-  "grab": 778,
-  "release": 796,
+  "grab": 758,
+  "release": 778,
   "kind": "hold"
  },
  {
@@ -13,17 +13,35 @@
   "char": "S10_monk",
   "hand": "h31",
   "prop": "whisk_S10",
-  "grab": 804,
-  "release": 836,
+  "grab": 844,
+  "release": 888,
   "kind": "hold"
  },
  {
   "shot": "S10",
   "char": "S10_monk",
   "hand": "h3-1",
-  "prop": "S10_tray_sheet",
-  "grab": 868,
-  "release": 881,
+  "prop": "S10_doughball0",
+  "grab": 811,
+  "release": 813,
+  "kind": "push"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h3-1",
+  "prop": "S10_doughball1",
+  "grab": 821,
+  "release": 823,
+  "kind": "push"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h3-1",
+  "prop": "S10_doughball2",
+  "grab": 831,
+  "release": 833,
   "kind": "push"
  }
 ]

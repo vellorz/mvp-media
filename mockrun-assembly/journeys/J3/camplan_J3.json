@@ -81,25 +81,8 @@
    "f1": 888,
    "line": "The monk baked anyway, tiny cups of crispy pastry with yellow cream inside and black spots on top.",
    "lead_camera": "push-in as monk rolls sleeves; then tilt following tray",
-   "follow": [
-    {
-     "subject": "tray",
-     "f0": 832,
-     "f1": 881,
-     "class": "slide",
-     "track": 0.6
-    }
-   ],
-   "crash": [
-    {
-     "f": 782,
-     "scale": 1.5,
-     "frames": 14,
-     "target": "prop",
-     "subject": "S10_work",
-     "close": false
-    }
-   ],
+   "follow": [],
+   "crash": [],
    "nochain": [],
    "note": "push-in on the sleeve roll (chain); then top-down tilt following the tray of tins",
    "journey": "J3",
@@ -118,7 +101,7 @@
     "note": "interior low: counter edge as foreground"
    },
    "chain": false,
-   "builder_note": "chain off: random tilt walk reached 29 deg (ceiling); authored pushes instead"
+   "builder_note": "S10 camera keyed after the chain by post_J3.py: close-ups on egg, dough tins, whisk"
   },
   {
    "shot": "S11",

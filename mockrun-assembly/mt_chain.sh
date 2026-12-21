@@ -104,6 +104,7 @@ step attachfix  $RUN $B $RP/attachcheck.py --fix --out $B
 step contactfix $RUN $B $RP/contactcheck.py --step 1 --fix --out $B
 for i in 1 2 3; do step coplanarfix$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done
 for i in 1 2; do step coplanargrow$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --grow --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done
+[ "${ENDGATES:-1}" = 0 ] && { echo CHAIN_DONE_NO_ENDGATES; exit 0; }   # gates.sh runs the same checks in parallel
 step coplanar_end $RUN $B $RP/coplanar.py --min-area 0.002 --ignore '^win_hole|^fx_|FX|haze|dust|_src$'
 step limbcheck_end $RUN $B $RP/limbcheck.py --step 1
 step contact_end $RUN $B $RP/contactcheck.py --step 1

@@ -188,7 +188,7 @@ def _frac(cam, ch):
     r = O[ch].matrix_world.translation
     lo = _w2c(sc, cam, Vector((r.x, r.y, min(zs)))).y; hi = _w2c(sc, cam, Vector((r.x, r.y, max(zs)))).y
     return hi - lo, (O[ch].matrix_world.translation - cam.location).dot(cam.matrix_world.to_3x3() @ Vector((0, 0, -1)))
-s7 = add_char('S06_shopman', 'shopman', 'S06', (door.x + 0.38, door.y + 1.15, 0.0), FACES_SHOP)   # starts INSIDE, behind the closed leaf
+s7 = add_char('S06_shopman', 'shopman', 'S06', (door.x + 0.48, door.y + 0.84, 0.0), FACES_SHOP)   # starts INSIDE, behind the closed leaf
 
 def show_char(ch, rng, legs_ranges=None):
     """every card of the character visible over rng; legs card except where the walk cards show"""
@@ -267,8 +267,8 @@ KN = [f_kn + 8, f_kn + 12, f_kn + 16]   # quick rap in the VO gap after 'knocked
 # the hit point is ON the door leaf face (world), converted to the hand target's parent space at the first knock
 leafK = M('shop_doorR'); bpy.context.view_layer.update()
 lw = leafK.matrix_world.translation; dims = leafK.dimensions
-KZ = 1.10                                     # knock height (v3e: 1.20 over-stretched the arm)
-kx = lw.x - 0.5 * dims.x - 0.12   # v3e: knock spot 22 cm nearer the monk's shoulder (arm band)
+KZ = 0.99                                     # knock height (v3e: 1.20 over-stretched the arm)
+kx = lw.x - 0.5 * dims.x - 0.02   # J2 run 2: 11 cm lower and 10 cm right of v3e so the fist shows beside the chin instead of behind the head
 # front face of whatever sits on the leaf at the knock spot (raised panels included), from world bounding boxes
 fy = lw.y - 0.5 * dims.y
 for o in bpy.data.objects:
@@ -317,7 +317,7 @@ s7h = s7['objs']['S06_shopman_h31']; sh0 = s7h.location.copy()
 kloc(s7h, od - 4, sh0 + Vector((0.08, 0, 0.12))); kloc(s7h, od + 7, sh0 + Vector((0.12, 0, 0.14)))   # shorter reach (limbroot arm band 1.0-1.25 HW); kloc(s7h, od + 12, sh0)
 CONTACTS += [{'shot': 'S07', 'char': 'S06_shopman', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': od - 4, 'release': od + 9, 'kind': 'push'}]
 ro7 = s7['root']; s0 = ro7.location.copy()
-SM_STEP = 1.40   # lead 07:06Z: shop man half a step further forward when the door opens (was 1.10: small, behind the monk)
+SM_STEP = 0.84   # J2 run 2: starts just clear of the leaf's swing and stops ON the threshold; the 1.40 m step off the sill stretched the walk legs (f562-566) and overlapped the heads. Was 1.40: lead 07:06Z: shop man half a step further forward when the door opens (was 1.10: small, behind the monk)
 s0.z = ground(s0.x, s0.y); s1 = s0 + Vector((0, -SM_STEP, 0)); s1.z = ground(s1.x, s1.y)
 SM_N = 18   # BX2 review: 10 f glide with legs spread read as sliding; 18 f with two up-and-over step bobs (Rick step ~9 f)
 for _f in range(od + 8, od + 9 + SM_N):   # every frame grounded (interior floor -> threshold step), eased forward

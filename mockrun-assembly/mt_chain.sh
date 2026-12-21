@@ -70,8 +70,8 @@ if plan.get('beat_mode'):   # beats own the framing; chain/follow offsets are he
 camfollow.apply_plan(plan); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('CAMFOLLOW_APPLIED')
 EOF
 step camfollow  $RUN $B $WD/cam.py
-# beat plans: slow lens push over each beat, straight after camfollow (its chain/follow offsets drift heads off-frame)
-if python3 -c "import json,sys; sys.exit(0 if json.load(open('$CP')).get('beat_mode') else 1)"; then step beatpush $RUN $B $HERE/beatpush.py $CP $B; fi
+# beat plans without K's measured hold_zoom (nomqq7 >= 806775c keys the push itself): inferred slow lens push per beat
+if python3 -c "import json,sys; p=json.load(open('$CP')); sys.exit(0 if p.get('beat_mode') and not any('hold_zoom' in b for b in p.get('beats',[])) else 1)" || { grep -q beat_mode "$CP" && ! grep -q hold_zoom $K/rickframe.py; }; then step beatpush $RUN $B $HERE/beatpush.py $CP $B; fi
 step knockfix   $RUN $B $HERE/knockfix.py $CT $B
 step blcollide  $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl.json
 step gripfix    $RUN $B $MO/gripfix.py $WD/contacts_bl.json $B
@@ -104,6 +104,7 @@ step attachfix  $RUN $B $RP/attachcheck.py --fix --out $B
 step contactfix $RUN $B $RP/contactcheck.py --step 1 --fix --out $B
 for i in 1 2 3; do step coplanarfix$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done
 for i in 1 2; do step coplanargrow$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --grow --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done
+[ "${ENDGATES:-1}" = 0 ] && { echo CHAIN_DONE_NO_ENDGATES; exit 0; }   # gates.sh runs the same checks in parallel
 step coplanar_end $RUN $B $RP/coplanar.py --min-area 0.002 --ignore '^win_hole|^fx_|FX|haze|dust|_src$'
 step limbcheck_end $RUN $B $RP/limbcheck.py --step 1
 step contact_end $RUN $B $RP/contactcheck.py --step 1

@@ -1,9 +1,9 @@
 coplanar_pc: COPLANAR PASS pairs 0
-limbcheck: LIMBCHECK PASS characters 3 bad character-frames 0 (step 1)
+limbcheck: LIMBCHECK FAIL characters 3 bad character-frames 77 (step 1)
 contact: CONTACTCHECK PASS character-frames 0
 limbcount: LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 231
-attach: ATTACHCHECK PASS 0
 legjoin: LEGJOIN OK 3 characters | faults {}
+attach: ATTACHCHECK PASS 0
 shoulder: SHOULDERGAP OK 6/6 arm tracks attached in every frame | faults {}
 armpose: ARMPOSE OK 6 arms | faults {}
 limbroot: LIMBROOT FAIL 3 characters | faults {'ARMLEN': 3}
@@ -14,7 +14,7 @@ S24/gates/footlock.log:FOOTLOCK OK 3 planted spans | faults {}
 S24/gates/handjitter.log:HANDJITTER FAIL 6 arms | faults 2
 SCREEN HEADLAP S24 S24_baker1+S24_baker2 frames 3 from 1865 to 1873 worst 0.15 least 0.15
 SCREEN LEGLEN S24 S24_baker2 frames 1 from 1799 to 1799 worst 0.85 least 0.85
-SCREENCHECK FAIL faults 4 frames 1799 1875 characters measured 3
+SCREENCHECK FAIL faults 4 frames 1799 1875 characters measured 2
 FLAG f1799 pitch -15 roll 13 lens 28 head hidden 
 FLAG f1805 pitch -20 roll -0 lens 28 head hidden 
 FLAG f1811 pitch -20 roll -0 lens 28 head hidden 

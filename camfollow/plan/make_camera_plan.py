@@ -27,9 +27,9 @@ K = {
  "S05": ("secret recipe", [("recipe", 0.15, 0.70, "reach", {})], [], [], "dive into the robe pocket = G162 reach push +30 %"),
  "S06": ("walked to the sugar", [("monk", 0.30, 1.00, "walk", {"push": 0.45})], [], [(0.0, 0.30)],
          "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 45 % push: Rick main character median 0.34 of frame height, a tiny beat under 0.15 resolves to 0.35+ (guide 2i-12)"),
- "S07": ("walked to the sugar", [("shop_door", 0.16, 0.52, "point", {"push": 0.12})], [(0.08, 1.4, 6)], [], "snap push on the first knock; then pan + small push to the opening door (door opens f540-547 at take 2, B)"),
+ "S07": ("walked to the sugar", [("shop_door", 0.16, 0.52, "point", {"push": 0.12})], [(0.08, 1.4, 6), (0.70, 1.6, 12)], [], "snap push on the first knock; then pan + small push to the opening door (door opens f540-547 at take 2, B)"),
  "S08": ("laughed so hard", [("shopman", 0.23, 0.77, "reach", {"push": 0.15})], [], [(0.23, 0.77)], "lead Dec 21: medium head-to-knees, head in the upper third, small push-in on the belly shake f603-651 (no 2x crash: it landed on the apron)"),
- "S09": ("Sweets", [("hand_point", 0.10, 0.50, "point", {})], [], [], "pan along the pointing finger (G162 point)"),
+ "S09": ("Sweets", [], [(0.04, 1.6, 12)], [], "Q16 (lead): quoted line -> the speaker's face big on the first quoted syllable (push onto the shop man's face); replaces the finger pan"),
  "S10": ("baked anyway", [("tray", 0.60, 0.95, "slide", {"track": 0.6})], [], [], "push-in on the sleeve roll (chain); then top-down tilt following the tray of tins"),
  "S11": ("baked anyway", [("tray", 0.35, 0.85, "slide", {"push": -0.25})], [(0.10, 1.7, 9)], [], "dive into the oven mouth (crash), then pull with the tray coming out"),
  "S12": ("walked right past", [("passer1", 0.10, 0.90, "walk", {})], [], [], "pan follows the passers-by (line says 'walked': must follow)"),
@@ -116,10 +116,19 @@ FRAME_SPEC = {
     'S24': {"kind": "insert", "cam_h": None, "lens": 28, "fg": False, "sky": False, "note": "tins insert"},
     'S25': {"kind": "int", "cam_h": 0.7, "lens": 22, "yaw": 30, "tilt_extra": 0, "fg": False, "sky": False, "feet_y": 0.08, "hero": "monk", "hero_h": 0.3, "at": 0.9, "note": "poster fully visible incl. border: no foreground, poster wins over hero size"},
 }
+# Zoom targets (owner Dec 21: zooms land on the prop being used, the action, or the face - never the belly).
+# Rick, rickzoom.py on #22 + #35 (56 zoom-ins, labelled by eye from the end frames): character/face 46 %, prop/hand 38 %,
+# place 16 %, torso-only 0. Every crash and every push-follow on a person or object names its target.
+ZT = {'S01': [('prop', 'gate_leaf')], 'S02': [('face', 'monk')], 'S03': [('face', 'monk'), ('face', 'monk'), ('face', 'monk')], 'S04': [('face', 'monk')], 'S07': [('hand', 'monk_hand'), ('face', 'monk')], 'S09': [('face', 'shopman')], 'S11': [('prop', 'oven')], 'S13': [('face', 'shopman')], 'S14': [('face', 'boy')], 'S15': [('face', 'boy')], 'S18': [('face', 'shopman')], 'S19': [('prop', 'oven1'), ('prop', 'oven1')], 'S23': [('prop', 'private_door')], 'S24': [('prop', 'tray')]}
+FT = {('S01', 'gate_leaf'): 'prop', ('S05', 'recipe'): 'prop', ('S07', 'shop_door'): 'prop', ('S08', 'shopman'): 'face', ('S14', 'boy'): 'face'}
+for s_ in shots:
+    for c_, (ty, role) in zip(s_['crash'], ZT.get(s_['shot'], [])): c_['target'] = ty; c_['subject'] = role; c_['close'] = True
+    for w_ in s_['follow']:
+        if (s_['shot'], w_['subject']) in FT: w_['target'] = FT[(s_['shot'], w_['subject'])]
 for s_ in shots:
     s_['frame_spec'] = FRAME_SPEC.get(s_['shot'])
     for c_ in s_['crash']:   # B Dec 21: crash zooms aim at the hero's face, sized to a Rick head-and-shoulders close-up
-        if (s_['frame_spec'] or {}).get('hero'): c_['subject'] = s_['frame_spec']['hero']; c_['close'] = True
+        if 'subject' not in c_ and (s_['frame_spec'] or {}).get('hero'): c_['subject'] = s_['frame_spec']['hero']; c_['close'] = True; c_['target'] = 'face'
 plan = {"_doc": __doc__.strip().splitlines()[0], "subjects": {}, "framing": FRAMING, "shots": shots,
         "_budget": {"planned_crashes": sum(len(s["crash"]) for s in shots), "minutes": round(mins, 2),
                     "planned_crashes_per_min": round(sum(len(s["crash"]) for s in shots) / mins, 1),

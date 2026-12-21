@@ -8,7 +8,13 @@
   "shopman": "S06_shopman",
   "boy": "S14_boy",
   "baker": "S19_baker",
-  "crowd": "S22_crowd"
+  "crowd": "S22_crowd",
+  "monk_hand": "S06_monk_handR",
+  "oven": "S11_oven",
+  "oven1": "S19_oven1",
+  "private_door": "S23_private_door",
+  "tray": "S10_tray",
+  "gate_leaf": "gate_leaf"
  },
  "framing": {
   "status": "INFERRED - warn only until P-A1 numbers pass Rick (rule 698)",
@@ -62,7 +68,8 @@
      "f0": 3,
      "f1": 45,
      "class": "carry",
-     "push": 0.25
+     "push": 0.25,
+     "target": "prop"
     },
     {
      "subject": "key",
@@ -78,8 +85,9 @@
      "f": 47,
      "scale": 1.8,
      "frames": 8,
-     "subject": "soldier",
-     "close": true
+     "close": true,
+     "target": "prop",
+     "subject": "gate_leaf"
     }
    ],
    "nochain": [],
@@ -121,8 +129,9 @@
      "f": 161,
      "scale": 1.4,
      "frames": 6,
-     "subject": "monk",
-     "close": true
+     "close": true,
+     "target": "face",
+     "subject": "monk"
     }
    ],
    "nochain": [],
@@ -157,22 +166,25 @@
      "f": 280,
      "scale": 1.35,
      "frames": 6,
-     "subject": "monk",
-     "close": true
+     "close": true,
+     "target": "face",
+     "subject": "monk"
     },
     {
      "f": 304,
      "scale": 1.35,
      "frames": 6,
-     "subject": "monk",
-     "close": true
+     "close": true,
+     "target": "face",
+     "subject": "monk"
     },
     {
      "f": 329,
      "scale": 1.35,
      "frames": 6,
-     "subject": "monk",
-     "close": true
+     "close": true,
+     "target": "face",
+     "subject": "monk"
     }
    ],
    "nochain": [],
@@ -207,8 +219,9 @@
      "f": 374,
      "scale": 1.6,
      "frames": 9,
-     "subject": "monk",
-     "close": true
+     "close": true,
+     "target": "face",
+     "subject": "monk"
     }
    ],
    "nochain": [],
@@ -241,7 +254,8 @@
      "subject": "recipe",
      "f0": 411,
      "f1": 447,
-     "class": "reach"
+     "class": "reach",
+     "target": "prop"
     }
    ],
    "crash": [],
@@ -323,7 +337,8 @@
      "f0": 536,
      "f1": 556,
      "class": "point",
-     "push": 0.12
+     "push": 0.12,
+     "target": "prop"
     }
    ],
    "crash": [
@@ -331,8 +346,18 @@
      "f": 531,
      "scale": 1.4,
      "frames": 6,
+     "close": true,
+     "target": "hand",
+     "subject": "monk_hand"
+    },
+    {
+     "f": 566,
+     "scale": 1.6,
+     "frames": 12,
+     "target": "face",
      "subject": "monk",
-     "close": true
+     "close": true,
+     "why": "Q16: quoted line 'I can bake.' -> speaker's face big"
     }
    ],
    "nochain": [],
@@ -366,7 +391,8 @@
      "f0": 603,
      "f1": 651,
      "class": "reach",
-     "push": 0.15
+     "push": 0.15,
+     "target": "face"
     }
    ],
    "crash": [],
@@ -407,17 +433,20 @@
    "f1": 749,
    "line": "\"Sweets? From a monk? Nobody will buy that.\"",
    "lead_camera": "pan across with pointing finger",
-   "follow": [
+   "follow": [],
+   "crash": [
     {
-     "subject": "hand_point",
-     "f0": 679,
-     "f1": 710,
-     "class": "point"
+     "f": 674,
+     "scale": 1.6,
+     "frames": 12,
+     "target": "face",
+     "subject": "shopman",
+     "close": true,
+     "why": "Q16: quoted line -> speaker's face big"
     }
    ],
-   "crash": [],
    "nochain": [],
-   "note": "pan along the pointing finger (G162 point)",
+   "note": "Q16: push onto the shop man's face on the first quoted syllable (replaces the finger pan)",
    "journey": "J2",
    "join_in": "move",
    "frame_spec": {
@@ -490,7 +519,10 @@
     {
      "f": 892,
      "scale": 1.7,
-     "frames": 9
+     "frames": 9,
+     "target": "prop",
+     "subject": "oven",
+     "close": true
     }
    ],
    "nochain": [],
@@ -560,8 +592,9 @@
      "f": 1044,
      "scale": 1.6,
      "frames": 6,
-     "subject": "shopman",
-     "close": true
+     "close": true,
+     "target": "face",
+     "subject": "shopman"
     }
    ],
    "nochain": [],
@@ -592,7 +625,8 @@
      "f0": 1080,
      "f1": 1102,
      "class": "walk",
-     "push": 0.15
+     "push": 0.15,
+     "target": "face"
     }
    ],
    "crash": [
@@ -600,8 +634,9 @@
      "f": 1110,
      "scale": 1.5,
      "frames": 7,
-     "subject": "boy",
-     "close": true
+     "close": true,
+     "target": "face",
+     "subject": "boy"
     }
    ],
    "nochain": [],
@@ -636,8 +671,9 @@
      "f": 1139,
      "scale": 2.0,
      "frames": 8,
-     "subject": "boy",
-     "close": true
+     "close": true,
+     "target": "face",
+     "subject": "boy"
     }
    ],
    "nochain": [],
@@ -751,8 +787,9 @@
      "f": 1330,
      "scale": 1.5,
      "frames": 6,
-     "subject": "shopman",
-     "close": true
+     "close": true,
+     "target": "face",
+     "subject": "shopman"
     }
    ],
    "nochain": [],
@@ -794,15 +831,17 @@
      "f": 1372,
      "scale": 1.4,
      "frames": 6,
-     "subject": "shopman",
-     "close": true
+     "close": true,
+     "target": "prop",
+     "subject": "oven1"
     },
     {
      "f": 1384,
      "scale": 1.4,
      "frames": 6,
-     "subject": "shopman",
-     "close": true
+     "close": true,
+     "target": "prop",
+     "subject": "oven1"
     }
    ],
    "nochain": [],
@@ -944,8 +983,9 @@
      "f": 1738,
      "scale": 1.7,
      "frames": 8,
-     "subject": "baker",
-     "close": true
+     "close": true,
+     "target": "prop",
+     "subject": "private_door"
     }
    ],
    "nochain": [],
@@ -991,7 +1031,10 @@
     {
      "f": 1868,
      "scale": 1.5,
-     "frames": 6
+     "frames": 6,
+     "target": "prop",
+     "subject": "tray",
+     "close": true
     }
    ],
    "nochain": [],
@@ -1059,11 +1102,19 @@
   }
  ],
  "_budget": {
-  "planned_crashes": 16,
+  "planned_crashes": 18,
   "minutes": 1.1,
-  "planned_crashes_per_min": 14.5,
-  "follow_windows": 21,
+  "planned_crashes_per_min": 16.4,
+  "follow_windows": 20,
   "whips": 8,
   "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
+ },
+ "zoom_targets_rick": {
+  "source": "rickzoom.py end frames, Rick #22 + #35, 56 zoom-ins, by-eye labels (K, Dec 21)",
+  "face_or_character": 0.46,
+  "prop_or_hand": 0.38,
+  "place": 0.16,
+  "torso_only": 0.0,
+  "status": "P-Z1 (Astra, 35 videos) to confirm"
  }
 }

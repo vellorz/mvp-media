@@ -1,0 +1,295 @@
+{
+ "video": "/home/user/rick/35_fRiuArwaa5E.mp4",
+ "fps": 30.000332413655553,
+ "frames": 1805,
+ "events": [
+  {
+   "kind": "crash",
+   "f0": 30,
+   "f1": 30,
+   "frames": 1,
+   "scale": 1.03,
+   "centre": [
+    0.52,
+    0.45
+   ],
+   "centre_in_frame": true,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 32
+  },
+  {
+   "kind": "crash",
+   "f0": 76,
+   "f1": 86,
+   "frames": 11,
+   "scale": 3.08,
+   "centre": [
+    -0.04,
+    0.62
+   ],
+   "centre_in_frame": false,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 88
+  },
+  {
+   "kind": "push",
+   "f0": 158,
+   "f1": 185,
+   "frames": 28,
+   "scale": 1.42,
+   "centre": [
+    0.96,
+    0.26
+   ],
+   "centre_in_frame": true,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 187
+  },
+  {
+   "kind": "push",
+   "f0": 195,
+   "f1": 215,
+   "frames": 21,
+   "scale": 1.26,
+   "centre": [
+    0.77,
+    0.13
+   ],
+   "centre_in_frame": true,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 217
+  },
+  {
+   "kind": "crash",
+   "f0": 241,
+   "f1": 241,
+   "frames": 1,
+   "scale": 1.03,
+   "centre": [
+    0.58,
+    0.54
+   ],
+   "centre_in_frame": true,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 243
+  },
+  {
+   "kind": "crash",
+   "f0": 243,
+   "f1": 249,
+   "frames": 7,
+   "scale": 1.2,
+   "centre": [
+    0.63,
+    0.58
+   ],
+   "centre_in_frame": true,
+   "faces": 1,
+   "face_at_centre": true,
+   "face_h": 0.081,
+   "end_frame": 251
+  },
+  {
+   "kind": "crash",
+   "f0": 510,
+   "f1": 519,
+   "frames": 10,
+   "scale": 1.38,
+   "centre": [
+    0.24,
+    0.7
+   ],
+   "centre_in_frame": true,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 521
+  },
+  {
+   "kind": "push",
+   "f0": 705,
+   "f1": 724,
+   "frames": 20,
+   "scale": 1.28,
+   "centre": [
+    0.41,
+    1.16
+   ],
+   "centre_in_frame": false,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 726
+  },
+  {
+   "kind": "push",
+   "f0": 877,
+   "f1": 894,
+   "frames": 18,
+   "scale": 1.2,
+   "centre": [
+    0.44,
+    0.28
+   ],
+   "centre_in_frame": true,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 896
+  },
+  {
+   "kind": "push",
+   "f0": 974,
+   "f1": 986,
+   "frames": 13,
+   "scale": 1.21,
+   "centre": [
+    1.41,
+    0.4
+   ],
+   "centre_in_frame": false,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 988
+  },
+  {
+   "kind": "crash",
+   "f0": 987,
+   "f1": 990,
+   "frames": 4,
+   "scale": 1.11,
+   "centre": [
+    1.66,
+    0.34
+   ],
+   "centre_in_frame": false,
+   "faces": 3,
+   "face_at_centre": false,
+   "face_h": 0.06,
+   "end_frame": 992
+  },
+  {
+   "kind": "push",
+   "f0": 997,
+   "f1": 1027,
+   "frames": 31,
+   "scale": 1.64,
+   "centre": [
+    1.5,
+    0.52
+   ],
+   "centre_in_frame": false,
+   "faces": 2,
+   "face_at_centre": false,
+   "face_h": 0.144,
+   "end_frame": 1029
+  },
+  {
+   "kind": "push",
+   "f0": 1062,
+   "f1": 1126,
+   "frames": 65,
+   "scale": 1.51,
+   "centre": [
+    0.66,
+    0.45
+   ],
+   "centre_in_frame": true,
+   "faces": 4,
+   "face_at_centre": false,
+   "face_h": 0.135,
+   "end_frame": 1128
+  },
+  {
+   "kind": "crash",
+   "f0": 1232,
+   "f1": 1232,
+   "frames": 1,
+   "scale": 1.03,
+   "centre": [
+    0.32,
+    0.31
+   ],
+   "centre_in_frame": true,
+   "faces": 1,
+   "face_at_centre": true,
+   "face_h": 0.202,
+   "end_frame": 1234
+  },
+  {
+   "kind": "crash",
+   "f0": 1632,
+   "f1": 1635,
+   "frames": 4,
+   "scale": 1.21,
+   "centre": [
+    -0.2,
+    0.51
+   ],
+   "centre_in_frame": false,
+   "faces": 1,
+   "face_at_centre": false,
+   "face_h": 0.056,
+   "end_frame": 1637
+  },
+  {
+   "kind": "crash",
+   "f0": 1637,
+   "f1": 1638,
+   "frames": 2,
+   "scale": 1.21,
+   "centre": [
+    0.22,
+    0.47
+   ],
+   "centre_in_frame": true,
+   "faces": 0,
+   "face_at_centre": false,
+   "face_h": 0.0,
+   "end_frame": 1640
+  },
+  {
+   "kind": "crash",
+   "f0": 1640,
+   "f1": 1640,
+   "frames": 1,
+   "scale": 1.1,
+   "centre": [
+    0.34,
+    0.46
+   ],
+   "centre_in_frame": true,
+   "faces": 3,
+   "face_at_centre": false,
+   "face_h": 0.1,
+   "end_frame": 1642
+  },
+  {
+   "kind": "crash",
+   "f0": 1642,
+   "f1": 1652,
+   "frames": 11,
+   "scale": 2.0,
+   "centre": [
+    0.48,
+    0.47
+   ],
+   "centre_in_frame": true,
+   "faces": 1,
+   "face_at_centre": false,
+   "face_h": 0.185,
+   "end_frame": 1654
+  }
+ ]
+}

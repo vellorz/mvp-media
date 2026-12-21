@@ -101,7 +101,7 @@ def _centre(o):
     return (lo + hi) / 2
 
 
-def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=None, lag=None, mode=None, lead=None, shot_start=None):
+def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=None, lag=None, mode=None, lead=None, shot_start=None, target=None):
     """Key the camera to follow `subject` (object or name) from f0 to f1; hold the reached framing to shot_end.
     Rick's camera is already moving when the action starts (track Q, Q2 on 35 videos: median pan start -26 f before
     the action): the follow starts `lead` frames early (capped at 40 % of the window and at the shot start) with a
@@ -117,7 +117,7 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
     B, S = {}, {}
     TAN, centre, local, rotation = {}, {}, {}, {}
     for f in range(fa, shot_end + 1):
-        sc.frame_set(f); B[f] = cam.matrix_world.copy(); S[f] = _centre(subject)
+        sc.frame_set(f); B[f] = cam.matrix_world.copy(); S[f] = _head_point(subject)[0] if target == "face" else _centre(subject)   # push on a person lands on the FACE (owner Dec 21: never the belly)
         vf = cam.data.view_frame(scene=sc)
         bounds = [[v[k] / abs(v.z) for v in vf] for k in (0, 1)]
         TAN[f] = [(max(b)-min(b))/2 for b in bounds]
@@ -254,7 +254,11 @@ def _head_point(subject):
     return c, (lo, hi, sum(pts, Vector((0, 0, 0))) / len(pts))
 
 
-def crash(cam, f, scale=2.0, frames=10, until=None, subject=None, close=True):
+PROP_FILL = 0.45    # Rick prop/hand insert after a zoom-in: the object spans ~0.45 of frame height (by eye, 21 prop zooms in
+                    # Rick #22 + #35, rickzoom.py sheets; INFERRED until P-Z1's 35-video count)
+
+
+def crash(cam, f, scale=2.0, frames=10, until=None, subject=None, close=True, target="face"):
     """Snap crash zoom: lens x `scale` from frame f over `frames` (snap-start ease), then the shot carries on from the
     closer framing (Rick: 'the chain continues from the closer framing', guide v2.252): every later lens key up to
     `until` (the end of this shot's no-cut run) is scaled too, so nothing snaps back.
@@ -268,15 +272,25 @@ def crash(cam, f, scale=2.0, frames=10, until=None, subject=None, close=True):
         subject = bpy.data.objects[subject] if isinstance(subject, str) else subject
         keep = sc.frame_current; sc.frame_set(f + frames)
         hp, box = _head_point(subject)
+        if target in ("prop", "hand"):              # aim at the object itself, size it to a Rick insert
+            hp = _centre(subject)
         Mi = cam.matrix_world.inverted(); c = Mi @ hp
         if c.z < 0:
             vf = cd.view_frame(scene=sc); z = abs(vf[0].z)                 # view_frame includes lens shift
             cx = sum(v.x for v in vf) / 4 / z; cy = sum(v.y for v in vf) / 4 / z
             ty = (max(v.y for v in vf) - min(v.y for v in vf)) / 2 / z
             pan = -(math.atan2(c.x, -c.z) - math.atan(cx))
-            tilt = math.atan2(c.y, -c.z) - math.atan(cy + (HEAD_Y - 0.5) * 2 * ty)
+            tilt = math.atan2(c.y, -c.z) - math.atan(cy + ((HEAD_Y if target == "face" else 0.5) - 0.5) * 2 * ty)
             aim = (pan, tilt)
-            if close and box:
+            if close and target in ("prop", "hand"):
+                from bpy_extras.object_utils import world_to_camera_view as _w2c
+                dg = bpy.context.evaluated_depsgraph_get(); pts = []
+                for m in [subject] + list(subject.children_recursive):
+                    if m.type == "MESH": pts += [m.evaluated_get(dg).matrix_world @ Vector(q) for q in m.bound_box]
+                if pts:
+                    ys = [_w2c(sc, cam, q).y for q in pts]; h = max(ys) - min(ys)
+                    if h > 1e-3: scale = max(1.4, min(4.0, PROP_FILL / h))
+            elif close and box:
                 from bpy_extras.object_utils import world_to_camera_view as _w2c
                 y0 = _w2c(sc, cam, Vector((box[2].x, box[2].y, box[0]))).y; y1 = _w2c(sc, cam, Vector((box[2].x, box[2].y, box[1]))).y
                 h = abs(y1 - y0)
@@ -290,7 +304,7 @@ def crash(cam, f, scale=2.0, frames=10, until=None, subject=None, close=True):
     if aim:
         _rotate(cam, {g: (aim[0] * _ease(min(1.0, (g - f) / frames), "snap"), aim[1] * _ease(min(1.0, (g - f) / frames), "snap"))
                       for g in range(f, until + 1)})
-    return {"cam": cam.name, "f": f, "scale": round(scale, 2), "frames": frames, "aim_deg": [round(math.degrees(a), 1) for a in aim] if aim else None}
+    return {"cam": cam.name, "f": f, "scale": round(scale, 2), "frames": frames, "target": target if aim else None, "aim_deg": [round(math.degrees(a), 1) for a in aim] if aim else None}
 
 
 def whip(cam_out, f_cut, cam_in, direction=1, frames=5, deg=35.0):
@@ -432,7 +446,7 @@ def apply_plan(plan):
     for i, s in enumerate(plan["shots"]):
         for fw in s.get("follow", []):
             done.append(follow(s["cam"], fw["subject"], fw["f0"], fw["f1"], fw.get("class", "walk"), shot_end=cam_end[s["cam"]],
-                               shot_start=min(fw["start"], fw["f0"]), **{k: fw[k] for k in ("track", "push", "lag", "mode", "lead") if k in fw}))
+                               shot_start=min(fw["start"], fw["f0"]), **{k: fw[k] for k in ("track", "push", "lag", "mode", "lead", "target") if k in fw}))
         if s.get("whip_in") and i > 0:
             pv = plan["shots"][i - 1]      # across journeys: two cameras; inside a journey: the same camera whips
             done.append(whip(pv["cam"], s["f0"], s["cam"], s["whip_in"].get("dir", 1), s["whip_in"].get("frames", 5), s["whip_in"].get("deg", 35.0)))
@@ -444,7 +458,8 @@ def apply_plan(plan):
             sub = c.get("subject")
             sub = names.get(sub, sub) if sub else None
             done.append(crash(s["cam"], c["f"], c.get("scale", 2.0), c.get("frames", 10), until=seg_end,
-                              subject=sub if (sub and sub in bpy.data.objects) else None, close=c.get("close", True)))
+                              subject=sub if (sub and sub in bpy.data.objects) else None, close=c.get("close", True),
+                              target=c.get("target", "face")))
     tol = plan.get("rig_yaw_tol_deg", RIG_YAW_TOL)
     if tol is not None:   # 2D rig: pans past tol go into lens shift (whip frames excepted)
         whipf = {}

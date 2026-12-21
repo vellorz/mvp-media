@@ -52,5 +52,24 @@ for s in plan["shots"]:
     sug = sorted({c for _, c in hits})
     print(f"  {s['shot']:6s} {'MOVE ' + ','.join(w for w, _ in hits) if hits else 'still':28s} follow {len(fol)} crash {len(s.get('crash', []))}"
           f"  {'PASS' if ok else 'FAIL: line describes a movement but the camera does not follow it (suggest class ' + '/'.join(sug) + ')'}")
+# ZOOM TARGETS (owner Dec 21: "zoom in on particular props being interacted with, particular actions"; v3e's S08 held on
+# the shop man's belly). Every zoom-in (crash, and every follow with push >= 0.1 that is not a travel follow) must name
+# what it lands on: face / hand / prop (subject = that object's role), or place (establishing, no subject).
+# Rick (rickzoom.py, #22 + #35, 56 zoom-ins): face/character 46 %, prop/hand 38 %, place 16 %, torso-only 0 ->
+# place share must stay <= 0.25 (INFERRED margin until P-Z1's 35 videos).
+TRAVEL = {"walk", "run", "vehicle", "creep", "slide", "fall", "thrown"}
+zt = []
+for s in plan["shots"]:
+    zs = [("crash f%d" % c["f"], c) for c in s.get("crash", [])]
+    zs += [("push %s f%d" % (w["subject"], w["f0"]), w) for w in s.get("follow", []) if (w.get("push") or 0) >= 0.1 and w.get("class") not in TRAVEL]
+    for name, z in zs:
+        t = z.get("target"); ok = t in ("face", "hand", "prop") and bool(z.get("subject")) or t == "place"
+        zt.append(t); bad += not ok
+        if not ok: print(f"  {s['shot']:6s} {name}: FAIL zoom has no target (face/hand/prop + subject, or place)")
+if zt:
+    from collections import Counter
+    c = Counter(zt); pl = c.get("place", 0) / len(zt)
+    print(f"  zoom targets: {dict(c)}  place share {pl:.2f} (Rick 0.16, max 0.25)  {'PASS' if pl <= 0.25 else 'FAIL'}")
+    bad += pl > 0.25
 print("camplan_check:", "PASS" if not bad else f"FAIL ({bad} shots)")
 sys.exit(1 if bad else 0)

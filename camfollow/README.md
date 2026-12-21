@@ -102,3 +102,13 @@ the zoom from the subject's on-screen height so head + shoulders fill 0.75 of th
 shift is accounted for. Hold runs to the end of the shot's no-cut run (move joins), not to the camera's end, so the next
 whip/cut shot keeps its own base lens. Bench: walker face lands at (0.48, 0.59). Cases 10/10, journey PASS.
 S08 (lead): no crash; medium head-to-knees (hero_h 1.2, feet_y -0.35) + small push on the belly shake f603-651.
+
+## Zoom targets (Dec 21, owner: zooms land on the prop being used, the action or the face - never the belly)
+rickzoom.py measures Rick's zoom-ins (crash + slow push), their zoom centre and end frames. #22 + #35 (56 zoom-ins, by eye,
+rickzoom7/LABELS_22_35.md): face/character 46 %, prop/hand 38 %, place 16 %, torso-only 0. Every plan crash and every
+non-travel push now names `target` face/hand/prop/place + `subject`; follow(target="face") tracks the head, crash aims at
+the face (y 0.58) or centres the prop/hand and sizes it to 0.45 of frame height (Rick inserts). Checks: camplan_check FAILs a
+zoom without a target and a place share > 0.25; camfollow_check FAILs a zoom whose target is not where Rick puts it at its end
+(face x .2-.8, y .40-.85; prop/hand centred and >= .15 of frame height). Bench: aimed crash PASS (face at .48,.59), old
+centre crash FAIL (face at 1.36,.80). Q16 (lead): quoted lines push onto the speaker's face (S07 f566 monk, S09 f674 shop man).
+P-Z1 (Astra, 35 videos) confirms the shares.

@@ -122,6 +122,46 @@ for w in rep["windows"]:
     print(f"  {w['shot']:6s} {w['subject']:22s} f{w['f0']}-{w['f1']} {str(w['class']):8s} follow {w['follow_ratio']:5.2f} zoom {w['zoom_pct']:6.1f}% in-frame {w['in_frame']:.2f} pops {len(w['pops'])}  {'PASS' if w['PASS'] else 'FAIL'}")
 for c in rep["crashes"]:
     print(f"  {c['shot']:6s} crash f{c['f']} lens x{c['lens_ratio']}  {'PASS' if c['PASS'] else 'FAIL'}")
+# ZOOM TARGETS (owner Dec 21): at the end of every zoom-in that names a target (crash + frames + 2; push follow at f1)
+# the target must be ON SCREEN where Rick puts it:
+#   face : head point in x 0.2-0.8, y 0.40-0.85 (never above the frame = a torso/belly shot), head box not cut at the top
+#   hand / prop : object centre in x 0.15-0.85, y 0.15-0.85 and the object >= 0.15 of frame height (Rick inserts ~0.45)
+# FAIL otherwise. Rick: 56 zoom-ins (#22, #35) land on a face/character, a prop/hand or a place; none on a torso.
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import camfollow as _cf
+except Exception:
+    _cf = None
+rep["zoom_targets"] = []
+def _ztarget(cam, sub, typ, f, label, shot):
+    global ok_all
+    if typ not in ("face", "hand", "prop") or sub not in bpy.data.objects or _cf is None: return
+    ob = bpy.data.objects[sub]; sc.frame_set(f)
+    if typ == "face":
+        hp, box = _cf._head_point(ob); v, d = proj(cam, hp)
+        top = None
+        if box:
+            pts = [Vector((box[2].x, box[2].y, box[1]))]; top = proj(cam, pts[0])[0].y
+        ok = d > 0 and 0.2 <= v.x <= 0.8 and 0.40 <= v.y <= 0.85 and (top is None or top <= 1.02 or v.y <= 0.85)
+        r = {"shot": shot, "zoom": label, "target": "face", "subject": sub, "f": f, "x": round(v.x, 2), "y": round(v.y, 2), "PASS": bool(ok)}
+    else:
+        c, _ = centre_and_h(ob); v, d = proj(cam, c)
+        pts = []
+        for m in [ob] + list(ob.children_recursive):
+            if m.type == "MESH": me = m.evaluated_get(dg); pts += [me.matrix_world @ Vector(q) for q in me.bound_box]
+        ys = [proj(cam, q)[0].y for q in pts] or [v.y]; h = max(ys) - min(ys)
+        ok = d > 0 and 0.15 <= v.x <= 0.85 and 0.15 <= v.y <= 0.85 and h >= 0.15
+        r = {"shot": shot, "zoom": label, "target": typ, "subject": sub, "f": f, "x": round(v.x, 2), "y": round(v.y, 2), "h": round(h, 2), "PASS": bool(ok)}
+    ok_all &= r["PASS"]; rep["zoom_targets"].append(r)
+for s in plan["shots"]:
+    cam = bpy.data.objects[s["cam"]]
+    for c in s.get("crash", []):
+        if c.get("target"): _ztarget(cam, names.get(c.get("subject"), c.get("subject")), c["target"], min(s["f1"], c["f"] + c.get("frames", 10) + 2), "crash f%d" % c["f"], s["shot"])
+    for w in s.get("follow", []):
+        if w.get("target"): _ztarget(cam, w["subject"], w["target"], w["f1"], "push %s" % w["subject"], s["shot"])
+for z in rep["zoom_targets"]:
+    print(f"  {z['shot']:6s} {z['zoom']:20s} -> {z['target']:4s} {z['subject']:18s} at ({z['x']}, {z['y']})" + (f" h {z['h']}" if 'h' in z else "") + f"  {'PASS' if z['PASS'] else 'FAIL (zoom does not land on its ' + z['target'] + ')'}")
 # FRAMING (Rick pop report; INFERRED until P-A1's 35-video census passes Rick, rule 698): WARN only, never FAILs.
 # Per shot at its middle frame: tallest visible hero's height / frame height, camera height above the ground (z=0),
 # lens. Video: share of tiny beats (< tiny_beat.below) and share of shots with an eye-height camera.

@@ -9,7 +9,7 @@ Existing keys inside that span are replaced, so nothing in between can snap.
 import bpy, sys, json, os
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; C = json.load(open(a[0])); OUT = a[1]
-sc = bpy.context.scene; O = bpy.data.objects; REACH = int(os.environ.get('REACH', 8))
+sc = bpy.context.scene; O = bpy.data.objects; REACH = int(os.environ.get('REACH', 8)); REL = int(os.environ.get('REL', 6))
 def ease(u): return u * u * (3 - 2 * u)
 groups = {}
 for c in C:
@@ -17,13 +17,16 @@ for c in C:
 n = 0
 for (ch, hd), cs in groups.items():
     cs.sort(key=lambda c: c['grab']); h = O[ch + '_' + hd]
-    f0 = cs[0]['grab'] - 3 - REACH; f1 = cs[-1]['grab'] + 3
+    f0 = cs[0]['grab'] - 3 - REACH; f1 = cs[-1]['grab'] + 3 + REL
+    sc.frame_set(f1); bpy.context.view_layer.update()
+    endw = (h.parent.matrix_world @ h.matrix_parent_inverse) @ h.location      # where the hand goes after the knocks
     sc.frame_set(f0); bpy.context.view_layer.update()
     start = (h.parent.matrix_world @ h.matrix_parent_inverse) @ h.location     # where the hand target really is
     way = [(f0, start)]
     for c in cs:
         P, B, k = Vector(c['world']), Vector(c['world_back']), c['grab']
         way += [(k - 3, B), (k, P), (k + 1, P), (k + 3, P.lerp(B, .5))]
+    way.append((f1, endw))   # eased release into the next pose (no per-frame leftovers in between)
     way.sort(key=lambda t: t[0])
     def at(f):
         for (fa, wa), (fb, wb) in zip(way, way[1:]):

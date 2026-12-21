@@ -15,6 +15,7 @@ step() {   # pip-bpy segfaults (139) at interpreter exit after a clean save: cou
 export SHOTS
 B=$WD/b.blend; cp $IN $B
 step limbfix    $RUN $B $MO/limbcount.py $WD/limbs0.json --fix $B
+step legstretch $RUN $B $MO/legstretch.py $B
 step walkrig    $RUN $B $MO/walkrig.py   $B
 step walkarms   $RUN $B $MO/walkarms.py  $B
 step probe1     $RUN $B $MO/motionprobe.py $WD/p1.json
@@ -23,6 +24,7 @@ step probe2     $RUN $B $MO/motionprobe.py $WD/p2.json
 step blcollide0 $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl0.json
 step bodyfix    $RUN $B $MO/bodyfix.py $WD/p2.json $B $WD/contacts_bl0.json
 step probe3     $RUN $B $MO/motionprobe.py $WD/p3.json
+step narract    $RUN $B $MO/narract.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $B
 step snapsoften $RUN $B $MO/snapsoften.py $WD/p3.json $B
 step probe4     $RUN $B $MO/motionprobe.py $WD/p4.json
 step blcollide1 $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl1.json
@@ -45,6 +47,23 @@ tw = [o for c in bpy.data.collections if c.name.startswith('SHC_') for o in c.al
 lightlink.apply(cast, tw); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('LIGHTLINK_OK', len(cast), len(tw))
 EOF
 step lightlink  $RUN $B $WD/ll.py
-step lightonchar $RUN $B $S/lightonchar_pass.py $B
+step lightfx    $RUN $B $S/mt_light_fx.py $B $CT S06_monk
+RP=$W/40i0lc/rick-pop
+step seamfix    $RUN $B $HERE/seamfix.py $B
+step shouldergap2 $RUN $B $MO/shouldergap.py $WD/shoulder2.json --fix $B
+step limbroot2  $RUN $B $MO/limbroot.py $WD/limbroot1.json --contacts $CT --fix $B
+step legjoin2   $RUN $B $MO/legjoin.py $WD/legjoin1.json --fix $B
+step despike    $RUN $B $HERE/despike.py $B
+step attachfix  $RUN $B $RP/attachcheck.py --fix --out $B
+step contactfix $RUN $B $RP/contactcheck.py --step 1 --fix --out $B
+for i in 1 2 3; do step coplanarfix$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done
+for i in 1 2; do step coplanargrow$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --grow --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done
+step coplanar_end $RUN $B $RP/coplanar.py --min-area 0.002 --ignore '^win_hole|^fx_|FX|haze|dust|_src$'
+step limbcheck_end $RUN $B $RP/limbcheck.py --step 1
+step contact_end $RUN $B $RP/contactcheck.py --step 1
+step attach_end $RUN $B $RP/attachcheck.py
 step limbs_end  $RUN $B $MO/limbcount.py $WD/limbs_end.json
+step legjoin_end $RUN $B $MO/legjoin.py $WD/legjoin_end.json
+step limbroot_end $RUN $B $MO/limbroot.py $WD/limbroot_end.json --contacts $CT
+step shoulder_end $RUN $B $MO/shouldergap.py $WD/shoulder_end.json
 cp $B $WD/out.blend; echo "CHAIN_DONE $WD/out.blend" | tee -a $LOG

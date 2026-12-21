@@ -14,7 +14,7 @@ SRC = 'S06_bookseller'; SRCKIND = 'teacher'
 FACEDIR = os.path.join(KIT, 'face2cards'); BODYDIR = os.path.join(KIT, 'bodycards')
 
 plan = json.load(open(PLAN)); plan = plan if isinstance(plan, list) else plan['shots']
-SH = {s['id']: (int(s['f0']), int(s['f1'])) for s in plan if s['id'] in ('S05', 'S06', 'S07')}
+SH = {s['id']: (int(s['f0']), int(s['f1'])) for s in plan if s['id'] in ('S05', 'S06', 'S07', 'S08')}
 words = json.load(open(WORDS))
 def wf(w, after=0):
     """frame of the first spoken word starting with w at/after frame `after`"""
@@ -22,13 +22,13 @@ def wf(w, after=0):
         f = int(round(x['start'] * 30))
         if f >= after and x['word'].lower().strip('.,!?\'"').startswith(w): return f
     raise KeyError(w)
-F0, F1 = SH['S05'][0], SH['S07'][1]
+F0, F1 = SH['S05'][0], SH['S08'][1]   # lead 22:31Z: extend the motion test through S08 (belly laugh)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.fps = 30; sc.render.resolution_x, sc.render.resolution_y = 1440, 2560; sc.render.resolution_percentage = 100
 sc.frame_start, sc.frame_end = F0, F1 - 1; sc.render.engine = 'CYCLES'
-sc['shots'] = json.dumps({'S05': list(SH['S05']), 'S06': [SH['S06'][0], SH['S07'][1]]})   # passes see journey J2 (S06+S07, one camera) as shot S06
+sc['shots'] = json.dumps({'S05': list(SH['S05']), 'S06': [SH['S06'][0], SH['S08'][1]]})   # passes see journey J2 (S06+S07, one camera) as shot S06
 O = bpy.data.objects
 
 # ---------------- sets ----------------
@@ -63,7 +63,7 @@ def key_hide(o, ranges, f_all=(F0 - 1, F1 + 1)):
         for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
     o['vis'] = json.dumps([[a, b - 1] for a, b in ranges])
 # per-shot light visibility: GATE lights only in S05, RIVER lights only in S06-S07
-for top, rng in ((gtop, [SH['S05']]), (rtop, [(SH['S06'][0], SH['S07'][1])])):
+for top, rng in ((gtop, [SH['S05']]), (rtop, [(SH['S06'][0], SH['S08'][1])])):
     for o in list(top.all_objects):
         if isinstance(o, bpy.types.Object) and o.type == 'LIGHT': key_hide(o, rng)
 
@@ -76,7 +76,8 @@ def camera(n, from_cam, lens=None):
     bpy.context.view_layer.update(); c.matrix_world = src.matrix_world.copy()
     if lens: cd.lens = lens
     return c
-CAM = {'S05': camera('cam_S05', 'CAM_gate_medium'), 'S06': camera('cam_S06', 'CAM_wide_front'), 'S07': camera('cam_S07_unused', 'CAM_door_close')}   # rvk7 passes find cameras as cam_<shot>; K's journey cams map cam_J1->cam_S05, cam_J2->cam_S06 (camplan remap)
+CAM = {'S05': camera('cam_S05', 'CAM_gate_medium'), 'S06': camera('cam_S06', 'CAM_wide_front'), 'S07': camera('cam_S07_unused', 'CAM_door_close')}
+CAM['S08'] = CAM['S06']   # J2 continues on one camera (whip join)   # rvk7 passes find cameras as cam_<shot>; K's journey cams map cam_J1->cam_S05, cam_J2->cam_S06 (camplan remap)
 for k, (a, b) in SH.items():
     m = sc.timeline_markers.new(k, frame=a); m.camera = CAM[k]
 sc.camera = CAM['S05']
@@ -161,11 +162,22 @@ def add_char(inst, kind, shot, loc, faces_used, walker=False):
 
 S05, S06, S07 = SH['S05'], SH['S06'], SH['S07']
 mark_gate = wloc('MARK_monk'); ws, we = wloc('MARK_walk_start'), wloc('MARK_walk_end'); door = wloc('MARK_shopdoor')
-FACES_MONK = ['neutral', 'deadpan_tick', 'smug', 'side_eye', 'happy', 'determined', 'eager', 'proud', 'talkA', 'talkB', 'talkC', 'talkD', 'blink', 'back']
-FACES_SHOP = ['neutral', 'deadpan_tick', 'skeptical', 'surprise', 'smug', 'blink']
-m5 = add_char('S05_monk', 'monk', 'S05', (mark_gate.x, mark_gate.y, 0.0), FACES_MONK)
+FACES_MONK = ['neutral', 'deadpan_tick', 'smug', 'side_eye', 'happy', 'determined', 'eager', 'proud', 'talkA', 'talkB', 'talkC', 'talkD', 'blink', 'back', 'innocent', 'grin']
+FACES_SHOP = ['neutral', 'deadpan_tick', 'skeptical', 'surprise', 'smug', 'blink', 'hmm_curly', 'laugh', 'laugh_squeeze', 'cry_laugh']
+def ground(x, y):
+    """top surface under (x, y) by ray cast, skipping character cards/shadow twins (owner 22:23Z: feet sank into the pavement/step)"""
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); o_ = Vector((x, y, 0.6))
+    for _ in range(12):
+        hit, loc, nrm, idx, ob, mw_ = sc.ray_cast(dg, o_, Vector((0, 0, -1)))   # from knee height: never lands on bands, lintels or roofs
+        if not hit: return 0.0
+        cn = [c.name for c in ob.users_collection]
+        if any(c.startswith(('CHR_', 'SHC_', 'FX')) for c in cn) or ob.name.startswith(('S0', 'S1', 'S2', 'recipe')) or nrm.z < 0.5:
+            o_ = loc - Vector((0, 0, 0.002)); continue
+        return loc.z
+    return 0.0
+m5 = add_char('S05_monk', 'monk', 'S05', (mark_gate.x, mark_gate.y, ground(mark_gate.x, mark_gate.y)), FACES_MONK)
 _d6 = 1.10 * (SH['S06'][1] - (SH['S06'][0] + int(0.30 * (SH['S06'][1] - SH['S06'][0])) + 2)) / 30.0
-m6 = add_char('S06_monk', 'monk', 'S06', (door.x - 0.62 - _d6, door.y - 1.05, 0.0), FACES_MONK, walker=True)
+m6 = add_char('S06_monk', 'monk', 'S06', (door.x - 0.62 - _d6, door.y - 0.48, ground(door.x - 0.62 - _d6, door.y - 0.48)), FACES_MONK, walker=True)   # walk stays on the pavement (one floor height for walkrig)
 CAM['S06'].location.x = door.x - 0.62 - 0.6 * _d6   # base aim on the walk; K camfollow pans with it
 # K 21:46Z: J2 base framing tighter, monk starts at ~0.22 of frame height (Rick median .34; walk push 45 % lands ~.35 at the door)
 from bpy_extras.object_utils import world_to_camera_view as _w2c
@@ -175,9 +187,6 @@ def _frac(cam, ch):
     r = O[ch].matrix_world.translation
     lo = _w2c(sc, cam, Vector((r.x, r.y, min(zs)))).y; hi = _w2c(sc, cam, Vector((r.x, r.y, max(zs)))).y
     return hi - lo, (O[ch].matrix_world.translation - cam.location).dot(cam.matrix_world.to_3x3() @ Vector((0, 0, -1)))
-c6 = CAM['S06']; f0_, d0_ = _frac(c6, 'S06_monk'); TGT = 0.22
-fwd = c6.matrix_world.to_3x3() @ Vector((0, 0, -1)); c6.location += fwd * d0_ * (1 - f0_ / TGT)
-print('J2_FRAMING monk %.3f -> %.3f of frame height' % (f0_, _frac(c6, 'S06_monk')[0]))
 s7 = add_char('S06_shopman', 'shopman', 'S06', (door.x + 0.38, door.y + 0.75, 0.0), FACES_SHOP)   # starts INSIDE, behind the closed leaf
 
 def show_char(ch, rng, legs_ranges=None):
@@ -217,8 +226,8 @@ m5['root_ref'] = 'S05_monk'
 h3 = m5['objs']['S05_monk_h31']; p0 = h3.location.copy()
 pocket = p0 + Vector((-0.10, 0, -0.10))          # hand to the robe pocket (pat) ...
 kloc(h3, a, p0); kloc(h3, a + 6, pocket); kloc(h3, a + 9, pocket + Vector((0, 0, 0.03))); kloc(h3, a + 12, pocket)
-kloc(h3, f_rec - 2, pocket); kloc(h3, f_rec + 8, pocket + Vector((0.05, -0.02, 0.20)))   # ... pull the paper up halfway
-kloc(h3, f_monks + 4, pocket + Vector((0.05, -0.02, 0.20))); kloc(h3, b - 6, pocket); kloc(h3, b, pocket)  # tuck back
+kloc(h3, f_rec - 2, pocket); kloc(h3, f_rec + 8, pocket + Vector((0.02, -0.02, 0.22)))   # ... pull the paper up to the chest so it reads in hand (lead note 2)
+kloc(h3, f_monks + 4, pocket + Vector((0.02, -0.02, 0.22))); kloc(h3, b - 6, pocket); kloc(h3, b, pocket)  # tuck back
 # recipe paper: folded card held in the right mitten between grab (f_rec-2) and release (b-6)
 pm = bpy.data.materials.new('recipe_paper'); pm.diffuse_color = (0.93, 0.88, 0.74, 1)
 pm.use_nodes = True; pm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.93, 0.88, 0.74, 1)
@@ -237,19 +246,17 @@ CONTACTS = [{'shot': 'S05', 'char': 'S05_monk', 'hand': 'h31', 'prop': 'recipe_S
             {'shot': 'S05', 'char': 'S05_monk', 'hand': 'h31', 'prop': 'S05_monk_btop', 'grab': a + 6, 'release': a + 12, 'kind': 'pat'}]
 
 # ---- J2 = S06 + S07 on ONE camera (lead journeys, join_in S07 = move): one monk walks to the door and knocks ----
-a, b = S06[0], S07[1]
+S08 = SH['S08']; a, b = S06[0], S08[1]
 tw = S06[0] + int(0.30 * (S06[1] - S06[0]))        # whole-character turn done by 30 % of S06
 walk0, walk1 = tw + 2, S06[1]                      # walk ends at the door on the S06/S07 beat
 show_char(m6, (a, b), legs_ranges=[(a, walk0), (walk1, b)])
 for i, w in enumerate(m6['W']):                     # walk cards alternate every 5 f (walkrig re-draws the legs on ones)
     key_hide(w, [(f, min(f + 5, walk1)) for f in range(walk0 + 5 * i, walk1, 10)])
-root6 = m6['root']; r0 = root6.location.copy(); rd = Vector((door.x - 0.36, door.y - 0.10, r0.z))   # stops at the wall, left of the door leaf, in mitten reach
-kloc(root6, a, r0); kloc(root6, walk0, r0, 'LINEAR'); kloc(root6, walk1, rd, 'LINEAR'); kloc(root6, b, rd)
+root6 = m6['root']; r0 = root6.location.copy(); rd = Vector((door.x - 0.28, door.y - 0.10, ground(door.x - 0.28, door.y - 0.10)))   # stops at the wall, left of the door leaf, in mitten reach
+print('GROUND monk walk z %.3f -> %.3f, S05 monk z %.3f' % (r0.z, rd.z, m5['root'].location.z)); kloc(root6, a, r0); kloc(root6, walk0, r0, 'LINEAR'); kloc(root6, walk1, rd, 'LINEAR'); kloc(root6, b, rd)
 f_kn, f_said, f_bake = wf('knocked', S07[0] - 4), wf('said', S07[0]), wf('bake', S07[0])
-face_seq(m6, [(a, 'determined'), (a + 6, 'eager'), (wf('walked', a), 'determined'), (wf('sugar', a), 'happy'),
-              (f_kn - 2, 'determined'), (f_said + 6, 'eager'), (f_bake, 'proud')], b)
-TURN = {'S06_monk': {'keys': [[a, 0], [tw - 6, 0], [tw - 4, 30], [tw - 2, 60], [tw, 90], [f_said - 4, 90], [f_said - 2, 45], [b, 45]], 'kind': 'A'},
-        'S06_shopman': {'keys': [[S07[0], 0], [f_said - 10, 0], [f_said - 8, -30], [b, -30]], 'kind': 'B'}}
+TURN = {'S06_monk': {'keys': [[a, 0], [tw - 9, 0], [tw - 6, 30], [tw - 3, 60], [tw, 90], [f_said - 6, 90], [f_said - 2, 45], [b, 45]], 'kind': 'A'},
+        'S06_shopman': {'keys': [[S07[0], 0], [f_said - 12, 0], [f_said - 8, -30], [b, -30]], 'kind': 'B'}}
 root6['yaw'] = 0.0
 for f, y in TURN['S06_monk']['keys']: root6['yaw'] = float(y); root6.keyframe_insert('["yaw"]', frame=f)
 # knocks: right mitten (h31) taps the door leaf 3x on the word, visible reach before and after
@@ -286,8 +293,10 @@ kloc(wh6, b, w60)
 print('KNOCK hit world', tuple(round(x, 3) for x in Pw), 'local', tuple(round(x, 3) for x in hit))
 CONTACTS += [{'shot': 'S07', 'char': 'S06_monk', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': k, 'release': k + 2, 'kind': 'knock', 'world': list(Pw), 'world_back': list(Bw)} for k in KN]
 # shop man: inside the doorway, opens the door leaf (hinge empty) and leans out
-show_char(s7, (f_said - 12, S07[1]))   # = od - 2
-face_seq(s7, [(f_said - 12, 'skeptical'), (f_bake, 'surprise')], S07[1])
+show_char(s7, (f_said - 12, S08[1]))   # = od - 2
+f_laugh = wf('laughed', S08[0] - 6)
+# lead note 7: listener reacts (not a startled O) until he laughs; laugh face held to the end (vox cue to 22.5 s)
+face_seq(s7, [(f_said - 12, 'skeptical'), (f_said + 4, 'hmm_curly'), (f_bake, 'smug'), (f_laugh - 3, 'laugh'), (f_laugh + 14, 'laugh_squeeze'), (f_laugh + 30, 'cry_laugh'), (f_laugh + 48, 'laugh')], S08[1])
 leaf = M('shop_doorR'); hx = float(leaf.get('door_hinge_x', leaf.matrix_world.translation.x + 0.4))
 hinge = bpy.data.objects.new('shop_doorR_hinge', None); bpy.data.collections['CHR_S06'].objects.link(hinge)
 hinge.location = (hx, leaf.matrix_world.translation.y, 0.0)
@@ -302,23 +311,63 @@ od = f_said - 10
 hinge.rotation_euler = (0, 0, 0); hinge.keyframe_insert('rotation_euler', frame=od)
 hinge.rotation_euler = (0, 0, math.radians(-95)); hinge.keyframe_insert('rotation_euler', frame=od + 7)
 s7h = s7['objs']['S06_shopman_h31']; sh0 = s7h.location.copy()
-kloc(s7h, od - 4, sh0 + Vector((0.12, 0, 0.12))); kloc(s7h, od + 7, sh0 + Vector((0.22, 0, 0.14))); kloc(s7h, od + 12, sh0)
+kloc(s7h, od - 4, sh0 + Vector((0.08, 0, 0.12))); kloc(s7h, od + 7, sh0 + Vector((0.12, 0, 0.14)))   # shorter reach (limbroot arm band 1.0-1.25 HW); kloc(s7h, od + 12, sh0)
 CONTACTS += [{'shot': 'S07', 'char': 'S06_shopman', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': od - 4, 'release': od + 9, 'kind': 'push'}]
 ro7 = s7['root']; s0 = ro7.location.copy()
-kloc(ro7, od - 1, s0); kloc(ro7, od + 9, s0 + Vector((0, -0.70, 0)))      # steps out into the doorway as the door opens (stays at the threshold)
+s0.z = ground(s0.x, s0.y); s1 = s0 + Vector((0, -0.70, 0)); s1.z = ground(s1.x, s1.y)
+for _f in range(od + 3, od + 14):   # every frame grounded (interior floor -> threshold step), eased forward
+    _u = (_f - od - 3) / 10.0; _u = _u * _u * (3 - 2 * _u); _p = s0.lerp(s1, _u); _p.z = max(ground(_p.x, _p.y), min(s0.z, s1.z))
+    kloc(ro7, _f, _p, 'LINEAR')
+print('GROUND shop man z %.3f -> %.3f' % (s0.z, s1.z))      # steps out into the doorway as the door opens (stays at the threshold)
 # shop man never freezes after the door opens (Rick idle p90 6 f): small weight shifts on _whole every 5-8 f, seeded
 import random as _r; _rg = _r.Random(707)
 wh7 = s7['objs']['S06_shopman_whole']; w70 = wh7.location.copy(); f = od + 8
-while f < S07[1]:
+while f < f_laugh - 4:
     kloc(wh7, f, w70 + Vector((_rg.uniform(-.018, .018), 0, _rg.uniform(-.014, .010)))); f += _rg.randint(5, 8)
-kloc(wh7, S07[1], w70)
+kloc(wh7, f_laugh - 4, w70)
+# S08 belly laugh (owner 22:23Z + vox cue 20.1-21.7 s): head/upper body thrown back (lean lifts), whole body rocks,
+# belly card shakes (x squash, decaying ~5 Hz), both hands come up then settle on the belly. Planar moves only (no 3D mesh rotation).
+lean7 = s7['objs']['S06_shopman_lean']; l70 = lean7.location.copy(); bt7 = s7['objs']['S06_shopman_btop']; bs0 = bt7.scale.copy()
+fb0, fb1 = int(round(20.1 * 30)), int(round(21.7 * 30))
+kloc(lean7, f_laugh - 4, l70); kloc(lean7, f_laugh + 2, l70 + Vector((0, 0, 0.045)))
+_g8 = _r.Random(808); f = f_laugh + 2; sgn = 1
+while f < S08[1] - 2:
+    kloc(wh7, f, w70 + Vector((sgn * _g8.uniform(.015, .03), 0, _g8.uniform(-.012, .0)))); sgn = -sgn
+    kloc(lean7, f, l70 + Vector((0, 0, _g8.uniform(.02, .05)))); f += _g8.randint(4, 6)
+kloc(wh7, S08[1], w70); kloc(lean7, S08[1], l70 + Vector((0, 0, .02)))
+bt7.keyframe_insert('scale', frame=fb0 - 2)
+for f in range(fb0, fb1 + 1, 3):
+    u = (f - fb0) / max(1, fb1 - fb0); amp = 0.08 * (1 - 0.6 * u) * (1 if ((f - fb0) // 3) % 2 == 0 else -1)
+    bt7.scale = (bs0.x * (1 + amp), bs0.y, bs0.z * (1 - 0.35 * amp)); bt7.keyframe_insert('scale', frame=f)
+bt7.scale = bs0; bt7.keyframe_insert('scale', frame=fb1 + 3)
+for sd in ('1', '-1'):
+    hh = s7['objs'].get('S06_shopman_h3' + sd)
+    if not hh: continue
+    hz = hh.location.copy(); kloc(hh, f_laugh - 4, hz); kloc(hh, f_laugh + 3, hz + Vector((0, 0, 0.22)))
+    kloc(hh, f_laugh + 12, hz + Vector((0, 0, 0.06))); kloc(hh, S08[1], hz + Vector((0, 0, 0.05)))   # hands drop onto the belly
+CONTACTS += [{'shot': 'S08', 'char': 'S06_shopman', 'kind': 'bellylaugh', 'f0': fb0, 'f1': fb1}]
+# monk reacts to the laugh: grin, small shrug
+face_seq(m6, [(a, 'determined'), (a + 6, 'eager'), (wf('walked', a), 'determined'), (wf('sugar', a), 'happy'),
+              (f_kn - 2, 'determined'), (f_said + 6, 'eager'), (f_bake, 'proud'), (f_laugh + 6, 'innocent'), (f_laugh + 30, 'grin')], b)
+
 ts = bpy.data.objects.new('S07_twoshot', None); bpy.data.collections['CHR_S06'].objects.link(ts)
 _mid = (rd + (s0 + Vector((0, -0.70, 0)))) * 0.5
 kloc(ts, 536, rd + Vector((0, 0, 1.0))); kloc(ts, 556, _mid + Vector((0, 0, 1.0))); kloc(ts, 580, _mid + Vector((0.03, 0, 1.0)))
+# J2 base camera = Rick "pop" framing (K camera_plan framing block, INFERRED, warn-only): low (0.5 m), 20 mm, 35 deg off the
+# facade on the side the monk walks toward, slight up-tilt, hero ~0.36 of frame height at the door (Rick median .38)
+c6 = CAM['S06']; c6.data.lens = 20.0; YAW = math.radians(35); T = rd + Vector((0.15, 0, 0.85))
+def _place(D):
+    c6.location = Vector((T.x + D * math.sin(YAW), T.y - D * math.cos(YAW), 0.5))
+    c6.rotation_mode = 'XYZ'; c6.rotation_euler = (T - c6.location).to_track_quat('-Z', 'Y').to_euler()
+sc.frame_set(walk1 + 2); D = 3.0
+for _ in range(6):
+    _place(D); fh, _dd = _frac(c6, 'S06_monk'); D *= fh / 0.36
+_place(D); sc.frame_set(walk0); fs_ = _frac(c6, 'S06_monk')[0]; sc.frame_set(walk1 + 2)
+print('J2_FRAMING pop: cam %.2f m from the door, h 0.5 m, 20 mm, yaw 35; monk %.2f of frame at walk start -> %.2f at the door' % (D, fs_, _frac(c6, 'S06_monk')[0]))
 sc.cycles.samples = 16; sc.cycles.use_denoising = True   # R: rvk7 standard 16 spp + denoise (Blender default 4096 was left in v1)
 # S07 marker shares the J2 camera (no cut on a 'move' join)
 for m in sc.timeline_markers:
-    if m.name == 'S07': m.camera = CAM['S06']
+    if m.name in ('S07', 'S08'): m.camera = CAM['S06']
 bpy.data.objects.remove(CAM['S07'])
 
 # one image datablock per file, named by its file (passes derive the card key from the image name)

@@ -3,7 +3,8 @@
  "subjects": {
   "monk": "S06_monk",
   "recipe": "recipe_S05",
-  "shop_door": "S07_twoshot"
+  "shop_door": "S07_twoshot",
+  "shopman": "S06_shopman"
  },
  "shots": [
   {
@@ -40,7 +41,7 @@
      "f0": 485,
      "f1": 527,
      "class": "walk",
-     "push": 0.45
+     "push": 0.1
     }
    ],
    "crash": [],
@@ -70,7 +71,7 @@
     {
      "subject": "shop_door",
      "f0": 536,
-     "f1": 580,
+     "f1": 574,
      "class": "point",
      "push": 0.12
     }
@@ -86,6 +87,31 @@
    "note": "snap push on the first knock; then pan + small push to the opening door (door opens f540-547 at take 2, B)",
    "journey": "J2",
    "join_in": "move"
+  },
+  {
+   "shot": "S08",
+   "cam": "cam_S06",
+   "f0": 583,
+   "f1": 671,
+   "line": "The shop man laughed so hard his belly shook.",
+   "lead_camera": "crash zoom on laugh",
+   "follow": [],
+   "crash": [
+    {
+     "f": 605,
+     "scale": 2.0,
+     "frames": 8
+    }
+   ],
+   "nochain": [],
+   "note": "crash zoom on the laugh",
+   "journey": "J2",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
   }
  ],
  "_budget": {
@@ -96,5 +122,5 @@
   "whips": 8,
   "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
  },
- "_B_note": "K 618de0e S05-S07 slice; cams remapped J1->cam_S05, J2->cam_S06; subjects -> B instance names; S07 point subject = S07_twoshot empty (monk -> doorway midpoint f536-556) so the pan lands on both; S07 window held to f580 so the two-shot stays framed to the end (stills v2 f575 cut the shop man)"
+ "_B_note": "K 618de0e S05-S07 slice; cams remapped J1->cam_S05, J2->cam_S06; subjects -> B instance names; S07 point subject = S07_twoshot empty (monk -> doorway midpoint f536-556) so the pan lands on both; S07 window held to f580 so the two-shot stays framed to the end (stills v2 f575 cut the shop man); v3 pop framing: base cam frames the monk at ~0.36 at the door, so the S06 walk push goes back to 10 %; S08 added (lead: extend test): K crash f605 x2 + whip in, B point follow on the shop man so the crash lands on him"
 }

@@ -142,6 +142,9 @@ def mix(plan, out):
             if under < lim: e['gain_db'] -= (lim - under) + 0.1; bad += 1
         if not bad: break
     Lay = layers(plan, V, N); S = S + Lay
+    if plan.get('sfx_eq'):   # [[hz, dB], ...] over all effects: Rick's effects leave 1.5-4 kHz to the voice (hit centroid ~640 Hz, ours was 2500)
+        q = sorted(plan['sfx_eq']); fq = np.linspace(0, SR / 2, 1025); h = ss.firwin2(2049, fq, 10 ** (np.interp(np.log2(np.maximum(fq, 20)), np.log2([a for a, _ in q]), [b for _, b in q]) / 20), fs=SR)
+        S = np.stack([ss.fftconvolve(b, h, 'same') for b in S]); Lay = np.stack([ss.fftconvolve(b, h, 'same') for b in Lay])
     A = ambience(plan, V, N, act, hop)
     # B2 guard: Rick's bed range (1 s windows, p5-p95) tops out at 14.53 dB. Lift bed windows that sit more than 13.5 dB under the p95
     # (quiet cue intros, not planned dropouts) with a slow gain curve. Lisbon take 2 measured 14.58 without it.

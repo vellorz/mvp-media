@@ -106,7 +106,9 @@ def main():
     Bb = json.load(open(os.path.join(HERE, 'rick_bands_stems.json')))
     for n, v, k, hard in (('B1 VO minus bed dB', vmb, 'audio_vo_minus_bed_med', True), ('B2 bed range p5-p95 dB', brange, 'audio_bed_range_p5_p95', True),
                           ('B3 strong onsets /10 s', strong, 'audio_strong_onsets_per10s', False)):
-        lo_, _, hi_ = Bb[k]; ok = lo_ <= v <= hi_
+        lo_, _, hi_ = Bb[k]
+        if k == 'audio_vo_minus_bed_med': lo_ -= 3.0; hi_ -= 3.0   # Rick's band is from demucs stems; demucs run on OUR finished mix reads the bed 3.0-4.8 dB lower than our true stems (Dec 21, t9 and richfx_v1), so true stems get a shifted band
+        ok = lo_ <= v <= hi_
         R.append((n, round(v, 2), ok or not hard, f'{lo_:.2f}-{hi_:.2f}' + ('' if hard else ' (warn)')))
         if not ok and not hard: warn.append(f'{n} {v:.2f} outside Rick {lo_:.2f}-{hi_:.2f}')
     # B4 bed gaps

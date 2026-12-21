@@ -10,6 +10,7 @@ All character views are FLAT camera-facing cards swapped on single frames (rules
 | facevariants.py | 2 | `<key>+blinkhalf/+blink/+browup/+lookL/+lookR@F.png` micro-variants of every expression (mouths untouched, rule 635) |
 | crossarms.py | 6 | `<kind>_armsX.png` folded-arms card (+ turned `_armsX_y+NNN.png`), sits ARMS_DZ 0.012 m in front of the torso card, meta json |
 | newchar.py | 14 | new kinds: `monk` (choirman face2 + tonsure ring, brown hooded robe, rope belt), `shopman` (guestM face2 with traced moustache, white shirt, green waistcoat, apron) |
+| monkhair.py | 14 | monk tonsure v3 (owner Dec 21 04:21Z): paints the ring on the bald monk cards of every view, bangs at cy-0.66R, side locks outside the brows (3/4 near side further out), and lowers any brow or mark (sweat drop) that would come within 0.062 head widths of the hair (Rick: bare forehead gap under an inked hair/hat edge; a fringe at brow level comes with no brows) |
 | views.py | 1 | yaw -> view (F <22, Q 22-55, P 55-110, B >110 deg), face suffix, body step, door, far arm; turn grammar A/B/C (Rick 22 events) |
 
 ## Blender passes (Blender 4.2; tested headless with the bpy 4.2 module on toy blends in tests/)
@@ -23,6 +24,7 @@ Chain order: face/lip passes -> **bl_facealive.py** -> **bl_turnsync.py** -> hea
 | checks/turnsync.py | 1 | no frame with head view != body view; never 2 torso cards or 2 face drawings at once |
 | checks/facealive.py | 2 | longest unchanged-face run outside HOLD beats <= MAXRUN (provisional 24 f from Rick frame logs; Q1 band replaces it) |
 | checks/facesanity.py | 5 | per card: 2 eyes / <=2 brows / 1 mouth (profile 1/1/1, back 0), eyes inside glasses lenses; per frame: one face layer and its card passed. Being hardened by GPT Astra job C-A1 (mvp-bridge claude/project-thread-8lsacm work/C-A1) |
+| checks/browhair.py | 5, 14 | brows never touch the hair: bare gap brow ink -> inked hair mass >= 0.05 HW (colour flushes without an ink edge are not hair). Old monk v2 FAIL, monk v3 PASS. Library casts: 1,565 turned cards of 10 kinds FAIL (fringe/bob women, glasses arms) - open |
 | checks/armsx_check.py | 6 | arms on the body, one visible mitten, over/under gap, arms card in front of torso (+ run blcollide.py on the posed blend) |
 
 ## Evidence
@@ -35,3 +37,7 @@ evidence/*.json (toy before/after), stills in /mnt/project-files/mock-run-2026-1
 - **Turnarounds**: `turnaround.py OUT FACEDIRS BODYDIRS all` = every character at 0..180 deg in 15 deg steps + -45/-90, from the same 2D cards the shots use, heads seated, far arm behind past 30 deg. Sheets: /mnt/project-files/mock-run-2026-12-19/characters/turnarounds/ (23 characters, headgap PASS 345 tiles).
 - New kits: `kit_cast2/` soldier (postman face2 head + Rick police build tunic, red collar, white cross-belts, INFERRED 1830s; 3D hat = hats_caps.kepi at build) and boyL (kidS head, cap re-dyed brown, cream shirt, braces, short trousers band, INFERRED).
 - `views19/`: no-nose @QR/@QL/@PR/@PL + back@B head views and btop_y torso turns for all 19 library kinds.
+
+## Dec 21 fixes found by browhair
+- turncards.split_flush: a face-wide colour flush (rage, rage_red) is taken off before the turn and laid back as a tint (it was cut into a box on 3/4/profile and fired the glasses arm line). Applied to monk/shopman/soldier/boyL; library glasses kinds still need work (ghost lenses in the field), so views19 rage cards are unchanged.
+- facevariants.parts: round ring eyes (surprise, stunned, dazed...) are no longer split as "brow touching eye", so +browup no longer cuts the ring (24 keys rebuilt on monk/shopman/soldier).

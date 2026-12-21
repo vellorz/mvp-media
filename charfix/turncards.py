@@ -341,6 +341,7 @@ def view_p(card, back, base, fm, cy, hair_style, hair_col):
         e = ear(card.shape, ex, ey, 30, 46)
         m = (e[..., 3] > 0) & inner
         over(out, e, m)
+    if KIND_GLASSES is not None: glasses = KIND_GLASSES     # Dec 21: glasses are a property of the character (neutral card)
     if glasses:
         ly = int(cy + 0.0 * RY_IN)
         cv2.line(out, (int(CX + 0.30 * RX_IN), ly - 20), (int(ex + 34), int(ey - 34)), (*INK, 255), 9, cv2.LINE_AA)
@@ -352,6 +353,62 @@ def kind_keys(src, kind):
     return [os.path.basename(f)[len(kind) + 3:-6] for f in fs]
 
 
+KIND_GLASSES = None
+
+
+def split_flush(card, cy, back=None, hair0=None, neutral=None):
+    """Dec 21 (browhair check found it): a face-wide colour flush (rage, rage_red) is a TINT, not a feature. Remapping it
+    with the eyes cut it into a box and its width fired the glasses test (a stray temple line through the head). Take it
+    off the card, turn the clean face, then lay the flush field (ink inpainted out) back on the turned head's skin."""
+    inner = ell_mask(card.shape, CX, cy, RX_IN - 4, RY_IN - 4)
+    rgb = card[..., :3].astype(int)
+    lum = rgb.mean(2)
+    # this character's own skin (from the featureless card), not the default SKIN constant
+    ref = neutral if neutral is not None else (back if back is not None else card)
+    rr = ref[..., :3].astype(int)
+    sm = inner & (ref[..., 3] > 200) & (rr.min(2) > 170)
+    SK = np.median(rr[sm], 0).astype(int) if sm.sum() > 1000 else np.array(SKIN)
+    hair = hair0 if hair0 is not None else np.zeros(card.shape[:2], bool)   # the neutral card's hair is never a flush
+    hair = cv2.dilate(hair.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    sat = cv2.cvtColor(np.ascontiguousarray(card[..., :3]), cv2.COLOR_RGB2HSV)[..., 1]
+    col = inner & ~hair & (card[..., 3] > 200) & (lum >= 110) & (np.abs(rgb - SK).sum(2) > 25) & \
+          (rgb.min(2) < 236) & (sat > 40)                      # a coloured tint, not the skin's own shading
+    if col.sum() < 0.12 * inner.sum(): return card, (lambda im: im)
+    # the flush's soft fade edge and its rim next to the head outline go too (left behind they read as features)
+    near = cv2.dilate(col.astype(np.uint8), np.ones((41, 41), np.uint8)) > 0
+    col |= ell_mask(card.shape, CX, cy, RX_IN + 6, RY_IN + 6) & ~hair & near & (card[..., 3] > 200) & (lum >= 110) & \
+           (np.abs(rgb - SK).sum(2) > 10) & (rgb.min(2) < 240)   # not the teeth whites
+    inner = ell_mask(card.shape, CX, cy, RX_IN + 6, RY_IN + 6)
+    inkish = cv2.dilate((lum < 110).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    col_field = col & ~inkish                            # flush samples away from ink edges (no brown/ink bleed)
+    clean = card.copy(); clean[col, :3] = back[col, :3] if back is not None else SK   # back = featureless shaded disc
+    # the open, unflushed skin (largest skin area) stays skin; features inside the flush (eyes, mouth) are inpainted
+    skin = inner & ~col & (np.abs(rgb - SK).sum(2) < 30)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(skin.astype(np.uint8), 4)
+    open_skin = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))) if n > 1 else skin
+    holes = (inner & ~col_field & ~open_skin).astype(np.uint8) * 255
+    field = cv2.inpaint(np.ascontiguousarray(card[..., :3]), holes, 9, cv2.INPAINT_TELEA)
+    field = cv2.medianBlur(field, 31)                    # a tint field has no small structure (no moustache/brow ghosts)
+    field[~inner | open_skin] = SK
+    def tint(im):
+        im = im.copy()
+        d = np.abs(im[..., :3].astype(int) - SK).sum(2)
+        hair_t = cv2.dilate(hair_info(im, cy)[0].astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        # everything light on the face takes the tint (skin and the faint halo a moved moustache leaves), not hair/ink
+        sk = inner & ~hair_t & (im[..., :3].astype(int).mean(2) >= 110) & (im[..., 3] > 200)
+        # whites enclosed by ink (teeth cells, eye whites) keep their white; open skin (incl. a stray white left where
+        # the front mouth was) takes the flush
+        n, lab, st, _ = cv2.connectedComponentsWithStats(sk.astype(np.uint8), 4)
+        if n > 1:
+            big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+            ink = cv2.dilate((im[..., :3].astype(int).mean(2) < 110).astype(np.uint8), np.ones((15, 15), np.uint8)) > 0
+            white = (im[..., :3].min(2) >= 247) & (d > 12) & ink        # teeth cells / eye shines sit next to ink
+            sk = ((lab == big) | sk) & ~white
+        im[sk, :3] = field[sk]
+        return im
+    return clean, tint
+
+
 def run(src, out, kinds, keys):
     os.makedirs(out, exist_ok=True)
     log = {}
@@ -361,6 +418,9 @@ def run(src, out, kinds, keys):
         neutral = load(os.path.join(src, f'{kind}_h_neutral@F.png'))
         fm0, base0 = features(neutral, back, cy)
         hair, hcol, style = hair_info(base0, cy)
+        global KIND_GLASSES
+        Yn = np.arange(neutral.shape[0])[:, None]
+        KIND_GLASSES = any(st[cv2.CC_STAT_WIDTH] > 0.42 * 2 * RX_IN for m, st, cen in comps(fm0 & (Yn < cy + 0.25 * RY_IN)))
         style = STYLE_OVERRIDE.get(kind, style)
         b, _ = view_back(back, base0, cy, BACK_STYLE.get(kind, style))
         save(b, os.path.join(out, f'{kind}_h_back@B.png'))
@@ -371,9 +431,10 @@ def run(src, out, kinds, keys):
             p = os.path.join(src, f'{kind}_h_{key}@F.png')
             if not os.path.exists(p): continue
             card = load(p)
+            card, tint = split_flush(card, cy, back, hair, neutral)
             fm, base = features(card, back, cy)
-            q = view_q(card, back, base, fm, cy, style, hcol)
-            pp = view_p(card, back, base, fm, cy, style, hcol)
+            q = tint(view_q(card, back, base, fm, cy, style, hcol))
+            pp = tint(view_p(card, back, base, fm, cy, style, hcol))
             save(q, os.path.join(out, f'{kind}_h_{key}@QR.png'))
             save(q[:, ::-1].copy(), os.path.join(out, f'{kind}_h_{key}@QL.png'))
             save(pp, os.path.join(out, f'{kind}_h_{key}@PR.png'))

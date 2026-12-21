@@ -36,7 +36,9 @@ def parts(card, back, cy):
         if y < ey - 55 or (y < ey - 18 and thin): brows |= m
         elif y < ey + 60 and (abs(x - EXL) < 95 or abs(x - EXR) < 95):
             top = st[cv2.CC_STAT_TOP]
-            if top < ey - 45 and h > 70:          # brow drawn touching the eye (angry): split at the lid line
+            # brow drawn touching the eye (angry): split at the lid line. A round ring eye (surprise, dazed, stunned) is
+            # tall too but must never be split (Dec 21: its top half rose with the brows and cut the ring)
+            if top < ey - 45 and h > 70 and w > 1.25 * h:
                 cut = int(ey - 22)
                 up = m.copy(); up[cut:] = False
                 brows |= up; eyes |= m & ~up

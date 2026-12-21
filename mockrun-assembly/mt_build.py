@@ -364,6 +364,7 @@ for _ in range(6):
     _place(D); fh, _dd = _frac(c6, 'S06_monk'); D *= fh / 0.36
 _place(D); sc.frame_set(walk0); fs_ = _frac(c6, 'S06_monk')[0]; sc.frame_set(walk1 + 2)
 print('J2_FRAMING pop: cam %.2f m from the door, h 0.5 m, 20 mm, yaw 35; monk %.2f of frame at walk start -> %.2f at the door' % (D, fs_, _frac(c6, 'S06_monk')[0]))
+sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = 0.0   # S sets' grade: AgX greys the white cards (pop report)
 sc.cycles.samples = 16; sc.cycles.use_denoising = True   # R: rvk7 standard 16 spp + denoise (Blender default 4096 was left in v1)
 # S07 marker shares the J2 camera (no cut on a 'move' join)
 for m in sc.timeline_markers:

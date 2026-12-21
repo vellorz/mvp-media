@@ -238,11 +238,11 @@ bpy.data.collections['CHR_S05'].objects.link(paper); sc.collection.objects.unlin
 cpo = paper.constraints.new('CHILD_OF'); cpo.target = h3; cpo.inverse_matrix = Matrix.Identity(4)
 paper.location = (0.0, 0.006, 0.05)   # sits just behind the mitten card (mitten overlaps it = grip read)
 key_hide(paper, [(f_rec - 2, b - 5)])
-# whole body joins the hand beats (fix 11): weight dips into the pat, rises and leans on the pull, settles on the tuck
-wh = m5['objs']['S05_monk_whole']; w0 = wh.location.copy()
+# body joins the hand beats (fix 11) on _lean x0.7 (M footlock 07:31Z: shifts on _whole skate the feet): weight dips into the pat, rises and leans on the pull, settles on the tuck
+wh = m5['objs']['S05_monk_lean']; w0 = wh.location.copy()
 for f, d in ((a, (0, 0, 0)), (a + 5, (-0.015, 0, -0.025)), (a + 12, (0, 0, 0)), (f_rec - 2, (0.0, 0, -0.01)), (f_rec + 8, (0.02, 0, 0.02)),
              (f_only + 2, (-0.02, 0, 0.0)), (f_monks + 2, (0.02, 0, 0.005)), (b - 6, (0, 0, -0.02)), (b, (0, 0, -0.005))):
-    kloc(wh, f, w0 + Vector(d))
+    kloc(wh, f, w0 + 0.7 * Vector(d))
 CONTACTS = [{'shot': 'S05', 'char': 'S05_monk', 'hand': 'h31', 'prop': 'recipe_S05', 'grab': f_rec - 2, 'release': b - 6, 'kind': 'hold'},
             {'shot': 'S05', 'char': 'S05_monk', 'hand': 'h31', 'prop': 'S05_monk_btop', 'grab': a + 6, 'release': a + 12, 'kind': 'pat'}]
 
@@ -285,12 +285,12 @@ for k in KN:
     kloc(h7, k - 3, hit + back); kloc(h7, k, hit); kloc(h7, k + 1, hit); kloc(h7, k + 3, hit + back * 0.5)
 kloc(h7, KN[-1] + 9, q0 + Vector((0.05, 0, 0.18))); kloc(h7, f_bake - 2, q0 + Vector((-0.10, 0, 0.30))); kloc(h7, f_bake + 14, q0 + Vector((-0.10, 0, 0.30))); kloc(h7, f_bake + 24, q0); kloc(h7, b, q0)   # BX2: hand to the chest on 'I can bake' (was raised by the temple, read as a knob), then down
 # body joins each knock (fix 11): lean in on the hit, settle back; then small weight shifts so the monk never freezes
-wh6 = m6['objs']['S06_monk_whole']; w60 = wh6.location.copy(); kloc(wh6, walk1, w60)
+wh6 = m6['objs']['S06_monk_lean']; w60 = wh6.location.copy(); kloc(wh6, walk1, w60)
 for k in KN:
-    kloc(wh6, k - 3, w60 + Vector((-0.012, 0, 0.004))); kloc(wh6, k, w60 + Vector((0.018, 0, -0.008))); kloc(wh6, k + 4, w60)
+    kloc(wh6, k - 3, w60 + 0.7 * Vector((-0.012, 0, 0.004))); kloc(wh6, k, w60 + 0.7 * Vector((0.018, 0, -0.008))); kloc(wh6, k + 4, w60)
 import random as _r6; _g6 = _r6.Random(606); f = KN[-1] + 9
 while f < b - 2:
-    kloc(wh6, f, w60 + Vector((_g6.uniform(-.018, .018), 0, _g6.uniform(-.012, .010)))); f += _g6.randint(5, 8)
+    kloc(wh6, f, w60 + 0.7 * Vector((_g6.uniform(-.018, .018), 0, _g6.uniform(-.012, .010)))); f += _g6.randint(5, 8)
 kloc(wh6, b, w60)
 print('KNOCK hit world', tuple(round(x, 3) for x in Pw), 'local', tuple(round(x, 3) for x in hit))
 CONTACTS += [{'shot': 'S07', 'char': 'S06_monk', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': k, 'release': k + 1, 'kind': 'knock', 'world': list(Pw), 'world_back': list(Bw)} for k in KN]
@@ -321,14 +321,13 @@ s0.z = ground(s0.x, s0.y); s1 = s0 + Vector((0, -SM_STEP, 0)); s1.z = ground(s1.
 SM_N = 18   # BX2 review: 10 f glide with legs spread read as sliding; 18 f with two up-and-over step bobs (Rick step ~9 f)
 for _f in range(od + 8, od + 9 + SM_N):   # every frame grounded (interior floor -> threshold step), eased forward
     _u = (_f - od - 8) / float(SM_N); _u = _u * _u * (3 - 2 * _u); _p = s0.lerp(s1, _u); _p.z = max(ground(_p.x, _p.y), min(s0.z, s1.z))
-    _p.z += 0.03 * abs(math.sin(math.pi * 2 * (_f - od - 8) / SM_N))   # lift over the sill on each step
     kloc(ro7, _f, _p, 'LINEAR')
 print('GROUND shop man z %.3f -> %.3f' % (s0.z, s1.z))      # steps out into the doorway as the door opens (stays at the threshold)
 # shop man never freezes after the door opens (Rick idle p90 6 f): small weight shifts on _whole every 5-8 f, seeded
 import random as _r; _rg = _r.Random(707)
-wh7 = s7['objs']['S06_shopman_whole']; w70 = wh7.location.copy(); f = od + 8
+wh7 = s7['objs']['S06_shopman_lean']; w70 = wh7.location.copy(); f = od + 8
 while f < f_laugh - 4:
-    kloc(wh7, f, w70 + Vector((_rg.uniform(-.018, .018), 0, _rg.uniform(-.014, .010)))); f += _rg.randint(5, 8)
+    kloc(wh7, f, w70 + 0.7 * Vector((_rg.uniform(-.018, .018), 0, _rg.uniform(-.014, .010)))); f += _rg.randint(5, 8)
 kloc(wh7, f_laugh - 4, w70)
 # S08 belly laugh (owner 22:23Z + vox cue 20.1-21.7 s): head/upper body thrown back (lean lifts), whole body rocks,
 # belly card shakes (x squash, decaying ~5 Hz), both hands come up then settle on the belly. Planar moves only (no 3D mesh rotation).

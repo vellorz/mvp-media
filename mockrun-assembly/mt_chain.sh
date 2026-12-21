@@ -17,6 +17,7 @@ B=$WD/b.blend; cp $IN $B
 step limbfix    $RUN $B $MO/limbcount.py $WD/limbs0.json --fix $B
 step legstretch $RUN $B $MO/legstretch.py $B
 step walkrig    $RUN $B $MO/walkrig.py   $B
+step footlock   $RUN $B $MO/footlock.py $WD/footlock0.json --fix $B
 step walkarms   $RUN $B $MO/walkarms.py  $B
 step probe1     $RUN $B $MO/motionprobe.py $WD/p1.json
 step walkphase  $RUN $B $MO/walkphase_fix.py $WD/p1.json $B
@@ -69,12 +70,15 @@ RP=$W/40i0lc/rick-pop
 step seamfix    $RUN $B $HERE/seamfix.py $B
 step shouldergap2 $RUN $B $MO/shouldergap.py $WD/shoulder2.json --fix $B
 step limbroot2  $RUN $B $MO/limbroot.py $WD/limbroot1.json --contacts $CT --fix $B
+step footlock2  $RUN $B $MO/footlock.py $WD/footlock1.json --fix $B
+step rootsync   $RUN $B $MO/rootsync.py $B
 # v3e: limbroot's droop reverses elbows and armpose's fold shortens arms; alternate twice, then mirror any forward elbow left
 for i in 1 2; do
   step armpose$i  $RUN $B $MO/armpose.py $WD/armpose$i.json --contacts $CT --fix $B
   step limbroot3_$i $RUN $B $MO/limbroot.py $WD/limbroot3_$i.json --contacts $CT --fix $B
 done
 step armsettle  $RUN $B $HERE/armsettle.py $B ${ARMEXT:-}
+step handjitter $RUN $B $MO/handjitter.py $WD/handjitter1.json --contacts $CT --cues "${HJCUES:-600-655}" --fix $B
 step propground $RUN $B $MO/propground.py $WD/propground1.json --fix $B
 step legjoin2   $RUN $B $MO/legjoin.py $WD/legjoin1.json --fix $B
 step despike    $RUN $B $HERE/despike.py $B
@@ -93,4 +97,6 @@ step shoulder_end $RUN $B $MO/shouldergap.py $WD/shoulder_end.json
 step armpose_end $RUN $B $MO/armpose.py $WD/armpose_end.json --contacts $CT
 step propground_end $RUN $B $MO/propground.py $WD/propground_end.json
 step hipjoin_end $RUN $B $MO/hipjoin.py $WD/hipjoin_end.json
+step footlock_end $RUN $B $MO/footlock.py $WD/footlock_end.json
+step handjitter_end $RUN $B $MO/handjitter.py $WD/handjitter_end.json --contacts $CT --cues "${HJCUES:-600-655}"
 cp $B $WD/out.blend; echo "CHAIN_DONE $WD/out.blend" | tee -a $LOG

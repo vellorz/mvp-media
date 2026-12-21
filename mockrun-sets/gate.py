@@ -74,7 +74,7 @@ def build():
     lime = M.stone('gt_lime', (0.66, 0.62, 0.53)); limew = M.plaster('gt_whitewash', (0.50, 0.44, 0.35))
     wood = M.planks('gt_gatewood', (0.20, 0.10, 0.04), board=0.16); iron = M.flat('gt_iron', (0.07, 0.075, 0.075), 0.45, 0.7)   # painted iron (setcheck.dark_slabs)
     roof = M.tiles_roof('gt_roof')
-    setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.22, 0.20, 0.17), tile=1.6, keep_hue=0.3, fallback=lambda: M.cobbles('gt_setts_p'))
+    setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.21, 0.21, 0.22), tile=4.0, keep_hue=0.12, normal=0.5, fallback=lambda: M.cobbles('gt_setts_p'))   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
     # ground: street + a stone threshold step under the gate
     S.box('gt_street', (0, -4, -0.05), (60, 16, 0.1), setts)
     S.box('gt_threshold', (0, WY - 0.35, 0.06), (GW + 1.4, 0.9, 0.12), lime, 0.02)
@@ -195,11 +195,11 @@ def build():
     S.cyl('gt_basket', (2.8, -2.2, 0.22), 0.3, 0.44, M.planks('gt_wicker', (0.40, 0.28, 0.12), board=0.04, axis='X'), 16, r2=0.36)
     # ---- light: low warm morning sun from screen-left, cool sky; _CHR twin (lightlink.apply enables it)
     import rickset as RS
-    sun_dir = Vector((-0.88, -0.42, 0.26)).normalized()
+    sun_dir = Vector((0.770, -0.280, 0.574)).normalized()   # Rick side key from screen-right (set-detail thread setmatch: L10 .36 -> band; was frontal-left)
     RS.sky_grad(zen=(0.07, 0.18, 0.48), hor=(0.95, 0.78, 0.60), strength=1.0, sun_glow=(sun_dir, 0.9))
     M.rick_sky(sun_dir)   # Rick-pop: Nishita blue + white clouds (replaces the gradient world)
     hdr = os.path.join(M.PH, 'hdri', 'kloofendal_48d_partly_cloudy_puresky_2k.hdr')
-    sd = bpy.data.lights.new('GT_sun', 'SUN'); sd.energy = 3.4; sd.color = (1.0, 0.80, 0.58); sd.angle = math.radians(1.0)
+    sd = bpy.data.lights.new('GT_sun', 'SUN'); sd.energy = 4.2; sd.color = (1.0, 0.80, 0.58); sd.angle = math.radians(1.0)
     so = bpy.data.objects.new('GT_sun', sd); S.link(so, S.coll('LIGHTS')); so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()
     fd = bpy.data.lights.new('GT_fill', 'AREA'); fd.energy = 480; fd.color = (0.62, 0.74, 1.0); fd.size = 30
     fo = bpy.data.objects.new('GT_fill', fd); fo.location = (6, -25, 14); fo.rotation_euler = (math.radians(65), 0, math.radians(10)); S.link(fo, S.coll('LIGHTS'))
@@ -208,7 +208,7 @@ def build():
     FX.leaves('fx_leaves', (-10, -4, 0.05), (10, WY - 0.3, 3.0), count=45, wind=(1.4, 0.15, -0.25), coll=fxc)
     FX.birds('fx_pigeons', (-18, -1, 6.5), (18, 1, 9.0), count=3, span=0.55, flap_hz=5.0, rgb=(0.45, 0.47, 0.50), period=3.5, coll=fxc, seed=4)
     # Rick's #1 env FX (Q4/S-A2): soft sun shafts slanting down past the bell tower onto the gate (S02)
-    FX.light_rays('fx_rays', (-3.2, WY + 0.6, 5.2), tuple(-sun_dir), length=6.0, width=1.6, count=4, coll=fxc, rgb=(1.0, 0.86, 0.62), strength=0.16); bpy.data.objects['fx_rays']['source'] = 'GT_sun'
+    FX.light_rays('fx_rays', (3.2, WY + 0.6, 5.2), tuple(-sun_dir), length=6.0, width=1.6, count=4, coll=fxc, rgb=(1.0, 0.86, 0.62), strength=0.16); bpy.data.objects['fx_rays']['source'] = 'GT_sun'
     FX.motes('fx_dust', (-6, -3, 0.2), (6, WY - 0.3, 3.0), count=400, size=0.005, vel=(0.10, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.9, 0.75), emit=0.05)
     # ---- marks + cams
     S.empty('MARK_gate_center', (0, WY - 0.1, 0.06)); S.empty('MARK_monk', (0, 0.6, 0.06))
@@ -228,6 +228,7 @@ def build():
 if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     outb = a[0]; build()
+    import gate_look; gate_look.apply('SET_GATE')   # Rick set look (ashlar, varied stone, banners, verges, AO, rickify)
     import setcheck; setcheck.all_sets('SET_GATE')   # coplanar, floating props, black slabs, light sources (owner Dec 20)
     try: bpy.ops.file.pack_all()
     except Exception as e: print('PACK_WARN', e)

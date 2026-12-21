@@ -15,6 +15,9 @@
   "private_door": "S23_private_door",
   "tray": "J4_tray_S12",
   "gate_leaf": "gate_leaf",
+  "bowl": "S10_bowl",
+  "oven_tray": "S2_oven_tray",
+  "sweet": "tart_S21",
   "passer1": "S12_extra_1",
   "family": "S12_family_1",
   "queue_tracker": "queue_tracker"
@@ -226,11 +229,11 @@
    "f0": 1080,
    "f1": 1107,
    "words": "On the second day,",
-   "named": "place",
-   "subject": null,
+   "named": "crowd",
+   "subject": "monk",
    "shot": "S14",
    "target": {
-    "char_h": 0.1
+    "char_h": 0.2
    },
    "hold_zoom": 0.01
   },
@@ -285,11 +288,11 @@
    "f0": 1182,
    "f1": 1212,
    "words": "to fetch his whole family.",
-   "named": "crowd",
-   "subject": "family",
+   "named": "char",
+   "subject": "boy",
    "shot": "S16",
    "target": {
-    "char_h": 0.35
+    "char_h": 0.33
    },
    "hold_zoom": 0.084
   }

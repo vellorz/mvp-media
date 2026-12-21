@@ -15,6 +15,9 @@
   "private_door": "S23_private_door",
   "tray": "J4_tray_S12",
   "gate_leaf": "gate_leaf",
+  "bowl": "S10_bowl",
+  "oven_tray": "S2_oven_tray",
+  "sweet": "tart_S21",
   "passer1": "S12_extra_1",
   "family": "S12_family_1",
   "queue_tracker": "queue_tracker"
@@ -177,11 +180,11 @@
    "f0": 927,
    "f1": 957,
    "words": "On the first day,",
-   "named": "place",
-   "subject": null,
+   "named": "crowd",
+   "subject": "monk",
    "shot": "S12",
    "target": {
-    "char_h": 0.1
+    "char_h": 0.2
    },
    "hold_zoom": 0.134
   },
@@ -191,7 +194,7 @@
    "f0": 957,
    "f1": 1002,
    "words": "people walked right past,",
-   "named": "crowd",
+   "named": "char",
    "subject": "passer1",
    "shot": "S12",
    "target": {

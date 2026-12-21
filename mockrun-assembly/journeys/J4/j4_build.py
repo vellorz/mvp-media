@@ -240,14 +240,24 @@ def add_char(inst, kind, shot, loc, faces_used, walker=False, scale=1.0):
     objs = {o.name: o for o in O if o.name.startswith(inst + '_') or o.name == inst}
     return dict(inst=inst, kind=kind, shot=shot, root=root, objs=objs, F=F, W=W, legs=legs)
 
+def low_set_bvh():
+    """set surfaces below 0.7 m in the street strip as one BVH, taken once before any character exists (ground() is called per frame)"""
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); V, P = [], []
+    for o in qtop.all_objects:
+        if o.type != 'MESH' or o.hide_render or o.name.startswith(('fx_', 'FX')) or any(c.name.startswith('FX') for c in o.users_collection): continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        if min(v.z for v in bb) > 0.7 or max(v.x for v in bb) < -12 or min(v.x for v in bb) > 12 or max(v.y for v in bb) < -1.5 or min(v.y for v in bb) > 3: continue
+        e = o.evaluated_get(dg); me = e.to_mesh(); b0 = len(V); mw = o.matrix_world
+        V += [mw @ v.co for v in me.vertices]; P += [tuple(b0 + i for i in p.vertices) for p in me.polygons]; e.to_mesh_clear()
+    print('GROUND_BVH', len(V), 'verts', len(P), 'faces'); return BVHTree.FromPolygons(V, P)
+BVH = low_set_bvh()
 def ground(x, y):
-    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); o_ = Vector((x, y, 0.6))
+    o_ = Vector((x, y, 0.6))                              # from knee height: never lands on bands, lintels or roofs
     for _ in range(12):
-        hit, loc, nrm, idx, ob, mw_ = sc.ray_cast(dg, o_, Vector((0, 0, -1)))
-        if not hit: return 0.0
-        cn = [c.name for c in ob.users_collection]
-        if any(c.startswith(('CHR_', 'SHC_', 'FX')) for c in cn) or ob.name.startswith(('S1', 'J4_', 'queue_')) or nrm.z < 0.5:
-            o_ = loc - Vector((0, 0, 0.002)); continue
+        loc, nrm, idx, d = BVH.ray_cast(o_, Vector((0, 0, -1)))
+        if loc is None: return 0.0
+        if abs(nrm.z) < 0.5: o_ = loc - Vector((0, 0, 0.002)); continue
         return loc.z
     return 0.0
 def G(x, y): return Vector((x, y, ground(x, y)))
@@ -416,8 +426,8 @@ while f < F1 - 2:
 
 # ---- S12: three passers-by walk right past in profile (one sniffs) ----
 EX = []
-for i, (kind, x0, x1, y, fa, fb) in enumerate((('extra1', 2.2, -3.6, 0.72, a12 + 2, a12 + 62), ('extra2', 3.6, -2.0, 0.55, a12 + 10, b12 - 1),
-                                                ('extra3', 4.6, -0.4, 0.86, a12 + 20, b12 - 1))):
+for i, (kind, x0, x1, y, fa, fb) in enumerate((('extra1', 1.9, -2.7, 0.72, a12 + 2, a12 + 62), ('extra2', 3.3, -0.6, 0.55, a12 + 10, b12 - 1),
+                                                ('extra3', 4.4, 0.9, 0.86, a12 + 20, b12 - 1))):
     ch = add_char(f'S12_extra_{i + 1}', kind, 'S12', G(x0, y), ['neutral', 'deadpan', 'side_eye', 'hmm_curly', 'look_up', 'blink'], walker=True)
     vis = [(a12, b12)]; show_char(ch, vis, legs_ranges=legs_off(vis, [(fa, fb)]))
     walk_cards(ch, [(fa, fb)]); walk(ch, [G(x0, y), G(x1, y)], fa, fb, ease=False)
@@ -471,7 +481,7 @@ kloc(ws, f_stop, s0 + 0.7 * Vector((0, 0, 0.03))); kloc(ws, f_stop + 6, s0)   # 
 
 # ---- S13 insert (cam_S13): shop man leans in, peers at a tart, deadpan "Burnt."; monk side-eye ----
 col13 = bpy.data.collections.get('CHR_S13')
-shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.52, -0.25, 0)), FS)
+shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.42, -0.25, 0)), FS)
 shop13['root'].location.z = ground(shop13['root'].location.x, shop13['root'].location.y)
 monk13 = add_char('S13_monk', 'monk', 'S13', P_MONK, FM)
 show_char(shop13, [(a13, b13)]); show_char(monk13, [(a13, b13)])
@@ -499,7 +509,8 @@ show_char(boy, vis_boy, legs_ranges=legs_off(vis_boy, [bw1, run1, run2]))
 walk_cards(boy, [bw1]); walk_cards(boy, [run1, run2], step=3)
 rb = boy['root']
 walk(boy, [G(P_BOY.x - 3.0, P_BOY.y), P_BOY], *bw1)
-P_RUN_OFF = G(P_BOY.x - 4.6, P_BOY.y - 0.15); P_BACK0 = G(P_BOY.x - 5.4, P_BOY.y - 0.10); P_STOP = G(P_BOY.x - 0.35, P_BOY.y - 0.05)
+P_RUN_OFF = G(P_BOY.x - 3.2, P_BOY.y - 0.15); P_BACK0 = P_RUN_OFF.copy()   # skids to a stop by the family, turns, runs back
+P_STOP = G(P_BOY.x - 0.35, P_BOY.y - 0.05)
 kloc(rb, a15, P_BOY, 'CONSTANT'); kloc(rb, a16, P_BOY, 'LINEAR')
 walk(boy, [P_BOY, P_RUN_OFF], *run1); kloc(rb, run2[0] - 1, P_BACK0, 'CONSTANT')
 walk(boy, [P_BACK0, P_STOP + Vector((0.12, 0, 0)), P_STOP], *run2, ease=False)   # skid: overshoot 12 cm, settle

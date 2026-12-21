@@ -1,22 +1,39 @@
 #!/bin/bash
-# gates_j4.sh OUT.blend CONTACTS GATEDIR PLAN SHOTS : B's gates.sh + the per-blend checks it leaves out (K camera, C faces/turns, M motion)
-cd /home/user; B=$1; CT=$2; O=$3; PL=$4; export SHOTS=$5; mkdir -p $O; export PYTHONDONTWRITEBYTECODE=1
-bash mvp-media/mockrun-assembly/gates.sh $B $CT $O
-PY=/home/user/bpyenv/bin/python; MO=w/8no9kp/mockrun/motion; CF=w/8lsacm/charfix; L=w/rnzi6r/mockrun-2026-12-19/lead; RUN="$PY $MO/bpyrun.py --"
-C=$L/plan/lisbon_cues_lead.json; W=$L/vo/take2_final.words.json
-g(){ n=$1; shift; "$@" > $O/$n.log 2>&1; echo "$n: $(grep -aE 'PASS|FAIL|OK|faults|flags|found|Error' $O/$n.log | tail -1 | cut -c1-220)"; }
-g camprobe $RUN $B mvp-media/mockrun-assembly/camprobe.py $PL &
-g beatcheck $PY w/nomqq7/camfollow/beatcheck.py $B $PL $O &
-g turnsync $RUN $B $CF/checks/turnsync.py $O/turnsync.json &
-wait
-g facealive $RUN $B $CF/checks/facealive.py $O/facealive.json &
-g headgap $RUN $B $CF/checks/headgap.py --out $O/headgap.json &
-g lipflap $RUN $B $CF/checks/lipflap.py $CF/talk/quotes_lisbon.json $O/lipflap.json &
-wait
-g talkcheck $RUN $B $MO/talkcheck.py $C $W $O/talkcheck.json &
-g footlock $RUN $B $MO/footlock.py $O/footlock.json &
-g handjitter $RUN $B $MO/handjitter.py $O/handjitter.json --contacts $CT --cues "$HJCUES" &
-wait
-g walkphase bash -c "$RUN $B $MO/motionprobe.py $O/probe.json && $PY $MO/walkphase.py $O/probe.json" &
-g handprop $PY $MO/handprop.py $O/blcollide.json &
-wait
+# gates_j4.sh PART SHOTS "SHARD1 SHARD2.." : B's full gates.sh list + K camera, C faces/turns, M motion, B screencheck on one finished J4 part.
+# Character-only checks run per shard (set and other characters removed, same frames, same thresholds); set checks run on the full blend.
+cd /home/user; p=$1; export SHOTS=$2 PYTHONDONTWRITEBYTECODE=1; J=/home/user/mvp-media/mockrun-assembly/journeys/J4; O4=/home/user/mt/j4; B=${B:-$O4/chain_$p/out.blend}; CT=$O4/j4$p.contacts.json; PL=$J/camplan_j4$p.json; O=$O4/gates_$p
+rm -rf $O; mkdir -p $O; PY=/home/user/bpyenv/bin/python; MO=w/8no9kp/mockrun/motion; CF=w/8lsacm/charfix; RP=w/40i0lc/rick-pop; H=mvp-media/mockrun-assembly; L=w/rnzi6r/mockrun-2026-12-19/lead; RUN="$PY $MO/bpyrun.py --"
+C=$L/plan/lisbon_cues_lead.json; W=$L/vo/take2_final.words.json; HJ="$3,$(cat $O4/chain_$p/mann_cues.json.spans)"; HJ=${HJ%,}; HJ=${HJ#,}
+g(){ n=$1; shift; "$@" > $O/$n.log 2>&1; echo "$n: $(grep -aE 'PASS|FAIL|OK|faults|flags|found|Error' $O/$n.log | tail -1 | cut -c1-230)"; }
+n=0; for c in $4; do n=$((n+1)); $RUN $B $J/charshard.py cut $O/s$n.blend $c > $O/cut$n.log 2>&1 & done
+$RUN $B $J/notray.py $O/notray.blend > $O/notray.log 2>&1 & wait
+JOBS=()
+q(){ while [ $(jobs -rp | wc -l) -ge ${PAR:-4} ]; do sleep 0.5; done; g "$@" & }
+q coplanar $RUN $B $RP/coplanar.py --min-area 0.002
+q limbcheck $RUN $B $RP/limbcheck.py --step 1
+q contact_notray $RUN $O/notray.blend $RP/contactcheck.py --step 1
+q attach $RUN $B $RP/attachcheck.py
+q legjoin $RUN $B $MO/legjoin.py $O/legjoin.json
+q propground $RUN $B $MO/propground.py $O/propground.json
+q hipjoin $RUN $B $MO/hipjoin.py $O/hipjoin.json
+q blcollide $RUN $B $MO/blcollide.py --contacts --out $O/blcollide.json
+q camprobe $RUN $B $H/camprobe.py $PL
+q beatcheck $PY w/nomqq7/camfollow/beatcheck.py $B $PL $O
+q screencheck $RUN $B $H/screencheck.py $PL $CT $O/screencheck.json
+for i in $(seq $n); do S=$O/s$i.blend
+q limbcount_$i $RUN $S $MO/limbcount.py $O/limbs_$i.json
+q limbroot_$i $RUN $S $MO/limbroot.py $O/limbroot_$i.json --contacts $CT
+q shoulder_$i $RUN $S $MO/shouldergap.py $O/shoulder_$i.json
+q armpose_$i $RUN $S $MO/armpose.py $O/armpose_$i.json --contacts $CT
+q footlock_$i $RUN $S $MO/footlock.py $O/footlock_$i.json
+q walkstance_$i $RUN $S $MO/walkstance.py $O/walkstance_$i.json
+q handjitter_$i $RUN $S $MO/handjitter.py $O/handjitter_$i.json --contacts $CT --cues "$HJ"
+q turnsync_$i $RUN $S $CF/checks/turnsync.py $O/turnsync_$i.json
+q facealive_$i $RUN $S $CF/checks/facealive.py $O/facealive_$i.json
+q headgap_$i $RUN $S $CF/checks/headgap.py --out $O/headgap_$i.json
+q lipflap_$i $RUN $S $CF/checks/lipflap.py $CF/talk/quotes_lisbon.json $O/lipflap_$i.json
+q talkcheck_$i $RUN $S $MO/talkcheck.py $C $W $O/talkcheck_$i.json
+q walkphase_$i bash -c "$RUN $S $MO/motionprobe.py $O/probe_$i.json && $PY $MO/walkphase.py $O/probe_$i.json"
+done; wait
+g handprop $PY $MO/handprop.py $O/blcollide.json
+echo GATES_DONE

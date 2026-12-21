@@ -19,5 +19,13 @@ for b in d['beats']:
     if b['subject'] == 'queue_tracker': b['subject'] = 'S12_crowd_4'   # size the framing on a person in the line (the tracker is an empty)
     if b['shot'] == 'S15' and b['f0'] < 1121:   # the 'little boy took one bite' beat starts inside S14: frame the boy there too
         out.append(dict(b, shot='S14', subject='boy', f1=1121)); b['f0'] = 1121
+    # draft calls (INFERRED, logged): 'place' beats at K's .10 put the camera across the canal (quay wall fills the bottom third) -> people at .2;
+    # walkers and the run-back are tracked; S17 looks down the line (yaw 50) so the queue recedes along the street
+    if b['named'] == 'place': b.update(named='crowd', subject='shopman' if b['shot'] == 'S17' else 'monk', target={'char_h': 0.2})
+    elif b['shot'] == 'S12': b.update(named='char')
+    elif b['shot'] == 'S16' and b['subject'] == 'family': b.update(named='char', subject='boy', target={'char_h': 0.33})
+    elif b['shot'] == 'S17': b.update(subject='S12_crowd_2', target={'char_h': 0.38})
     out.append(b)
+for s in d['shots']:
+    if s['shot'] == 'S17': s['frame_spec']['yaw'] = 50
 d['beats'] = out; json.dump(d, open(sys.argv[2], 'w'), indent=1)

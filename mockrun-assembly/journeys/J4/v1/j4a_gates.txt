@@ -1,0 +1,34 @@
+mvp-media/mockrun-assembly/gates.sh: line 3: 30634 Segmentation fault      "$@" > $O/$n.log 2>&1
+limbcheck: LIMBCHECK PASS characters 6 bad character-frames 0 (step 1)
+mvp-media/mockrun-assembly/gates.sh: line 3: 30633 Segmentation fault      "$@" > $O/$n.log 2>&1
+coplanar_pc: COPLANAR PASS pairs 0
+mvp-media/mockrun-assembly/gates.sh: line 3: 30635 Segmentation fault      "$@" > $O/$n.log 2>&1
+contact: CONTACTCHECK FAIL character-frames 109
+mvp-media/mockrun-assembly/gates.sh: line 3: 30800 Segmentation fault      "$@" > $O/$n.log 2>&1
+attach: ATTACHCHECK PASS 0
+mvp-media/mockrun-assembly/gates.sh: line 3: 30801 Segmentation fault      "$@" > $O/$n.log 2>&1
+limbcount: LIMBCOUNT OK 6/6 characters clean | 0 bad character-frames of 437
+mvp-media/mockrun-assembly/gates.sh: line 3: 30802 Segmentation fault      "$@" > $O/$n.log 2>&1
+legjoin: LEGJOIN FAIL 8 characters | faults {'WALKFEET': 1, 'FEET': 1}
+mvp-media/mockrun-assembly/gates.sh: line 3: 30849 Segmentation fault      "$@" > $O/$n.log 2>&1
+shoulder: SHOULDERGAP OK 12/12 arm tracks attached in every frame | faults {}
+mvp-media/mockrun-assembly/gates.sh: line 3: 30850 Segmentation fault      "$@" > $O/$n.log 2>&1
+armpose: ARMPOSE OK 12 arms | faults {}
+mvp-media/mockrun-assembly/gates.sh: line 3: 30848 Segmentation fault      "$@" > $O/$n.log 2>&1
+limbroot: LIMBROOT OK 6 characters | faults {}
+mvp-media/mockrun-assembly/gates.sh: line 3: 30909 Segmentation fault      "$@" > $O/$n.log 2>&1
+propground: PROPGROUND FAIL 25 props | faults {'FLOAT': 1}
+mvp-media/mockrun-assembly/gates.sh: line 3: 30911 Segmentation fault      "$@" > $O/$n.log 2>&1
+blcollide: CONTACTS_OK 148 frames
+mvp-media/mockrun-assembly/gates.sh: line 3: 30910 Segmentation fault      "$@" > $O/$n.log 2>&1
+hipjoin: HIPJOIN OK 6 characters | faults 0
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7: 31045 Segmentation fault      "$@" > $O/$n.log 2>&1
+turnsync: TURNSYNC PASS frames 437 fail 0
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7: 31044 Segmentation fault      "$@" > $O/$n.log 2>&1
+camprobe: CAMPROBE flags 0
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7: 31046 Segmentation fault      "$@" > $O/$n.log 2>&1
+beatcheck: BEATCHECK FAIL 1 faults, 4 beats
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7: 31141 Segmentation fault      "$@" > $O/$n.log 2>&1
+lipflap: LIPFLAP FAIL
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7: 31139 Segmentation fault      "$@" > $O/$n.log 2>&1
+facealive: FACEALIVE PASS MAXRUN 139

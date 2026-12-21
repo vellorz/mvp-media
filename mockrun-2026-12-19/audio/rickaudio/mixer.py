@@ -55,6 +55,11 @@ def limiter(M, ceil_db=-1.5, look_ms=5, rel_ms=80):
 def mix(plan, out):
     V = load(plan['vo']); N = int(plan.get('length_s', V.shape[1] / SR) * SR); V = np.pad(V, ((0, 0), (0, max(0, N - V.shape[1]))))[:, :N]
     B = build_bed(plan, N)
+    # bed brightness (Dec 21): EL cues come out dark (>4 kHz ~0.02 % of bed power, Rick stems median 1.75 %), which reads as a muffled mix under the voice.
+    # Smooth rising EQ: 0 dB at 400 Hz -> bed_bright_db at 4 kHz and above, eased off over 14 kHz.
+    if plan.get('bed_bright_db'):
+        gb = plan['bed_bright_db']; fq = np.array([0, 400, 1000, 2000, 4000, 13000, 17000, SR / 2]); gq = gb * np.array([0, 0, .35, .7, 1, 1, .5, 0])
+        B = np.stack([ss.fftconvolve(b, ss.firwin2(2049, fq, 10 ** (gq / 20), fs=SR), 'same') for b in B])
     w = plan.get('bed_width', 0.6)  # start point; auto width calibration below when bed_width is not set.   # 0.6 lands the mix side/mid at Rick's median (-30.2 dB, 35 videos) and cut SFX distance 8.5 -> 7.2 on the bench   # mid/side width of the bed (1 = as delivered)
     if w != 1.0: Mb, Sb = (B[0] + B[1]) / 2, (B[0] - B[1]) / 2 * w; B = np.stack([Mb + Sb, Mb - Sb])
     act, hop = vo_activity(V)
@@ -135,6 +140,16 @@ def mix(plan, out):
             cur = side_mid_db(V + B + S)
             if abs(cur - wt) < 0.3: break
             Mb, Sb = (B[0] + B[1]) / 2, (B[0] - B[1]) / 2 * 10 ** ((wt - cur) / 20); B = np.stack([Mb + Sb, Mb - Sb])
+    # presence width (Dec 21, "bad mic" fix): Rick's mix side in 1-4 kHz sits ~-30 dB under the mid while he speaks (7 videos, -24..-34);
+    # ours was -44, so the voice sat in a near-mono mix. Widen only the bed above 700 Hz until the median lands on the target; the bass stays mono-ish.
+    if 'presence_side_db' in plan:
+        bpf = ss.butter(3, [1000, 4000], 'bp', fs=SR, output='sos'); hpf = ss.butter(2, 700, 'hp', fs=SR, output='sos')
+        for it in range(6):
+            em, es = blk(ss.sosfiltfilt(bpf, (V + B + S).mean(0)), 480), blk(ss.sosfiltfilt(bpf, (V + B + S)[0] - (V + B + S)[1]) / 2, 480)
+            a_ = em > np.percentile(em, 95) - 12; cur = float(np.median(es[a_] - em[a_]))
+            if abs(cur - plan['presence_side_db']) < 0.5: break
+            Sb = (B[0] - B[1]) / 2; h_ = ss.sosfiltfilt(hpf, Sb); d_ = h_ * (10 ** (np.clip(plan['presence_side_db'] - cur, -6, 6) / 20) - 1); B = np.stack([B[0] + d_, B[1] - d_])
+        print('presence side', round(cur, 1), 'mix side-mid', round(float(side_mid_db(V + B + S)), 1))
     M = V + B + S
     # master: -14 LUFS, TP <= -1.5, end lift
     meter = pyln.Meter(SR)

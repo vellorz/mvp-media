@@ -1,0 +1,25 @@
+{
+ "monk": {
+  "pattern": "weave",
+  "cards": 26,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.43,
+   0.97,
+   0.55,
+   0.75
+  ]
+ },
+ "shopman": {
+  "pattern": "twill",
+  "cards": 26,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.96,
+   0.17,
+   0.82,
+   0.4
+  ],
+  "owner_safe_fix": "cream kept light (S back to 0.17)"
+ }
+}

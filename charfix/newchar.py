@@ -42,15 +42,38 @@ def save(a, p): Image.fromarray(a.astype(np.uint8), 'RGBA').save(p, compress_lev
 
 # ---------------------------------------------------------------- heads
 
-def tonsure_region(shape, cy):
-    """front view: ring of hair round the head at temple height, bald dome above, down to the ears at the sides."""
+def tonsure_region(shape, cy, back=False):
+    """v2 (owner Dec 21 03:33Z: the thin high band read as a headband). Classic friar tonsure: a THICK ring of hair sitting
+    low, its bangs cut straight just above the brows, the sides dropping to the cheeks along the head outline, a bald dome
+    above. back=True: seen from behind the ring joins the hair that runs down to the nape (bald crown on top)."""
     H, W = shape[:2]
     X = np.arange(W)[None, :].astype(float); Y = np.arange(H)[:, None].astype(float)
     u = np.clip((X - T.CX) / T.RX_IN, -1, 1)
-    top = cy - 0.60 * T.RY_IN + 0.38 * T.RY_IN * u ** 2          # dome edge dips toward the ears
-    bot = cy - 0.43 * T.RY_IN + 0.62 * T.RY_IN * u ** 4           # band thickens to ear level at the sides
+    R = T.RY_IN
+    top = cy - 0.75 * R + 0.30 * R * u ** 2                       # dome edge: bald crown clearly visible above the ring
     inner = T.ell_mask(shape, T.CX, cy, T.RX_IN, T.RY_IN)
+    if back:
+        bot = cy + 0.50 * R - 0.25 * R * u ** 2                   # nape (stops above the collar)
+        return inner & (Y >= top) & (Y <= bot)
+    side = np.clip((np.abs(u) - 0.70) / 0.20, 0, 1); side = side * side * (3 - 2 * side)   # smoothstep 0.70-0.90
+    scallop = 7 * np.sin(X / 19.0) ** 2                           # cut-hair edge (small rounded bumps)
+    bot = cy - 0.58 * R + 0.04 * R * u ** 2 + side * 0.66 * R + scallop
     return inner & (Y >= top) & (Y <= bot)
+
+
+def tonsure_profile_region(shape, cy):
+    """profile view (face to the RIGHT, @PR): the ring runs straight across the side of the head at bang height, and the back
+    half of the head carries the fringe down toward the nape (bald crown above, like the back view)."""
+    H, W = shape[:2]
+    X = np.arange(W)[None, :].astype(float); Y = np.arange(H)[:, None].astype(float)
+    u = np.clip((X - T.CX) / T.RX_IN, -1, 1)
+    R = T.RY_IN
+    top = cy - 0.75 * R + 0.10 * R * (u + 1) ** 2 / 4 * 0 + 0.06 * R * (1 - u)        # crown edge, a touch lower at the back
+    back = np.clip((-u + 0.10) / 0.80, 0, 1); back = back * back * (3 - 2 * back)      # 0 near the middle -> 1 at the back
+    scallop = 7 * np.sin(X / 19.0) ** 2
+    bot = cy - 0.58 * R + scallop * (1 - back) + back * 0.85 * R                        # bangs at the front, nape at the back
+    inner = T.ell_mask(shape, T.CX, cy, T.RX_IN, T.RY_IN)
+    return inner & (Y >= top) & (Y <= bot) & (u < 0.88)
 
 
 def paint_ring(img, region, col, cy):
@@ -79,9 +102,6 @@ def monk_heads(src, out, spec):
         a = load(p)
         if a.shape != back.shape: continue
         r = reg.copy()
-        if fn == 'monk_h_back.png':
-            # legacy back card: the ring goes all the way round at the same height
-            pass
         # never paint over features: features sit below the band (eyes at cy-ish), brows at cy-0.28R; keep band above brows
         paint_ring(a, r, spec['hair'], cy)
         save(a, os.path.join(out, fn)); n += 1

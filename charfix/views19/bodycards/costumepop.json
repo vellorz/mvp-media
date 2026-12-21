@@ -1,0 +1,213 @@
+{
+ "archivist": {
+  "pattern": "tweed",
+  "cards": 29,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.97,
+   0.79,
+   0.82,
+   0.75
+  ]
+ },
+ "boyF": {
+  "pattern": "check",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.59,
+   1.0,
+   0.59,
+   0.75
+  ]
+ },
+ "choirman": {
+  "pattern": "quilt",
+  "cards": 29,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.79,
+   1.0,
+   0.79,
+   0.75
+  ]
+ },
+ "fishwife": {
+  "pattern": "knit",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.51,
+   0.99,
+   0.55,
+   0.75
+  ]
+ },
+ "gent": {
+  "pattern": "twill",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.6,
+   1.0,
+   0.6,
+   0.75
+  ]
+ },
+ "girl": {
+  "pattern": "dots",
+  "cards": 29,
+  "lift": 1.2,
+  "vs_from_to": [
+   1.0,
+   1.0,
+   0.82,
+   0.75
+  ]
+ },
+ "girlF": {
+  "pattern": "check",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.78,
+   0.33,
+   0.78,
+   0.4
+  ]
+ },
+ "grandma": {
+  "pattern": "check",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.74,
+   0.53,
+   0.74,
+   0.53
+  ]
+ },
+ "guestM": {
+  "pattern": "tweed",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.93,
+   0.17,
+   0.82,
+   0.4
+  ],
+  "owner_safe_fix": "cream kept light (S back to 0.17)"
+ },
+ "guestW": {
+  "pattern": "dots",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.53,
+   0.75,
+   0.55,
+   0.75
+  ]
+ },
+ "kidS": {
+  "pattern": "check",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.6,
+   1.0,
+   0.6,
+   0.75
+  ]
+ },
+ "organbuilder": {
+  "pattern": "twill",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.6,
+   1.0,
+   0.6,
+   0.75
+  ]
+ },
+ "postman": {
+  "pattern": "twill",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.63,
+   1.0,
+   0.63,
+   0.75
+  ]
+ },
+ "sailor": {
+  "pattern": null,
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.8,
+   0.97,
+   0.8,
+   0.75
+  ]
+ },
+ "singerM": {
+  "pattern": "quilt",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.15,
+   0.27,
+   0.55,
+   0.4
+  ],
+  "owner_safe_fix": "black tux kept dark (V 0.38)"
+ },
+ "singerW": {
+  "pattern": "dots",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   1.0,
+   0.57,
+   0.82,
+   0.57
+  ]
+ },
+ "teacher": {
+  "pattern": "oxford",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.93,
+   0.72,
+   0.82,
+   0.72
+  ]
+ },
+ "teen": {
+  "pattern": "check",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.6,
+   1.0,
+   0.6,
+   0.75
+  ]
+ },
+ "womanS": {
+  "pattern": "dots",
+  "cards": 28,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.88,
+   0.96,
+   0.82,
+   0.75
+  ]
+ }
+}

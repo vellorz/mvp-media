@@ -1,0 +1,25 @@
+{
+ "boyL": {
+  "pattern": "check",
+  "cards": 26,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.92,
+   0.17,
+   0.82,
+   0.4
+  ],
+  "owner_safe_fix": "cream kept light (S back to 0.17)"
+ },
+ "soldier": {
+  "pattern": "studs",
+  "cards": 26,
+  "lift": 1.2,
+  "vs_from_to": [
+   0.44,
+   1.0,
+   0.55,
+   0.75
+  ]
+ }
+}

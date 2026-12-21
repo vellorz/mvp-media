@@ -5,9 +5,12 @@
 cd /home/user; p=$1; S=$2; SH=$3; J=/home/user/mvp-media/mockrun-assembly/journeys/J4; H=/home/user/mvp-media/mockrun-assembly; O=${OUT:-/home/user/mt/j4}; WD=$O/chain_$p; L=/home/user/w/rnzi6r/mockrun-2026-12-19/lead
 MO=/home/user/w/8no9kp_n/mockrun/motion; RP=/home/user/w/40i0lc/rick-pop; RUN="/home/user/bpyenv/bin/python $MO/bpyrun.py --"; CT=$O/j4$p.contacts.json; IG='^win_hole|^fx_|FX|haze|dust|_src$'
 export PYTHONDONTWRITEBYTECODE=1 KIT=/home/user/kit_j4 MANNSEED=lisbon HJCUES=$5 WALKERS="$4" CUES=$L/plan/lisbon_cues_lead.json RFPLAN=$J/camplan_j4$p.json RFSHOTS=$SH
-rm -rf $WD; mkdir -p $WD
-bash /tmp/j4_front.sh $O/j4$p.blend $WD $O/j4$p.turnplan.json $CT $J/camplan_j4$p.json $S > $O/chain_$p.out 2>&1
+# RESUME=1: keep the front chain's result, start again at regrab (b.blend1 = the blend before it)
+if [ -n "${RESUME:-}" ]; then cp $WD/b.blend1 $WD/b.blend; else rm -rf $WD; mkdir -p $WD; fi
+[ -n "${RESUME:-}" ] || bash /tmp/j4_front.sh $O/j4$p.blend $WD $O/j4$p.turnplan.json $CT $J/camplan_j4$p.json $S > $O/chain_$p.out 2>&1
 s(){ echo "== $1 $(date +%T)"; shift; "$@" 2>&1; }
+s whipfix0 $RUN $WD/b.blend $J/whipfix.py $WD/b.blend > $WD/whipfix0.log 2>&1   # before regrab: a wrong camera angle gives a wrong reach
+s regrab $RUN $WD/b.blend $J/regrab.py $CT > $WD/regrab.log 2>&1   # hands meet the props under the final camera
 HJ="$5,$(cat $WD/mann_cues.json.spans)"; HJ=${HJ%,}; HJ=${HJ#,}
 shard(){ i=$1; B=$WD/s$i.blend; { s cut $RUN $WD/b.blend $J/charshard.py cut $B $2
  s limbroot2 $RUN $B $MO/limbroot.py $WD/lr1_$i.json --contacts $CT --fix $B
@@ -29,5 +32,6 @@ s coplanar $RUN $B $RP/coplanar.py --min-area 0.002 --fix --ignore "$IG" --out $
 s coplanargrow $RUN $B $RP/coplanar.py --min-area 0.002 --fix --grow --ignore "$IG" --out $B
 s whipfix $RUN $B $J/whipfix.py $B
 s legfix bash $MO/legfix.sh $B $WD/out.blend
+s legmatch $RUN $WD/out.blend $MO/legmatch.py $WD/legmatch.json --fix $WD/out.blend
 s linkfix $RUN $WD/out.blend $H/linkfix.py $WD/out.blend --fix $WD/out.blend
 echo CHAIN_DONE; } > $WD/tail.log 2>&1

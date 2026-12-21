@@ -16,6 +16,7 @@ q contact_notray $RUN $O/notray.blend $RP/contactcheck.py --step 1
 q attach $RUN $B $RP/attachcheck.py
 q legjoin $RUN $B $MO/legjoin.py $O/legjoin.json
 q propground $RUN $B $MO/propground.py $O/propground.json
+q legmatch $RUN $B $MO/legmatch.py $O/legmatch.json
 q hipjoin $RUN $B $MO/hipjoin.py $O/hipjoin.json
 q blcollide $RUN $B $MO/blcollide.py --contacts --out $O/blcollide.json
 q camprobe $RUN $B $H/camprobe.py $PL

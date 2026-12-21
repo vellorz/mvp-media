@@ -1,0 +1,56 @@
+[
+ {
+  "shot": "S12",
+  "char": "S12_monk",
+  "hand": "h31",
+  "prop": "J4_tray_S12",
+  "grab": 931,
+  "release": 1077,
+  "kind": "hold"
+ },
+ {
+  "shot": "S12",
+  "char": "S12_monk",
+  "hand": "h3-1",
+  "prop": "J4_tray_S12",
+  "grab": 931,
+  "release": 1077,
+  "kind": "hold"
+ },
+ {
+  "shot": "S13",
+  "char": "S13_monk",
+  "hand": "h31",
+  "prop": "J4_tray_S13",
+  "grab": 1002,
+  "release": 1077,
+  "kind": "hold"
+ },
+ {
+  "shot": "S13",
+  "char": "S13_monk",
+  "hand": "h3-1",
+  "prop": "J4_tray_S13",
+  "grab": 1002,
+  "release": 1077,
+  "kind": "hold"
+ },
+ {
+  "shot": "S13",
+  "char": "S13_shopman",
+  "hand": "h3-1",
+  "prop": "J4_tray_S13_tart2",
+  "grab": 1046,
+  "release": 1046,
+  "kind": "grab"
+ },
+ {
+  "shot": "S13",
+  "char": "S13_shopman",
+  "hand": "h3-1",
+  "prop": "J4_tart_shopman",
+  "grab": 1046,
+  "release": 1077,
+  "kind": "hold"
+ }
+]

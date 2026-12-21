@@ -393,7 +393,7 @@ J4R = [(a12, b12), (a14, b14), (a16, b18)]           # main-camera frames (inser
 # positions (pavement in front of the shop; road below y ~0.4; door leaf at y 2.25)
 P_MONK = G(door.x - 0.95, door.y - 0.95)              # left of the door, holding the tray out
 P_SHOP = G(door.x + 0.15, door.y - 0.55)              # shop man on the threshold apron
-P_BOY = G(P_MONK.x - 0.62, P_MONK.y - 0.30)           # boy stops at the tray
+P_BOY = G(P_MONK.x - 0.50, P_MONK.y - 0.30)           # boy stops at the tray
 
 FM = ['neutral', 'eager', 'innocent', 'deadpan_tick', 'side_eye', 'smug', 'happy', 'proud', 'grin', 'blink', 'surprise', 'shock']
 FS = ['neutral', 'skeptical', 'hmm_curly', 'deadpan', 'deadpan_tick', 'smug_laugh', 'laugh', 'laugh_squeeze', 'shock', 'stunned', 'blink', 'surprise']
@@ -409,12 +409,14 @@ f_third, f_line, f_door, f_street, f_stop, f_laughing = wf('third', a17 - 6), wf
 face_seq(monk, [(a12, 'eager'), (f_walk, 'innocent'), (f_past - 4, 'deadpan_tick'), (a14, 'eager'), (f_boy, 'happy'), (f_bite + 4, 'proud'),
                 (a16, 'surprise'), (a16 + 20, 'grin'), (a17, 'happy'), (f_door, 'proud'), (a18, 'smug')], F1)
 mh = monk['objs']['S12_monk_h31']; mh0 = mh.location.copy()
-TRAY_HAND = mh0 + Vector((0.06, -0.06, 0.14))          # tray held out at chest height in front of the body
-kloc(mh, F0, TRAY_HAND); kloc(mh, F1, TRAY_HAND)
-mh2 = monk['objs'].get('S12_monk_h3-1')
-if mh2: kloc(mh2, F0, mh2.location + Vector((-0.04, -0.06, 0.14))); kloc(mh2, F1, mh2.location)
+TRAY_R, TRAY_L, TRAY_OFF = Vector((0.21, -0.10, 0.08)), Vector((-0.21, -0.10, 0.08)), (-0.21, -0.05, 0.0)   # both hands on the tray ends (Q89), tray centred before the belly
+def both_hands(ch, f0, f1):
+    a, b_ = ch['objs'][ch['root'].name + '_h31'], ch['objs'][ch['root'].name + '_h3-1']
+    for f in (f0, f1): kloc(a, f, TRAY_R); kloc(b_, f, TRAY_L)
+    return a
+both_hands(monk, F0, F1)
 col12 = bpy.data.collections['CHR_S12']
-tr12, T12 = tray('J4_tray_S12', col12); hold(tr12, mh, (-0.10, -0.03, 0.0))
+tr12, T12 = tray('J4_tray_S12', col12); hold(tr12, mh, TRAY_OFF)
 key_hide(tr12, J4R)
 for t in T12:
     for o in [t] + list(t.children_recursive): key_hide(o, J4R)
@@ -452,6 +454,7 @@ for nm, (cx, cz, sx, sz) in {'top': (0, .43, 1.10, .07), 'bot': (0, -.43, 1.10, 
     for c in list(fr.users_collection): c.objects.unlink(fr)
     qroot_col.objects.link(fr)
 CONTACTS.append({'shot': 'S12', 'char': 'S12_monk', 'hand': 'h31', 'prop': tr12.name, 'grab': F0, 'release': F1 - 1, 'kind': 'hold'})
+CONTACTS.append(dict(CONTACTS[-1], hand='h3-1'))
 # small weight shifts so the monk never freezes (body joins: lean on the offer, settle)
 wl = monk['objs']['S12_monk_lean']; w0 = wl.location.copy(); g = random.Random(1201); f = F0
 while f < F1 - 2:
@@ -522,12 +525,14 @@ turn_keys(shop13, [(a13, -35), (b13, -35)], 'B'); turn_keys(monk13, [(a13, 30), 
 face_seq(shop13, [(a13, 'skeptical'), (f_look - 6, 'hmm_curly'), (f_look + 6, 'deadpan'), (f_burnt - 8, 'deadpan_tick'), (f_burnt + 4, 'deadpan')], b13)
 face_seq(monk13, [(a13, 'eager'), (f_look, 'innocent'), (f_burnt + 3, 'side_eye')], b13)
 col13 = bpy.data.collections['CHR_S13']
-mh13 = monk13['objs']['S13_monk_h31']; kloc(mh13, a13, mh13.location + Vector((0.06, -0.06, 0.14))); kloc(mh13, b13, mh13.location)
-tr13, T13 = tray('J4_tray_S13', col13); hold(tr13, mh13, (-0.10, -0.03, 0.0))
+mh13 = both_hands(monk13, a13, b13)
+tr13, T13 = tray('J4_tray_S13', col13); hold(tr13, mh13, TRAY_OFF)
 for o in [tr13] + list(tr13.children_recursive): key_hide(o, [(a13, b13)])
 CONTACTS.append({'shot': 'S13', 'char': 'S13_monk', 'hand': 'h31', 'prop': tr13.name, 'grab': a13, 'release': b13 - 1, 'kind': 'hold'})
+CONTACTS.append(dict(CONTACTS[-1], hand='h3-1'))
 r13 = shop13['root']; r0 = r13.location.copy()
-kloc(r13, a13, r0); kloc(r13, f_look - 8, r0); kloc(r13, f_look + 4, r0 + Vector((-0.10, -0.02, 0)))   # leans/steps in to peer at the tray
+kloc(r13, a13, r0 + Vector((-0.08, -0.02, 0)))      # already at the tray: a 20 cm step made the walk tools swap in rubber legs (Q92, Q95)
+wl13 = shop13['objs']['S13_shopman_lean']; w13 = wl13.location.copy(); kloc(wl13, a13, w13); kloc(wl13, f_look - 6, w13); kloc(wl13, f_look + 6, w13 + Vector((-0.045, 0, -0.012))); kloc(wl13, b13, w13 + Vector((-0.045, 0, -0.012)))
 kloc(r13, f_burnt + 6, r0 + Vector((-0.10, -0.02, 0))); kloc(r13, b13, r0 + Vector((-0.05, 0, 0)))
 for f_ in (f_look - 8, f_look + 4, f_burnt + 6, b13):
     p = r13.location; r13.location.z = ground(p.x, p.y)
@@ -551,9 +556,21 @@ kloc(rb, b18, P_STOP)
 turn_keys(boy, [(a14, 90), (bw1[1] + 1, 90), (bw1[1] + 4, 60), (b14, 60), (a16, -90), (run1[1], -90), (run1[1] + 3, -30), (run2[0] - 3, 30), (run2[0], 90), (b16 + 4, 90), (b16 + 8, 30), (b18, 30)], 'A')
 face_seq(boy, [(a14, 'eager'), (f_sec + 6, 'look_up'), (f_boy, 'determined'), (f_bite - 26, 'happy'), (a16, 'fired_up'), (run2[0], 'manic_grin'),
                (b16, 'happy'), (a17, 'content'), (a18, 'surprise')], F1)
+# he takes a tart, holds it up to his eyes and says "Burnt." at it (Q93)
+hs13 = shop13['objs']['S13_shopman_h3-1']; hs0 = Vector((-0.10, -0.06, 0.0)); f_g13 = f_look + 11; T13t = T13[2]
+sc.frame_set(f_g13); bpy.context.view_layer.update()
+PS = (hs13.parent.matrix_world @ hs13.matrix_parent_inverse).inverted(); g13 = PS @ (T13t.matrix_world.translation + Vector((0, -0.02, 0.03))); up13 = Vector((-0.20, -0.12, 0.30))
+print('S13_REACH', [round(v, 3) for v in g13])
+kloc(hs13, a13, hs0); kloc(hs13, f_look + 3, hs0); kloc(hs13, f_g13, g13); kloc(hs13, f_g13 + 2, g13); kloc(hs13, f_g13 + 10, up13); kloc(hs13, f_burnt - 2, up13)
+kloc(hs13, f_burnt + 3, up13 + Vector((-0.08, 0, -0.04))); kloc(hs13, b13, up13 + Vector((-0.08, 0, -0.04)))    # pushes it away on the word
+for o in [T13t] + list(T13t.children_recursive): key_hide(o, [(a13, f_g13)])
+ts13 = tart('J4_tart_shopman', col13); hold(ts13, hs13, (0.0, -0.02, 0.03))
+for o in [ts13] + list(ts13.children_recursive): key_hide(o, [(f_g13, b13)])
+CONTACTS += [{'shot': 'S13', 'char': 'S13_shopman', 'hand': 'h3-1', 'prop': T13t.name, 'grab': f_g13, 'release': f_g13, 'kind': 'grab'},
+             {'shot': 'S13', 'char': 'S13_shopman', 'hand': 'h3-1', 'prop': ts13.name, 'grab': f_g13, 'release': b13 - 1, 'kind': 'hold'}]
 bh = boy['objs']['S12_boy_h31']; bh0 = bh.location.copy()
 f_reach, f_grab, f_mouth = bw1[1] + 4, bw1[1] + 9, b14 - 8
-T_take = T12[2]                                         # front-right tart on the tray (nearest the boy)
+T_take = T12[0]                                         # front-left tart on the tray (nearest the boy)
 sc.frame_set(f_grab); bpy.context.view_layer.update()
 tw = T_take.matrix_world.translation.copy()
 PM = (bh.parent.matrix_world @ bh.matrix_parent_inverse).inverted() if bh.parent else Matrix.Identity(4)
@@ -598,7 +615,7 @@ FAM = []
 famkinds = [('family1', 'mum', 1.0), ('family2', 'dad', 1.0), ('family3', 'gran', 1.0), ('family4', 'kid1', 0.72), ('family5', 'kid2', 0.72)]
 fam_end = [Vector((-0.55, 0.42)), Vector((-1.15, 0.70)), Vector((-1.70, 0.35)), Vector((-0.95, 0.05)), Vector((-1.45, -0.10))]
 for i, ((nm, kind, s), d) in enumerate(zip(famkinds, fam_end)):
-    pe = G(P_STOP.x + d.x, P_STOP.y + d.y * 0.6); ps = G(pe.x - 2.1 - 0.1 * i, pe.y)   # near enough for real steps (Rick p90 4.9 steps/s)
+    pe = G(P_STOP.x + d.x, P_STOP.y + d.y * 0.6); ps = G(pe.x - (2.0, 2.0, 1.5, 1.05, 1.05)[i], pe.y)   # near enough for real steps (Rick p90 4.9 steps/s)
     ch = add_char(f'S12_{nm}', kind, 'S12', ps, ['neutral', 'eager', 'happy', 'surprise', 'open_smile', 'blink', 'content'], walker=True, scale=s)
     rw = (run2[0] + 2 + 2 * i, b16 - 1 + (2 if i > 2 else 0))
     vis = [(a16, b18)]; show_char(ch, vis, legs_ranges=legs_off(vis, [rw])); walk_cards(ch, [rw], step=3)
@@ -641,6 +658,13 @@ aim(c13, CAM13_A['target'], 2.2, -12, 1.05, a13)
 aim(c13, P_BOY + Vector((0, 0, 0.95 * BOYS)), 1.15, 0, 0.75, a15)
 CAM['S12'].location = P_MONK + Vector((1.2, -5.0, 1.1))
 
+# shop window: at 3/4 angles the clear glass mirrored the dark side of the canal and hid the goods (Q91): keep only a faint reflection
+gm = bpy.data.materials.get('st_glass_clear')
+if gm:
+    for n in gm.node_tree.nodes:
+        if n.type == 'MIX_SHADER':
+            for l in list(n.inputs[0].links): gm.node_tree.links.remove(l)
+            n.inputs[0].default_value = 0.05
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = 0.0
 sc.cycles.samples = 8; sc.cycles.use_denoising = True   # DRAFT 8 spp (owner Dec 21: low-sample full draft)
 

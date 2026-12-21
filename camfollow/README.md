@@ -143,3 +143,8 @@ Measured on the 199 Q17 beats of 7 Rick videos (rick7/beatpush7.json; longest ru
 Per second p25/50/75: char +2/+8/+16, crowd +6/+8/+17, prop -1/+5/+15, char_action -4/+2/+6, place -11/+1/+13 %.
 `beats[].hold_zoom` cycles through those quartiles per class x beat length (capped 30 %). place_beats keys it (no separate
 push pass needed) and pans to keep a moving subject where it was framed. apply_plan ignores chain/follow/nochain/crash in beat_mode.
+
+### beatcheck.py (Dec 21)
+`python -I beatcheck.py BLEND plan/camera_plan.json OUT --shots S05,...` -> OUT/beats_<blend>.csv (Q17 framefill input + object, land_f)
+and OUT/beatcheck_<blend>.json (MISSING, LATE, LOST, HIDDEN, INSIDE, JUMP, BELLY). S06-S08: PASS; a planted wall and a wrong pan are caught
+(HIDDEN, LOST). INSIDE, JUMP, LATE, MISSING and BELLY have not been tried on a planted fault yet. `rickframe.resolve()` picks the shot's own rig (S05_monk) before the subjects map.

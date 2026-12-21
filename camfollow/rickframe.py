@@ -260,6 +260,18 @@ def _obj(name):
     return bpy.data.objects.get(name) if name else None
 
 
+def resolve(plan, shot, role):
+    """Object for a plan role in one shot: the shot's own rig (S05_monk) first, then the plan's subjects map, then the
+    role name itself, then the only other rig of that role in the blend (nearest shot number)."""
+    if not role: return None
+    name = plan.get("subjects", {}).get(role, role); tail = name.split("_", 1)[-1] if re.match(r"S\d+_", name) else name
+    for n in (shot + "_" + tail, shot + "_" + role, name, role):
+        if n in bpy.data.objects: return bpy.data.objects[n]
+    num = lambda n: int(re.match(r"S(\d+)_", n).group(1))
+    c = [o for o in bpy.data.objects if re.match(r"S\d+_(%s|%s)$" % (re.escape(tail), re.escape(role)), o.name)]
+    return min(c, key=lambda o: abs(num(o.name) - num(shot + "_"))) if c else None
+
+
 def _head_box(cam, root):
     sc = _sc(); n = root.name; pts = []
     for o in sc.objects:
@@ -354,9 +366,8 @@ def place_beats(plan, hero_of=None, clear=True):
         prev = None; prev_shot = None
         for b in beats:
             s = shots[b["shot"]]; fs = dict(s.get("frame_spec") or {}); f = (b["f0"] + b["f1"]) // 2
-            hero = hero_of(s) if hero_of else subj.get(fs.get("hero"), fs.get("hero"))
-            sub = subj.get(b["subject"], b["subject"]) if b.get("subject") else None
-            ob = _obj(sub); note = None; who = None
+            hero = hero_of(s) if hero_of else getattr(resolve(plan, b["shot"], fs.get("hero")), "name", None)
+            ob = resolve(plan, b["shot"], b.get("subject")); note = None; who = None
             if b["named"] == "prop" and ob is not None:
                 who = ob; place_prop(cam, ob, b["target"]["prop_fill"], fs, f)
             else:
@@ -401,9 +412,8 @@ def framefill_rows(plan, hero_of=None, vid="ours"):
     for b in plan.get("beats", []):
         s = shots[b["shot"]]; cam = bpy.data.objects.get(s["cam"]) or sc.camera; f = (b["f0"] + b["f1"]) // 2; sc.frame_set(f)
         fs = s.get("frame_spec") or {}
-        hero = hero_of(s) if hero_of else subj.get(fs.get("hero"), fs.get("hero"))
-        sub = subj.get(b["subject"], b["subject"]) if b.get("subject") else None
-        ob = _obj(sub); who = ob if (ob is not None and b["named"] != "prop") else _obj(hero)
+        hero = hero_of(s) if hero_of else getattr(resolve(plan, b["shot"], fs.get("hero")), "name", None)
+        ob = resolve(plan, b["shot"], b.get("subject")); who = ob if (ob is not None and b["named"] != "prop") else _obj(hero)
         ch = fh = pf = 0.0; match = 0
         if who is not None:
             hb = hero_box(cam, who)

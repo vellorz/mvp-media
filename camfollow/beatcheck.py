@@ -1,0 +1,115 @@
+"""beatcheck.py - per-beat export + camera check of a BUILT blend in beat mode (track K, Dec 21).
+
+usage: python -I beatcheck.py SHOT.blend camera_plan.json OUT_DIR [--shots S05,S06]
+
+OUT_DIR/beats_<blend>.csv      Q17 framefill.py input (vid,t0,t1,words,named,match,char_h,face_h,prop_fill,move_in) plus
+                              shot, object, land_f = frames after the word until the named thing is framed at its size
+OUT_DIR/beatcheck_<blend>.json faults, each {shot, f0, f1, kind, text, value}
+Faults (frames are sampled every 2; joins and snaps between beats are left out of LOST/HIDDEN):
+  MISSING  the named thing has no object in the blend          LATE    framed later than 15 f after the word (Q17: 0.5 s)
+  LOST     its centre is off screen in > 5 % of the hold       HIDDEN  scenery blocks > 50 % of its sample rays in > 20 % of the hold
+  INSIDE   scenery closer than 0.15 m fills > 20 % of frame    JUMP    camera leaps in one frame where the plan has no cut or whip
+  BELLY    a char beat's face is off screen (rule: land on faces, props or actions, never the torso)
+Bars are ours (INFERRED) except LATE; they need our scene's geometry, so they cannot be run on Rick's videos.
+"""
+import csv, json, math, os, sys
+import bpy
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view as w2c
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rickframe as R
+
+
+def family(ob):
+    return {ob.name} | {o.name for o in ob.children_recursive} | {o.name for o in bpy.data.objects if o.name.startswith(ob.name + "_")}
+
+
+def box(cam, ob, named):
+    b = (R._obj_box(cam, ob) if named == "prop" else None) or R.hero_box(cam, ob)
+    return b[:4] if b else R._obj_box(cam, ob)
+
+
+def size(b, named):
+    w, h = min(1, b[2]) - max(0, b[0]), min(1, b[3]) - max(0, b[1])
+    return max(0, w) * max(0, h) if named == "prop" else b[3] - b[1]
+
+
+def ray(sc, dg, o, d, dist, skip):
+    """First render-visible hit that is not in skip and not a shadow catcher / effect card."""
+    left = dist
+    for _ in range(12):
+        ok, p, n, i, ob, m = sc.ray_cast(dg, o, d, distance=left)
+        if not ok: return None
+        if ob.name not in skip and not ob.hide_render and not any(k in ob.name.lower() for k in ("_shw", "fx", "haze", "dust", "cloud", "glass")): return (p - o).length
+        step = (p - o).length + 1e-3; o = o + d * step; left -= step
+        if left <= 0: return None
+    return None
+
+
+def main():
+    a = sys.argv[1:]; blend, planp, out = a[:3]; os.makedirs(out, exist_ok=True)
+    bpy.ops.wm.open_mainfile(filepath=blend); sc = bpy.context.scene; plan = json.load(open(planp))
+    want = set(a[a.index("--shots") + 1].split(",")) if "--shots" in a else {s["shot"] for s in plan["shots"]}
+    plan["shots"] = [s for s in plan["shots"] if s["shot"] in want and s["cam"] in bpy.data.objects]
+    ok = {s["shot"]: s for s in plan["shots"]}; plan["beats"] = [b for b in plan["beats"] if b["shot"] in ok]
+    rows = R.framefill_rows(plan); faults = []
+    def fault(b, f0, f1, kind, text, value): faults.append({"shot": b["shot"], "f0": f0, "f1": f1, "kind": kind, "text": text, "value": value})
+    for b, row in zip(plan["beats"], rows):
+        s = ok[b["shot"]]; cam = bpy.data.objects[s["cam"]]; named = b["named"]; ob = R.resolve(plan, b["shot"], b.get("subject"))
+        row.update(shot=b["shot"], object=ob.name if ob else "", land_f="")
+        if ob is None:
+            if named != "place": fault(b, b["f0"], b["f1"], "MISSING", "no object for '%s' (%s)" % (b.get("subject"), b["words"]), b.get("subject"))
+            continue
+        fam = family(ob); mid = (b["f0"] + b["f1"]) // 2; sc.frame_set(mid); m = box(cam, ob, named); target = size(m, named) if m else 0
+        land, lost, hid, noface, hold = None, 0, 0, 0, 0
+        for f in range(b["f0"], b["f1"] - R.BEAT_LEAD, 2):
+            sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); q = box(cam, ob, named)
+            on = q is not None and 0 <= (q[0] + q[2]) / 2 <= 1 and 0 <= (q[1] + q[3]) / 2 <= 1
+            if land is None and on and target and 0.67 <= size(q, named) / target <= 1.5: land = f - b["f0"]
+            if f < b["f0"] + R.BEAT_MOVE: continue
+            hold += 1; lost += not on
+            if not on: continue
+            vf = [cam.matrix_world @ v for v in cam.data.view_frame(scene=sc)]; o = cam.matrix_world.translation.copy()
+            xs, ys = [p.x for p in cam.data.view_frame(scene=sc)], [p.y for p in cam.data.view_frame(scene=sc)]; z = cam.data.view_frame(scene=sc)[0].z
+            pts = [ob.matrix_world.translation] if named == "prop" else []
+            meshes = [x for x in bpy.data.objects if x.name in fam and x.type == "MESH" and not x.hide_render and not x.name.endswith("_SHW")]
+            C = [x.matrix_world @ (sum((Vector(c) for c in x.bound_box), Vector()) / 8) for x in meshes] or [ob.matrix_world.translation]
+            blocked = 0
+            for p in C:
+                d = p - o; blocked += ray(sc, dg, o, d.normalized(), d.length - 0.05, fam) is not None
+            hid += blocked > 0.5 * len(C)
+            if named in ("char", "char_action"):
+                h = R._head_box(cam, ob); noface += h is not None and not (0 <= (h[0] + h[2]) / 2 <= 1 and 0 <= (h[1] + h[3]) / 2 <= 1)
+            near = 0
+            for i in range(5):
+                for j in range(5):
+                    v = Vector((min(xs) + (max(xs) - min(xs)) * (i + .5) / 5, min(ys) + (max(ys) - min(ys)) * (j + .5) / 5, z))
+                    near += ray(sc, dg, o, (cam.matrix_world.to_3x3() @ v).normalized(), 0.15, set()) is not None
+            if near > 5 and not any(x["kind"] == "INSIDE" and x["f0"] == b["f0"] for x in faults):
+                fault(b, b["f0"], b["f1"], "INSIDE", "camera is inside or against scenery at f%d (%s)" % (f, b["words"]), near / 25)
+        row["land_f"] = "" if land is None else land; hold = max(1, hold)
+        if land is None or land > 15: fault(b, b["f0"], b["f1"], "LATE", "%s not framed within 15 f of '%s'" % (ob.name, b["words"]), land)
+        if lost > 0.05 * hold: fault(b, b["f0"], b["f1"], "LOST", "%s leaves the screen while named ('%s')" % (ob.name, b["words"]), round(lost / hold, 2))
+        if hid > 0.2 * hold: fault(b, b["f0"], b["f1"], "HIDDEN", "%s is behind scenery ('%s')" % (ob.name, b["words"]), round(hid / hold, 2))
+        if noface > 0.05 * hold: fault(b, b["f0"], b["f1"], "BELLY", "%s's face is off screen ('%s')" % (ob.name, b["words"]), round(noface / hold, 2))
+    # one-frame camera leaps: view direction or position, compared with the frames around them
+    for s in plan["shots"]:
+        cam = bpy.data.objects[s["cam"]]; pv, sp = None, []
+        for f in range(s["f0"], s["f1"] + 1):
+            sc.frame_set(f); M = cam.matrix_world; p, d = M.translation.copy(), -M.col[2].to_3d().normalized()
+            if pv: sp.append((f, math.degrees(d.angle(pv[1], 0)) + 20 * (p - pv[0]).length))
+            pv = (p, d)
+        n = (s.get("whip_in") or {}).get("frames", 0)
+        for i, (f, v) in enumerate(sp):
+            near = [w for g, w in sp[max(0, i - 2):i + 3] if g != f]
+            if v > 12 and v > 4 * (max(near) if near else 0) and f > s["f0"] + n + 1: fault({"shot": s["shot"]}, f, f, "JUMP", "camera leaps in one frame", round(v, 1))
+    name = os.path.splitext(os.path.basename(blend))[0]
+    with open(os.path.join(out, "beats_%s.csv" % name), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["vid", "t0", "t1", "words", "named", "match", "char_h", "face_h", "prop_fill", "move_in", "shot", "object", "land_f"])
+        w.writeheader(); w.writerows(rows)
+    json.dump({"blend": blend, "beats": len(rows), "faults": faults}, open(os.path.join(out, "beatcheck_%s.json" % name), "w"), indent=1)
+    for x in faults: print("FAULT", x["shot"], x["f0"], x["f1"], x["kind"], x["value"], x["text"])
+    print("BEATCHECK", "PASS" if not faults else "FAIL", len(faults), "faults,", len(rows), "beats", flush=True)
+
+
+main()

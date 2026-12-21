@@ -81,15 +81,7 @@
    "f1": 467,
    "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
    "lead_camera": "dive into robe pocket",
-   "follow": [
-    {
-     "subject": "recipe",
-     "f0": 411,
-     "f1": 447,
-     "class": "reach",
-     "target": "prop"
-    }
-   ],
+   "follow": [],
    "crash": [],
    "nochain": [],
    "note": "dive into the robe pocket = G162 reach push +30 %",
@@ -106,7 +98,8 @@
     "sky": true,
     "hero": "monk",
     "at": 0.3
-   }
+   },
+   "chain": false
   },
   {
    "shot": "S06",
@@ -115,22 +108,9 @@
    "f1": 527,
    "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
    "lead_camera": "truck-follow side walk (HARDEST SHOT: turn front->profile + walk + camera follow)",
-   "follow": [
-    {
-     "subject": "monk",
-     "f0": 485,
-     "f1": 527,
-     "class": "walk",
-     "push": 0.45
-    }
-   ],
+   "follow": [],
    "crash": [],
-   "nochain": [
-    [
-     467,
-     485
-    ]
-   ],
+   "nochain": [],
    "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 45 % push: Rick main character median 0.34 of frame height, a tiny beat under 0.15 resolves to 0.35+ (guide 2i-12)",
    "journey": "J2",
    "join_in": "whip",
@@ -152,7 +132,8 @@
     "at": 0.1,
     "note": "1-in-5 tiny beat: walk push resolves to ~0.36 at the door (B mt_build J2)",
     "hero_x": 0.4
-   }
+   },
+   "chain": false
   },
   {
    "shot": "S07",
@@ -161,16 +142,7 @@
    "f1": 583,
    "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
    "lead_camera": "small push; then hold then pan to door opening",
-   "follow": [
-    {
-     "subject": "shop_door",
-     "f0": 536,
-     "f1": 556,
-     "class": "point",
-     "push": 0.12,
-     "target": "prop"
-    }
-   ],
+   "follow": [],
    "crash": [
     {
      "f": 531,
@@ -205,7 +177,8 @@
     "sky": true,
     "hero": "monk",
     "at": 0.5
-   }
+   },
+   "chain": false
   },
   {
    "shot": "S08",
@@ -214,23 +187,9 @@
    "f1": 671,
    "line": "The shop man laughed so hard his belly shook.",
    "lead_camera": "crash zoom on laugh",
-   "follow": [
-    {
-     "subject": "shopman",
-     "f0": 603,
-     "f1": 651,
-     "class": "reach",
-     "push": 0.15,
-     "target": "face"
-    }
-   ],
+   "follow": [],
    "crash": [],
-   "nochain": [
-    [
-     603,
-     651
-    ]
-   ],
+   "nochain": [],
    "note": "lead Dec 21: medium head-to-knees, small push-in on the belly shake (no 2x crash)",
    "journey": "J2",
    "join_in": "whip",
@@ -252,7 +211,8 @@
     "at": 0.1,
     "note": "lead: medium head-to-knees, head in the upper third; small push on the belly shake f603-651",
     "hero_x": 0.5
-   }
+   },
+   "chain": false
   },
   {
    "shot": "S09",
@@ -288,7 +248,8 @@
     "sky": true,
     "hero": "shopman",
     "at": 0.3
-   }
+   },
+   "chain": false
   }
  ],
  "_budget": {
@@ -318,7 +279,7 @@
    "subject": "recipe",
    "shot": "S05",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -331,8 +292,8 @@
    "subject": "monk",
    "shot": "S06",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -345,7 +306,7 @@
    "subject": null,
    "shot": "S06",
    "target": {
-    "char_h": 0.08
+    "char_h": 0.1
    }
   },
   {
@@ -358,8 +319,8 @@
    "subject": "monk",
    "shot": "S07",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -372,8 +333,8 @@
    "subject": "monk",
    "shot": "S07",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -386,8 +347,8 @@
    "subject": "shopman",
    "shot": "S08",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -400,8 +361,8 @@
    "subject": "shopman",
    "shot": "S08",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -414,8 +375,8 @@
    "subject": "shopman",
    "shot": "S09",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -428,11 +389,11 @@
    "subject": "shopman",
    "shot": "S09",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   }
  ],
- "beats_doc": "Q17 (bridge c24n6t 23b38a9, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.",
+ "beats_doc": "Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.",
  "beat_mode": true
 }

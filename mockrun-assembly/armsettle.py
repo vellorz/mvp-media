@@ -15,7 +15,7 @@ from mathutils import Vector
 
 a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
-OUT = next(x for x in a if x.endswith('.blend') and x != bpy.data.filepath) if any(x.endswith('.blend') for x in a) else bpy.data.filepath
+OUT = next((x for x in a if x.endswith('.blend') and x != bpy.data.filepath), bpy.data.filepath)
 SHOTS = set(filter(None, (arg('--shots', '') or '').split(',')))
 EXT = [a[i + 1] for i, x in enumerate(a) if x == '--extend']
 O = bpy.data.objects; sc = bpy.context.scene

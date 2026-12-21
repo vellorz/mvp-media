@@ -64,9 +64,14 @@ EOF
 step rickframe  $RUN $B $WD/rf.py
 cat > $WD/cam.py <<EOF
 import bpy, sys, json; sys.path.insert(0, '$K'); import camfollow
-camfollow.apply_plan(json.load(open('$CP'))); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('CAMFOLLOW_APPLIED')
+plan = json.load(open('$CP'))
+if plan.get('beat_mode'):   # beats own the framing; chain/follow offsets are held to the camera's last frame and drift the face out of frame
+    for s in plan['shots']: s.update(chain=False, follow=[], nochain=[])
+camfollow.apply_plan(plan); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('CAMFOLLOW_APPLIED')
 EOF
 step camfollow  $RUN $B $WD/cam.py
+# beat plans: slow lens push over each beat, straight after camfollow (its chain/follow offsets drift heads off-frame)
+if python3 -c "import json,sys; sys.exit(0 if json.load(open('$CP')).get('beat_mode') else 1)"; then step beatpush $RUN $B $HERE/beatpush.py $CP $B; fi
 step knockfix   $RUN $B $HERE/knockfix.py $CT $B
 step blcollide  $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl.json
 step gripfix    $RUN $B $MO/gripfix.py $WD/contacts_bl.json $B
@@ -77,7 +82,7 @@ tw = [o for c in bpy.data.collections if c.name.startswith('SHC_') for o in c.al
 lightlink.apply(cast, tw); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('LIGHTLINK_OK', len(cast), len(tw))
 EOF
 step lightlink  $RUN $B $WD/ll.py
-step lightfx    $RUN $B $S/mt_light_fx.py $B $CT S06_monk
+step lightfx    $RUN $B $S/mt_light_fx.py $B $CT ${WALKERS:-S06_monk}   # S: rule 723 light-on-character pass + event FX; WALKERS = the journey's walker roots
 RP=$W/40i0lc/rick-pop
 step seamfix    $RUN $B $HERE/seamfix.py $B
 step shouldergap2 $RUN $B $MO/shouldergap.py $WD/shoulder2.json --fix $B

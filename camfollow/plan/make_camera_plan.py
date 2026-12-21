@@ -83,10 +83,40 @@ FRAMING = {"status": "INFERRED - warn only until P-A1 numbers pass Rick (rule 69
            "tiny_beat": {"below": 0.15, "max_share": 0.2},   # ~1 shot in 5 may be a tiny-scale beat that resolves
            "cam_height_m": [0.3, 0.6], "eye_height_ok_share": 0.3,  # Rick: knee-to-waist camera in most outdoor shots
            "lens_mm": [18, 24], "tilt_up_deg": [0, 16],
-           # 2D rig (cards, noodle arms, wleg curves) only lines up when the camera keeps the rig's yaw (looking +Y).
-           # The 3/4 view comes from turning the SET root ~-25..-62 deg around the characters, NOT the camera (POP after.py @796a2d2).
-           "yaw_off_facade_deg": [25, 50], "yaw_off_facade_by": "set_root_rotation", "rig_yaw_tol_deg": 8,
+           # 3/4 view = TRUE 3/4 camera with the rig's LOCKED_TRACK pointed at it (pop v3 after_3q / mt_build J2). Pans are then
+           # safe (the camera position the cards track does not move). rig_yaw_tol_deg 8 only for a rig baked to a fixed yaw.
+           "yaw_off_facade_deg": [25, 50], "yaw_off_facade_by": "camera, rig LOCKED_TRACK -> camera", "rig_yaw_tol_deg": None,
            "foreground_near_lens": True, "sky_top20_median": 0.24}
+# Per-shot Rick framing (rickframe.place spec; INFERRED until P-A1 v2's census, pop report). kind ext/int/insert;
+# side flips only between journeys (180-deg rule).
+FRAME_SPEC = {
+    'S01': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 40, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "soldier", "hero_h": 0.32, "at": 0.2, "note": "wide low on the gate swing; the key turn is an insert"},
+    'S02': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "monk", "hero_h": 0.3, "at": 0.6, "note": "pull-back reveal ends medium-wide"},
+    'S03': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": False, "sky": True, "feet_y": -0.25, "hero": "monk", "hero_h": 0.55, "at": 0.2, "note": "punch-ins: waist crop"},
+    'S04': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": -0.2, "hero": "monk", "hero_h": 0.5, "at": 0.2},
+    'S05': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": -0.1, "hero": "monk", "hero_h": 0.45, "at": 0.3},
+    'S06': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "monk", "hero_h": 0.22, "hero_x": 0.4, "at": 0.1, "note": "1-in-5 tiny beat: walk push resolves to ~0.36 at the door (B mt_build J2)"},
+    'S07': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "monk", "hero_h": 0.38, "at": 0.5},
+    'S08': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "shopman", "hero_h": 0.45, "at": 0.2},
+    'S09': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "shopman", "hero_h": 0.38, "at": 0.3},
+    'S10': {"kind": "int", "cam_h": 0.7, "lens": 22, "yaw": 30, "tilt_extra": 0, "fg": True, "sky": False, "feet_y": 0.08, "hero": "monk", "hero_h": 0.4, "at": 0.3, "note": "interior low: counter edge as foreground"},
+    'S11': {"kind": "insert", "cam_h": None, "lens": 28, "fg": False, "sky": False, "note": "oven dive insert"},
+    'S12': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "monk", "hero_h": 0.24, "side": -1, "at": 0.3, "note": "passers-by wide"},
+    'S13': {"kind": "insert", "cam_h": None, "lens": 28, "fg": False, "sky": False, "hero": "shopman", "hero_h": 0.55, "note": "insert punch-in"},
+    'S14': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "boy", "hero_h": 0.38, "side": -1, "at": 0.5},
+    'S15': {"kind": "insert", "cam_h": None, "lens": 28, "fg": False, "sky": False, "hero": "boy", "hero_h": 0.55},
+    'S16': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "boy", "hero_h": 0.32, "side": -1, "at": 0.3},
+    'S17': {"kind": "ext", "cam_h": 0.6, "lens": 20, "yaw": 35, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "shopman", "hero_h": 0.38, "side": -1, "at": 0.0, "note": "start low on the shop man, crane pull-back ends HIGH (Rick aerial reveal): the one tiny beat"},
+    'S18': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "shopman", "hero_h": 0.42, "side": -1, "at": 0.3},
+    'S19': {"kind": "int", "cam_h": 0.7, "lens": 22, "yaw": 30, "tilt_extra": 0, "fg": True, "sky": False, "feet_y": 0.08, "hero": "shopman", "hero_h": 0.35, "at": 0.3},
+    'S20': {"kind": "int", "cam_h": 0.7, "lens": 22, "yaw": 30, "tilt_extra": 0, "fg": True, "sky": False, "feet_y": 0.08, "hero": "shopman", "hero_h": 0.38, "at": 0.6},
+    'S21': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "monk", "hero_h": 0.45, "at": 0.3},
+    'S22': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "crowd", "hero_h": 0.3, "at": 0.5},
+    'S23': {"kind": "int", "cam_h": 0.7, "lens": 22, "yaw": 30, "tilt_extra": 0, "fg": True, "sky": False, "feet_y": 0.08, "hero": "baker", "hero_h": 0.38, "at": 0.3},
+    'S24': {"kind": "insert", "cam_h": None, "lens": 28, "fg": False, "sky": False, "note": "tins insert"},
+    'S25': {"kind": "int", "cam_h": 0.7, "lens": 22, "yaw": 30, "tilt_extra": 0, "fg": False, "sky": False, "feet_y": 0.08, "hero": "monk", "hero_h": 0.3, "at": 0.9, "note": "poster fully visible incl. border: no foreground, poster wins over hero size"},
+}
+for s_ in shots: s_['frame_spec'] = FRAME_SPEC.get(s_['shot'])
 plan = {"_doc": __doc__.strip().splitlines()[0], "subjects": {}, "framing": FRAMING, "shots": shots,
         "_budget": {"planned_crashes": sum(len(s["crash"]) for s in shots), "minutes": round(mins, 2),
                     "planned_crashes_per_min": round(sum(len(s["crash"]) for s in shots) / mins, 1),

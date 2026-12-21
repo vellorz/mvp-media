@@ -1,9 +1,14 @@
 {
  "_doc": "make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.",
  "subjects": {
-  "monk": "monk_S06",
+  "monk": "S06_monk",
   "recipe": "recipe_S05",
-  "shop_door": "shop_doorR_hinge"
+  "shop_door": "shop_doorR_hinge",
+  "soldier": "S01_soldier",
+  "shopman": "S06_shopman",
+  "boy": "S14_boy",
+  "baker": "S19_baker",
+  "crowd": "S22_crowd"
  },
  "framing": {
   "status": "INFERRED - warn only until P-A1 numbers pass Rick (rule 698)",
@@ -39,8 +44,9 @@
   ],
   "foreground_near_lens": true,
   "sky_top20_median": 0.24,
-  "yaw_off_facade_by": "set_root_rotation",
-  "rig_yaw_tol_deg": 8
+  "yaw_off_facade_by": "camera, rig LOCKED_TRACK -> camera",
+  "rig_yaw_tol_deg": null,
+  "rig_note": "rig LOCKED_TRACK targets the journey camera (mt_build), so pans are safe: yaw cap off. Set 8 if a rig is baked to a fixed yaw."
  },
  "shots": [
   {
@@ -77,7 +83,21 @@
    "nochain": [],
    "note": "push following the gate swing, crash on the slam (G162 startle: always a move); then tilt down with the key into the lock (guide 842)",
    "journey": "J1",
-   "join_in": "start"
+   "join_in": "start",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 40,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "soldier",
+    "hero_h": 0.32,
+    "at": 0.2,
+    "note": "wide low on the gate swing; the key turn is an insert"
+   }
   },
   {
    "shot": "S02",
@@ -104,7 +124,21 @@
    "nochain": [],
    "note": "slow pull reveal on the monk (chain), snap push on his blink; then pan follows the soldiers marching off (5.3 s shot: three beats)",
    "journey": "J1",
-   "join_in": "move"
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "monk",
+    "hero_h": 0.3,
+    "at": 0.6,
+    "note": "pull-back reveal ends medium-wide"
+   }
   },
   {
    "shot": "S03",
@@ -134,7 +168,21 @@
    "nochain": [],
    "note": "3 snap punch-ins on No/No/No (land on each word)",
    "journey": "J1",
-   "join_in": "move"
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": false,
+    "sky": true,
+    "feet_y": -0.25,
+    "hero": "monk",
+    "hero_h": 0.55,
+    "at": 0.2,
+    "note": "punch-ins: waist crop"
+   }
   },
   {
    "shot": "S04",
@@ -154,7 +202,20 @@
    "nochain": [],
    "note": "push-in to the head, snap on the tap",
    "journey": "J1",
-   "join_in": "move"
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": -0.2,
+    "hero": "monk",
+    "hero_h": 0.5,
+    "at": 0.2
+   }
   },
   {
    "shot": "S05",
@@ -175,7 +236,20 @@
    "nochain": [],
    "note": "dive into the robe pocket = G162 reach push +30 %",
    "journey": "J1",
-   "join_in": "move"
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": -0.1,
+    "hero": "monk",
+    "hero_h": 0.45,
+    "at": 0.3
+   }
   },
   {
    "shot": "S06",
@@ -207,6 +281,21 @@
     "dir": 1,
     "frames": 5,
     "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "monk",
+    "hero_h": 0.22,
+    "hero_x": 0.4,
+    "at": 0.1,
+    "note": "1-in-5 tiny beat: walk push resolves to ~0.36 at the door (B mt_build J2)"
    }
   },
   {
@@ -235,7 +324,20 @@
    "nochain": [],
    "note": "snap push on the first knock; then pan + small push to the opening door (door opens f540-547 at take 2, B)",
    "journey": "J2",
-   "join_in": "move"
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "monk",
+    "hero_h": 0.38,
+    "at": 0.5
+   }
   },
   {
    "shot": "S08",
@@ -260,6 +362,19 @@
     "dir": -1,
     "frames": 5,
     "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "shopman",
+    "hero_h": 0.45,
+    "at": 0.2
    }
   },
   {
@@ -281,7 +396,20 @@
    "nochain": [],
    "note": "pan along the pointing finger (G162 point)",
    "journey": "J2",
-   "join_in": "move"
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "shopman",
+    "hero_h": 0.38,
+    "at": 0.3
+   }
   },
   {
    "shot": "S10",
@@ -303,7 +431,21 @@
    "nochain": [],
    "note": "push-in on the sleeve roll (chain); then top-down tilt following the tray of tins",
    "journey": "J3",
-   "join_in": "cut"
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "int",
+    "cam_h": 0.7,
+    "lens": 22,
+    "yaw": 30,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": false,
+    "feet_y": 0.08,
+    "hero": "monk",
+    "hero_h": 0.4,
+    "at": 0.3,
+    "note": "interior low: counter edge as foreground"
+   }
   },
   {
    "shot": "S11",
@@ -331,7 +473,15 @@
    "nochain": [],
    "note": "dive into the oven mouth (crash), then pull with the tray coming out",
    "journey": "J3",
-   "join_in": "move"
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "insert",
+    "cam_h": null,
+    "lens": 28,
+    "fg": false,
+    "sky": false,
+    "note": "oven dive insert"
+   }
   },
   {
    "shot": "S12",
@@ -357,6 +507,21 @@
     "dir": 1,
     "frames": 5,
     "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "monk",
+    "hero_h": 0.24,
+    "side": -1,
+    "at": 0.3,
+    "note": "passers-by wide"
    }
   },
   {
@@ -377,7 +542,17 @@
    "nochain": [],
    "note": "snap punch-in on 'Burnt'",
    "journey": "J4i",
-   "join_in": "cut"
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "insert",
+    "cam_h": null,
+    "lens": 28,
+    "fg": false,
+    "sky": false,
+    "hero": "shopman",
+    "hero_h": 0.55,
+    "note": "insert punch-in"
+   }
   },
   {
    "shot": "S14",
@@ -405,7 +580,21 @@
    "nochain": [],
    "note": "push following the boy's approach; push to the face on the bite",
    "journey": "J4",
-   "join_in": "cut"
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "boy",
+    "hero_h": 0.38,
+    "side": -1,
+    "at": 0.5
+   }
   },
   {
    "shot": "S15",
@@ -425,7 +614,16 @@
    "nochain": [],
    "note": "hold, then crash zoom on the huge eyes",
    "journey": "J4i",
-   "join_in": "cut"
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "insert",
+    "cam_h": null,
+    "lens": 28,
+    "fg": false,
+    "sky": false,
+    "hero": "boy",
+    "hero_h": 0.55
+   }
   },
   {
    "shot": "S16",
@@ -457,6 +655,20 @@
     "dir": -1,
     "frames": 5,
     "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "boy",
+    "hero_h": 0.32,
+    "side": -1,
+    "at": 0.3
    }
   },
   {
@@ -480,7 +692,22 @@
    "nochain": [],
    "note": "crane pull-back following the queue down the street; queue_tracker = an empty the builder keys along the queue",
    "journey": "J4",
-   "join_in": "move"
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.6,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "shopman",
+    "hero_h": 0.38,
+    "side": -1,
+    "at": 0.0,
+    "note": "start low on the shop man, crane pull-back ends HIGH (Rick aerial reveal): the one tiny beat"
+   }
   },
   {
    "shot": "S18",
@@ -500,7 +727,21 @@
    "nochain": [],
    "note": "slow push (chain); snap on the face drop",
    "journey": "J4",
-   "join_in": "move"
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "shopman",
+    "hero_h": 0.42,
+    "side": -1,
+    "at": 0.3
+   }
   },
   {
    "shot": "S19",
@@ -532,7 +773,20 @@
    "nochain": [],
    "note": "follow the wheeled ovens; two snaps on 'Big ones' / 'Hot ones'",
    "journey": "J5",
-   "join_in": "cut"
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "int",
+    "cam_h": 0.7,
+    "lens": 22,
+    "yaw": 30,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": false,
+    "feet_y": 0.08,
+    "hero": "shopman",
+    "hero_h": 0.35,
+    "at": 0.3
+   }
   },
   {
    "shot": "S20",
@@ -565,6 +819,19 @@
     "dir": 1,
     "frames": 5,
     "deg": 35
+   },
+   "frame_spec": {
+    "kind": "int",
+    "cam_h": 0.7,
+    "lens": 22,
+    "yaw": 30,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": false,
+    "feet_y": 0.08,
+    "hero": "shopman",
+    "hero_h": 0.38,
+    "at": 0.6
    }
   },
   {
@@ -579,7 +846,20 @@
    "nochain": [],
    "note": "slow push (chain); turn beat",
    "journey": "J6",
-   "join_in": "cut"
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "monk",
+    "hero_h": 0.45,
+    "at": 0.3
+   }
   },
   {
    "shot": "S22",
@@ -601,7 +881,20 @@
    "nochain": [],
    "note": "dissolve in, push down the modern queue, pan with the passing tram",
    "journey": "J7",
-   "join_in": "dissolve"
+   "join_in": "dissolve",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h": 0.5,
+    "lens": 20,
+    "yaw": 45,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": true,
+    "feet_y": 0.1,
+    "hero": "crowd",
+    "hero_h": 0.3,
+    "at": 0.5
+   }
   },
   {
    "shot": "S23",
@@ -626,6 +919,19 @@
     "dir": -1,
     "frames": 5,
     "deg": 35
+   },
+   "frame_spec": {
+    "kind": "int",
+    "cam_h": 0.7,
+    "lens": 22,
+    "yaw": 30,
+    "tilt_extra": 0,
+    "fg": true,
+    "sky": false,
+    "feet_y": 0.08,
+    "hero": "baker",
+    "hero_h": 0.38,
+    "at": 0.3
    }
   },
   {
@@ -659,6 +965,14 @@
     "dir": 1,
     "frames": 5,
     "deg": 35
+   },
+   "frame_spec": {
+    "kind": "insert",
+    "cam_h": null,
+    "lens": 28,
+    "fg": false,
+    "sky": false,
+    "note": "tins insert"
    }
   },
   {
@@ -690,6 +1004,20 @@
     "dir": -1,
     "frames": 5,
     "deg": 35
+   },
+   "frame_spec": {
+    "kind": "int",
+    "cam_h": 0.7,
+    "lens": 22,
+    "yaw": 30,
+    "tilt_extra": 0,
+    "fg": false,
+    "sky": false,
+    "feet_y": 0.08,
+    "hero": "monk",
+    "hero_h": 0.3,
+    "at": 0.9,
+    "note": "poster fully visible incl. border: no foreground, poster wins over hero size"
    }
   }
  ],

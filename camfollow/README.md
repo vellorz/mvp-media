@@ -81,3 +81,13 @@ lens shift_x, so the subject still travels on screen the same way (no parallax e
 Get the 3/4 view by turning the SET root around the characters (~-25..-62 deg, pop after.py @796a2d2), not the camera.
 Plan key `rig_yaw_tol_deg` (or framing.rig_yaw_tol_deg); null turns it off once C's rig faces any camera.
 Verified: bench PASS (walk 0.73, thrown 0.61), journey PASS, K1's 10 cases 10/10. Bench pans of 25-32 deg were moved into shift.
+
+## rickframe.py (Dec 21): Rick framing for all 25 shots
+camera_plan.json shots carry `frame_spec` (kind ext/int/insert, cam_h, lens, yaw off facade, side, hero, hero_h, feet_y,
+hero_x, fg, sky, at). Build order per journey: build cast + set, point every rig LOCKED_TRACK at the journey camera,
+`rickframe.place(cam, hero, frame_spec, frame)` (keys the BASE pose), `rickframe.foreground(cam, frame, hero)` where fg,
+THEN camfollow.apply_plan (follows/crashes/whips ride on top), then camfollow_check. `rickframe.measure()` gives hero_h,
+sky share (top 20 %, rays that hit nothing), foreground share (hits < 3 m), cam height, lens without rendering.
+Demo on B's v3e (S06-S08): sky 0.00 -> 0.01-0.54, perspective street, barrel at the frame edge, hero solved to spec
+(test/K_framing_S06-S08_before_after.jpg). Street yaw 45 (35 left the facade filling the sky band). INFERRED until P-A1 v2.
+Known: hero_h is the card bounding box, ~15 % larger than the visible figure; P-A1 v2 calibrates on visible pixels.

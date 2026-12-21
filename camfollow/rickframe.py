@@ -1,0 +1,199 @@
+"""rickframe.py - Rick framing for a journey's base camera (track K, pop report research/rick-pop/REPORT.md). bpy module + CLI.
+
+Rick (pop report, by eye + lines.py/pm.py on 35 videos; INFERRED until P-A1 v2's census): low camera (knee-waist, 0.3-0.6 m),
+wide lens 18-24 mm, 25-50 deg off the facade (3/4, streets run to a vanishing point), slight up-tilt so sky shows
+(top-20 % sky share median 0.24), hero ~0.38 of frame height (p10 0.25), a foreground object near the lens.
+
+  place(cam, hero, spec, frame)    base pose of `cam` at `frame`: height, lens, 3/4 yaw, distance solved so the hero is
+                                   spec["hero_h"] of frame height with its feet at spec["feet_y"], hero at spec["hero_x"].
+                                   The 2D rig must face THIS camera (LOCKED_TRACK target = cam, as mt_build does), then
+                                   camfollow pans are safe (a pan never moves the camera position the cards track).
+  foreground(cam, frame, ...)      linked copy of a set prop seated on the ground 0.8-1.4 m from the lens at the frame edge,
+                                   on the side away from the hero (never over the hero box).
+  measure(cam, hero, frame)        Blender-side numbers, no render: hero_h, feet_y, sky share in the top 20 % (rays that hit
+                                   nothing), foreground share (rays that hit within FG_DIST m), camera height, lens.
+
+CLI (pip bpy):  python -I rickframe.py SHOT.blend camera_plan.json OUT_DIR --shots S06,S07 [--apply] [--render]
+"""
+import math, re, sys, os, json
+import bpy
+from mathutils import Vector, Euler
+from bpy_extras.object_utils import world_to_camera_view as w2c
+
+FG_DIST = 3.0           # m: anything hit closer than this is "foreground near the lens" (INFERRED; P-A1 v2 measures Rick)
+FG_KINDS = r"barrel|sack(?!_tie)|crate|basket|cart|wheel|bench|chair|stool|pot|plant|bucket|keg|box|table"
+DEFAULT = dict(cam_h=0.5, lens=20.0, yaw=35.0, side=1, hero_h=0.38, feet_y=0.10, hero_x=0.5, tilt_extra=0.0, fg=True, sky=True)
+
+
+def _sc(): return bpy.context.scene
+
+
+def hero_box(cam, hero):
+    """(x0, y0, x1, y1, depth) of the hero's visible cards on screen (root name or object)."""
+    sc = _sc(); bpy.context.view_layer.update()
+    name = hero if isinstance(hero, str) else hero.name
+    pts = []
+    for o in sc.objects:
+        if (o.name == name or o.name.startswith(name + "_")) and o.type == "MESH" and not o.name.endswith("_SHW") and not o.hide_render:
+            if hasattr(o, "visible_get") and not o.visible_get(): continue
+            pts += [o.matrix_world @ Vector(c) for c in o.bound_box]
+    if not pts: return None
+    v = [w2c(sc, cam, p) for p in pts]
+    return min(q.x for q in v), min(q.y for q in v), max(q.x for q in v), max(q.y for q in v), min(q.z for q in v)
+
+
+def _pose(cam, target, D, yaw_deg, side, cam_h, pitch, pan=0.0):
+    """Orbit: the camera stands at yaw_deg off the facade normal (0 = square-on, looking +Y at a facade facing -Y), D m
+    from the hero; then pans by `pan` rad about its own position (hero_x trim) - the 3/4 angle stays."""
+    a = math.radians(yaw_deg) * side
+    fwd = Vector((math.sin(-a), math.cos(-a), 0))
+    p = Vector((target.x, target.y, 0)) - fwd * D; p.z = cam_h
+    cam.location = p
+    cam.rotation_mode = "XYZ"
+    cam.rotation_euler = Euler((math.pi / 2 + pitch, 0, math.atan2(-fwd.x, fwd.y) + pan), "XYZ")
+
+
+def place(cam, hero, spec, frame, key=True):
+    """Solve distance, pitch and yaw trim so the hero lands at spec hero_h / feet_y / hero_x. Returns measure()."""
+    sc = _sc(); s = dict(DEFAULT, **(spec or {})); sc.frame_set(frame)
+    cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
+    cam.data.lens = s["lens"]
+    root = bpy.data.objects[hero] if isinstance(hero, str) else hero
+    T = root.matrix_world.translation.copy()
+    D, pitch, yaw, pan = 3.0, math.radians(6), s["yaw"], 0.0
+    for _ in range(14):
+        _pose(cam, T, D, yaw, s["side"], s["cam_h"], pitch, pan)
+        b = hero_box(cam, root)
+        if b is None: break
+        x0, y0, x1, y1, _ = b; h = y1 - y0
+        if h > 1e-3: D *= max(0.6, min(1.6, h / s["hero_h"]))
+        pitch += (y0 - s["feet_y"]) * math.radians(40)         # feet low in the frame -> camera tilts up, sky shows
+        pan -= ((x0 + x1) / 2 - s["hero_x"]) * math.radians(30)   # pan (not orbit) so the hero sits at hero_x
+    pitch += math.radians(s["tilt_extra"])
+    _pose(cam, T, D, yaw, s["side"], s["cam_h"], pitch, pan)
+    if key:
+        cam.keyframe_insert("location", frame=frame); cam.keyframe_insert("rotation_euler", frame=frame)
+        cam.data.keyframe_insert("lens", frame=frame)
+    m = measure(cam, root, frame); m.update(dist=round(D, 2), yaw=round(yaw, 1), pan_deg=round(math.degrees(pan), 1), pitch_deg=round(math.degrees(pitch), 1))
+    return m
+
+
+def _ray_grid(cam, xs, ys, frame):
+    sc = _sc(); sc.frame_set(frame); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    vf = cam.data.view_frame(scene=sc)                         # local corners at z = -d
+    xs_ = sorted({v.x for v in vf}); ys_ = sorted({v.y for v in vf}); z = vf[0].z
+    o = cam.matrix_world.translation; R = cam.matrix_world.to_3x3()
+    out = []
+    for y in ys:
+        for x in xs:
+            d = R @ Vector((xs_[0] + (xs_[-1] - xs_[0]) * x, ys_[0] + (ys_[-1] - ys_[0]) * y, z))
+            hit, loc, nrm, i, ob, mw = sc.ray_cast(dg, o, d.normalized(), distance=500.0)
+            out.append(((loc - o).length if hit else None, ob))
+    return out
+
+
+def _is_hero(ob, hero):
+    n = hero if isinstance(hero, str) else getattr(hero, "name", None)
+    return bool(n) and ob is not None and (ob.name == n or ob.name.startswith(n + "_"))
+
+
+def measure(cam, hero=None, frame=None):
+    sc = _sc(); frame = sc.frame_current if frame is None else frame; sc.frame_set(frame)
+    cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
+    sky = _ray_grid(cam, [i / 11 for i in range(12)], [0.8 + 0.2 * j / 5 for j in range(6)], frame)
+    allr = _ray_grid(cam, [(i + .5) / 14 for i in range(14)], [(j + .5) / 24 for j in range(24)], frame)
+    m = {"frame": frame, "cam_z": round(cam.matrix_world.translation.z, 2), "lens": round(cam.data.lens, 1),
+         "sky_top20": round(sum(1 for d, _ in sky if d is None) / len(sky), 2),
+         "fg_share": round(sum(1 for d, ob in allr if d is not None and d < FG_DIST and not _is_hero(ob, hero)) / len(allr), 3)}
+    if hero is not None:
+        b = hero_box(cam, hero)
+        if b: m.update(hero_h=round(b[3] - b[1], 3), feet_y=round(b[1], 3), hero_x=round((b[0] + b[2]) / 2, 2))
+    return m
+
+
+def _box(cam, ob):
+    sc = _sc(); bpy.context.view_layer.update()
+    pts = [m.matrix_world @ Vector(c) for m in [ob] + list(ob.children_recursive) if m.type == "MESH" for c in m.bound_box]
+    v = [w2c(sc, cam, p) for p in pts]
+    if any(q.z <= 0.05 for q in v): return None
+    return min(q.x for q in v), min(q.y for q in v), max(q.x for q in v), max(q.y for q in v)
+
+
+def _clip_area(b):
+    if b is None: return 0.0
+    return max(0, min(1, b[2]) - max(0, b[0])) * max(0, min(1, b[3]) - max(0, b[1]))
+
+
+def foreground(cam, frame, hero=None, kinds=FG_KINDS, cover=(0.05, 0.22), exclude=()):
+    """Linked copy of a set prop near the lens (0.7-3 m), seated on the ground at the frame edge away from the hero:
+    the first (distance, edge) where it covers `cover` of the frame, overlaps the hero box < 15 % and is not cut by
+    the bottom edge only (Rick's foreground is a big partial shape at the side). Returns its placement or None."""
+    sc = _sc(); sc.frame_set(frame); cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
+    rx = re.compile(kinds, re.I)
+    src = [o for o in sc.objects if o.type == "MESH" and rx.search(o.name) and not o.name.startswith("FG_") and o.name not in exclude
+           and (o.parent is None or o.parent.type == "EMPTY") and max(o.dimensions) > 0.3]
+    if not src: return None
+    src.sort(key=lambda o: -o.dimensions.z)                 # tallest first: a low camera tilting up misses short props
+    hb = hero_box(cam, hero) if hero else None
+    sides = [0.12, 0.88] if not hb else ([0.88, 0.12] if (hb[0] + hb[2]) / 2 < 0.5 else [0.12, 0.88])
+    o0 = cam.matrix_world.translation.copy(); R = cam.matrix_world.to_3x3()
+    fwd = R @ Vector((0, 0, -1)); fwd.z = 0; fwd.normalize(); right = Vector((fwd.y, -fwd.x, 0))
+    vf = cam.data.view_frame(scene=sc); tx = max(abs(v.x) for v in vf) / abs(vf[0].z)
+    dg = bpy.context.evaluated_depsgraph_get()
+    s = src[0]
+    new = s.copy(); new.name = "FG_" + s.name; sc.collection.objects.link(new); new.parent = None; new.animation_data_clear()
+    new.matrix_world = s.matrix_world.copy()
+    for ch in s.children:
+        c = ch.copy(); sc.collection.objects.link(c); c.parent = new; c.matrix_parent_inverse = ch.matrix_parent_inverse.copy()
+    best = None
+    for sx in sides:
+        for d in (0.7, 0.9, 1.1, 1.4, 1.7, 2.0, 2.4, 3.0):
+            p = o0 + fwd * d + right * (math.tan(math.atan(tx)) * d * (sx * 2 - 1))
+            new.hide_set(True); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+            gz, src_ = None, Vector((p.x, p.y, o0.z + 0.4))      # lowest surface under the spot = the ground (not a sill or ledge)
+            for _ in range(8):
+                hit, loc, *_ = sc.ray_cast(dg, src_, Vector((0, 0, -1)))
+                if not hit: break
+                gz = loc.z; src_ = loc - Vector((0, 0, 0.002))
+            new.hide_set(False); gz = 0.0 if gz is None else gz; bpy.context.view_layer.update()
+            zmin = min((m.matrix_world @ Vector(c)).z for m in [new] + list(new.children_recursive) if m.type == "MESH" for c in m.bound_box)
+            new.matrix_world.translation += Vector((p.x - new.matrix_world.translation.x, p.y - new.matrix_world.translation.y, gz - zmin))
+            b = _box(cam, new); area = _clip_area(b)
+            if b is None or not (cover[0] <= area <= cover[1]): continue
+            ov = 0.0
+            if hb:
+                ox = max(0, min(b[2], hb[2]) - max(b[0], hb[0])) * max(0, min(b[3], hb[3]) - max(b[1], hb[1]))
+                ov = ox / max(1e-6, (hb[2] - hb[0]) * (hb[3] - hb[1]))
+            if ov > 0.15: continue
+            best = (sx, d, area, ov); break
+        if best: break
+    if not best:
+        bpy.data.objects.remove(new); return None
+    sx, d, area, ov = best
+    return {"prop": new.name, "from": s.name, "dist": d, "edge_x": sx, "cover": round(area, 3), "hero_overlap": round(ov, 2),
+            "at": tuple(round(v, 2) for v in new.matrix_world.translation)}
+
+
+if __name__ == "__main__":
+    a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    bpy.ops.wm.open_mainfile(filepath=a[0]); plan = json.load(open(a[1])); out = a[2]; os.makedirs(out, exist_ok=True)
+    shots = a[a.index("--shots") + 1].split(",") if "--shots" in a else [s["shot"] for s in plan["shots"]]
+    rep = []
+    for s in plan["shots"]:
+        if s["shot"] not in shots or not s.get("frame_spec"): continue
+        fs = s["frame_spec"]; cam = bpy.data.objects.get(s["cam"]) or _sc().camera
+        hero = plan.get("subjects", {}).get(fs.get("hero"), fs.get("hero"))
+        f = s["f0"] + int((s["f1"] - s["f0"]) * fs.get("at", 0.3))
+        before = measure(cam, hero, f) if hero in bpy.data.objects else measure(cam, None, f)
+        r = {"shot": s["shot"], "cam": cam.name, "before": before}
+        if "--apply" in a and hero in bpy.data.objects:
+            r["after"] = place(cam, hero, fs, f)
+            if fs.get("fg"): r["fg"] = foreground(cam, f, hero); r["after"] = measure(cam, hero, f)
+        rep.append(r); print(json.dumps(r))
+        if "--render" in a:
+            sc = _sc(); sc.camera = cam; sc.frame_set(f); sc.render.resolution_percentage = 25
+            sc.cycles.samples = 8; sc.render.image_settings.file_format = "JPEG"
+            sc.render.filepath = os.path.join(out, s["shot"] + ("_after" if "--apply" in a else "_before") + ".jpg")
+            bpy.ops.render.render(write_still=True)
+    json.dump(rep, open(os.path.join(out, "rickframe.json"), "w"), indent=1)
+    if "--apply" in a: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, "rickframe_applied.blend"))

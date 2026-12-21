@@ -7,6 +7,6 @@ legjoin: LEGJOIN FAIL 15 characters | faults {'WALKFEET': 2, 'FEET': 1}
 shoulder: SHOULDERGAP OK 14/14 arm tracks attached in every frame | faults {}
 armpose: ARMPOSE FAIL 14 arms | faults {'REVELBOW': 2, 'BACKREACH': 1}
 limbroot: LIMBROOT FAIL 7 characters | faults {'LIMBW': 5, 'ARMLEN': 1}
-propground: PROPGROUND FAIL 23 props | faults {'SINK': 1, 'POINTBASE': 1}
+propground: PROPGROUND FAIL 28 props | faults {'SINK': 2, 'POINTBASE': 2}
 blcollide: CONTACTS_OK 152 frames
 hipjoin: HIPJOIN OK 7 characters | faults 0

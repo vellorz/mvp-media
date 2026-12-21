@@ -31,4 +31,8 @@ for f in range(1424, 1453):
     if f in (1430, 1437, 1442): sh = O['S20_shopman_ap1'].matrix_world.translation; print('REACH', f, round((h.lerp(T, w) - sh).length, 3))
 for o, f, v in new:
     o.location = v; o.keyframe_insert('location', frame=f)
+# S19 starts wide so the baker wheeling the oven in is whole on screen, then pushes in slowly
+lc = cam.data.animation_data.action.fcurves.find('lens')
+for f in range(1357, 1399): u = (f - 1357) / 41.0; lc.keyframe_points.insert(f, 15.0 + 1.2 * u * u * (3 - 2 * u)).interpolation = 'LINEAR'
+lc.update()
 bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath); print('POST_J5b OK')

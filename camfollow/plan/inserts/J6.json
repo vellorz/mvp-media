@@ -1,4 +1,4 @@
 {"cam": "cam_S21", "rig": "S21_monk", "f0": 1509, "f1": 1585, "cuts": [1585], "inserts": [
- {"f0": 1509, "f1": 1523, "objects": ["S21_monk_d_*", "S21_monk_body"], "height": 0.27, "down": 4, "lens": 28, "zoom": 0.1},
- {"f0": 1525, "f1": 1565, "objects": ["tart_S21", "S21_monk_d_*"], "width": 0.78, "down": 4, "lens": 35, "zoom": 0.1},
+ {"f0": 1509, "f1": 1523, "objects": ["S21_monk_d_*", "S21_monk_body"], "height": 0.19, "down": 4, "lens": 28, "zoom": 0.1},
+ {"f0": 1525, "f1": 1565, "objects": ["tart_S21", "S21_monk_d_*"], "width": 0.54, "down": 4, "lens": 35, "zoom": 0.1},
  {"f0": 1567, "f1": 1585, "objects": ["tart_S21"], "fill": 0.3, "down": 6, "zoom": 0.12}]}

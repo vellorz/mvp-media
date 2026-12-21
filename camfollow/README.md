@@ -154,3 +154,4 @@ and OUT/beatcheck_<blend>.json (MISSING, LATE, LOST, HIDDEN, INSIDE, JUMP, BELLY
 over the shot's own camera. The camera only slides on the line rig -> shot camera, so card yaw and hand contacts do not move
 (measured on J3 and J6: yaw change 0.00 deg, hands 0.000 m, S11 camera unchanged). Sheet test/K_inserts_J3_J6.jpg.
 J3_tins_first.json (tins on "tiny cups", custard bowl on "yellow cream") is the one that matches the words; J3.json fits the first build's action order. The f0 insert sets the shot's opening size.
+Sizes tuned to Q17: framefill PASS on J3 (tins first, 5 beats) and J6 (2 beats); beatcheck PASS on both.

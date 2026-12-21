@@ -85,3 +85,33 @@ Before/after sheet: `demo_river_before_after.jpg` (before, after, before, after,
 
 ## 7. Our library vs the catalogue
 asset-lib (vellorz/mvp-media claude/project-thread-ajqd7l, 179 blueprints) is mostly Poly Haven photo assets: right shapes, wrong surface (photo grain, heavy wear, muted colour). Run rickify on them. Good coverage: barrels, crates, chairs, tables, shelves, lanterns, street lamps, hydrant, signpost, cars (fab_taxi, fab_police...), trees, ladders, tents, fences, benches. Missing compared with Rick's top types: sandbags/sandbag walls, traffic cones and barriers, lit marquee/bulb signs, cardboard boxes with stencil text (cardboard_box_01 is plain), car interiors (seats, dash, steering wheel), awnings, telegraph poles with wire, hedgehog barricades, pegboards, hanging banners with emblems (banner_hanging exists), rope coils, flip-counter signs.
+
+---
+## v1.1 addendum (2026-12-21): Rick's "pop" methods and vibrant characters
+Owner, Dec 21 03:22Z: the gate looks much better. Keep learning the methods Rick uses to make scenes pop, such as emblems on banners and the low-res mountains seen through the arch in #22. Rick's characters look more vibrant than ours.
+
+### 8. Set "pop" methods (reusable, from the 126-frame census + catalogue)
+1. **Nothing plain at eye level.** Every flat cloth or board carries a design: heraldic animal + chevron on banners (#22 tiger banner, 22 frames), logos on vans/mics (#35 CH 6), stencils on boxes (STEEL SPIKES QTY 5,000), crests on plaques. Designs are flat 2-3 colour graphics (bold shape, thin trim border), lit by the scene. Blank banners and blank boards are a tell.
+2. **A far vista in every exterior.** Low-detail painted backdrops through any opening or above walls: green mountains and farm patchwork (#22, #24), city skyline and towers (#35), smoke columns and stakes on a horizon (#34). They are soft, slightly hazy and lighter/bluer than the mid layer, but they have real shapes and colour (seen in 35 of 126 frames as named props, plus most exterior far layers). Never grey blocks or a white void behind an arch, window or wall top.
+3. **Saturated hero colour against a neutral set.** Each frame has 1-3 strong-colour objects (sat_share 2-19 %): yellow taxi, teal facade, red car, blue banners, lime grass. The set around them stays mid-grey or brown so they read.
+4. **Lit practicals and signs** (39 of 126 frames): marquee bulbs, lanterns, caged bulbs, light bars, neon. They glow (small bloom) even in daylight.
+5. **Lime-bright grass and foliage** with light tips and dark roots, in verges, yards and at tree bases. Green covers 15-40 % of most exterior frames.
+6. **Wet and reflective accents**: puddles reflecting the sky (#34 mud), rain-wet roads at night (#24). These are cheap, high contrast and they move.
+7. **Dark contacts everywhere** (set_ink 0.4-1.1 %): joints, gaps and object-to-ground lines go near-black. This is what makes surfaces read "drawn" without ink outlines.
+8. **Raking side light** with long cast shadows (strong_edge 0.036-0.073). Front light flattens any set (the gate went 5 to 1 FAIL mostly from items 2, 3, 5, 7, 8).
+9. **Depth through openings**: arches, doors and windows show something lit behind them (a vista, a lit room). A dark or empty opening reads as a hole.
+
+### 9. Why Rick's characters pop (Rick 87 frames vs our Lisbon v3 stills, charpop.py)
+| measure | Rick median (p10-p90) | ours | verdict |
+|---|---|---|---|
+| face white (L p97 inside character) | 93.7 (76.5-99.0) | 68-75 | ours grey: below Rick's p10 |
+| costume colour (chroma p75 of fills) | 24.9 (14.2-39.5) | 16-21 | ours muted |
+| ink darkness (L) | 10 | 6-7 | same (ours a touch blacker) |
+| ink width at 540 px | 5.7 (3.8-6.6) | 5.7-6.6 | same |
+Eye-judged from the crop sheet (char_vs_rick.jpg). The Rick soldiers and guards show:
+- **Faces stay near-white** in daylight. Our rule-723 shading and the light make the monk's face grey-blue. Rick shades faces only a little.
+- **Patterned costumes**: chainmail scale pattern, studded quilted armour (gold dots on navy), plaid/tweed weave, pocket flaps, buttons, belts with buckles, pouches. Each costume carries a repeating small pattern in a darker or brighter tone of its base colour. Ours are plain brown gradients with one belt line.
+- **Inner ink lines on costume details**: belts, pocket flaps, helmet rims and collars all get the same black ink as the outline. Ours have the outline only.
+- **Strong accent colours** on each character: red plume, ginger beard, gold studs, red sash, hi-vis yellow. The monk is brown on a beige wall, which is the lowest-contrast pairing possible.
+- Characters are bigger in frame (POP report: 0.38 of frame height vs ours 0.14-0.19).
+Fixes for the character kit: face shade cap (faces L >= 85 in day shots), one pattern texture per costume (scale, dots, weave, quilting) plus inked details (belt, pockets, collar, buttons), and one saturated accent per character. Pick costume colours that contrast with the set behind (hue and value).

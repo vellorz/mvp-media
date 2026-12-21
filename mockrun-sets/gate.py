@@ -60,6 +60,9 @@ def leaf(name, side, wood, iron):
         st = S.box(f'{name}_strap', (sgn * lw / 2, -0.075, zz), (lw - 0.1, 0.02, 0.12), iron, 0.004); st.parent = o
         for k in range(6):
             sd = S.cyl(f'{name}_stud', (sgn * (0.12 + k * (lw - 0.24) / 5), -0.09, zz), 0.022, 0.02, iron, 8, rot=(math.radians(90), 0, 0)); sd.parent = o
+    if side > 0:   # meeting batten over the 1.2 cm leaf gap (real double-door astragal): no tunnel/backdrop shows through
+        zt = spring + math.sqrt(max(0.0, r * r - (r - lw) ** 2)) - 0.10
+        bt = S.box(f'{name}_batten', (-(lw + 0.006), -0.072, zt / 2 + 0.03), (0.08, 0.02, zt - 0.02), wood, 0.004); bt.parent = o
     return o
 
 def build():
@@ -79,13 +82,15 @@ def build():
     # ground: street + a stone threshold step under the gate
     S.box('gt_street', (0, -4, -0.05), (60, 16, 0.1), setts)
     S.box('gt_threshold', (0, WY - 0.35 + RC / 2, 0.06), (GW + 1.4, 0.9 + RC, 0.12), lime, 0.02)
-    tb = S.box('gt_tunnelback', (0, WY + RC + 0.2, GH / 2), (GW + 0.2, 0.05, GH), M.plaster('gt_tunneldark', (0.04, 0.035, 0.03))); tb['crevice'] = True   # the 1 cm leaf gap shows dark, not sky
+    # behind the gate: an open sunny courtyard (Rick #22: every opening shows something behind it); the leaf gap is
+    # covered by the right leaf's batten, and the leaves can swing inward without hitting a back plate
+    S.box('gt_court', (0, WY + 13.0, -0.06), (40, 18, 0.1), setts)
     gp = S.box('gt_sillgap', (0, WY + RC - 0.075, 0.125), (GW - 0.1, 0.03, 0.012), M.flat('gt_gapdark', (0.02, 0.018, 0.015), 0.9)); gp['crevice'] = True   # dark line where the leaves meet the sill
     # monastery wall with the arch cut, crenel-less coping, buttresses
-    wall = S.box('gt_wall', (0, WY + 0.6, 4.0), (40, 1.2, 8.0), limew)
+    wall = S.box('gt_wall', (0, WY + 0.6, 3.1), (40, 1.2, 6.2), limew)   # 6.2 m (was 8): far mountains show over it (Rick #22)
     cut = arch_cutter('gt_archcut', GW, GH, 2.0, WY + 0.6)
     b = wall.modifiers.new('arch', 'BOOLEAN'); b.object = cut; b.operation = 'DIFFERENCE'; b.solver = 'EXACT'
-    S.box('gt_coping', (0, WY + 0.55, 8.05), (40, 1.4, 0.18), lime, 0.02)
+    S.box('gt_coping', (0, WY + 0.55, 6.25), (40, 1.4, 0.18), lime, 0.02)
     for bx in (-9, -4.4, 4.4, 9):
         S.box('gt_buttress', (bx, WY - 0.25, 2.6), (0.9, 0.7, 5.2), lime, 0.03)
         S.box('gt_buttcap', (bx, WY - 0.35, 5.35), (0.9, 0.6, 0.5), lime, 0.03, rot=(math.radians(-30), 0, 0))
@@ -166,7 +171,7 @@ def build():
     S.cyl('gt_bell', (5.5, WY + 2.6, 12.4), 0.38, 0.6, M.flat('gt_bronze', (0.35, 0.22, 0.08), 0.35, 1.0), 20, r2=0.18)
     S.cyl('gt_spire', (5.5, WY + 4.0, 16.3), 1.9, 2.6, roof, 4, r2=0.0).rotation_euler[2] = math.radians(45)
     me = bpy.data.meshes.new('gt_roofm'); me.from_pydata([(-20, 0, 0), (20, 0, 0), (20, 5, 2.2), (-20, 5, 2.2)], [], [(0, 1, 2, 3)])
-    ro = bpy.data.objects.new('gt_roof', me); ro.location = (0, WY + 1.3, 8.2); me.materials.append(roof); S.link(ro); ro.modifiers.new('sol', 'SOLIDIFY').thickness = 0.06
+    ro = bpy.data.objects.new('gt_roof', me); ro.location = (0, WY + 1.3, 6.4); me.materials.append(roof); S.link(ro); ro.modifiers.new('sol', 'SOLIDIFY').thickness = 0.06
     # cypress trees behind the wall (dark green cones) + an olive tree in a stone planter + a bench (props per frame)
     leafm = M.cloth('gt_cypress', (0.03, 0.08, 0.03), 0.9)
     for k, tx in enumerate((-12, -7.5, 11.5)):

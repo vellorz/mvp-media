@@ -71,20 +71,51 @@ def flat_mat(name, rgb, rough=0.7):
     return m
 
 
-def banner(name, x, z_top, rgb, trim=(0.85, 0.62, 0.18), k=1.3):
-    """hanging cloth banner on the wall face (y = 2.98), 0.9 x 2.2 m, gold trim band at the bottom."""
+def banner_image(name, rgb, trim, emblem, W=288, H=704):
+    """Rick #22/#35 banner graphic (our own design): field colour, gold side trim + top band, gold chevron,
+    swallowtail bottom with gold edge, centred emblem. emblem 'cross' = red cross pattee with white inner cross on a
+    white disc (Order of Christ style, Lisbon monastery); 'sphere' = gold armillary sphere. Drawn with numpy, packed."""
+    import numpy as np
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32); u = (x + .5) / W; v = (y + .5) / H   # v = 0 bottom (Blender pixel rows)
+    mx = (u - .5) * W / H; my = v                         # square metric units (height = 1)
+    img = np.zeros((H, W, 4), np.float32); img[..., :3] = rgb; img[..., 3] = 1
+    gold = np.array(trim, np.float32); dark = np.array(rgb, np.float32) * .45
+    def put(mask, c): img[mask, :3] = c
+    tip = 0.15 * (1 - np.abs(2 * u - 1))                  # swallowtail notch height at u
+    img[v < tip, 3] = 0
+    put((v >= tip) & (v < tip + .022), gold)              # gold edge along the notch
+    put((u < .05) | (u > .95), gold); put((u >= .05) & (u < .065) | (u > .935) & (u <= .95), dark)
+    put((v > .90) & (v < .935), gold); put((v > .955), gold)
+    ch = .26 + .13 * (1 - np.abs(2 * u - 1))              # chevron
+    put(np.abs(v - ch) < .016, gold)
+    cx, cy = 0.0, .60; dx = mx - cx; dy = my - cy; r = np.hypot(dx, dy)
+    if emblem == 'cross':
+        R = .155; put(r < R + .012, gold); put(r < R, (0.92, 0.90, 0.84))
+        a = lambda d: .022 + .06 * (np.abs(d) / R)          # flared arms
+        arms = ((np.abs(dx) < a(dy)) & (np.abs(dy) < R * .92)) | ((np.abs(dy) < a(dx)) & (np.abs(dx) < R * .92))
+        put(arms, (0.70, 0.05, 0.05)); put(((np.abs(dx) < .008) & (np.abs(dy) < R * .7)) | ((np.abs(dy) < .008) & (np.abs(dx) < R * .7)), (0.95, 0.94, 0.9))
+    else:
+        R = .15; w = .013
+        put(np.abs(r - R) < w, gold)
+        put((np.abs(np.hypot(dx, dy / .32) - R) < w * 1.6) & (r < R), gold)          # equator
+        t = .5; rx = dx * np.cos(t) + dy * np.sin(t); ry = -dx * np.sin(t) + dy * np.cos(t)
+        put((np.abs(np.hypot(rx, ry / .28) - R) < w * 1.6) & (r < R), gold)          # ecliptic band
+        put((np.abs(dx) < w * .8) & (r < R + .04), gold); put(r < .025, (0.92, 0.88, 0.80))
+    # soft cloth shading: faint vertical folds
+    img[..., :3] *= (0.93 + 0.07 * np.cos(u * 6.283 * 3))[..., None]
+    im = bpy.data.images.new(name + '_img', W, H, alpha=True); im.pixels.foreach_set(img.ravel()); im.pack()
+    return im
+
+
+def banner(name, x, z_top, rgb, trim=(0.85, 0.62, 0.18), k=1.3, emblem='cross'):
+    """hanging cloth banner on the wall face (y = 2.98), 0.9 x 2.2 m, with a painted graphic (banner_image)."""
     bpy.ops.mesh.primitive_plane_add(size=1, location=(x, 2.97, z_top - 1.1 * k), rotation=(math.pi / 2, 0, 0))
     o = bpy.context.active_object; o.name = name; o.scale = (0.9 * k, 2.2 * k, 1)
     m = bpy.data.materials.new(name + '_mat'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = _bsdf(m)
-    tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['UV'], sep.inputs[0])
-    st = N.new('ShaderNodeMath'); st.operation = 'LESS_THAN'; st.inputs[1].default_value = 0.12; L.new(sep.outputs['Y'], st.inputs[0])
-    st2 = N.new('ShaderNodeMath'); st2.operation = 'GREATER_THAN'; st2.inputs[1].default_value = 0.9; L.new(sep.outputs['Y'], st2.inputs[0])
-    add = N.new('ShaderNodeMath'); add.operation = 'MAXIMUM'; L.new(st.outputs[0], add.inputs[0]); L.new(st2.outputs[0], add.inputs[1])
-    mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L.new(add.outputs[0], mix.inputs[0])
-    mix.inputs[6].default_value = (*rgb, 1); mix.inputs[7].default_value = (*trim, 1)
-    L.new(mix.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.9; b.inputs['Sheen Weight'].default_value = 0.3
+    t = N.new('ShaderNodeTexImage'); t.image = banner_image(name, rgb, trim, emblem); t.interpolation = 'Linear'
+    L.new(t.outputs['Color'], b.inputs['Base Color']); L.new(t.outputs['Alpha'], b.inputs['Alpha'])
+    b.inputs['Roughness'].default_value = 0.9; b.inputs['Sheen Weight'].default_value = 0.3
     o.data.materials.append(m)
-    # rod + slight cloth sag via a cast-free bend: two-segment solidify for thickness
     sol = o.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.015
     bpy.ops.mesh.primitive_cylinder_add(radius=0.025, depth=1.1 * k, location=(x, 2.93, z_top), rotation=(0, math.pi / 2, 0))
     r = bpy.context.active_object; r.name = name + '_rod'; r.data.materials.append(bpy.data.materials['gt_iron'])
@@ -108,6 +139,29 @@ def verge(name, x0, x1):
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.2 + 0.07 * ((i * 7) % 3), location=(x, 2.2 + 0.25 * ((i * 5) % 3), 0.06))
         c = bpy.context.active_object; c.name = f'{name}_clump{i}'; c.scale = (1.2, 0.8, 0.7); c.data.materials.append(m)
     return o
+
+
+def vista(name='RK_vista'):
+    """far mountains (Rick #22: low-res hills behind the arch/wall add depth): two hazy ridge strips far behind the
+    monastery, pale blue-green with aerial perspective; partly emissive so they read as distance, not lit props."""
+    import bmesh
+    for i, (yd, h0, amp, rgb, emi) in enumerate(((420.0, 215.0, 70.0, (0.16, 0.27, 0.25), 0.12),
+                                                  (700.0, 380.0, 110.0, (0.30, 0.40, 0.55), 0.25))):
+        me = bpy.data.meshes.new(f'{name}{i}'); bm = bmesh.new(); top = []; bot = []
+        for k in range(141):
+            x = -1400 + k * 20.0
+            z = h0 + amp * (0.55 * math.sin(x * 0.006 + i * 1.7) + 0.3 * math.sin(x * 0.017 + 0.4 + i) + 0.15 * math.sin(x * 0.041 + 2.0 * i))
+            bot.append(bm.verts.new((x, yd, -5.0))); top.append(bm.verts.new((x, yd + 0.02 * x * i, max(z, 12.0))))
+        for k in range(140): bm.faces.new((bot[k], bot[k + 1], top[k + 1], top[k]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+        o = bpy.data.objects.new(f'{name}{i}', me); bpy.context.scene.collection.objects.link(o)
+        m = bpy.data.materials.new(f'{name}{i}_mat'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = _bsdf(m)
+        tc = N.new('ShaderNodeTexCoord'); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.02; nz.inputs['Detail'].default_value = 4
+        L.new(tc.outputs['Object'], nz.inputs['Vector'])
+        ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (*[c * 0.82 for c in rgb], 1); ramp.color_ramp.elements[1].color = (*[min(1, c * 1.12) for c in rgb], 1)
+        L.new(nz.outputs['Fac'], ramp.inputs['Fac']); L.new(ramp.outputs['Color'], b.inputs['Base Color']); L.new(ramp.outputs['Color'], b.inputs['Emission Color'])
+        b.inputs['Emission Strength'].default_value = emi; b.inputs['Roughness'].default_value = 1.0
+        o.data.materials.append(m); o.visible_shadow = False
 
 
 def ao_wrap(m, amount=0.5, dist=0.06):
@@ -135,9 +189,11 @@ def apply(set_coll='SET_GATE'):
         if n.type == 'HUE_SAT':
             n.inputs['Saturation'].default_value = max(n.inputs['Saturation'].default_value, 1.3)
     before = set(bpy.data.objects)
-    banner('RK_banner_L', -3.35, 4.9, (0.04, 0.10, 0.48))
-    banner('RK_banner_R', 3.35, 4.9, (0.50, 0.04, 0.05))
+    banner('RK_banner_L', -3.35, 5.75, (0.05, 0.22, 0.62), k=1.1)   # hangs above the lantern (its shadow read as a scribble)
+    banner('RK_banner_R', 3.35, 5.75, (0.50, 0.04, 0.05), k=1.1, emblem='sphere')
     verge('RK_verge_L', -14.0, -2.3); verge('RK_verge_R', 2.3, 14.0)
+    vista()
+    for c in bpy.data.cameras: c.clip_end = max(c.clip_end, 2000.0)   # the far ridges sit 420-700 m out
     sc = bpy.data.collections[set_coll]
     for o in set(bpy.data.objects) - before:   # bpy.ops adds to the active collection; the set gates read SET_GATE
         for c in list(o.users_collection): c.objects.unlink(o)

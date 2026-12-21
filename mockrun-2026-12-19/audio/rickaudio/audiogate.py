@@ -85,7 +85,7 @@ def main():
     R.append(('S4 prominent SFX per min (excl. steps)', round(rate, 1), True, '<= 30 (warn); Rick sampled 3-16 total, 0-7 on contacts (Q6, capped)'))
     if rate > 30: warn.append(f'S4 density {rate:.1f}/min over 30')
     # S5 rule 704
-    lo = [e for e in sfx if e.get('under_vo_db', 99) < (1.9 if e.get('hero') else 8.4)]
+    lo = [e for e in sfx if e.get('under_vo_db', 99) < e.get('vo_margin_db', 2.0 if e.get('hero') else 8.5) - 0.1]   # per-hit vo_margin_db (owner-approved, e.g. knocks at VO level)
     R.append(('S5 SFX >= 8.5 dB under VO (hero hits >= 2)', f'{len(sfx) - len(lo)}/{len(sfx)}', not lo, 'all'))
     # S6 hero hits pop out of the mix like Rick's story hits (sfxpop: Rick T122 46 events median 5.4 dB, p10 2.0)
     hero = [e['frame'] / fps for e in sfx if e.get('hero')]

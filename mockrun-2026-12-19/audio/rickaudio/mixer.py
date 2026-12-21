@@ -82,7 +82,7 @@ def mix(plan, out):
         S = np.zeros((2, N))
         for e in edl:
             if e.get('y') is None: continue
-            x = e['y'] * 10 ** ((plan.get('sfx_peak_db', -6.0) + (plan.get('hero_boost_db', 6.0) if e.get('hero') else 0)) / 20) * vpk / (np.max(np.abs(e['y'])) + 1e-9) * 10 ** (e['gain_db'] / 20)
+            x = e['y'] * 10 ** ((plan.get('sfx_peak_db', -6.0) + (e.get('boost_db', plan.get('hero_boost_db', 6.0)) if e.get('hero') else 0)) / 20) * vpk / (np.max(np.abs(e['y'])) + 1e-9) * 10 ** (e['gain_db'] / 20)
             p = e['pan']; L = x * np.sqrt((1 - p) / 2) * 1.414; R = x * np.sqrt((1 + p) / 2) * 1.414
             if p <= 0: R = R + 0.3 * np.concatenate([np.zeros(d6), L[:-d6]])
             else: L = L + 0.3 * np.concatenate([np.zeros(d6), R[:-d6]])
@@ -94,7 +94,7 @@ def mix(plan, out):
             if e.get('y') is None or e.get('dropped'): continue
             s = int(e['frame'] / E['fps'] * SR); w = S.mean(0)[s:s + int(0.4 * SR)]
             under = vlu - 20 * np.log10(np.sqrt((w ** 2).mean()) + 1e-9); e['under_vo_db'] = round(float(under), 1)
-            lim = plan.get('hero_under_vo_db', 2.0) if e.get('hero') else plan.get('sfx_under_vo_db', 8.5)   # hero hits: Rick's story hits jump ~5.4 dB out of the mix (sfxpop, 46 T122 events)
+            lim = e.get('vo_margin_db', plan.get('hero_under_vo_db', 2.0) if e.get('hero') else plan.get('sfx_under_vo_db', 8.5))   # hero hits: Rick's story hits jump ~5.4 dB out of the mix (sfxpop, 46 T122 events)
             if under < lim: e['gain_db'] -= (lim - under) + 0.1; bad += 1
         if not bad: break
     # B2 guard: Rick's bed range (1 s windows, p5-p95) tops out at 14.53 dB. Lift bed windows that sit more than 13.5 dB under the p95

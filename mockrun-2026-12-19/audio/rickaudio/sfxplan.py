@@ -86,7 +86,8 @@ def main():
         g = GROUP.get(e['kind'], 'foley'); k = key(e); prompts.setdefault(k, dict(prompt=prompt(e), group=g, n=0)); prompts[k]['n'] += 1
         edl.append(dict(frame=int(e['f']), t=round(e['f'] / fps, 4), kind=e['kind'], group=g, what=e.get('what', ''), key=k,
                         pan=float(e.get('pan', 0.0)), surface=e.get('surface', ''), gain_db=GAIN[g] + (STEP_DB if e['kind'] == 'step' else 0) + float(e.get('gain_db', 0)), shot=e.get('shot', ''),
-                        char=e.get('char', ''), src=e['src'], hero=bool(e.get('hero', False))))
+                        char=e.get('char', ''), src=e['src'], hero=bool(e.get('hero', False)),
+                        **{k: float(e[k]) for k in ('vo_margin_db', 'boost_db') if k in e}))   # per-hit overrides (owner Dec 21: knocks heard at VO level)
     on_cut = [x for x in edl if any(abs(x['frame'] - c) <= 1 for c in cuts)]
     os.makedirs(out, exist_ok=True)
     json.dump(dict(fps=fps, events=edl, cuts=cuts, per_min=round(rate(), 1)), open(os.path.join(out, 'sfx_edl.json'), 'w'), indent=1)

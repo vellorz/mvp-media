@@ -28,7 +28,7 @@ Ours, from the owner, not seen in Rick yet: **thought bubble**.
 
 ## Gate, before anything is built
 - Every line has its three ideas and a choice. No kind used twice in a row. At least one idea the words don't say per scene.
-- No background stays longer than Rick's measured limit (Q, not measured yet).
+- No single view longer than about 7 s, or about 6 s if it starts in the first 15 s; at least 7 different views in the first 15 s (Q, 7 Rick videos; independent test on the other videos queued). Same place is fine if the camera direction or distance changes.
 - Sketch test: one rough still per line. A viewer who hasn't read the script says what is happening. If they can't, choose another idea.
 
 ## This video
@@ -53,3 +53,19 @@ TONIGHT = small enough for the 23:45Z cutoff, AFTER the open faults. NEXT = the 
 | S23 | still a secret | baker sees us looking and shuts the door on us (4) | TONIGHT if ready |
 | S25 | never laughed again | he starts to laugh, sees the poster, swallows it and bows (7) | NEXT |
 The chalkboard is a joke, not a claim about real sales.
+
+Amended 22:44Z: "no idea kind twice in a row" was our guess, not measured. The limit becomes Rick's own longest run of one idea kind, from Q18 (ideacheck). Until that number is in, treat a repeat as a warning.
+
+## The six shots that had no idea (Q's ideacheck found them, 22:44Z). All NEXT, not tonight.
+Second running object: **the wooden spoon** (S01 all he owns, S07 his calling card, S10 his only tool, S24 kept like a treasure). The chalkboard stays the running object for the shop's sales.
+| shot | line | three options (kind) | choice and how it plays |
+|---|---|---|---|
+| S07 | knocked, "I can bake" | a) from inside, through the door's peephole: only the spoon is visible (4). b) the door is three times his height (8). c) a gull on the sign jumps at each knock (9) | **a**: three knocks seen from the dark inside, the spoon rises into the peephole and wags, then cut outside to his big hopeful face for "I can bake" (the speaker's mouth must be seen) |
+| S10 | baked anyway | a) the spoon does every job: whisk, rolling pin, tin press (7). b) dough straight down from above (1). c) flour cloud, only two blinking eyes left (8) | **a**, three quick looks, one per phrase; end on **c** as his reaction |
+| S11 | black spots on top | a) from inside the oven looking out: cream bubbles in front, his face behind (4). b) one tart fills the screen (1). c) the shop man sniffs smoke in the back (9) | **a**, then the tray slides over the camera into **b** on "black spots" |
+| S19 | big hot ovens | a) an oven bigger than the shop man, his old one looks like a toy beside it (8). b) sign on the oven: "BURNT ON PURPOSE" (2). c) same corner, small oven then giant one (7) | **a**, with **b** revealed when the door swings shut; he pats it proudly and pulls back a hot hand |
+| S21 | never just selling sweets | a) he lifts the tart to the window and it covers the sun, then the sun over Lisbon today is in the same spot (7, 10). b) tart fills the screen (1). c) the whole queue leans in to look (9) | **a**: it carries us into S22 without a hard jump |
+| S24 | still made by hand | a) same hands and angle as S10, the old spoon now behind glass: "DO NOT TOUCH" (7, 2). b) a robot arm is waved away (9). c) customer's view of the tray (4) | **a**: pays off the spoon; push in on the label on "by hand" |
+S04-S05 and S14-S15 share one idea each on purpose: one thought across two shots.
+The signs, the spoon behind glass and the oven sizes are jokes, not claims about a real shop. None of these is copied from a Rick scene we know of; Q compares them with Q18 before anything is built.
+STILL MISSING: the three written options for the other 19 shots. The lead fills them before the next version is planned. From the next video on, no shot plan is accepted without them.

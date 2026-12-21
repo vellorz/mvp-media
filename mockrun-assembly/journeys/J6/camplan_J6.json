@@ -1,0 +1,131 @@
+{
+ "_doc": "make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.",
+ "subjects": {
+  "monk": "S21_monk",
+  "recipe": "recipe_S05",
+  "shop_door": "shop_doorR_hinge",
+  "soldier": "S01_soldier",
+  "shopman": "S06_shopman",
+  "boy": "S14_boy",
+  "baker": "S19_baker",
+  "crowd": "S22_crowd",
+  "monk_hand": "S06_monk_handR",
+  "oven": "S11_oven",
+  "oven1": "S19_oven1",
+  "private_door": "S23_private_door",
+  "tray": "S10_tray",
+  "gate_leaf": "gate_leaf"
+ },
+ "framing": {
+  "status": "MEASURED: P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames, labels INFERRED by calibrated agents)",
+  "hero_prefixes": [
+   "monk"
+  ],
+  "hero_h": {
+   "exterior_medium": [
+    0.16,
+    0.41,
+    0.62
+   ],
+   "interior": [
+    0.27,
+    0.48,
+    0.73
+   ],
+   "exterior_wide": [
+    0.05,
+    0.11,
+    0.22
+   ],
+   "all": [
+    0.15,
+    0.42,
+    0.7
+   ],
+   "tiny_share": 0.1
+  },
+  "tiny_beat": {
+   "below": 0.15,
+   "max_share": 0.2
+  },
+  "cam_height_m": [
+   0.3,
+   0.6
+  ],
+  "eye_height_ok_share": 0.3,
+  "lens_mm": [
+   18,
+   28
+  ],
+  "yaw_off_facade_deg": "exterior p50 10-20, p75 30; interior p50 0, p75 20",
+  "tilt_up_deg": [
+   0,
+   16
+  ],
+  "foreground_near_lens": true,
+  "sky_top20_median": 0.24,
+  "yaw_off_facade_by": "camera, rig LOCKED_TRACK -> camera",
+  "rig_yaw_tol_deg": null,
+  "rig_note": "rig LOCKED_TRACK targets the journey camera (mt_build), so pans are safe: yaw cap off. Set 8 if a rig is baked to a fixed yaw.",
+  "cam_height": "level camera at ~0.72 of the character's height (horizon 0.26 hero heights above torso centre; 'eye' label 78 %, 'low' 4 %)",
+  "tilt": "level 78 % (horizon median 0.52 of frame)",
+  "foreground": "present in 21 % (ext medium) / 30 % (interior) of frames, covering 0.07-0.21 (p50 0.12-0.16); kinds furniture, person, plant, vehicle",
+  "sky_top20": "ext medium p50 0.16 (p25 0, p75 0.63); interior 0",
+  "supersedes": "pop report's low 0.3-0.6 m up-tilted camera (by eye on 40 frames)"
+ },
+ "shots": [
+  {
+   "shot": "S21",
+   "cam": "cam_S21",
+   "f0": 1509,
+   "f1": 1585,
+   "line": "You see, the monk was never just selling sweets, he was selling the custard tart that Lisbon still lines up for today.",
+   "lead_camera": "slow push (turn beat, 6 f early cut)",
+   "follow": [],
+   "crash": [
+    {
+     "f": 1511,
+     "scale": 1.8,
+     "frames": 70,
+     "target": "face",
+     "subject": "S21_monk",
+     "close": false
+    }
+   ],
+   "nochain": [],
+   "note": "slow push (chain); turn beat",
+   "journey": "J6",
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": true,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.3
+   },
+   "chain": false,
+   "builder_note": "chain off: random tilt walk reached 29 deg (ceiling); authored pushes instead"
+  }
+ ],
+ "_budget": {
+  "planned_crashes": 18,
+  "minutes": 1.1,
+  "planned_crashes_per_min": 16.4,
+  "follow_windows": 20,
+  "whips": 8,
+  "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
+ },
+ "zoom_targets_rick": {
+  "source": "rickzoom.py end frames, Rick #22 + #35, 56 zoom-ins, by-eye labels (K, Dec 21)",
+  "face_or_character": 0.46,
+  "prop_or_hand": 0.38,
+  "place": 0.16,
+  "torso_only": 0.0,
+  "status": "P-Z1 (Astra, 35 videos) to confirm"
+ }
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "shot": "S19",
+  "char": "S19_baker1",
+  "hand": "h31",
+  "prop": "S2_bigoven1_body",
+  "grab": 1358,
+  "release": 1380,
+  "kind": "push"
+ },
+ {
+  "shot": "S19",
+  "char": "S19_baker2",
+  "hand": "h3-1",
+  "prop": "S2_bigoven2_door",
+  "grab": 1377,
+  "release": 1381,
+  "kind": "push"
+ },
+ {
+  "shot": "S20",
+  "char": "S20_shopman",
+  "hand": "h31",
+  "prop": "recipe_S20",
+  "grab": 1399,
+  "release": 1420,
+  "kind": "hold"
+ },
+ {
+  "shot": "S20",
+  "char": "S20_shopman",
+  "hand": "h31",
+  "prop": "key_S20",
+  "grab": 1414,
+  "release": 1437,
+  "kind": "hold"
+ }
+]

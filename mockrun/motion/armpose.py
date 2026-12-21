@@ -42,6 +42,9 @@ if CJ and os.path.exists(CJ):
             (carry if rides(e) else grip).setdefault((e['char'], sd), []).append((e['grab'], e['release']))
 MOVE = {}          # planned mannerisms (narract act "move"): the hand is where the plan put it; only layer the arm in front of the body
 for ch_, sd_, a_, b_ in json.loads(sc.get('move_hold', '[]')): MOVE.setdefault((ch_, sd_), []).append((a_, b_))
+_ev = json.load(open(CJ)) if CJ and os.path.exists(CJ) else []; _ev = _ev.get('events', _ev) if isinstance(_ev, dict) else _ev
+for ch_, a_, b_ in {(e['char'], e['f0'], e['f1']) for e in _ev if e.get('kind') == 'bellylaugh'} | {tuple(x) for x in json.loads(sc.get('reactions', '[]'))}:
+    for sd_ in ('1', '-1'): MOVE.setdefault((ch_, sd_), []).append((a_ + 6, b_ - 6))      # a laugh holds the belly: hands stay
 def mw(ch, sd, f):  # 1 inside a planned move incl. its 6 f in / out, easing to 0 over 4 f more
     d = min((max(a_ - 6 - f, f - b_ - 6, 0) for a_, b_ in MOVE.get((ch, sd), [])), default=99)
     return max(0.0, 1 - d / 4)
@@ -57,7 +60,7 @@ def rootfix(sd, yaw, F, hw, xa, hx, cap):        # T010: roots sit at the should
     k = max(0.0, min(1.0, (hx / hw - .5) / .5)) if near else 1.0      # near arm: only a hand working in FRONT of the body earns the chest root;
     k = k * k * (3 - 2 * k)                                          # a hand out on its own side starts at the shoulder edge (owner Dec 21 23:01Z, spoon arm)
     lo, want = (-.1 + .4 * k, .1 + .4 * k) if near else (.3, .5) if y < 22 else (.35, .62)
-    want = min(want * hw, cap); lo = min(lo * hw, cap - .06 * hw)    # cap: on the painted torso at the shoulder's own height
+    want = min(want * hw, cap); lo = min(lo * hw, cap - .15 * hw)    # cap: on the painted torso at the shoulder's own height
     return (want, xa < lo) if xa < want - 1e-4 else (cap, False) if xa > cap else None
 def bowdir(sd, yaw, F, R, U, nv):
     v = R * outdir(sd, yaw, F) - U; v = v - nv * v.dot(nv); n_ = v.length
@@ -139,16 +142,20 @@ for S, (f0, f1) in sorted(shots.items()):
                 dt = min((centre(o) - cam.matrix_world.translation).dot(-cm.col[2].normalized()) for o in tv)
                 halfw = pfrac(tv[0]) * tv[0].dimensions.x / 2
                 tc = centre(tv[0]); sgn = outdir(sd, yaw, F)
-                hx = (H - tc).dot(R) * sgn
+                # the torso's own width axis on screen (from the J2 thread): on a leaning body, sideways along the camera is off his shoulder line
+                tx_ = tv[0].matrix_world.to_3x3().col[0]; RT = R * tx_.dot(R) + U * tx_.dot(U); RT = RT.normalized() if RT.length > 1e-6 else R.copy()
+                if RT.dot(R) < 0: RT = -RT
+                if RT.dot(R) < .5: RT = R.copy()
+                hx = (H - tc).dot(RT) * sgn
                 ox, oy = (H - A).dot(R) * sgn / HW, (H - A).dot(U) / HW      # hand from the shoulder, outward and up
                 # a carried prop held out at shoulder height on a stretched arm hangs in a long sag (owner Dec 21 23:01Z). Rick holds with
                 # a clear elbow: chord .4-.6 HW, elbow 53-117 deg (12 sailor, phone, drink, money; #22 drill), hand below the shoulder
                 sag_ = carr and not fixd and not pm_ and hx > .6 * halfw and -.33 < oy < .15 and math.hypot(ox, oy) > .42
                 cross = not 75 <= abs(yaw) <= 105 and not held and not pm_ and hx < .8 * halfw and -.95 * HW < (H - A).dot(U) < 0
-                xa = (A - tc).dot(R) * sgn; near_ = not (22 <= abs(yaw) <= 105 and sd == ('1' if F > 0 else '-1')) and abs(yaw) <= 105; rfb = rootfix(sd, yaw, F, halfw, xa, hx, rowcap(tv[0], A, R, sgn, HW, .08 if near_ else 0)); rf = rfb and rfb[0]; tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
+                xa = (A - tc).dot(RT) * sgn; near_ = not (22 <= abs(yaw) <= 105 and sd == ('1' if F > 0 else '-1')) and abs(yaw) <= 105; rfb = rootfix(sd, yaw, F, halfw, xa, hx, rowcap(tv[0], A, RT, sgn, HW, .08 if near_ else 0)); rf = rfb and rfb[0]; tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
                 eb = max((O['%s_%s%s' % (c.name, q_, sd)].matrix_world.translation for q_ in ('b3', 'b3b')), key=lambda p_: (p_ - A - nv * (p_ - A).dot(nv)).length)
                 PTS.append(dict(ch=c.name, side=sd, f=f, yaw=yaw, held=bool(held), hw=1.0, **{q_: [round((p_ - tc).dot(R) / HW, 3), round((p_ - tc).dot(U) / HW, 3)] for q_, p_ in (('shoulder', A), ('elbow', eb.copy()), ('hand', H), ('body', tc))}))
-                rows[f] = dict(mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, root=bool(rfb and rfb[1]), sag=bool(sag_), carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
+                rows[f] = dict(RT=RT, mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, root=bool(rfb and rfb[1]), sag=bool(sag_), carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
             for kind in ('back', 'rev', 'cross', 'root', 'sag'):
                 bad = sorted(f for f, x in rows.items() if x[kind])
                 if bad:
@@ -168,13 +175,13 @@ if FIX and work:
         for f in fr:                                    # target hand (world) on Rick's hang; untouched frames keep theirs
             x = rows[f]
             if x['sag']:                              # carried prop: Rick's bent-elbow hold, drink, phone and sailor arms (Q18): hand at the waist on its own side, elbow out
-                AA = x['A'] + x['R'] * (x['rf'] or 0); sg_ = outdir(sd, x['yaw'], x['F']); rel = x['H'] - AA
+                AA = x['A'] + x['RT'] * (x['rf'] or 0); sg_ = outdir(sd, x['yaw'], x['F']); rel = x['H'] - AA
                 tgt[f] = x['R'] * (sg_ * .14 * HW - rel.dot(x['R'])) + x['U'] * (-.50 * HW - rel.dot(x['U'])); continue
             if x['held'] or x['mv'] == 1: continue
             side = x['F'] and 75 <= abs(x['yaw']) <= 105 and sd == ('1' if x['F'] > 0 else '-1')
             if not x['cross'] and (not x['F'] or x['u'] >= -BACKLIM) and not side: continue
             # Rick's hang: chord .82 of the noodle (same reach rule as limbroot), at most BACKLIM behind, depth kept small
-            C = .82 * (L - x['mitt']); AA = x['A'] + x['R'] * (x['rf'] or 0); rel = x['H'] - AA; Dc = x['R'].cross(x['U']).normalized()
+            C = .82 * (L - x['mitt']); AA = x['A'] + x['RT'] * (x['rf'] or 0); rel = x['H'] - AA; Dc = x['R'].cross(x['U']).normalized()
             ru, rv, rd = rel.dot(x['R']) * x['F'], rel.dot(x['U']), rel.dot(Dc)
             ru2 = -BACKLIM * C
             if side:
@@ -205,7 +212,7 @@ if FIX and work:
         for f in fr:
             x = rows[f]
             sc.frame_set(f)
-            A = ap.matrix_world.translation + x['R'] * (x['rf'] or 0); H = h3.matrix_world.translation.copy()
+            A = ap.matrix_world.translation + x['RT'] * (x['rf'] or 0); H = h3.matrix_world.translation.copy()
             dW = sm.get(f, Vector()) * (1 - x['mv'])
             Hn = H + dW; vv = Hn - A; c_ = vv.length
             Tarc = L - x['mitt']; Lr = Tarc * 1.06

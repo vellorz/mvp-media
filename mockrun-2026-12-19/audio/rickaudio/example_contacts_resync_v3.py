@@ -18,6 +18,12 @@ mv(1426,1428,what='iron box lid',hero=True,bank_key='door_door_metal'); mv(1453,
 mv(1748,1726,what='private door',hero=False,surface='metal',bank_key='door_door_metal'); add(1782,'press','key','S23','press_key_metal','metal',gain_db=-2)
 mv(1825,1803); [add(f,'press','dough','S24','press_dough_metal','metal',gain_db=-5) for f in (1811,1819)]   # f1807/1815/1823 pats: too close for their own event
 mv(1851,1846); mv(1909,1917)
+# v5 (Dec 21 23:25Z): J4 v3/v1, J5 v3, S23 door by the baker's hand
+add(1046,'grab','tart shop man','S13','grab')
+mv(1092,1109); mv(1107,1116)          # boy takes the tart, bites
+mv(1332,1341)                         # cloth lands
+next(x for x in e if x['f']==1428)['f']=1427; next(x for x in e if x['f']==1439).update(f=1438,gain_db=2.0)   # box lid shuts, key in the lock (f1437, turns f1439)
+next(x for x in e if x['f']==1726)['f']=1727
 e=[x for x in e if x['f']!=1509]; add(1509,'grab','tart','S21','grab')
 next(x for x in e if x['f']==542)['gain_db']=2.0; next(x for x in e if x['f']==546)['gain_db']=4.3   # second and third knock a little louder
 e.sort(key=lambda x:x['f']); json.dump(e,open('../lisbon/contacts_v3.json','w'),indent=0); print(len(e))

@@ -102,7 +102,7 @@ def main():
     if signs: warn.append('V1 ' + '; '.join(signs))
     kok, kt, kv = knockcheck.check_dir(out)
     if kok is not None:
-        R.append(('K2 knocks heard over voice+music dB', ' '.join(f'{x:+.1f}' for x in kv), kok, '>= 2/3 of knocks at >= -6'))
+        R.append(('K2 knocks heard over voice+music dB', ' '.join(f'{x:+.1f}' for x in kv), kok, 'every knock >= -6'))
         hid = [f'{t:.2f}s' for t, x in zip(kt, kv) if x < knockcheck.LIMIT]
         if hid: warn.append('K2 hidden knock at ' + ', '.join(hid))
     # B1-B3 from true stems (same formulas as gap-audit audscore)

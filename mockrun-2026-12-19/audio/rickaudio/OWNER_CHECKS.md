@@ -25,3 +25,10 @@ Is each knock louder than voice + music in at least one band between 250 Hz and 
 - Rick, 25 videos not used while setting the limit, three loudest effects each: 23/25 pass (#08 and #09 fail). These are loud effects, not hand-labelled knocks.
 - Limit: only mixes whose knock contacts carry "knock" in key/what are judged.
 - 23:10Z, after Q's test: in our own mixes the check now listens to the knock alone (`stem_knock.wav`, written by mixer.py) against everything else, and the loaded file must be a knock file. v4: +20.5 / +9.8 / -3.7, PASS. Wrong file FAIL, knocks removed FAIL (also with all other effects 12 dB louder), knocks turned down 6 or 12 dB still PASS on 2 of 3 (12 dB: +8.5 / -2.2 / -15.8, with a warning for the hidden one). With `--stems` (split mixes, Rick) any loud effect still counts, so there it proves loudness, not that it is a knock.
+
+## After Q's rerun (23:10Z)
+- Q's verdict: voice PROVEN with its limits; knock works on our mixes, not proven on Rick.
+- Knock rule in our mixes is now EVERY knock >= -6 dB. v4 passes; the same knocks 6 dB quieter fail. This replaces "2 of 3" above for our mixes.
+- Rick, visible hits labelled from the picture (thud, impact, knock, clink; Q16 labels): 13 of 14 heard, but only 6 videos, so still short of the 7 the rule asks for. Unlabelled-contact doors: 1 of 2 heard.
+- Hum/rumble sign added: quietest 5 % of 40-250 Hz must stay 36.8 dB under loud speech (set videos max -39.8, other 28 max -39.1). 60 Hz hum at 35 and 45 dB under the voice peak fails; at 55 dB it passes.
+- Still missed on our voice: pink noise at -45 dB, white hiss at -50 dB (Q's test; our own -50 file was caught, so -50 is the edge), echo only shorter than 7 ms.

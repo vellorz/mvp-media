@@ -20,6 +20,10 @@ EVENTS = [('blink', [('blinkhalf', 1), ('blink', 2), ('blinkhalf', 1)]),
           ('dart', [('lookR', 7)])]
 
 
+# eyes already shut or squeezed (laugh arcs, wince): no blink and no dart over them, the brows may still flick (draft check Q78)
+CLOSED = set(re.findall(r"'(\w+)'", re.search(r'CLOSED = \{(.*?)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'facevariants.py')).read(), re.S)[1]))
+
+
 def h(*a):
     return int(hashlib.sha1('|'.join(map(str, a)).encode()).hexdigest()[:8], 16)
 
@@ -109,6 +113,7 @@ def run():
                 t = f0 + 4 + (ci * 5) % 9 + h(ch, f0) % 4          # stagger between characters
                 while t < f1 - 2:
                     name, seq = EVENTS[ei % len(EVENTS)]; ei += 1
+                    if key in CLOSED: name, seq = EVENTS[1]
                     ft = t
                     for var, n in seq:
                         tw = twin(o, '%s_d_%s+%s' % (ch, key, var), os.path.join(FV, '%s_h_%s+%s@F.png' % (kind, key, var)))

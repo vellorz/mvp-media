@@ -64,3 +64,5 @@ evidence/*.json (toy before/after), stills in /mnt/project-files/mock-run-2026-1
 | kit_draft.py | draft cast from library heads and bodies; always built whole |
 | kit_blinks.py | blinks and glances for a kit_draft cast (run after kit_draft.py) |
 | safekeys.py | swaps the few face keys that break on some heads (rage_red, rage with glasses, cheesy_grin, cool_shades) for a clean face of the same mood; run last |
+| moustache.py | shop man front cards: standard face marks + one clean moustache, mouth below it (then turncards, browfix). Q79 |
+| facevariants.CLOSED | faces with shut eyes: no blink (cards are copies, bl_facealive skips them). Q78 |

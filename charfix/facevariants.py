@@ -18,6 +18,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import turncards as T
 
 EXL, EXR, EYV = 416.0, 625.0, 540.0     # neutral eye centres (face2.py), eye line before the per-kind seat offset (cy 544)
+# eyes already shut or squeezed: a blink would open them half way in the middle of a laugh (draft check Q78)
+CLOSED = {'asleep', 'beam_open', 'cheesy_grin', 'closed_O', 'closed_annoyed', 'content', 'cry_laugh', 'grin_closed_teeth', 'happy', 'laugh',
+          'laugh_squeeze', 'nervous', 'open_smile', 'ouch', 'proud_blush', 'sigh', 'smug_laugh', 'squeeze', 'wince', 'wince_o', 'crazy_wink'}
 VARS = ('blinkhalf', 'blink', 'browup', 'lookL', 'lookR')
 
 
@@ -125,7 +128,7 @@ def run(src, out, kinds, keys):
             outs = {}
             for v, k in (('blinkhalf', 'blink_half'), ('blink', 'blink')):
                 c, e = bl[k]
-                outs[v] = compose(card, base, brows | rest, c, e, clip)
+                outs[v] = card.copy() if key in CLOSED else compose(card, base, brows | rest, c, e, clip)
             L, m = shift(card, brows, 0, -0.022 * W)
             # brow and lid drawn as one shape (sad, angry, wince...): lifting the brow tore a white slash through the lid
             # (draft check Q69), so these faces keep their brows still

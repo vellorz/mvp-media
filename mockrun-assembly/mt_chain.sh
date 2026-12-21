@@ -52,6 +52,13 @@ RP=$W/40i0lc/rick-pop
 step seamfix    $RUN $B $HERE/seamfix.py $B
 step shouldergap2 $RUN $B $MO/shouldergap.py $WD/shoulder2.json --fix $B
 step limbroot2  $RUN $B $MO/limbroot.py $WD/limbroot1.json --contacts $CT --fix $B
+# v3e: limbroot's droop reverses elbows and armpose's fold shortens arms; alternate twice, then mirror any forward elbow left
+for i in 1 2; do
+  step armpose$i  $RUN $B $MO/armpose.py $WD/armpose$i.json --contacts $CT --fix $B
+  step limbroot3_$i $RUN $B $MO/limbroot.py $WD/limbroot3_$i.json --contacts $CT --fix $B
+done
+step armsettle  $RUN $B $HERE/armsettle.py $B ${ARMEXT:-}
+step propground $RUN $B $MO/propground.py $WD/propground1.json --fix $B
 step legjoin2   $RUN $B $MO/legjoin.py $WD/legjoin1.json --fix $B
 step despike    $RUN $B $HERE/despike.py $B
 step attachfix  $RUN $B $RP/attachcheck.py --fix --out $B
@@ -66,4 +73,7 @@ step limbs_end  $RUN $B $MO/limbcount.py $WD/limbs_end.json
 step legjoin_end $RUN $B $MO/legjoin.py $WD/legjoin_end.json
 step limbroot_end $RUN $B $MO/limbroot.py $WD/limbroot_end.json --contacts $CT
 step shoulder_end $RUN $B $MO/shouldergap.py $WD/shoulder_end.json
+step armpose_end $RUN $B $MO/armpose.py $WD/armpose_end.json --contacts $CT
+step propground_end $RUN $B $MO/propground.py $WD/propground_end.json
+step hipjoin_end $RUN $B $MO/hipjoin.py $WD/hipjoin_end.json
 cp $B $WD/out.blend; echo "CHAIN_DONE $WD/out.blend" | tee -a $LOG

@@ -224,10 +224,11 @@ f_sec, f_rec, f_only, f_monks = wf('secret', a - 6), wf('recipe', a), wf('only',
 face_seq(m5, [(a, 'deadpan_tick'), (f_sec, 'smug'), (f_rec, 'eager'), (f_only, 'side_eye'), (f_monks, 'smug')], b)
 m5['root_ref'] = 'S05_monk'
 h3 = m5['objs']['S05_monk_h31']; p0 = h3.location.copy()
-pocket = p0 + Vector((-0.10, 0, -0.10))          # hand to the robe pocket (pat) ...
-kloc(h3, a, p0); kloc(h3, a + 6, pocket); kloc(h3, a + 9, pocket + Vector((0, 0, 0.03))); kloc(h3, a + 12, pocket)
-kloc(h3, f_rec - 2, pocket); kloc(h3, f_rec + 8, pocket + Vector((0.02, -0.02, 0.22)))   # ... pull the paper up to the chest so it reads in hand (lead note 2)
-kloc(h3, f_monks + 4, pocket + Vector((0.02, -0.02, 0.22))); kloc(h3, b - 6, pocket); kloc(h3, b, pocket)  # tuck back
+pocket = p0 + Vector((-0.10, 0, -0.10))          # robe pocket (recipe tuck) ...
+patp = pocket + Vector((0, 0, 0.08))             # pat 8 cm higher than the pocket: arm stays in the 1.0-1.25 HW band (v3e limbroot)
+kloc(h3, a, p0); kloc(h3, a + 6, patp); kloc(h3, a + 9, patp + Vector((0, 0, 0.03))); kloc(h3, a + 12, patp)
+kloc(h3, f_rec - 2, pocket); kloc(h3, f_rec + 8, pocket + Vector((0.02, -0.02, 0.18)))   # ... pull the paper up to the chest so it reads in hand (lead note 2)
+kloc(h3, f_monks + 4, pocket + Vector((0.02, -0.02, 0.18))); kloc(h3, b - 6, pocket); kloc(h3, b, pocket)  # tuck back
 # recipe paper: folded card held in the right mitten between grab (f_rec-2) and release (b-6)
 pm = bpy.data.materials.new('recipe_paper'); pm.diffuse_color = (0.93, 0.88, 0.74, 1)
 pm.use_nodes = True; pm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.93, 0.88, 0.74, 1)
@@ -252,7 +253,7 @@ walk0, walk1 = tw + 2, S06[1]                      # walk ends at the door on th
 show_char(m6, (a, b), legs_ranges=[(a, walk0), (walk1, b)])
 for i, w in enumerate(m6['W']):                     # walk cards alternate every 5 f (walkrig re-draws the legs on ones)
     key_hide(w, [(f, min(f + 5, walk1)) for f in range(walk0 + 5 * i, walk1, 10)])
-root6 = m6['root']; r0 = root6.location.copy(); rd = Vector((door.x - 0.28, door.y - 0.10, ground(door.x - 0.28, door.y - 0.10)))   # stops at the wall, left of the door leaf, in mitten reach
+root6 = m6['root']; r0 = root6.location.copy(); rd = Vector((door.x - 0.23, door.y - 0.10, ground(door.x - 0.23, door.y - 0.10)))   # stops at the wall, left of the door leaf, in mitten reach
 print('GROUND monk walk z %.3f -> %.3f, S05 monk z %.3f' % (r0.z, rd.z, m5['root'].location.z)); kloc(root6, a, r0); kloc(root6, walk0, r0, 'LINEAR'); kloc(root6, walk1, rd, 'LINEAR'); kloc(root6, b, rd)
 f_kn, f_said, f_bake = wf('knocked', S07[0] - 4), wf('said', S07[0]), wf('bake', S07[0])
 TURN = {'S06_monk': {'keys': [[a, 0], [tw - 9, 0], [tw - 6, 30], [tw - 3, 60], [tw, 90], [f_said - 6, 90], [f_said - 2, 45], [b, 45]], 'kind': 'A'},
@@ -265,16 +266,17 @@ KN = [f_kn, f_kn + 8, f_kn + 16]
 # the hit point is ON the door leaf face (world), converted to the hand target's parent space at the first knock
 leafK = M('shop_doorR'); bpy.context.view_layer.update()
 lw = leafK.matrix_world.translation; dims = leafK.dimensions
-kx = lw.x - 0.5 * dims.x + 0.10
+KZ = 1.10                                     # knock height (v3e: 1.20 over-stretched the arm)
+kx = lw.x - 0.5 * dims.x - 0.12   # v3e: knock spot 22 cm nearer the monk's shoulder (arm band)
 # front face of whatever sits on the leaf at the knock spot (raised panels included), from world bounding boxes
 fy = lw.y - 0.5 * dims.y
 for o in bpy.data.objects:
     if o.type != 'MESH' or not (o.name.startswith('door_panel') or o.name.startswith('shop_door')): continue
     bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
-    if min(v.x for v in bb) - .02 <= kx <= max(v.x for v in bb) + .02 and min(v.z for v in bb) <= 1.2 <= max(v.z for v in bb):
+    if min(v.x for v in bb) - .02 <= kx <= max(v.x for v in bb) + .02 and min(v.z for v in bb) <= KZ <= max(v.z for v in bb):
         fy = min(fy, min(v.y for v in bb))
 MR = 0.03                                            # mitten radius: the mitten edge touches the face, never sinks in
-Pw = Vector((kx, fy - MR - 0.004, 1.20)); Bw = Pw + Vector((0, -0.12, -0.02))   # pull back toward camera between knocks
+Pw = Vector((kx, fy - MR - 0.004, KZ)); Bw = Pw + Vector((0, -0.12, -0.02))   # pull back toward camera between knocks
 sc.frame_set(KN[0]); bpy.context.view_layer.update()
 PM = (h7.parent.matrix_world @ h7.matrix_parent_inverse).inverted()
 hit = PM @ Pw; back = (PM @ Bw) - hit

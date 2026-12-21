@@ -79,6 +79,7 @@ for i in 1 2; do
 done
 step armsettle  $RUN $B $HERE/armsettle.py $B ${ARMEXT:-}
 step handjitter $RUN $B $MO/handjitter.py $WD/handjitter1.json --contacts $CT --cues "${HJCUES:-600-655}" --fix $B
+step talk       $RUN $B $MO/talk.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $B --report $WD/talk.json
 step propground $RUN $B $MO/propground.py $WD/propground1.json --fix $B
 step legjoin2   $RUN $B $MO/legjoin.py $WD/legjoin1.json --fix $B
 step despike    $RUN $B $HERE/despike.py $B
@@ -98,5 +99,6 @@ step armpose_end $RUN $B $MO/armpose.py $WD/armpose_end.json --contacts $CT
 step propground_end $RUN $B $MO/propground.py $WD/propground_end.json
 step hipjoin_end $RUN $B $MO/hipjoin.py $WD/hipjoin_end.json
 step footlock_end $RUN $B $MO/footlock.py $WD/footlock_end.json
+step talkcheck_end $RUN $B $MO/talkcheck.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $WD/talkcheck_end.json
 step handjitter_end $RUN $B $MO/handjitter.py $WD/handjitter_end.json --contacts $CT --cues "${HJCUES:-600-655}"
 cp $B $WD/out.blend; echo "CHAIN_DONE $WD/out.blend" | tee -a $LOG

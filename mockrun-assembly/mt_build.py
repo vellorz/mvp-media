@@ -333,17 +333,7 @@ kloc(wh7, f_laugh - 4, w70)
 # belly card shakes (x squash, decaying ~5 Hz), both hands come up then settle on the belly. Planar moves only (no 3D mesh rotation).
 lean7 = s7['objs']['S06_shopman_lean']; l70 = lean7.location.copy(); bt7 = s7['objs']['S06_shopman_btop']; bs0 = bt7.scale.copy()
 fb0, fb1 = int(round(20.1 * 30)), int(round(21.7 * 30))
-kloc(lean7, f_laugh - 4, l70); kloc(lean7, f_laugh + 2, l70 + Vector((0, 0, 0.045)))
-_g8 = _r.Random(808); f = f_laugh + 2; sgn = 1
-while f < S08[1] - 2:
-    kloc(wh7, f, w70 + Vector((sgn * _g8.uniform(.015, .03), 0, _g8.uniform(-.012, .0)))); sgn = -sgn
-    kloc(lean7, f, l70 + Vector((0, 0, _g8.uniform(.02, .05)))); f += _g8.randint(4, 6)
-kloc(wh7, S08[1], w70); kloc(lean7, S08[1], l70 + Vector((0, 0, .02)))
-bt7.keyframe_insert('scale', frame=fb0 - 2)
-for f in range(fb0, fb1 + 1, 3):
-    u = (f - fb0) / max(1, fb1 - fb0); amp = 0.08 * (1 - 0.6 * u) * (1 if ((f - fb0) // 3) % 2 == 0 else -1)
-    bt7.scale = (bs0.x * (1 + amp), bs0.y, bs0.z * (1 - 0.35 * amp)); bt7.keyframe_insert('scale', frame=f)
-bt7.scale = bs0; bt7.keyframe_insert('scale', frame=fb1 + 3)
+# M 07:36Z: the rock is narract belly_laugh (whole-torso rock on _lean, peaks 4-6 f, head back); no _whole keys (feet planted), no belly scaling (Rick never scales the belly)
 for sd in ('1', '-1'):
     hh = s7['objs'].get('S06_shopman_h3' + sd)
     if not hh: continue

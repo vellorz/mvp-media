@@ -32,3 +32,9 @@ Is each knock louder than voice + music in at least one band between 250 Hz and 
 - Rick, visible hits labelled from the picture (thud, impact, knock, clink; Q16 labels): 13 of 14 heard, but only 6 videos, so still short of the 7 the rule asks for. Unlabelled-contact doors: 1 of 2 heard.
 - Hum/rumble sign added: quietest 5 % of 40-250 Hz must stay 36.8 dB under loud speech (set videos max -39.8, other 28 max -39.1). 60 Hz hum at 35 and 45 dB under the voice peak fails; at 55 dB it passes.
 - Still missed on our voice: pink noise at -45 dB, white hiss at -50 dB (Q's test; our own -50 file was caught, so -50 is the edge), echo only shorter than 7 ms.
+
+## Seventh labelled video, Rick 12 (23:12Z, labels by Q from the picture)
+- 1.20 s fist on the button -6.4 dB, 1.65 s man and chair land -6.3 dB: both just miss the -6 limit. The limit was NOT moved to let them in.
+- Total for visible hits, mostly not knocks: 13 of 16 heard; 5 of 7 videos have every hit heard (#12 and #32 do not; #32 = shoe plant at 6.66 s, -31.6).
+- Not independent: the -6 limit was picked after the Q16 events of these same videos (12 24 28 29 30 31 32 33 34 35) had been looked at. So knockcheck stays NOT PROVEN on Rick. It is a rule for our own planned knocks, stricter than some of Rick's hits.
+- Hum sign: tested by Q on 3c8ba59 (50 + 150 Hz hum fails, clean voice passes).

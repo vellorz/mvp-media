@@ -1,0 +1,310 @@
+{
+ "_doc": "make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.",
+ "subjects": {
+  "monk": "S06_monk",
+  "recipe": "recipe_S05",
+  "shop_door": "shop_doorR_hinge",
+  "soldier": "S01_soldier",
+  "shopman": "S06_shopman",
+  "boy": "S14_boy",
+  "baker": "S19_baker",
+  "crowd": "S22_crowd",
+  "monk_hand": "S06_monk_h31",
+  "oven": "S11_oven",
+  "oven1": "S19_oven1",
+  "private_door": "S23_private_door",
+  "tray": "S10_tray",
+  "gate_leaf": "gate_leaf"
+ },
+ "framing": {
+  "status": "MEASURED: P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames, labels INFERRED by calibrated agents)",
+  "hero_prefixes": [
+   "monk"
+  ],
+  "hero_h": {
+   "exterior_medium": [
+    0.16,
+    0.41,
+    0.62
+   ],
+   "interior": [
+    0.27,
+    0.48,
+    0.73
+   ],
+   "exterior_wide": [
+    0.05,
+    0.11,
+    0.22
+   ],
+   "all": [
+    0.15,
+    0.42,
+    0.7
+   ],
+   "tiny_share": 0.1
+  },
+  "tiny_beat": {
+   "below": 0.15,
+   "max_share": 0.2
+  },
+  "cam_height_m": [
+   0.3,
+   0.6
+  ],
+  "eye_height_ok_share": 0.3,
+  "lens_mm": [
+   18,
+   28
+  ],
+  "yaw_off_facade_deg": "exterior p50 10-20, p75 30; interior p50 0, p75 20",
+  "tilt_up_deg": [
+   0,
+   16
+  ],
+  "foreground_near_lens": true,
+  "sky_top20_median": 0.24,
+  "yaw_off_facade_by": "camera, rig LOCKED_TRACK -> camera",
+  "rig_yaw_tol_deg": null,
+  "rig_note": "rig LOCKED_TRACK targets the journey camera (mt_build), so pans are safe: yaw cap off. Set 8 if a rig is baked to a fixed yaw.",
+  "cam_height": "level camera at ~0.72 of the character's height (horizon 0.26 hero heights above torso centre; 'eye' label 78 %, 'low' 4 %)",
+  "tilt": "level 78 % (horizon median 0.52 of frame)",
+  "foreground": "present in 21 % (ext medium) / 30 % (interior) of frames, covering 0.07-0.21 (p50 0.12-0.16); kinds furniture, person, plant, vehicle",
+  "sky_top20": "ext medium p50 0.16 (p25 0, p75 0.63); interior 0",
+  "supersedes": "pop report's low 0.3-0.6 m up-tilted camera (by eye on 40 frames)"
+ },
+ "shots": [
+  {
+   "shot": "S05",
+   "cam": "cam_S05",
+   "f0": 401,
+   "f1": 467,
+   "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
+   "lead_camera": "dive into robe pocket",
+   "follow": [
+    {
+     "subject": "recipe",
+     "f0": 411,
+     "f1": 447,
+     "class": "reach",
+     "target": "prop"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "dive into the robe pocket = G162 reach push +30 %",
+   "journey": "J1",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.3
+   }
+  },
+  {
+   "shot": "S06",
+   "cam": "cam_S06",
+   "f0": 467,
+   "f1": 527,
+   "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
+   "lead_camera": "truck-follow side walk (HARDEST SHOT: turn front->profile + walk + camera follow)",
+   "follow": [
+    {
+     "subject": "monk",
+     "f0": 485,
+     "f1": 527,
+     "class": "walk",
+     "push": 0.45
+    }
+   ],
+   "crash": [],
+   "nochain": [
+    [
+     467,
+     485
+    ]
+   ],
+   "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 45 % push: Rick main character median 0.34 of frame height, a tiny beat under 0.15 resolves to 0.35+ (guide 2i-12)",
+   "journey": "J2",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.22,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.1,
+    "note": "1-in-5 tiny beat: walk push resolves to ~0.36 at the door (B mt_build J2)",
+    "hero_x": 0.4
+   }
+  },
+  {
+   "shot": "S07",
+   "cam": "cam_S06",
+   "f0": 527,
+   "f1": 583,
+   "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
+   "lead_camera": "small push; then hold then pan to door opening",
+   "follow": [
+    {
+     "subject": "shop_door",
+     "f0": 536,
+     "f1": 556,
+     "class": "point",
+     "push": 0.12,
+     "target": "prop"
+    }
+   ],
+   "crash": [
+    {
+     "f": 531,
+     "scale": 1.4,
+     "frames": 6,
+     "close": true,
+     "target": "hand",
+     "subject": "monk_hand"
+    },
+    {
+     "f": 566,
+     "scale": 1.6,
+     "frames": 12,
+     "target": "face",
+     "subject": "monk",
+     "close": true,
+     "why": "Q16: quoted line 'I can bake.' -> speaker's face big"
+    }
+   ],
+   "nochain": [],
+   "note": "snap push on the first knock; then pan + small push to the opening door (door opens f540-547 at take 2, B)",
+   "journey": "J2",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": true,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.5
+   }
+  },
+  {
+   "shot": "S08",
+   "cam": "cam_S06",
+   "f0": 583,
+   "f1": 671,
+   "line": "The shop man laughed so hard his belly shook.",
+   "lead_camera": "crash zoom on laugh",
+   "follow": [
+    {
+     "subject": "shopman",
+     "f0": 603,
+     "f1": 651,
+     "class": "reach",
+     "push": 0.15,
+     "target": "face"
+    }
+   ],
+   "crash": [],
+   "nochain": [
+    [
+     603,
+     651
+    ]
+   ],
+   "note": "lead Dec 21: medium head-to-knees, small push-in on the belly shake (no 2x crash)",
+   "journey": "J2",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 1.2,
+    "fg": false,
+    "sky": true,
+    "hero": "shopman",
+    "at": 0.1,
+    "note": "lead: medium head-to-knees, head in the upper third; small push on the belly shake f603-651",
+    "hero_x": 0.5
+   }
+  },
+  {
+   "shot": "S09",
+   "cam": "cam_S06",
+   "f0": 671,
+   "f1": 749,
+   "line": "\"Sweets? From a monk? Nobody will buy that.\"",
+   "lead_camera": "pan across with pointing finger",
+   "follow": [],
+   "crash": [
+    {
+     "f": 674,
+     "scale": 1.6,
+     "frames": 12,
+     "target": "face",
+     "subject": "shopman",
+     "close": true,
+     "why": "Q16: quoted line -> speaker's face big"
+    }
+   ],
+   "nochain": [],
+   "note": "Q16: push onto the shop man's face on the first quoted syllable (replaces the finger pan)",
+   "journey": "J2",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "shopman",
+    "at": 0.3
+   }
+  }
+ ],
+ "_budget": {
+  "planned_crashes": 18,
+  "minutes": 1.1,
+  "planned_crashes_per_min": 16.4,
+  "follow_windows": 20,
+  "whips": 8,
+  "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
+ },
+ "zoom_targets_rick": {
+  "source": "rickzoom.py end frames, Rick #22 + #35, 56 zoom-ins, by-eye labels (K, Dec 21)",
+  "face_or_character": 0.46,
+  "prop_or_hand": 0.38,
+  "place": 0.16,
+  "torso_only": 0.0,
+  "status": "P-Z1 (Astra, 35 videos) to confirm"
+ }
+}

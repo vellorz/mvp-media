@@ -22,7 +22,8 @@ SHADE_B = float(os.environ.get('LOC_SHADE_B', '0.17'))  # base-colour factor on 
 # white face cards clip on the lit side, so the same factors read weaker on a face than on a body: faces get their own
 # Owner Dec 21 03:25Z (card "Yes, cap face shading"): faces stay near-white like Rick in daylight (face card white
 # Lab L >= 85; Rick median 94, p10 76.5). Day = an enabled SUN with strength >= 2 above 8.6 deg (or LOC_DAY=1):
-# faces get .50/.28 (the card white clips on the lit side; measured on RIVER: shade side L 90, lit L 100). Night/interior: face shade factors are held at
+# faces get .70/.50 (.50/.28 until Dec 21 22:55Z: measured ratio .71 = shade side L 72 on the J1 and J2 journeys, where the lit
+# side does not clip; .70/.50 measures .84 on both). Night/interior: face shade factors are held at
 # least one stop (x2) above the body's, capped at 1. Bodies keep the rule-723 shade in both modes.
 def _is_day():
     v = os.environ.get('LOC_DAY', 'auto')
@@ -37,8 +38,8 @@ def _is_day():
     return False
 DAY = _is_day()
 if DAY:
-    SHADE_F = float(os.environ.get('LOC_SHADE_F', '0.50'))
-    SHADE_BF = float(os.environ.get('LOC_SHADE_BF', '0.28'))
+    SHADE_F = float(os.environ.get('LOC_SHADE_F', '0.70'))
+    SHADE_BF = float(os.environ.get('LOC_SHADE_BF', '0.50'))
 else:
     SHADE_F = float(os.environ.get('LOC_SHADE_F', str(min(1.0, 2 * SHADE))))
     SHADE_BF = float(os.environ.get('LOC_SHADE_BF', str(min(1.0, 2 * SHADE_B))))
@@ -110,7 +111,10 @@ def card_axes(o):
 
 def patch_material(m, head=False):
     nt = m.node_tree
-    if 'LOC_f' in nt.nodes: return False
+    if 'LOC_f' in nt.nodes:   # already patched: only bring the shade factors up to the current values
+        nt.nodes['LOC_f'].inputs['To Min'].default_value = SHADE_F if head else SHADE
+        nt.nodes['LOC_fb'].inputs['To Min'].default_value = SHADE_BF if head else SHADE_B
+        return False
     p = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if p is None: return False
     N = nt.nodes.new; L = nt.links.new

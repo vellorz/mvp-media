@@ -1,0 +1,29 @@
+[
+ {
+  "shot": "S12",
+  "char": "S12_monk",
+  "hand": "h31",
+  "prop": "J4_tray_S12",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_shopman",
+  "hand": "h31",
+  "prop": "J4_cloth_S18",
+  "grab": 1211,
+  "release": 1332,
+  "kind": "hold"
+ },
+ {
+  "shot": "S18",
+  "char": "S12_shopman",
+  "prop": "J4_cloth_S18",
+  "kind": "drop",
+  "f0": 1333,
+  "land": 1341,
+  "surface": "stone"
+ }
+]

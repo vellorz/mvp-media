@@ -1,0 +1,5 @@
+J4 part c v1 (S17-S18, f1211-1356), 21 Dec ~22:33Z
+limbcheck PASS 0 | coplanar --min-area 0.002 PASS 0 | attachcheck PASS 0
+contactcheck: NOT RUN to the end on this version (was still running at hand-over; the held-tray false alarm is expected)
+legfix recheck: walkstance OK, hipjoin OK
+All other checks: NOT RUN on this version. Stills looked at: f1213, f1236, f1275

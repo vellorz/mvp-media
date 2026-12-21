@@ -20,7 +20,7 @@ for c in cues:
         f0 = int(round(W[i]['start'] * FPS)); f1 = int(round(W[j]['end'] * FPS))
         if c.get('clip_f'): f1 = min(f1, int(c['clip_f']))
         spans.append((c['who'], f0, f1)); break
-talk = [o for o in O if re.search(r'_d_talk[A-Z]', o.name) and o.type == 'MESH' and '_SHW' not in o.name]
+talk = [o for o in O if re.search(r'_d_talk[A-Z]|_d_[^~]*\+t', o.name) and o.type == 'MESH' and '_SHW' not in o.name]
 lo_f, hi_f = sc.frame_start, sc.frame_end
 shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {})
 if shots: lo_f, hi_f = min(v[0] for v in shots.values()), max(v[1] for v in shots.values())

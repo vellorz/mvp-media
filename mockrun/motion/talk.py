@@ -55,6 +55,11 @@ for c in cues:
     if not who: print('TALK skip: no visible', c['who'], 'at f%d' % f0); continue
     r = who[0]; rr = random.Random(zlib.crc32(('%s%d%s' % (r.name, f0, os.environ.get('SEED', ''))).encode()))
     faces = [o for o in O if o.name.startswith(r.name + '_d_') and o.type == 'MESH']
+    # C's per-expression lip-flap (charfix bl_lipflap.py, Rick rule 575: the speaker keeps his expression, only the mouth moves)
+    # owns the mouth when its <key>+t<M> twins are in the blend; never key both
+    if any('+t' in o.name for o in faces) and os.environ.get('TALKFORCE') != '1':
+        print('TALK skip %s f%d: lipflap +t cards present (bl_lipflap owns the mouth)' % (r.name, f0))
+        rep['talks'].append(dict(char=r.name, f0=f0, f1=f1, owner='lipflap')); continue
     # 1) syllable timeline -> shapes
     plan = []
     for k in range(i, j + 1):

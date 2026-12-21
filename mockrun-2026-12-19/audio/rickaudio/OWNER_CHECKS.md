@@ -8,6 +8,13 @@ Five signs: thin at 160 Hz, harsh at 5 kHz, constant edge at 5-9 kHz, no air at 
 - Rick: limits come from 7 videos (04 10 12 22 24 34 35). The other 28: 28/28 pass; 21 show no sign, 7 show one.
 - Honest note: "two or more" was chosen after seeing that 7 of the 28 show one sign. Cross-check with 500 random choices of the 7 limit videos: at least 26 of the other 28 pass every time (median 28), old voice caught 500/500, new voice passes 499/500.
 
+### Echo and hiss (added 23:10Z after Q's independent damage test showed both were missed)
+Each one alone = FAIL. Hiss: quietest 5 % of 5-12 kHz must stay 44.5 dB under loud speech. Echo: strongest repeat of the voice at 7-13 ms <= 5 %, at 13-80 ms <= 3.8 %.
+- Rick: 28/28 of the videos not used for limits still pass the whole check (set videos: hiss max -47.5, near 3.4 %, far 1.9 %). The margins were chosen after seeing all 35 (highest of the other 28: -48.1, 3.4 %, 3.3 %).
+- Damage added to all 35 Rick voices: hiss 45 and 50 dB under peak 35/35 caught, weak three-reflection echo 35/35, stronger echo, short echo (3-11 ms) and small/large room (0.3 / 0.6 s) all over the limits.
+- Not caught: hiss 55 dB under peak or lower; echo that is only shorter than 7 ms (outside the search range); mains hum (no test yet).
+- New voice passes; the old voice has no echo or hiss, it fails on the five tone signs.
+
 ## 12 Knock barely audible: knockcheck.py
 Is each knock louder than voice + music in at least one band between 250 Hz and 4 kHz (best band >= -6 dB)? At least 2 of 3 knocks must be.
 - **knocklevel.py could not catch this.** It measures the whole mix with the voice in it; the mix before the fix (lisbon_mix_take2_whip) reads -1.8 / -0.7 / +0.7 dB there, a clean pass. Keep it only as an upper limit (knock not too loud).
@@ -17,3 +24,4 @@ Is each knock louder than voice + music in at least one band between 250 Hz and 
 - The number for one knock can move by several dB between own stems and split, so the 2-of-3 rule matters more than any single value.
 - Rick, 25 videos not used while setting the limit, three loudest effects each: 23/25 pass (#08 and #09 fail). These are loud effects, not hand-labelled knocks.
 - Limit: only mixes whose knock contacts carry "knock" in key/what are judged.
+- 23:10Z, after Q's test: in our own mixes the check now listens to the knock alone (`stem_knock.wav`, written by mixer.py) against everything else, and the loaded file must be a knock file. v4: +20.5 / +9.8 / -3.7, PASS. Wrong file FAIL, knocks removed FAIL (also with all other effects 12 dB louder), knocks turned down 6 or 12 dB still PASS on 2 of 3 (12 dB: +8.5 / -2.2 / -15.8, with a warning for the hidden one). With `--stems` (split mixes, Rick) any loud effect still counts, so there it proves loudness, not that it is a knock.

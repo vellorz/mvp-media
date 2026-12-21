@@ -98,7 +98,7 @@ def main():
         R.append(('S6 hero hit pop dB (median)', round(float(np.median(pv)), 1), float(np.median(pv)) >= 4.5, '>= 4.5 (Rick 5.4)'))
     # V1 + K2: owner's Dec 21 complaints as standing hard checks (voicecheck.py, knockcheck.py)
     import voicecheck, knockcheck
-    vok, signs = voicecheck.check(os.path.join(out, 'stem_vo.wav')); R.append(('V1 narrator bad-microphone signs', len(signs), vok, '<= 1 of 5'))
+    vok, signs = voicecheck.check(os.path.join(out, 'stem_vo.wav')); R.append(('V1 narrator bad-microphone signs', len(signs), vok, '<= 1 of 5 tone signs, no echo, no hiss'))
     if signs: warn.append('V1 ' + '; '.join(signs))
     kok, kt, kv = knockcheck.check_dir(out)
     if kok is not None:

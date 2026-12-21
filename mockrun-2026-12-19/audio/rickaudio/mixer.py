@@ -13,6 +13,7 @@ import sys, os, json, glob, numpy as np, soundfile as sf, pyloudnorm as pyln, sc
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from measure import load, SR, true_peak_db, loud, vo_minus_bed, side_mid_db
 import elbank
+from knockcheck import is_knock
 def blk(x, b=4800):
     n = len(x) // b; return 20 * np.log10(np.sqrt((x[:n * b].reshape(n, b) ** 2).mean(1)) + 1e-9)
 def smooth_env(g, att_s, rel_s, hop_s):
@@ -123,7 +124,7 @@ def mix(plan, out):
     vpk = np.percentile(np.abs(V.mean(0)), 99.9); d6 = int(0.006 * SR)
     vlu = np.median(blk(V.mean(0), int(0.4 * SR))[blk(V.mean(0), int(0.4 * SR)) > blk(V.mean(0), int(0.4 * SR)).max() - 25])
     for it in range(4):
-        S = np.zeros((2, N))
+        S = np.zeros((2, N)); Kn = np.zeros((2, N))   # Kn = the knocks alone, for knockcheck
         for e in edl:
             if e.get('y') is None: continue
             x = e['y'] * 10 ** ((plan.get('sfx_peak_db', -6.0) + (e.get('boost_db', plan.get('hero_boost_db', 6.0)) if e.get('hero') else 0)) / 20) * vpk / (np.max(np.abs(e['y'])) + 1e-9) * 10 ** (e['gain_db'] / 20)
@@ -133,6 +134,7 @@ def mix(plan, out):
             s = int(e["frame"] / E["fps"] * SR); m = min(len(x), N - s)
             if m <= 0: e["dropped"] = "past end"; continue
             S[0, s:s + m] += L[:m]; S[1, s:s + m] += R[:m]
+            if is_knock(e): Kn[0, s:s + m] += L[:m]; Kn[1, s:s + m] += R[:m]
         bad = 0
         for e in edl:
             if e.get('y') is None or e.get('dropped'): continue
@@ -144,7 +146,7 @@ def mix(plan, out):
     Lay = layers(plan, V, N); S = S + Lay
     if plan.get('sfx_eq'):   # [[hz, dB], ...] over all effects: Rick's effects leave 1.5-4 kHz to the voice (hit centroid ~640 Hz, ours was 2500)
         q = sorted(plan['sfx_eq']); fq = np.linspace(0, SR / 2, 1025); h = ss.firwin2(2049, fq, 10 ** (np.interp(np.log2(np.maximum(fq, 20)), np.log2([a for a, _ in q]), [b for _, b in q]) / 20), fs=SR)
-        S = np.stack([ss.fftconvolve(b, h, 'same') for b in S]); Lay = np.stack([ss.fftconvolve(b, h, 'same') for b in Lay])
+        S = np.stack([ss.fftconvolve(b, h, 'same') for b in S]); Lay = np.stack([ss.fftconvolve(b, h, 'same') for b in Lay]); Kn = np.stack([ss.fftconvolve(b, h, 'same') for b in Kn])
     A = ambience(plan, V, N, act, hop)
     # B2 guard: Rick's bed range (1 s windows, p5-p95) tops out at 14.53 dB. Lift bed windows that sit more than 13.5 dB under the p95
     # (quiet cue intros, not planned dropouts) with a slow gain curve. Lisbon take 2 measured 14.58 without it.
@@ -205,7 +207,7 @@ def mix(plan, out):
     # master: -14 LUFS, TP <= -1.5, end lift
     meter = pyln.Meter(SR)
     for it in range(4):
-        k = 10 ** ((-14.0 - meter.integrated_loudness(M.T)) / 20); M *= k; V *= k; B *= k; S *= k; Lay *= k
+        k = 10 ** ((-14.0 - meter.integrated_loudness(M.T)) / 20); M *= k; V *= k; B *= k; S *= k; Lay *= k; Kn *= k
         L = loud(M)
         if L['last3_rel'] < -1.5:   # VO ended: lift the bed tail (T224)
             t = int(3.5 * SR); B[:, -t:] *= 10 ** ((-1.5 - L['last3_rel'] + 0.3) / 20); M = V + B + S; continue
@@ -213,7 +215,7 @@ def mix(plan, out):
             Ml = limiter(M); r = Ml / np.where(np.abs(M) > 1e-9, M, 1); M = Ml; continue
         break
     os.makedirs(out, exist_ok=True)
-    for n_, x in (('mix', M), ('stem_vo', V), ('stem_bed', B), ('stem_sfx', S), ('stem_layers', Lay)): sf.write(os.path.join(out, n_ + '.wav'), x.T, SR, subtype='PCM_24')
+    for n_, x in (('mix', M), ('stem_vo', V), ('stem_bed', B), ('stem_sfx', S), ('stem_layers', Lay), ('stem_knock', Kn)): sf.write(os.path.join(out, n_ + '.wav'), x.T, SR, subtype='PCM_24')
     rep = dict(loud=loud(M), dropouts=plan.get('dropouts', []), edl_path=os.path.abspath(plan['sfx_edl']), sfx=[{k: v for k, v in e.items() if k != 'y'} for e in edl], bed_base_db=float(base))
     json.dump(rep, open(os.path.join(out, 'mix_report.json'), 'w'), indent=1)
     # owner's standing checks run on every mix, even when nobody calls audiogate.py (which has them as hard gates)

@@ -22,12 +22,17 @@ def heard(s, r, sr, times): return [max(_one(s, r, sr, t + d) for d in (-.07, 0,
 def judge(v): return sum(x >= LIMIT for x in v) >= SHARE * len(v) - 1e-9
 def mono(p):
     x, sr = sf.read(p, always_2d=True); return x.mean(1), sr
-def knock_times(rep, fps=30): return [e['frame'] / fps for e in rep['sfx'] if 'knock' in ' '.join(str(e.get(k, '')) for k in ('key', 'bank_key', 'what', 'file'))]
-def check_dir(d):
-    t = knock_times(json.load(open(os.path.join(d, 'mix_report.json'))))
-    if not t: return None, [], []
-    s, sr = mono(os.path.join(d, 'stem_sfx.wav')); r = mono(os.path.join(d, 'stem_vo.wav'))[0] + mono(os.path.join(d, 'stem_bed.wav'))[0]
-    v = heard(s, r, sr, t); return judge(v), t, v
+def is_knock(e): return any('knock' in str(e.get(k, '')) for k in ('key', 'bank_key', 'what'))
+def check_dir(d, fps=30):
+    """our mix: the knocks alone (stem_knock.wav) against everything else, so no other effect can pass for a knock"""
+    ev = [e for e in json.load(open(os.path.join(d, 'mix_report.json')))['sfx'] if is_knock(e)]
+    if not ev: return None, [], []
+    t = [e['frame'] / fps for e in ev]; s, sr = mono(os.path.join(d, 'stem_sfx.wav')); r = mono(os.path.join(d, 'stem_vo.wav'))[0] + mono(os.path.join(d, 'stem_bed.wav'))[0]
+    p = os.path.join(d, 'stem_knock.wav')
+    if os.path.exists(p): k = mono(p)[0]; r = r + s - k; s = k   # mixes made before Dec 21 23:15Z have no knock stem: all effects count there
+    v = heard(s, r, sr, t)
+    v = [x if 'knock' in os.path.basename(str(e.get('file') or '')) and not e.get('dropped') else -99.0 for x, e in zip(v, ev)]   # no file, or a file that is not a knock = not heard
+    return judge(v), t, v
 if __name__ == '__main__':
     if sys.argv[1] == '--stems':
         s, sr = mono(sys.argv[2]); r = sum(mono(p)[0] for p in sys.argv[3].split(',')); t = [float(x) for x in sys.argv[4].split(',')]; v = heard(s, r, sr, t); ok = judge(v)

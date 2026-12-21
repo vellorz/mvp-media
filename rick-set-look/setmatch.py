@@ -19,7 +19,7 @@ usage:
                                                        group median vs Rick per-video medians
 Frames are resized to 540x960 (area) before measuring so any render size works.
 """
-import sys, json, glob, os
+import os, sys, json, glob, os
 import numpy as np
 import cv2
 
@@ -79,7 +79,10 @@ def char_mask(L):
     n, lab, st, _ = cv2.connectedComponentsWithStats(ink, 8)
     heavy = np.zeros_like(ink)
     for i in range(1, n):
-        if st[i, cv2.CC_STAT_AREA] >= 120:
+        x, y, w, h, a = st[i]
+        # long thin straight strokes (wall-base / sill / joint contact lines) are SET ink, not characters
+        thin = min(w, h) <= 6 and max(w, h) >= 30
+        if a >= 120 and not thin:
             heavy[lab == i] = 1
     m = cv2.morphologyEx(heavy, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
     # fill only small enclosed holes (faces, torsos), never big set areas
@@ -110,6 +113,8 @@ def measure(path):
     L, A, B = lab[..., 0], lab[..., 1], lab[..., 2]
     L8 = np.clip(L * 2.55, 0, 255).astype(np.uint8)
     cm, ink = char_mask(L)
+    if os.environ.get("SM_NOCHAR"):  # set-only stills (no characters/captions): keep every pixel as set
+        cm = np.zeros_like(cm)
     setm = ~cm
     share_set = float(setm.mean())
     r = {"file": os.path.basename(path), "set_share": round(share_set, 3)}

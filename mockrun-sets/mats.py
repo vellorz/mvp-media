@@ -196,7 +196,7 @@ def _maps(tex):
         return dict(diff=g('diff_*.jpg', '*_Color.jpg'), nor=g('nor_gl*.jpg', 'nor_*.jpg', '*_NormalGL.jpg'), rough=g('rough_*.jpg', '*_Roughness.jpg'))
     return None
 
-def scan(name, tex, rgb, tile=1.0, keep_hue=0.35, normal=1.0, fallback=None):
+def scan(name, tex, rgb, tile=1.0, keep_hue=0.35, normal=1.0, fallback=None, flatten=0.0):
     """scanned surface tinted so its AVERAGE linear colour ~ rgb (Rick: clean, value-matched; asset-lib lesson: raw scans
     render ~20 L too dark). Object-space box projection. Falls back to `fallback()` when the cache is missing."""
     m = bpy.data.materials.get(name)
@@ -221,7 +221,14 @@ def scan(name, tex, rgb, tile=1.0, keep_hue=0.35, normal=1.0, fallback=None):
     ti.inputs[7].default_value = (*(min(c / mean, 6.0) for c in rgb), 1); L.new(hs.outputs['Color'], ti.inputs[6])
     dr, _ = _drift(N, L, (1, 1, 1), 0.12, 0.08)
     t2 = N.new('ShaderNodeMix'); t2.data_type = 'RGBA'; t2.blend_type = 'MULTIPLY'; t2.inputs['Factor'].default_value = 1.0
-    L.new(ti.outputs[2], t2.inputs[6]); L.new(dr, t2.inputs[7]); L.new(t2.outputs[2], p.inputs['Base Color'])
+    src = ti.outputs[2]
+    if flatten > 0:   # calm faces, crisp joints (setmatch Dec 21: the speckle INSIDE each sett read as weak edges, Rick is calm)
+        bw = N.new('ShaderNodeRGBToBW'); L.new(d.outputs['Color'], bw.inputs['Color'])
+        mk = N.new('ShaderNodeMapRange'); mk.inputs['From Min'].default_value = mean * 0.55; mk.inputs['From Max'].default_value = mean * 0.85
+        mk.inputs['To Min'].default_value = 0.0; mk.inputs['To Max'].default_value = flatten; L.new(bw.outputs['Val'], mk.inputs['Value'])
+        fl = N.new('ShaderNodeMix'); fl.data_type = 'RGBA'; fl.name = 'SCAN_flatten'; L.new(mk.outputs['Result'], fl.inputs[0])
+        L.new(ti.outputs[2], fl.inputs[6]); fl.inputs[7].default_value = (*rgb, 1); src = fl.outputs[2]
+    L.new(src, t2.inputs[6]); L.new(dr, t2.inputs[7]); L.new(t2.outputs[2], p.inputs['Base Color'])
     if mp_['rough']:
         r = img(mp_['rough'], True); L.new(r.outputs['Color'], p.inputs['Roughness'])
     if mp_['nor']:

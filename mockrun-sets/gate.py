@@ -71,6 +71,75 @@ def leaf(name, side, wood, iron):
         bt = S.box(f'{name}_batten', (-(lw + 0.006), -0.072, zt / 2 + 0.03), (0.08, 0.02, zt - 0.02), wood, 0.004); bt.parent = o
     return o
 
+def meadow_mat():
+    """grass field: two greens in soft patches (Rick: green against grey stone in most exterior frames)."""
+    m = bpy.data.materials.new('gt_meadow'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.3; nz.inputs['Detail'].default_value = 5
+    L.new(N.new('ShaderNodeTexCoord').outputs['Object'], nz.inputs['Vector'])
+    r = N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = 0.35; r.color_ramp.elements[1].position = 0.65
+    r.color_ramp.elements[0].color = (0.10, 0.27, 0.04, 1); r.color_ramp.elements[1].color = (0.22, 0.45, 0.07, 1)
+    L.new(nz.outputs['Fac'], r.inputs['Fac']); L.new(r.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.95
+    return m
+
+def open_side(limew, lime, roof):
+    """left of the gate block the high wall stops at a low parapet: town on a green hill and sky behind it, so a
+    three-quarter camera has depth behind the monk instead of 12 s of gate wood (draft fault L5)."""
+    # gable end of the gate block (the wall alone would show its 1.2 m thickness and the roof from below)
+    S.box('gt_side', (-4.55, WY + 3.75, 3.1), (0.9, 5.1, 6.2), limew)
+    me = bpy.data.meshes.new('gt_gable')   # triangle under the pitched roof
+    y0, y1, z0 = WY + 1.3, WY + 6.3, 6.2
+    vs = [(x, y, z) for x in (-5.0, -4.1) for (y, z) in ((y0, z0), (y1, z0), (y1, z0 + 2.38))]
+    me.from_pydata(vs, [], [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)]); me.materials.append(limew)
+    S.link(bpy.data.objects.new('gt_gable', me))
+    # parapet with coping, end pier and flower urns
+    S.box('gt_parapet', (-12.6, WY + 0.45, 0.36), (15.2, 0.5, 0.80), limew)
+    S.box('gt_parapetcap', (-12.6, WY + 0.45, 0.82), (15.2, 0.66, 0.12), lime, 0.02)
+    tc = M.flat('gt_urn', (0.55, 0.22, 0.09), 0.8)
+    for k, ux in enumerate((-6.2, -9.0, -11.8)):
+        S.lathe('gt_urn', [(0.13, 0.0), (0.15, 0.04), (0.09, 0.10), (0.19, 0.24), (0.24, 0.38), (0.26, 0.42), (0.21, 0.42), (0.20, 0.36)], (ux, WY + 0.45, 0.88), tc, 24)
+        S.shrub('gt_urnplant', (ux, WY + 0.45, 1.30), 0.30, seed=40 + k)
+    # hill terrain in polar rings round the forecourt, rising away; houses in rows facing us, trees, a church on top
+    prof = [(9, -1.5), (25, -0.5), (40, 1.5), (55, 5.0), (72, 10.0), (92, 16.5), (120, 23.0), (150, 25.0)]
+    def hz(d):
+        for (a, za), (b, zb) in zip(prof, prof[1:]):
+            if d <= b: t = max(0.0, (d - a) / (b - a)); return za + (zb - za) * t
+        return prof[-1][1]
+    A0, A1 = 8, 112; vs, fs = [], []; n = A1 - A0 + 1
+    def pt(a, d): r_ = math.radians(a); return (-math.sin(r_) * d, WY + math.cos(r_) * d)
+    ds = [9, 16, 25, 32, 40, 48, 55, 63, 72, 82, 92, 106, 120, 150]
+    for d in ds:
+        for a in range(A0, A1 + 1): x, y = pt(a, d); vs.append((x, y, hz(d) + 0.6 * math.sin(a * 0.31 + d * 0.1)))
+    for i in range(len(ds) - 1):
+        for q in range(n - 1): fs.append((i * n + q, i * n + q + 1, (i + 1) * n + q + 1, (i + 1) * n + q))
+    me = bpy.data.meshes.new('gt_hill'); me.from_pydata(vs, [], fs); me.materials.append(bpy.data.materials['gt_meadow'])
+    for p in me.polygons: p.use_smooth = True
+    S.link(bpy.data.objects.new('gt_hill', me))
+    cols = ((0.72, 0.46, 0.18), (0.66, 0.30, 0.20), (0.80, 0.70, 0.48), (0.72, 0.52, 0.48), (0.82, 0.80, 0.74), (0.50, 0.60, 0.64))
+    hm = [M.window_grid(M.plaster(f'gt_town{k}', c), w=1.9, h=2.6, mortar=0.62) for k, c in enumerate(cols)]
+    rf = M.flat('gt_townroof', (0.56, 0.17, 0.06), 0.8); tr = M.flat('gt_towntree', (0.08, 0.20, 0.07), 0.9)
+    rt = random.Random(21)
+    for d in (46, 59, 73, 88, 104):
+        a = 14.0 + rt.uniform(0, 4)
+        while a < 106:
+            w = rt.uniform(5.5, 9); h = rt.uniform(5, 9.5); da = math.degrees(w / d); dd = d + rt.uniform(-2, 2); x, y = pt(a + da / 2, dd); z = hz(dd) - 0.9
+            rz = math.radians(a + da / 2)
+            S.box('gt_townhouse', (x, y, z + h / 2), (w - 0.3, 5, h), hm[rt.randrange(len(hm))], rot=(0, 0, rz))
+            me = bpy.data.meshes.new('gt_townroof'); hw = w / 2 + 0.05   # gable prism, ridge along the row
+            me.from_pydata([(-hw, -2.9, 0), (hw, -2.9, 0), (hw, 2.9, 0), (-hw, 2.9, 0), (-hw, 0, 1.9), (hw, 0, 1.9)], [], [(0, 3, 2, 1), (0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5)]); me.materials.append(rf)
+            o = bpy.data.objects.new('gt_townroof', me); o.location = (x, y, z + h + 0.002); o.rotation_euler.z = rz; S.link(o)
+            a += da
+            if rt.random() < 0.42:
+                g = rt.uniform(2.0, 5.0); gx, gy = pt(a + g / 2, d - 2)
+                for q in range(2): S.ico('gt_towntree', (gx + rt.uniform(-1.5, 1.5), gy, hz(d) + 1.4 + q), rt.uniform(1.8, 2.7), tr, 2, (1.0, 1.0, 1.25))
+                a += g
+    x, y = pt(52, 118); tw = M.window_grid(M.plaster('gt_townchurch', (0.86, 0.84, 0.78)), w=2.6, h=5.0, mortar=1.4); rz = math.radians(52)
+    S.box('gt_townhouse_nave', (x, y, hz(118) + 5), (16, 9, 12), tw, rot=(0, 0, rz))
+    for sx in (-1, 1):
+        tx, ty = x + sx * 7.2 * math.cos(rz), y + sx * 7.2 * math.sin(rz)
+        tx += math.sin(rz) * 5; ty -= math.cos(rz) * 5
+        S.box('gt_townhouse_tower', (tx, ty, hz(118) + 9), (4.2, 4.2, 20), tw, rot=(0, 0, rz))
+        S.cyl('gt_townroof_spire', (tx, ty, hz(118) + 19 + 2.6), 3.2, 5.2, rf, 4, r2=0.0, rot=(0, 0, rz + math.pi / 4))
+
 def build():
     rnd = random.Random(3)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -88,19 +157,22 @@ def build():
     setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.34, 0.31, 0.25),   # warm limestone like the streets (setmatch Dec 21: grey went colourless under the deeper shade)
                      tile=5.0, keep_hue=0.12, normal=0.1, flatten=0.5, fallback=lambda: M.cobbles('gt_setts_p'))   # bigger, softer joints (setmatch weak_edge/calm)   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
     # ground: street + a stone threshold step under the gate
-    S.box('gt_street', (0, -4, -0.05), (60, 16, 0.1), setts)
-    S.box('gt_path', (0, -3.0, 0.011), (2.6, 10.8, 0.02), rick_paving.slabs(bpy.data.materials.new('gt_pathflags')), 0.006)   # Rick #22 terrace slabs
+    # forecourt: one paving (Rick #22 terrace slabs), its top at z 0 where the characters stand, meadow around it. The old
+    # 2.6 m path on scanned setts showed a hard line between two pavings in shot (draft fault Q63)
+    S.box('gt_path', (2.25, -4.3, -0.05), (14.5, 13.7, 0.1), rick_paving.slabs(bpy.data.materials.new('gt_pathflags')), 0.0)   # x -5.0..9.5
+    S.box('gt_street', (0, -4, -0.09), (60, 16, 0.1), meadow_mat())   # 4 cm lower: the paving edge reads as a kerb
     S.box('gt_threshold', (0, WY - 0.35 + RC / 2, 0.06), (GW + 1.4, 0.9 + RC, 0.12), lime, 0.02)
     # behind the gate: an open sunny courtyard (Rick #22: every opening shows something behind it); the leaf gap is
     # covered by the right leaf's batten, and the leaves can swing inward without hitting a back plate
     S.box('gt_court', (0, WY + 13.0, -0.06), (40, 18, 0.1), setts)
     gp = S.box('gt_sillgap', (0, WY + RC - 0.075, 0.125), (GW - 0.1, 0.03, 0.012), M.flat('gt_gapdark', (0.02, 0.018, 0.015), 0.9)); gp['crevice'] = True   # dark line where the leaves meet the sill
     # monastery wall with the arch cut, crenel-less coping, buttresses
-    wall = S.box('gt_wall', (0, WY + 0.6, 3.1), (40, 1.2, 6.2), limew)   # 6.2 m (was 8): far mountains show over it (Rick #22)
+    wall = S.box('gt_wall', (7.5, WY + 0.6, 3.1), (25, 1.2, 6.2), limew)   # 6.2 m (was 8): far mountains show over it (Rick #22)
     cut = arch_cutter('gt_archcut', GW, GH, 2.0, WY + 0.6)
     b = wall.modifiers.new('arch', 'BOOLEAN'); b.object = cut; b.operation = 'DIFFERENCE'; b.solver = 'EXACT'
-    S.box('gt_coping', (0, WY + 0.55, 6.25), (40, 1.4, 0.18), lime, 0.02)
-    for bx in (-9, -4.4, 4.4, 9):
+    S.box('gt_coping', (7.5, WY + 0.55, 6.25), (25.2, 1.4, 0.18), lime, 0.02)
+    open_side(limew, lime, roof)
+    for bx in (-4.4, 4.4, 9):
         S.box('gt_buttress', (bx, WY - 0.25, 2.6), (0.9, 0.7, 5.2), lime, 0.03)
         S.box('gt_buttcap', (bx, WY - 0.35, 5.35), (0.9, 0.6, 0.5), lime, 0.03, rot=(math.radians(-30), 0, 0))
     # arch surround: voussoirs, rope moulding (Manueline flavour), pinnacles, a blank shield + cross-less niche
@@ -227,17 +299,32 @@ def build():
     S.box('gt_towercorn', (5.5, WY + 4.0, 15.08), (3.7, 3.7, 0.26), lime, 0.03)
     S.cyl('gt_spire', (5.5, WY + 4.0, 15.21 + 1.2), 2.5, 2.4, roof, 4, r2=0.0, rot=(0, 0, math.radians(45)))
     S.lathe('gt_spireknob', [(0.05, 0), (0.05, 0.12), (0.14, 0.2), (0.14, 0.3), (0.002, 0.42)], (5.5, WY + 4.0, 17.52), lime, 16)
-    me = bpy.data.meshes.new('gt_roofm'); me.from_pydata([(-20, 0, 0), (20, 0, 0), (20, 5, 2.2), (-20, 5, 2.2)], [], [(0, 1, 2, 3)])
+    me = bpy.data.meshes.new('gt_roofm'); me.from_pydata([(-5.2, 0, 0), (20, 0, 0), (20, 5, 2.2), (-5.2, 5, 2.2)], [], [(0, 1, 2, 3)])
     ro = bpy.data.objects.new('gt_roof', me); ro.location = (0, WY + 1.3, 6.4); me.materials.append(roof); S.link(ro); ro.modifiers.new('sol', 'SOLIDIFY').thickness = 0.06
     # cypress trees behind the wall (dark green cones) + an olive tree in a stone planter + a bench (props per frame)
     leafm = M.cloth('gt_cypress', (0.03, 0.08, 0.03), 0.9)
-    for k, tx in enumerate((-12, -7.5, 11.5)):
+    for k, tx in enumerate((-12.5, -10.6, 11.5)):
         o = S.cyl('gt_cypress', (tx, WY + 3, 6.5), 1.0, 9.0, leafm, 12, r2=0.15); o.modifiers.new('sub', 'SUBSURF').levels = 1
-    S.box('gt_planter', (-5.5, 1.6, 0.35), (1.1, 1.1, 0.7), lime, 0.03)
-    S.cyl('gt_olivetrunk', (-5.5, 1.6, 1.5), 0.09, 1.7, M.planks('gt_bark', (0.18, 0.14, 0.10), axis='Z'), 8)
-    for k in range(7):
-        o = S.cyl('gt_olive', (-5.5 + rnd.uniform(-0.6, 0.6), 1.6 + rnd.uniform(-0.4, 0.4), 2.5 + rnd.uniform(-0.2, 0.4)), 0.45, 0.6, M.cloth('gt_oliveleaf', (0.12, 0.17, 0.07)), 10)
-        o.modifiers.new('sub', 'SUBSURF').levels = 2
+    # olive tree in a stone planter with a moulded rim, corner posts and soil (the plain box read as a blank white block)
+    pl = S.box('gt_planter', (-5.7, 1.6, 0.36), (1.0, 1.0, 0.72), lime, 0.02)
+    pk = [S.box('gt_planter_rim', (-5.7, 1.6 + sy * 0.5, 0.75), (1.16, 0.16, 0.12), lime, 0.025) for sy in (-1, 1)]
+    pk += [S.box('gt_planter_rim2', (-5.7 + sx * 0.5, 1.6, 0.7485), (0.152, 0.85, 0.114), lime, 0.02) for sx in (-1, 1)]
+    pk += [S.box('gt_planter_foot', (-5.7, 1.6, 0.045), (1.12, 1.12, 0.13), lime, 0.02)]
+    tl_ = M.flat('gt_plantertile', (0.05, 0.16, 0.42), 0.35)
+    for sx, sy in ((0, -1), (1, 0), (-1, 0)):   # blue tile panel on the seen faces
+        pk.append(S.box('gt_planter_tile', (-5.7 + sx * 0.503, 1.6 + sy * 0.503, 0.40), (0.014 if sx else 0.66, 0.014 if sy else 0.66, 0.36), tl_, 0.003))
+        pk.append(S.box('gt_planter_tilein', (-5.7 + sx * 0.511, 1.6 + sy * 0.511, 0.40), (0.010 if sx else 0.50, 0.010 if sy else 0.50, 0.20), lime, 0.003))
+    pk.append(S.box('gt_planter_soil', (-5.7, 1.6, 0.735), (0.90, 0.90, 0.04), M.flat('gt_soil', (0.10, 0.06, 0.035), 0.95)))
+    S.adopt(pl, *pk)
+    bark = M.planks('gt_bark', (0.18, 0.14, 0.10), axis='Z')
+    tk = S.cyl('gt_olivetrunk', (-5.7, 1.6, 1.45), 0.11, 1.5, bark, 10, r2=0.07)
+    ol_ = [M.cloth(f'gt_oliveleaf{q}', c) for q, c in enumerate(((0.10, 0.19, 0.06), (0.16, 0.26, 0.09), (0.07, 0.14, 0.05)))]
+    tk_ = []
+    for k in range(34):   # many small leaf clumps, not seven balls
+        a_ = k * 2.399; u = 1 - 2 * (k + 0.5) / 34; q = math.sqrt(1 - u * u); jr = 0.62 + 0.14 * rnd.random()
+        tk_.append(S.ico('gt_olive', (-5.7 + jr * q * math.cos(a_), 1.6 + jr * q * math.sin(a_), 2.62 + 0.55 * u), rnd.uniform(0.17, 0.28), ol_[k % 3], 2, (1.0, 1.0, 0.85)))
+    tk_.append(S.ico('gt_olive', (-5.7, 1.6, 2.6), 0.58, ol_[2], 2))
+    S.adopt(tk, *tk_)
     S.box('gt_bench', (3.4, 1.9, 0.45), (1.8, 0.45, 0.1), lime, 0.02)
     for sx in (-0.7, 0.7): S.box('gt_benchleg', (3.4 + sx, 1.9, 0.2), (0.2, 0.4, 0.4), lime, 0.02)
     # dressing to Rick's ~8 props per frame: wall lanterns either side, potted plants, barrel + crates, a cart wheel
@@ -249,11 +336,23 @@ def build():
     bw_ = M.planks('gt_barrelwood', (0.30, 0.16, 0.07), board=0.11); hp_ = M.flat('gt_hoop', (0.09, 0.09, 0.085), 0.45, 0.7)
     S.barrel((-2.6, WY - 0.7, 0.0), bw_, hp_)   # was -3.3: it passed through the potted plant (owner Dec 21)
     cm = M.planks('gt_crate', (0.42, 0.28, 0.13), board=0.1)
-    S.box('crate', (-3.0, WY - 1.45, 0.25), (0.6, 0.5, 0.5), cm, 0.012); S.box('crate', (-3.05, WY - 1.4, 0.75), (0.5, 0.45, 0.5), cm, 0.012)
+    cd_ = M.flat('gt_crategap', (0.12, 0.075, 0.045), 0.9)
+    def crate(loc, w, d, h):   # corner posts and spaced boards over a dark inside (a plain cube read as a cardboard box)
+        x, y, z = loc
+        core = S.box('crate', (x, y, z + h / 2), (w - 0.07, d - 0.07, h - 0.02), cd_)
+        kids = [S.box('crate_post', (x + sx * (w / 2 - 0.035), y + sy * (d / 2 - 0.035), z + h / 2), (0.06, 0.06, h), cm, 0.004) for sx in (-1, 1) for sy in (-1, 1)]
+        n = 4; bh = h / n
+        for q in range(n):
+            zc = z + bh * (q + 0.5)
+            for sy in (-1, 1): kids.append(S.box('crate_slat', (x, y + sy * (d / 2 + 0.004), zc), (w + 0.012, 0.022, bh - 0.022), cm, 0.004))
+            for sx in (-1, 1): kids.append(S.box('crate_slat', (x + sx * (w / 2 + 0.003), y, zc), (0.02, d - 0.02, bh - 0.022), cm, 0.004))
+        for q in range(4): kids.append(S.box('crate_top', (x + (q - 1.5) * w / 4, y, z + h + 0.006), (w / 4 - 0.018, d + 0.02, 0.02), cm, 0.004))
+        S.adopt(core, *kids)
+    crate((-3.0, WY - 1.45, 0.0), 0.6, 0.5, 0.5); crate((-3.05, WY - 1.44, 0.518), 0.5, 0.42, 0.42)
     wh = S.spoked_wheel('gt_cartwheel', (2.55, WY - 0.25, 0.55), 0.55, (math.radians(90), math.radians(12), 0), M.planks('gt_wheel', (0.28, 0.16, 0.07), axis='Z'), iron)   # spoked (a solid disc read as a blank wooden disc)
     wh['grounded'] = False; wh['hangs'] = True   # leans on the wall
     # houses across the street edge (left/right) to close the frame in wide shots
-    for k, (hx, w_, c) in enumerate(((-16, 6, (0.62, 0.45, 0.25)), (15.5, 7, (0.58, 0.30, 0.24)))):
+    for k, (hx, w_, c) in enumerate(((15.5, 7, (0.58, 0.30, 0.24)),)):   # the left one is gone: that side is open to the town (L5)
         S.box(f'gt_house{k}', (hx, 1.0, 4.5), (w_, 6, 9), M.plaster(f'gt_house{k}', c))
     # foreground occluder for low wides (owner Dec 21: the trough "looks off"): a monastery handcart, Rick-style dressing
     # with a readable silhouette (two big spoked wheels, slatted bed, shafts on a prop stick) and a colour accent
@@ -322,7 +421,9 @@ def build():
     S.empty('MARK_gate_center', (0, WY - 0.1, 0.06)); S.empty('MARK_monk', (0, 0.6, 0.06))
     S.empty('MARK_soldier_L', (-1.1, WY - 0.4, 0.06)); S.empty('MARK_soldier_R', (1.1, WY - 0.4, 0.06)); S.empty('MARK_march_end', (8, -0.5, 0.06))
     cams = {'CAM_gate_wide_low': ((0.4, -8.6, 0.7), (97, 0, 0), 18), 'CAM_gate_medium': ((0.3, -2.6, 1.45), (88, 0, 4), 32),
-            'CAM_lock_close': ((1.62, WY + RC - 1.35, 1.38), (82, 0, 10), 40), 'CAM_gate_high': ((-2.0, -9.0, 4.5), (70, 0, -10), 24)}
+            'CAM_lock_close': ((1.62, WY + RC - 1.35, 1.38), (82, 0, 10), 40), 'CAM_gate_high': ((-2.0, -9.0, 4.5), (70, 0, -10), 24),
+            # three-quarter view: monk (MARK_monk) in front of the gate edge with the town and sky behind him (draft fault L5)
+            'CAM_gate_town': ((2.0, -0.6, 1.0), (92, 0, 62), 24)}
     for n, (loc, rot, lens) in cams.items():
         cd = bpy.data.cameras.new(n); cd.lens = lens; co = bpy.data.objects.new(n, cd); co.location = loc
         co.rotation_euler = tuple(math.radians(a) for a in rot); S.link(co, S.coll('MARKS'))

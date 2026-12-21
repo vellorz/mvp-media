@@ -124,7 +124,7 @@ def banner(name, x, z_top, rgb, trim=(0.85, 0.62, 0.18), k=1.3, emblem='cross'):
 
 def verge(name, x0, x1):
     """green grass/moss verge along the wall base (Rick: green against stone in most exterior frames)."""
-    bpy.ops.mesh.primitive_plane_add(size=1, location=((x0 + x1) / 2, 2.05, 0.012))
+    bpy.ops.mesh.primitive_plane_add(size=1, location=((x0 + x1) / 2, 2.05, 0.012))   # S: lies on the paving
     o = bpy.context.active_object; o.name = name; o.scale = (x1 - x0, 1.8, 1)   # S: 1.8 m lawn strip (Rick green 15-40 % of gate frames)
     m = bpy.data.materials.new(name + '_mat'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = _bsdf(m)
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 3
@@ -220,7 +220,7 @@ def apply(set_coll='SET_GATE'):
     before = set(bpy.data.objects)
     banner('RK_banner_L', -3.35, 5.75, (0.05, 0.22, 0.62), k=1.1)   # hangs above the lantern (its shadow read as a scribble)
     banner('RK_banner_R', 3.35, 5.75, (0.50, 0.04, 0.05), k=1.1, emblem='sphere')
-    verge('RK_verge_L', -14.0, -2.3); verge('RK_verge_R', 2.3, 14.0)
+    verge('RK_verge_L', -14.0, -2.4); verge('RK_verge_R', 2.3, 14.0)
     vista()
     for c in bpy.data.cameras: c.clip_end = max(c.clip_end, 2000.0)   # the far ridges sit 420-700 m out
     sc = bpy.data.collections[set_coll]

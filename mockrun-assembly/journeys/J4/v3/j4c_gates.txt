@@ -1,7 +1,55 @@
-J4 part c v3 (S17-S18, f1211-1356), check list still running at hand-over; results so far:
+J4 part c v3 (S17-S18, f1211-1356), full check list. NOT RUN: contactcheck with trays, seamcheck, doorbounds, lightleak, setmatch
 coplanar: COPLANAR PASS pairs 0
 attach: ATTACHCHECK PASS 0
 limbcheck_mw: LIMBCHECK PASS characters 18 bad character-frames 0 (step 1)
 limbcheck: LIMBCHECK PASS characters 18 bad character-frames 0 (step 1)
 propground: PROPGROUND OK 16 props | faults {}
 legmatch: LEGMATCH OK 0 faults
+blcollide: CONTACTS_OK 146 frames
+camprobe: CAMPROBE flags 10
+beatcheck: BEATCHECK PASS 0 faults, 3 beats
+screencheck: SCREENCHECK FAIL faults 1070 frames 1211 1356 characters measured 18
+limbcount_1: LIMBCOUNT OK 6/6 characters clean | 0 bad character-frames of 876
+limbroot_1: LIMBROOT FAIL 6 characters | faults {'ARMLEN': 1}
+shoulder_1: SHOULDERGAP FAIL 7/12 arm tracks attached in every frame | faults {'GAP': 5}
+armpose_1: ARMPOSE FAIL 12 arms | faults {'HANDCROSS': 453, 'REVELBOW': 51, 'ROOTMERGE': 148}
+footlock_1: FOOTLOCK OK 6 planted spans | faults {}
+walkstance_1: WALKSTANCE OK 0 walkers | faults 0
+handjitter_1: HANDJITTER FAIL 12 arms | faults 2
+turnsync_1: TURNSYNC FAIL frames 876 fail 65
+facealive_1: FACEALIVE PASS MAXRUN 139
+headgap_1: headgap PASS 876 char-frames, worst {'crowd1': (1272, np.float64(-0.17)), 'crowd2': (1341, np.float64(-0.196)), 'crowd3': (1321, np.float64(-0.21)), 'crowd4': (1325, np.float64(-0.152)), 'crowd5': (1314, np.float64(-0.183)), 'crow
+lipflap_1: LIPFLAP PASS
+talkcheck_1: TALKCHECK OK 0 quotes in range | faults 0
+walkphase_1: WALKPHASE OK 0/0 walks pass
+limbcount_2: LIMBCOUNT OK 6/6 characters clean | 0 bad character-frames of 876
+hipjoin: HIPJOIN OK 18 characters | faults 0
+shoulder_2: SHOULDERGAP FAIL 6/12 arm tracks attached in every frame | faults {'GAP': 6}
+limbroot_2: LIMBROOT OK 6 characters | faults {}
+footlock_2: FOOTLOCK OK 6 planted spans | faults {}
+walkstance_2: WALKSTANCE OK 0 walkers | faults 0
+armpose_2: ARMPOSE FAIL 12 arms | faults {'HANDCROSS': 672, 'ROOTMERGE': 424, 'REVELBOW': 251}
+turnsync_2: TURNSYNC PASS frames 876 fail 0
+facealive_2: FACEALIVE PASS MAXRUN 139
+handjitter_2: HANDJITTER OK 12 arms | faults 0
+lipflap_2: LIPFLAP PASS
+talkcheck_2: TALKCHECK OK 0 quotes in range | faults 0
+walkphase_2: WALKPHASE OK 0/0 walks pass
+limbcount_3: LIMBCOUNT OK 6/6 characters clean | 0 bad character-frames of 876
+headgap_2: headgap PASS 876 char-frames, worst {'crowd10': (1316, np.float64(-0.349)), 'crowd7': (1213, np.float64(-0.336)), 'crowd8': (1211, np.float64(-0.351)), 'crowd9': (1319, np.float64(-0.333)), 'family1': (1211, np.float64(-0.108)), '
+shoulder_3: SHOULDERGAP FAIL 4/12 arm tracks attached in every frame | faults {'GAP': 8}
+limbroot_3: LIMBROOT FAIL 6 characters | faults {'ARMLEN': 1, 'LEGORDER': 2}
+armpose_3: ARMPOSE FAIL 12 arms | faults {'REVELBOW': 415, 'HANDCROSS': 576, 'ROOTMERGE': 610}
+walkstance_3: WALKSTANCE OK 0 walkers | faults 0
+footlock_3: FOOTLOCK OK 6 planted spans | faults {}
+turnsync_3: TURNSYNC PASS frames 876 fail 0
+facealive_3: FACEALIVE PASS MAXRUN 139
+legjoin: LEGJOIN FAIL 18 characters | faults {'FEET': 3}
+lipflap_3: LIPFLAP PASS
+handjitter_3: HANDJITTER OK 12 arms | faults 0
+talkcheck_3: TALKCHECK OK 0 quotes in range | faults 0
+walkphase_3: WALKPHASE OK 0/0 walks pass
+headgap_3: headgap PASS 876 char-frames, worst {'boy': (1211, np.float64(-0.122)), 'family3': (1211, np.float64(-0.097)), 'family4': (1213, np.float64(-0.104)), 'family5': (1216, np.float64(-0.099)), 'monk': (1242, np.float64(-0.134)), 'shop
+contact_notray: CONTACTCHECK FAIL character-frames 146
+handprop: HANDPROP FAIL {'POP': 4, 'SNAPRATE': 1}
+GATES_DONE

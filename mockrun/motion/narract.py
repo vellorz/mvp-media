@@ -23,6 +23,15 @@ ACTS (rig-local, in head widths HW):
   startle      jump: 2 f hop up and back, arms fling up (slam, shock, "stopped laughing")
   tiptoe       rise on toes and hold (reaching up)
   heave        lean hard into a push (soldiers slamming the gate)
+  arm_fling    both hands shoot overhead (1.25 HW), asymmetric fold down        (catalog 02/790)
+  palm_out     hand reaches across toward the target, then folds to the belly  (03/594)
+  dismiss      tucked hand swings out to its side (1.05 HW), brow flat          (03/622)
+  wrist_flick  arm folds up past the ear, snaps, other arm low                  (11/154)
+  recoil       head tips back in 1 f, then straightens                          (10/623)
+  look_back, resolve, squint, grin_snap: face or turn-card acts (track C cards / turnsync); narract logs and skips them.
+
+RICK TIMING (B's Astra mannerism catalogue, Dec 21: assembly/rick-mannerisms/catalog.json, 23 annotations / 12 videos):
+  PRE[kind] = (duration f, hold f, amplitude HW, anticipation f). A cue without "to"/"f1" holds the measured hold, not the word; anticipation is acted only where measured (point dip).
 
   python bpyrun.py -- X.blend narract.py CUES.json WORDS.json OUT.blend [--log OUT.json]
   CUES.json: {"fps":30, "offset_f":0, "cues":[{"at":"laughed", "to":"shook.", "act":"belly_laugh", "who":"shopman", "target":"monk"}, ...]}
@@ -91,6 +100,12 @@ def prof(c):
     return PROF[c.name]
 
 SLUMP = {}
+# (dur, hold, amp HW, anticipation f) from the mannerism catalogue (medians where 2-3 annotations); None = not measured yet
+PRE = dict(belly_laugh=(26, 13, .29, 2), point=(20, 14, .84, 4), shrug=(24, 16, .6, 3), perk=(20, 16, .22, 4), puff=(46, 38, .08, 3),
+           lean_in=(50, 37, .34, 2), nod=(22, 8, .18, 2), startle=(28, 24, .22, 1), arm_fling=(22, 14, 1.25, 2), palm_out=(12, 6, .72, 2),
+           dismiss=(16, 10, 1.05, 2), wrist_flick=(12, 5, .72, 2), recoil=(11, 2, .23, 1), look_back=(24, 16, .43, 2),
+           resolve=(14, 12, .12, 1), squint=(16, 6, .09, 2), grin_snap=(22, 18, .18, 1))
+FACEONLY = ('look_back', 'resolve', 'squint', 'grin_snap')
 log = []
 
 def act(c, kind, f0, f1, cue, rr):
@@ -155,18 +170,25 @@ def act(c, kind, f0, f1, cue, rr):
             add(lean, 'rotation_euler', 1, f, w * g * (.05 * side_of.get(pk, 1) * ha(f) * dec - .06 * P['side']))   # rock + lean back
             add(lean, 'location', 2, f, w * g * .06 * hwl * ha(f) * dec)                                         # torso bounces
             if hp:
-                add(hp, 'location', 2, f, w * g * .06 * hwl / max(local_scale(hp) / s_l, 1e-6))                 # head thrown up/back, held
-                add(hp, 'rotation_euler', 1, f, w * g * (-.12 * P['side'] - .03 * ha(f)))
+                # catalog 01/638 + 05/130: head and chest roll back .24-.34 HW, held ~13 f
+                add(hp, 'location', 2, f, w * g * .08 * hwl / max(local_scale(hp) / s_l, 1e-6))                 # head thrown up/back, held
+                add(hp, 'rotation_euler', 1, f, w * g * (-.2 * P['side'] - .03 * ha(f)))
         def belly(sd):
             def fn(f):      # belly = below the shoulder root, a little toward the middle (card bbox includes empty canvas: don't use it)
                 x, z = card_axes(f); return ap_world(sd, f) - z * (.62 * HW) - x * (float(sd) * .08 * HW)
             return fn
-        for sd in ('-1', '1'):
-            if rr.random() < .85: hand_to(sd, belly(sd), lambda f: wenv(f, f0 + rr.randint(0, 2), f1, rr.choice([3, 4, 5]), rel + 2))
+        # catalog: one hand folds ACROSS the belly; the other also holds the belly or sweeps out (05/130)
+        near = rr.choice(['-1', '1']); far = '1' if near == '-1' else '-1'
+        hand_to(near, belly(near), lambda f: wenv(f, f0 + rr.randint(0, 2), f1, rr.choice([3, 4, 5]), rel + 2))
+        if rr.random() < .5: hand_to(far, belly(far), lambda f: wenv(f, f0 + rr.randint(1, 3), f1, rr.choice([3, 4, 5]), rel + 2))
+        else:
+            def sweep(f):
+                x, z = card_axes(f); return ap_world(far, f) + x * (float(far) * .6 * HW) - z * (.15 * HW)
+            hand_to(far, sweep, lambda f: wenv(f, f0 + rr.randint(1, 3), f1, 2, rel + 2))
     elif kind in ('point', 'knock'):
         sgn = side_to(tgt); sd = '1' if sgn > 0 else '-1'
         if not hands.get(sd): sd = '-1' if sd == '1' else '1'
-        reach = rr.uniform(.85, 1.05) * HW; up = rr.uniform(.05, .2) * HW
+        reach = rr.uniform(.78, .95) * HW; up = rr.uniform(.05, .2) * HW
         n = cue.get('n_knocks', 3); kf = sorted(cue.get('knock_frames', [f0 + int(i * max(4, (f1 - f0) / max(1, n))) for i in range(n)]))
         def pose(f):
             x, z = card_axes(f); base = ap_world(sd, f)
@@ -180,6 +202,9 @@ def act(c, kind, f0, f1, cue, rr):
         for f in span:   # body follows the arm a little (whole-body cohesion)
             w = wenv(f, f0, f1, att + 2, 3)
             if w > 0: add(lean, 'rotation_euler', 1, f, w * g * .05 * sgn)
+        if kind == 'point':   # anticipation: a 4 f compression dip before the thrust (catalog 10/617), snaps back up on the stress
+            for k_, v_ in {-4: .4, -3: .8, -2: 1.0, -1: .6, 0: .2}.items():
+                add(lean, 'location', 2, f0 + k_, -g * .04 * hwl * v_)
     elif kind == 'shrug':
         for f in span:
             w = wenv(f, f0, f1, att, rel)
@@ -213,12 +238,12 @@ def act(c, kind, f0, f1, cue, rr):
                 for o in tops: add(o, 'scale', 0, f, w * g * wide)
     elif kind in ('nod', 'headshake'):
         if not hp: return
-        n = cue.get('times', rr.choice([1, 2]) if kind == 'nod' else rr.choice([2, 3])); per = rr.choice([5, 6, 7])
+        n = cue.get('times', 1 if kind == 'nod' else rr.choice([2, 3])); per = rr.choice([5, 6, 7])
         for f in span:
             if f < f0 or f > f0 + n * per + 2: continue
             t = (f - f0) / per; v = math.sin(math.pi * t) if kind == 'nod' else math.sin(2 * math.pi * t)
             dec = max(0, 1 - t / (n + .5))
-            if kind == 'nod': add(hp, 'location', 2, f, -g * .06 * hwl * abs(v) * dec)
+            if kind == 'nod': add(hp, 'location', 2, f, -g * .18 * hwl * abs(v) * dec)   # catalog 07/348: .18 HW
             else: add(hp, 'rotation_euler', 1, f, g * .12 * v * dec)
     elif kind == 'startle':
         hw_w = HW / local_scale(whole)
@@ -234,6 +259,42 @@ def act(c, kind, f0, f1, cue, rr):
             def fn(f, sd=sd):
                 x, z = card_axes(f); return ap_world(sd, f) + x * (float(sd) * .45 * HW) + z * (.35 * HW)
             hand_to(sd, fn, lambda f: wenv(f, f0, min(f1, f0 + 8), 1, rr.choice([3, 4])))
+    elif kind in ('arm_fling', 'palm_out', 'dismiss', 'wrist_flick'):
+        sgn = side_to(tgt)
+        if kind == 'arm_fling':      # both hands overhead, eyes squeezed (face), asymmetric fold on the way down (02/790)
+            for k_, sd in enumerate(('-1', '1')):
+                def up(f, sd=sd):
+                    x, z = card_axes(f); return ap_world(sd, f) + z * (1.0 * HW) + x * (float(sd) * .25 * HW)
+                hand_to(sd, up, lambda f, k_=k_: wenv(f, f0, f1 + 3 * k_, 2, rel + 2 * k_))
+        else:
+            sd = '1' if sgn > 0 else '-1'
+            if not hands.get(sd) or holding(hands[sd]): sd = '-1' if sd == '1' else '1'
+            if kind == 'palm_out':   # reach across to the target, then the elbow folds and the hand tucks to the belly (03/594)
+                mid = f0 + max(2, (f1 - f0) // 2)
+                def pp(f):
+                    x, z = card_axes(f); b = ap_world(sd, f)
+                    return b + x * (sgn * .72 * HW) if f < mid else b - z * (.6 * HW) - x * (float(sd) * .1 * HW)
+                hand_to(sd, pp, lambda f: wenv(f, f0, f1, 2, rel))
+            elif kind == 'dismiss':  # tucked hand swings out to its own side, 1.05 HW travel (03/622)
+                def dp(f):
+                    x, z = card_axes(f); return ap_world(sd, f) + x * (float(sd) * .8 * HW) - z * (.2 * HW)
+                hand_to(sd, dp, lambda f: wenv(f, f0, f1, 2, rel))
+            else:                    # wrist_flick: arm folds up past the ear, other arm stays low (11/154)
+                def wp(f):
+                    x, z = card_axes(f); return ap_world(sd, f) + z * (.55 * HW) + x * (float(sd) * .15 * HW)
+                hand_to(sd, wp, lambda f: wenv(f, f0, f1, 2, 2))
+        for f in span:
+            w = wenv(f, f0, f1, 2, 3)
+            if w > 0: add(lean, 'rotation_euler', 1, f, w * g * .04 * (sgn if kind != 'arm_fling' else -P['side']))
+    elif kind == 'recoil':           # head tips back in 1 f, then straightens (10/623: 11 f, 2 f hold)
+        for f in span:
+            w = wenv(f, f0, f1, 1, rel)
+            if w <= 0: continue
+            if hp: add(hp, 'rotation_euler', 1, f, -w * g * .18 * P['side'])
+            if hp: add(hp, 'location', 2, f, w * g * .05 * hwl)
+            add(lean, 'rotation_euler', 1, f, -w * g * .06 * P['side'])
+    elif kind in FACEONLY:
+        print('NARRACT %s is a face/turn act: track C expression cards (or turnsync for look_back) carry it; skipped' % kind); return
     else:
         if kind != 'talk': print('NARRACT unknown act', kind)   # talk is done by talk.py (face cards)
         return
@@ -243,7 +304,9 @@ for i, cue in enumerate(C['cues']):
     f0 = cue.get('f0') if 'f0' in cue else word_frame(cue['at'], cue.get('n', 1))
     if f0 is None: print('NARRACT skip (word not found)', cue); continue
     f1 = cue.get('f1') if 'f1' in cue else (word_frame(cue['to'], cue.get('n_to', 1), end=True) if cue.get('to') else word_frame(cue['at'], cue.get('n', 1), end=True))
-    f1 = max(f1 or f0 + 6, f0 + cue.get('min_hold', 6))
+    if 'to' not in cue and 'f1' not in cue and cue['act'] in PRE:     # Rick's measured duration, not the word length
+        f1 = f0 + PRE[cue['act']][1]     # the held pose; snap-in (1-2 f) and release come on top (Rick never eases in)
+    f1 = max(f1 or f0 + 6, f0 + cue.get('min_hold', min(6, PRE.get(cue['act'], (0, 6))[1])))
     sh = shot_at(f0)
     if not sh: print('NARRACT skip (no shot on screen at f%d)' % f0, cue.get('at')); continue
     S, s0, s1 = sh; f1 = min(f1, s1 - 1)

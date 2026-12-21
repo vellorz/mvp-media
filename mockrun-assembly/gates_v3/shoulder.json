@@ -1,0 +1,103 @@
+{
+ "tol": 0.03,
+ "faults": [
+  {
+   "kind": "GAP",
+   "ch": "S05_monk",
+   "side": "-1",
+   "f": 466,
+   "val": 0.074,
+   "n": 132,
+   "what": "arm root off the torso by 0.074 HW (132 frames)"
+  },
+  {
+   "kind": "GAP",
+   "ch": "S05_monk",
+   "side": "1",
+   "f": 454,
+   "val": 0.077,
+   "n": 132,
+   "what": "arm root off the torso by 0.077 HW (132 frames)"
+  },
+  {
+   "kind": "GAP",
+   "ch": "S06_monk",
+   "side": "-1",
+   "f": 546,
+   "val": 0.186,
+   "n": 408,
+   "what": "arm root off the torso by 0.186 HW (408 frames)"
+  },
+  {
+   "kind": "GAP",
+   "ch": "S06_monk",
+   "side": "1",
+   "f": 546,
+   "val": 0.185,
+   "n": 408,
+   "what": "arm root off the torso by 0.185 HW (408 frames)"
+  },
+  {
+   "kind": "GAP",
+   "ch": "S06_shopman",
+   "side": "-1",
+   "f": 546,
+   "val": 0.085,
+   "n": 266,
+   "what": "arm root off the torso by 0.085 HW (266 frames)"
+  },
+  {
+   "kind": "GAP",
+   "ch": "S06_shopman",
+   "side": "1",
+   "f": 570,
+   "val": 0.085,
+   "n": 266,
+   "what": "arm root off the torso by 0.085 HW (266 frames)"
+  }
+ ],
+ "per": {
+  "S05_monk-1": {
+   "frames": 132,
+   "gapframes": 132,
+   "maxgap": 0.074,
+   "worst": 466,
+   "jumps": 0
+  },
+  "S05_monk1": {
+   "frames": 132,
+   "gapframes": 132,
+   "maxgap": 0.077,
+   "worst": 454,
+   "jumps": 0
+  },
+  "S06_monk-1": {
+   "frames": 408,
+   "gapframes": 408,
+   "maxgap": 0.186,
+   "worst": 546,
+   "jumps": 0
+  },
+  "S06_monk1": {
+   "frames": 408,
+   "gapframes": 408,
+   "maxgap": 0.185,
+   "worst": 546,
+   "jumps": 0
+  },
+  "S06_shopman-1": {
+   "frames": 266,
+   "gapframes": 266,
+   "maxgap": 0.085,
+   "worst": 546,
+   "jumps": 0
+  },
+  "S06_shopman1": {
+   "frames": 266,
+   "gapframes": 266,
+   "maxgap": 0.085,
+   "worst": 570,
+   "jumps": 0
+  }
+ }
+}

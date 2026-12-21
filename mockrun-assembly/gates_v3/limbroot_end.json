@@ -1,0 +1,154 @@
+{
+ "faults": [
+  {
+   "kind": "ARMLEN",
+   "ch": "S05_monk",
+   "what": "arm -1: 6/66 frames outside 1.00-1.25 HW (p10/50/90 1.10/1.15/1.24), 0 kinked (first fNone)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S05_monk",
+   "what": "arm 1: 17/66 frames outside 1.00-1.25 HW (p10/50/90 1.08/1.09/1.36), 0 kinked (first fNone)"
+  },
+  {
+   "kind": "LIMBW",
+   "ch": "S05_monk",
+   "what": "arm 0.062 HW vs leg 0.051 HW thick (Rick: both .062)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S06_monk",
+   "what": "arm -1: 21/204 frames outside 1.00-1.25 HW (p10/50/90 1.09/1.17/1.25), 0 kinked (first fNone)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S06_monk",
+   "what": "arm 1: 29/204 frames outside 1.00-1.25 HW (p10/50/90 1.12/1.19/1.26), 0 kinked (first fNone)"
+  },
+  {
+   "kind": "LIMBW",
+   "ch": "S06_monk",
+   "what": "arm 0.062 HW vs leg 0.049 HW thick (Rick: both .062)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S06_shopman",
+   "what": "arm 1: 4/133 frames outside 1.00-1.25 HW (p10/50/90 1.05/1.12/1.19), 6 kinked (first f605)"
+  },
+  {
+   "kind": "LIMBW",
+   "ch": "S06_shopman",
+   "what": "arm 0.062 HW vs leg 0.051 HW thick (Rick: both .062)"
+  }
+ ],
+ "rows": {
+  "S05_monk": {
+   "frames": 66,
+   "legorder": 0,
+   "notorso": 0,
+   "static": {},
+   "shape": {
+    "-1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.102,
+     "len_med": 1.154,
+     "len_p90": 1.24,
+     "out_of_band": 6,
+     "band": [
+      1.0,
+      1.25
+     ]
+    },
+    "1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.08,
+     "len_med": 1.09,
+     "len_p90": 1.363,
+     "out_of_band": 17,
+     "band": [
+      1.0,
+      1.25
+     ]
+    }
+   },
+   "limbw": {
+    "arm": 0.062,
+    "leg": 0.051
+   }
+  },
+  "S06_monk": {
+   "frames": 204,
+   "legorder": 0,
+   "notorso": 0,
+   "static": {},
+   "shape": {
+    "-1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.088,
+     "len_med": 1.174,
+     "len_p90": 1.251,
+     "out_of_band": 21,
+     "band": [
+      1.0,
+      1.25
+     ]
+    },
+    "1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.121,
+     "len_med": 1.194,
+     "len_p90": 1.263,
+     "out_of_band": 29,
+     "band": [
+      1.0,
+      1.25
+     ]
+    }
+   },
+   "limbw": {
+    "arm": 0.062,
+    "leg": 0.049
+   }
+  },
+  "S06_shopman": {
+   "frames": 204,
+   "legorder": 0,
+   "notorso": 0,
+   "static": {},
+   "shape": {
+    "-1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.106,
+     "len_med": 1.152,
+     "len_p90": 1.207,
+     "out_of_band": 0,
+     "band": [
+      1.0,
+      1.25
+     ]
+    },
+    "1": {
+     "kink": 6,
+     "kink_at": 605,
+     "len_p10": 1.052,
+     "len_med": 1.123,
+     "len_p90": 1.194,
+     "out_of_band": 4,
+     "band": [
+      1.0,
+      1.25
+     ]
+    }
+   },
+   "limbw": {
+    "arm": 0.062,
+    "leg": 0.051
+   }
+  }
+ }
+}

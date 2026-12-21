@@ -1,0 +1,107 @@
+{
+ "faults": [
+  {
+   "kind": "STUB",
+   "ch": "S05_monk",
+   "val": 0.009,
+   "what": "torso card monk_btop.png has 1 tab(s) hanging 0.009 HW below the bean bottom (cols [(450, 450)])"
+  },
+  {
+   "kind": "STUB",
+   "ch": "S06_shopman",
+   "val": 0.009,
+   "what": "torso card shopman_btop.png has 1 tab(s) hanging 0.009 HW below the bean bottom (cols [(450, 450)])"
+  },
+  {
+   "kind": "WALKFEET",
+   "ch": "S06_monk_wleg+1F",
+   "f": 496,
+   "val": 1.423,
+   "what": "foot floating by 1.423 HW (planted off-surface 7 f, swing inside a surface 3 f) at f496"
+  },
+  {
+   "kind": "WALKFEET",
+   "ch": "S06_monk_wleg-1F",
+   "f": 505,
+   "val": 0.169,
+   "what": "foot floating by 0.169 HW (planted off-surface 5 f, swing inside a surface 1 f) at f505"
+  },
+  {
+   "kind": "FEET",
+   "ch": "S06_monk",
+   "f": 481,
+   "val": -0.165,
+   "what": "soles sunk by 0.165 HW (32 frames)"
+  },
+  {
+   "kind": "FEET",
+   "ch": "S06_shopman",
+   "f": 556,
+   "val": 3.021,
+   "what": "soles floating by 3.021 HW (1 frames)"
+  }
+ ],
+ "rows": {
+  "S05_monk": {
+   "frames": 66,
+   "feet_bad": 0,
+   "feet_worst": 0.0,
+   "hip_gap": [
+    [
+     "L",
+     0.322
+    ],
+    [
+     "R",
+     0.326
+    ]
+   ]
+  },
+  "S06_monk": {
+   "frames": 164,
+   "feet_bad": 32,
+   "feet_worst": -0.165,
+   "hip_gap": [
+    [
+     "L",
+     0.322
+    ],
+    [
+     "R",
+     0.332
+    ]
+   ],
+   "feet_at": 481
+  },
+  "S06_shopman": {
+   "frames": 133,
+   "feet_bad": 1,
+   "feet_worst": 3.021,
+   "hip_gap": [
+    [
+     "L",
+     0.336
+    ],
+    [
+     "R",
+     0.325
+    ]
+   ],
+   "feet_at": 556
+  },
+  "S06_monk_wleg+1F": {
+   "frames": 37,
+   "planted_bad": 7,
+   "swing_in": 3,
+   "worst": 1.423,
+   "at": 496
+  },
+  "S06_monk_wleg-1F": {
+   "frames": 40,
+   "planted_bad": 5,
+   "swing_in": 1,
+   "worst": 0.169,
+   "at": 505
+  }
+ }
+}

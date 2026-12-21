@@ -1,0 +1,246 @@
+{
+ "faults": [
+  {
+   "kind": "STATIC",
+   "ch": "S05_monk",
+   "what": "arm -1 frozen vs the torso 65 frames (runs [[402, 466]], max 65 f > 30)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S05_monk",
+   "what": "arm -1: 66/66 frames outside 1.00-1.25 HW (p10/50/90 0.96/0.96/0.96), 0 kinked (first fNone)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S05_monk",
+   "what": "arm 1: 55/66 frames outside 1.00-1.25 HW (p10/50/90 0.94/1.01/1.39), 0 kinked (first fNone)"
+  },
+  {
+   "kind": "LIMBW",
+   "ch": "S05_monk",
+   "what": "arm 0.029 HW vs leg 0.051 HW thick (Rick: both .062)"
+  },
+  {
+   "kind": "LEGORDER",
+   "ch": "S05_monk",
+   "f": 401,
+   "what": "leg card in FRONT of the torso in 6 frames (legs show inside the body)"
+  },
+  {
+   "kind": "STATIC",
+   "ch": "S06_monk",
+   "what": "arm -1 frozen vs the torso 194 frames (runs [[468, 520], [530, 670]], max 141 f > 30)"
+  },
+  {
+   "kind": "STATIC",
+   "ch": "S06_monk",
+   "what": "arm 1 frozen vs the torso 101 frames (runs [[570, 670]], max 101 f > 30)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S06_monk",
+   "what": "arm -1: 140/204 frames outside 1.00-1.25 HW (p10/50/90 0.97/0.98/1.08), 0 kinked (first fNone)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S06_monk",
+   "what": "arm 1: 40/204 frames outside 1.00-1.25 HW (p10/50/90 1.09/1.13/1.76), 148 kinked (first f523)"
+  },
+  {
+   "kind": "LIMBW",
+   "ch": "S06_monk",
+   "what": "arm 0.029 HW vs leg 0.049 HW thick (Rick: both .062)"
+  },
+  {
+   "kind": "LEGORDER",
+   "ch": "S06_monk",
+   "f": 467,
+   "what": "leg card in FRONT of the torso in 30 frames (legs show inside the body)"
+  },
+  {
+   "kind": "STATIC",
+   "ch": "S06_shopman",
+   "what": "arm -1 frozen vs the torso 116 frames (runs [[539, 600], [617, 670]], max 62 f > 30)"
+  },
+  {
+   "kind": "STATIC",
+   "ch": "S06_shopman",
+   "what": "arm 1 frozen vs the torso 54 frames (runs [[617, 670]], max 54 f > 30)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S06_shopman",
+   "what": "arm -1: 4/133 frames outside 1.00-1.25 HW (p10/50/90 1.01/1.01/1.02), 0 kinked (first fNone)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S06_shopman",
+   "what": "arm 1: 64/133 frames outside 1.00-1.25 HW (p10/50/90 0.97/1.01/1.05), 133 kinked (first f538)"
+  },
+  {
+   "kind": "LIMBW",
+   "ch": "S06_shopman",
+   "what": "arm 0.029 HW vs leg 0.051 HW thick (Rick: both .062)"
+  },
+  {
+   "kind": "LEGORDER",
+   "ch": "S06_shopman",
+   "f": 583,
+   "what": "leg card in FRONT of the torso in 72 frames (legs show inside the body)"
+  }
+ ],
+ "rows": {
+  "S05_monk": {
+   "frames": 66,
+   "legorder": 6,
+   "notorso": 0,
+   "static": {
+    "-1": [
+     [
+      402,
+      466
+     ]
+    ]
+   },
+   "legorder_at": 401,
+   "shape": {
+    "-1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 0.962,
+     "len_med": 0.963,
+     "len_p90": 0.963,
+     "out_of_band": 66,
+     "band": [
+      1.0,
+      1.25
+     ]
+    },
+    "1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 0.944,
+     "len_med": 1.015,
+     "len_p90": 1.386,
+     "out_of_band": 55,
+     "band": [
+      1.0,
+      1.25
+     ]
+    }
+   },
+   "limbw": {
+    "arm": 0.029,
+    "leg": 0.051
+   }
+  },
+  "S06_monk": {
+   "frames": 204,
+   "legorder": 30,
+   "notorso": 0,
+   "static": {
+    "-1": [
+     [
+      468,
+      520
+     ],
+     [
+      530,
+      670
+     ]
+    ],
+    "1": [
+     [
+      570,
+      670
+     ]
+    ]
+   },
+   "legorder_at": 467,
+   "shape": {
+    "-1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 0.973,
+     "len_med": 0.982,
+     "len_p90": 1.085,
+     "out_of_band": 140,
+     "band": [
+      1.0,
+      1.25
+     ]
+    },
+    "1": {
+     "kink": 148,
+     "kink_at": 523,
+     "len_p10": 1.094,
+     "len_med": 1.132,
+     "len_p90": 1.756,
+     "out_of_band": 40,
+     "band": [
+      1.0,
+      1.25
+     ]
+    }
+   },
+   "limbw": {
+    "arm": 0.029,
+    "leg": 0.049
+   }
+  },
+  "S06_shopman": {
+   "frames": 204,
+   "legorder": 72,
+   "notorso": 0,
+   "static": {
+    "-1": [
+     [
+      539,
+      600
+     ],
+     [
+      617,
+      670
+     ]
+    ],
+    "1": [
+     [
+      617,
+      670
+     ]
+    ]
+   },
+   "shape": {
+    "-1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.006,
+     "len_med": 1.013,
+     "len_p90": 1.016,
+     "out_of_band": 4,
+     "band": [
+      1.0,
+      1.25
+     ]
+    },
+    "1": {
+     "kink": 133,
+     "kink_at": 538,
+     "len_p10": 0.972,
+     "len_med": 1.008,
+     "len_p90": 1.047,
+     "out_of_band": 64,
+     "band": [
+      1.0,
+      1.25
+     ]
+    }
+   },
+   "legorder_at": 583,
+   "limbw": {
+    "arm": 0.029,
+    "leg": 0.051
+   }
+  }
+ }
+}

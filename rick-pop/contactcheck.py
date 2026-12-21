@@ -20,21 +20,25 @@ def onscreen(R):
         if p.hide_render: return False
         p=p.parent
     return True
+import re
+PROPS=re.compile(arg('--props',r'(?i)sack|barrel|crate|basket|jar|vase|amphora|pot|box|cart|bag|fx_'))
+RISER=arg('--riser',0.15)   # ~0.5 head widths: the most --fix may lift or drop a root in one go
 def ground(dg,p,R):
+    # props (sacks, barrels) are never ground: a foot passing over a sack must not lift the character
     # max of 5 rays (centre and +-4 cm) so a bevelled step edge can't pull a foot down for one frame
     best=None
     for dx,dy in ((0,0),(0.04,0),(-0.04,0),(0,0.04),(0,-0.04)):
-        g=cast(dg,Vector((p.x+dx,p.y+dy,p.z+1.2)),Vector((0,0,-1)),R,3.0)
+        g=cast(dg,Vector((p.x+dx,p.y+dy,p.z+1.2)),Vector((0,0,-1)),R,3.0,True)
         if g and (best is None or g[0].z>best[0].z): best=g
     return best
 def own(ob,R): return ob is not None and (ob.name.startswith(R+'_') or ob.name==R)
-def cast(dg,o,d,R,maxd):
+def cast(dg,o,d,R,maxd,groundonly=False):
     start=o.copy(); left=maxd
     while left>0:
         hit,loc,n,i,ob,m=s.ray_cast(dg,start,d,distance=left)
         if not hit: return None
         shot=R.split('_')[0]
-        if not own(ob,R) and not any(ob.name.startswith(r.name+'_') for r in roots) and not ob.name.endswith('_'+shot) and not ob.hide_render:
+        if not own(ob,R) and not any(ob.name.startswith(r.name+'_') for r in roots) and not ob.name.endswith('_'+shot) and not ob.hide_render and not (groundonly and PROPS.search(ob.name)):
             return loc,ob
         left-=(loc-start).length+1e-4; start=loc+d*1e-4
     return None
@@ -70,6 +74,7 @@ if FIX:
             if not ds: continue
             d=max(ds)
             if abs(d)<0.004: continue
+            if abs(d)>RISER: print('CONTACT SKIPFIX %s f%d lift %.2f m > riser cap %.2f (left for the per-foot walk rig)'%(R,F,d,RISER)); continue
             r.location.z+=d; r.keyframe_insert('location',index=2,frame=F)
             fc=r.animation_data.action.fcurves.find('location',index=2)
             for k in fc.keyframe_points: k.interpolation='LINEAR'

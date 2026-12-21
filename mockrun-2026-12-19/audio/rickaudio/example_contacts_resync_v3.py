@@ -19,4 +19,5 @@ mv(1748,1726,what='private door',hero=False,surface='metal',bank_key='door_door_
 mv(1825,1803); [add(f,'press','dough','S24','press_dough_metal','metal',gain_db=-5) for f in (1811,1819)]   # f1807/1815/1823 pats: too close for their own event
 mv(1851,1846); mv(1909,1917)
 e=[x for x in e if x['f']!=1509]; add(1509,'grab','tart','S21','grab')
+next(x for x in e if x['f']==542)['gain_db']=2.0; next(x for x in e if x['f']==546)['gain_db']=4.3   # third knock was hidden under the next word (knockcheck)
 e.sort(key=lambda x:x['f']); json.dump(e,open('../lisbon/contacts_v3.json','w'),indent=0); print(len(e))

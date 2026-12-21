@@ -216,6 +216,12 @@ def mix(plan, out):
     for n_, x in (('mix', M), ('stem_vo', V), ('stem_bed', B), ('stem_sfx', S), ('stem_layers', Lay)): sf.write(os.path.join(out, n_ + '.wav'), x.T, SR, subtype='PCM_24')
     rep = dict(loud=loud(M), dropouts=plan.get('dropouts', []), edl_path=os.path.abspath(plan['sfx_edl']), sfx=[{k: v for k, v in e.items() if k != 'y'} for e in edl], bed_base_db=float(base))
     json.dump(rep, open(os.path.join(out, 'mix_report.json'), 'w'), indent=1)
+    # owner's standing checks run on every mix, even when nobody calls audiogate.py (which has them as hard gates)
+    import voicecheck, knockcheck
+    vok, signs = voicecheck.check(os.path.join(out, 'stem_vo.wav')); kok, kt, kv = knockcheck.check_dir(out)
+    rep['owner_checks'] = dict(voice_ok=bool(vok), voice_signs=signs, knock_ok=None if kok is None else bool(kok), knocks=[dict(t=round(t, 3), db=round(x, 1)) for t, x in zip(kt, kv)])
+    print('OWNER CHECKS voice', 'PASS' if vok else 'FAIL', signs, '| knocks', 'none' if kok is None else 'PASS' if kok else 'FAIL', [round(x, 1) for x in kv])
+    json.dump(rep, open(os.path.join(out, 'mix_report.json'), 'w'), indent=1)
     print(json.dumps(rep['loud'])); return rep
 if __name__ == '__main__':
     mix(json.load(open(sys.argv[1])), sys.argv[2])

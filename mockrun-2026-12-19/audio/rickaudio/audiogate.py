@@ -17,6 +17,7 @@ Checks (Rick basis in brackets):
  B1 VO minus bed median 17.4-21.4 dB, B2 bed range p5-p95 8.0-14.5 dB, B3 bed strong onsets 6.5-8.0 /10 s (warn only: music-dependent)
         [gap-audit rick_bands.json, 24 Rick demucs stems, p10-p90]
  B4 no bed gap >= 1 s except planned dropouts (GAPCHECK)
+ V1 narrator does not sound like a bad microphone (voicecheck.py)   K2 knocks are heard over voice and music (knockcheck.py)   [OWNER_CHECKS.md]
  K1 every music take used: >= 2/3 of 6 s windows minor (rule 702 keycheck)  [Rick: 4/7 confirmed minor, 0 confirmed major]"""
 import sys, os, json, glob, numpy as np, librosa
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -95,6 +96,15 @@ def main():
         from sfxpop import events_pop
         pv = [x['pop_db'] for x in events_pop(os.path.join(out, 'mix.wav'), hero)]
         R.append(('S6 hero hit pop dB (median)', round(float(np.median(pv)), 1), float(np.median(pv)) >= 4.5, '>= 4.5 (Rick 5.4)'))
+    # V1 + K2: owner's Dec 21 complaints as standing hard checks (voicecheck.py, knockcheck.py)
+    import voicecheck, knockcheck
+    vok, signs = voicecheck.check(os.path.join(out, 'stem_vo.wav')); R.append(('V1 narrator bad-microphone signs', len(signs), vok, '<= 1 of 5'))
+    if signs: warn.append('V1 ' + '; '.join(signs))
+    kok, kt, kv = knockcheck.check_dir(out)
+    if kok is not None:
+        R.append(('K2 knocks heard over voice+music dB', ' '.join(f'{x:+.1f}' for x in kv), kok, '>= 2/3 of knocks at >= -6'))
+        hid = [f'{t:.2f}s' for t, x in zip(kt, kv) if x < knockcheck.LIMIT]
+        if hid: warn.append('K2 hidden knock at ' + ', '.join(hid))
     # B1-B3 from true stems (same formulas as gap-audit audscore)
     V = load(os.path.join(out, 'stem_vo.wav')).mean(0); Bd = load(os.path.join(out, 'stem_bed.wav')).mean(0); nov = Bd + Sst.mean(0)
     db = lambda x: 20 * np.log10(np.maximum(x, 1e-6)); hop = int(SR * 0.1)

@@ -18,8 +18,8 @@
   "bowl": "S10_bowl",
   "oven_tray": "S2_oven_tray",
   "sweet": "tart_S21",
-  "passer1": "S12_extra_1",
-  "family": "S12_family_1",
+  "passer1": "S12_extra1",
+  "family": "S12_family1",
   "queue_tracker": "queue_tracker"
  },
  "framing": {
@@ -177,7 +177,7 @@
   {
    "t0": 30.9,
    "t1": 31.9,
-   "f0": 927,
+   "f0": 931,
    "f1": 957,
    "words": "On the first day,",
    "named": "crowd",
@@ -221,7 +221,7 @@
    "t0": 35.6,
    "t1": 36.0,
    "f0": 1068,
-   "f1": 1080,
+   "f1": 1078,
    "words": "burnt.",
    "named": "char",
    "subject": "S13_shopman",

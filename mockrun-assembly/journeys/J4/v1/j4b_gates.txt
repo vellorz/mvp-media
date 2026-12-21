@@ -1,0 +1,10 @@
+J4 part b v1 (S14-S16, f1078-1210), 21 Dec ~22:20Z
+limbcheck.py (original)      FAIL 24 frames S12_boy f1184-1207 "legs x0": false alarm, it does not count curves of a 2nd walk (wleg+1.001)
+limbcheck_mw.py (J4 copy that counts them)  PASS 0
+coplanar --min-area 0.002    PASS 0
+attachcheck                  PASS 0
+contactcheck --step 1        FAIL 104 (held tray read as ground under the monk)
+contactcheck without trays   FAIL 1 (S12_boy against his own bitten tart, f1151)
+legfix recheck: walkstance OK, hipjoin OK, armcap OK, legjoin FAIL (WALKFEET 2, FEET 1), footlock FAIL (TRAVEL 7: family slides)
+Seen by eye, OPEN in v1: boy slides in f1080-1099 (walk legs were lost, standing legs shown instead); his trailing leg stretches on the run back (f1196)
+All other checks: NOT RUN on this version

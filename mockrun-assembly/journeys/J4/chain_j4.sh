@@ -2,8 +2,8 @@
 # chain_j4.sh PART CAMSHOTS SHOTS WALKERS HJ "SHARD1 SHARD2.."  : B's mt_chain.sh steps in the same order on one J4 part; the slow
 # per-character steps (limbroot2..handjitter) run on character shards in parallel (charshard.py), then merge; + whipfix + M legfix.
 # /tmp/j4_front.sh = mt_chain.sh cut before 'step limbroot2'.
-cd /home/user; p=$1; S=$2; SH=$3; J=/home/user/mvp-media/mockrun-assembly/journeys/J4; H=/home/user/mvp-media/mockrun-assembly; O=/home/user/mt/j4; WD=$O/chain_$p; L=/home/user/w/rnzi6r/mockrun-2026-12-19/lead
-MO=/home/user/w/8no9kp/mockrun/motion; RP=/home/user/w/40i0lc/rick-pop; RUN="/home/user/bpyenv/bin/python $MO/bpyrun.py --"; CT=$O/j4$p.contacts.json; IG='^win_hole|^fx_|FX|haze|dust|_src$'
+cd /home/user; p=$1; S=$2; SH=$3; J=/home/user/mvp-media/mockrun-assembly/journeys/J4; H=/home/user/mvp-media/mockrun-assembly; O=${OUT:-/home/user/mt/j4}; WD=$O/chain_$p; L=/home/user/w/rnzi6r/mockrun-2026-12-19/lead
+MO=/home/user/w/8no9kp_n/mockrun/motion; RP=/home/user/w/40i0lc/rick-pop; RUN="/home/user/bpyenv/bin/python $MO/bpyrun.py --"; CT=$O/j4$p.contacts.json; IG='^win_hole|^fx_|FX|haze|dust|_src$'
 export PYTHONDONTWRITEBYTECODE=1 KIT=/home/user/kit_j4 MANNSEED=lisbon HJCUES=$5 WALKERS="$4" CUES=$L/plan/lisbon_cues_lead.json RFPLAN=$J/camplan_j4$p.json RFSHOTS=$SH
 rm -rf $WD; mkdir -p $WD
 bash /tmp/j4_front.sh $O/j4$p.blend $WD $O/j4$p.turnplan.json $CT $J/camplan_j4$p.json $S > $O/chain_$p.out 2>&1
@@ -29,4 +29,5 @@ s coplanar $RUN $B $RP/coplanar.py --min-area 0.002 --fix --ignore "$IG" --out $
 s coplanargrow $RUN $B $RP/coplanar.py --min-area 0.002 --fix --grow --ignore "$IG" --out $B
 s whipfix $RUN $B $J/whipfix.py $B
 s legfix bash $MO/legfix.sh $B $WD/out.blend
+s linkfix $RUN $WD/out.blend $H/linkfix.py $WD/out.blend --fix $WD/out.blend
 echo CHAIN_DONE; } > $WD/tail.log 2>&1

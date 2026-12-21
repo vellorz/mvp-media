@@ -18,8 +18,8 @@
   "bowl": "S10_bowl",
   "oven_tray": "S2_oven_tray",
   "sweet": "tart_S21",
-  "passer1": "S12_extra_1",
-  "family": "S12_family_1",
+  "passer1": "S12_extra1",
+  "family": "S12_family1",
   "queue_tracker": "queue_tracker"
  },
  "framing": {
@@ -192,7 +192,7 @@
    "f1": 1308,
    "words": "the line went out the door and down the street,",
    "named": "crowd",
-   "subject": "S12_crowd_2",
+   "subject": "S12_crowd2",
    "shot": "S17",
    "target": {
     "char_h": 0.38
@@ -203,7 +203,7 @@
    "t0": 43.6,
    "t1": 45.3,
    "f0": 1308,
-   "f1": 1359,
+   "f1": 1357,
    "words": "and the shop man stopped laughing.",
    "named": "char",
    "subject": "shopman",

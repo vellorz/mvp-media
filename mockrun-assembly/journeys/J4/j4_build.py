@@ -428,7 +428,7 @@ while f < F1 - 2:
 EX = []
 for i, (kind, x0, x1, y, fa, fb) in enumerate((('extra1', 1.9, -2.7, 0.72, a12 + 2, a12 + 62), ('extra2', 3.3, -0.6, 0.55, a12 + 10, b12 - 1),
                                                 ('extra3', 4.4, 0.9, 0.86, a12 + 20, b12 - 1))):
-    ch = add_char(f'S12_extra_{i + 1}', kind, 'S12', G(x0, y), ['neutral', 'deadpan', 'side_eye', 'hmm_curly', 'look_up', 'blink'], walker=True)
+    ch = add_char(f'S12_extra{i + 1}', kind, 'S12', G(x0, y), ['neutral', 'deadpan', 'side_eye', 'hmm_curly', 'look_up', 'blink'], walker=True)
     vis = [(a12, b12)]; show_char(ch, vis, legs_ranges=legs_off(vis, [(fa, fb)]))
     walk_cards(ch, [(fa, fb)]); walk(ch, [G(x0, y), G(x1, y)], fa, fb, ease=False)
     turn_keys(ch, [(a12, -90), (b12, -90)], 'B')
@@ -502,14 +502,14 @@ CAM13_A = dict(target=(P_MONK + P_SHOP) * 0.5 + Vector((0, 0, 1.05)), dist=2.2, 
 
 # ---- boy (J4 main): S14 walks up, tiptoe, takes a tart, bites; S16 runs off left, runs back with the family ----
 BOYS = 0.80
-boy = add_char('S12_boy', 'boyL', 'S12', G(P_BOY.x - 3.0, P_BOY.y), FB, walker=True, scale=BOYS)
+boy = add_char('S12_boy', 'boyL', 'S12', G(P_BOY.x - 1.5, P_BOY.y), FB, walker=True, scale=BOYS)
 bw1 = (a14 + 2, a14 + 22); run1 = (a16 + 3, a16 + 27); run2 = (a16 + 33, b16 - 3)
 vis_boy = [(a14, b14), (a16, b18)]
 show_char(boy, vis_boy, legs_ranges=legs_off(vis_boy, [bw1, run1, run2]))
-walk_cards(boy, [bw1]); walk_cards(boy, [run1, run2], step=3)
+walk_cards(boy, [bw1, run1, run2], step=3)   # ONE call: a second call re-keys the same cards and drops the first walk
 rb = boy['root']
-walk(boy, [G(P_BOY.x - 3.0, P_BOY.y), P_BOY], *bw1)
-P_RUN_OFF = G(P_BOY.x - 3.2, P_BOY.y - 0.15); P_BACK0 = P_RUN_OFF.copy()   # skids to a stop by the family, turns, runs back
+walk(boy, [G(P_BOY.x - 1.5, P_BOY.y), P_BOY], *bw1)
+P_RUN_OFF = G(P_BOY.x - 2.2, P_BOY.y - 0.15); P_BACK0 = P_RUN_OFF.copy()   # skids to a stop by the family, turns, runs back
 P_STOP = G(P_BOY.x - 0.35, P_BOY.y - 0.05)
 kloc(rb, a15, P_BOY, 'CONSTANT'); kloc(rb, a16, P_BOY, 'LINEAR')
 walk(boy, [P_BOY, P_RUN_OFF], *run1); kloc(rb, run2[0] - 1, P_BACK0, 'CONSTANT')
@@ -562,10 +562,10 @@ kloc(wb15, f_eyes, w150 + Vector((0, 0, 0.03))); kloc(wb15, f_eyes + 5, w150 + V
 
 # ---- S16 family x5 (C kit_draft): run in from the left behind the boy; stay in the queue through S17/S18 ----
 FAM = []
-famkinds = [('family_1', 'mum', 1.0), ('family_2', 'dad', 1.0), ('family_3', 'gran', 1.0), ('family_4', 'kid1', 0.72), ('family_5', 'kid2', 0.72)]
+famkinds = [('family1', 'mum', 1.0), ('family2', 'dad', 1.0), ('family3', 'gran', 1.0), ('family4', 'kid1', 0.72), ('family5', 'kid2', 0.72)]
 fam_end = [Vector((-0.55, 0.42)), Vector((-1.15, 0.70)), Vector((-1.70, 0.35)), Vector((-0.95, 0.05)), Vector((-1.45, -0.10))]
 for i, ((nm, kind, s), d) in enumerate(zip(famkinds, fam_end)):
-    pe = G(P_STOP.x + d.x, P_STOP.y + d.y * 0.6); ps = G(P_BACK0.x - 0.7 - 0.55 * i, pe.y)
+    pe = G(P_STOP.x + d.x, P_STOP.y + d.y * 0.6); ps = G(pe.x - 2.1 - 0.1 * i, pe.y)   # near enough for real steps (Rick p90 4.9 steps/s)
     ch = add_char(f'S12_{nm}', kind, 'S12', ps, ['neutral', 'eager', 'happy', 'surprise', 'open_smile', 'blink', 'content'], walker=True, scale=s)
     rw = (run2[0] + 2 + 2 * i, b16 - 1 + (2 if i > 2 else 0))
     vis = [(a16, b18)]; show_char(ch, vis, legs_ranges=legs_off(vis, [rw])); walk_cards(ch, [rw], step=3)
@@ -579,7 +579,7 @@ CROWD = []
 qt = bpy.data.objects.new('queue_tracker', None); col12.objects.link(qt)
 for i in range(10):
     kind = f'crowd{i % 6 + 1}'; p = G(Q[i].x, Q[i].y)
-    ch = add_char(f'S12_crowd_{i + 1}', kind, 'S12', p, ['neutral', 'content', 'happy', 'smile', 'eager', 'side_eye', 'blink', 'back'])
+    ch = add_char(f'S12_crowd{i + 1}', kind, 'S12', p, ['neutral', 'content', 'happy', 'smile', 'eager', 'side_eye', 'blink', 'back'])
     show_char(ch, [(a17, b18)])
     y = -75 if i % 2 == 0 else -60                     # facing the door down the line, 3/4 so faces read
     turn_keys(ch, [(a17, y), (b18, y)], 'B')

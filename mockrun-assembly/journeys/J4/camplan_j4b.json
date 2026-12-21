@@ -18,8 +18,8 @@
   "bowl": "S10_bowl",
   "oven_tray": "S2_oven_tray",
   "sweet": "tart_S21",
-  "passer1": "S12_extra_1",
-  "family": "S12_family_1",
+  "passer1": "S12_extra1",
+  "family": "S12_family1",
   "queue_tracker": "queue_tracker"
  },
  "framing": {
@@ -270,7 +270,7 @@
   {
    "t0": 38.3,
    "t1": 39.4,
-   "f0": 1149,
+   "f0": 1151,
    "f1": 1182,
    "words": "and ran home",
    "named": "char_action",
@@ -286,7 +286,7 @@
    "t0": 39.4,
    "t1": 40.4,
    "f0": 1182,
-   "f1": 1212,
+   "f1": 1211,
    "words": "to fetch his whole family.",
    "named": "char",
    "subject": "boy",

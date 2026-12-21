@@ -1,7 +1,7 @@
 #!/bin/bash
 # gates_j4.sh PART SHOTS "SHARD1 SHARD2.." : B's full gates.sh list + K camera, C faces/turns, M motion, B screencheck on one finished J4 part.
 # Character-only checks run per shard (set and other characters removed, same frames, same thresholds); set checks run on the full blend.
-cd /home/user; p=$1; export SHOTS=$2 PYTHONDONTWRITEBYTECODE=1; J=/home/user/mvp-media/mockrun-assembly/journeys/J4; O4=/home/user/mt/j4; B=${B:-$O4/chain_$p/out.blend}; CT=$O4/j4$p.contacts.json; PL=$J/camplan_j4$p.json; O=$O4/gates_$p
+cd /home/user; p=$1; export SHOTS=$2 PYTHONDONTWRITEBYTECODE=1; J=/home/user/mvp-media/mockrun-assembly/journeys/J4; O4=${OUT:-/home/user/mt/j4}; B=${B:-$O4/chain_$p/out.blend}; CT=$O4/j4$p.contacts.json; PL=$J/camplan_j4$p.json; O=$O4/gates_$p
 rm -rf $O; mkdir -p $O; PY=/home/user/bpyenv/bin/python; MO=w/8no9kp/mockrun/motion; CF=w/8lsacm/charfix; RP=w/40i0lc/rick-pop; H=mvp-media/mockrun-assembly; L=w/rnzi6r/mockrun-2026-12-19/lead; RUN="$PY $MO/bpyrun.py --"
 C=$L/plan/lisbon_cues_lead.json; W=$L/vo/take2_final.words.json; HJ="$3,$(cat $O4/chain_$p/mann_cues.json.spans)"; HJ=${HJ%,}; HJ=${HJ#,}
 g(){ n=$1; shift; "$@" > $O/$n.log 2>&1; echo "$n: $(grep -aE 'PASS|FAIL|OK|faults|flags|found|Error' $O/$n.log | tail -1 | cut -c1-230)"; }

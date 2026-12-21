@@ -31,7 +31,8 @@ def kv(s): return {k: float(v) for k, v in (x.split(':') for x in s.split(','))}
 PER = kv(E('P', 'st:12,nm:10,br:8')); BOBA = kv(E('BOB', 'st:.12,nm:.18,br:.22')); LIFT = kv(E('LIFT', 'st:.45,nm:.7,br:1.0'))
 # LEGL Dec 20: legs 1.25 HW (rule 336 1.20-1.30; track C measured ours 1.09 = 12 % short)
 STAIRS = E('STAIRS', '1') != '0'
-LEGL = float(E('LEGL', 1.25)); LEGR = float(E('LEGR', .04)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', .12))
+# Rick #24: legs and arms both .062 HW thick (stroke = outline), so LEGR (radius) .031; both legs the same ink (FARGREY 0)
+LEGL = float(E('LEGL', 1.25)); LEGR = float(E('LEGR', .031)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', 0.0))
 # VARIATION (owner Dec 15: no fixed pattern, natural like Rick): every walk gets its own profile from (a) a per-character+span seed,
 # (b) build (body width vs head, kids), (c) MOOD env "S11_postman:hurry,S04_sailor:tired" (hurry/tired/sneaky/proud/happy/sad), and
 # (d) step-to-step jitter (landing distance, lift, bob). Ranges are INFERRED until the capture thread's measured Rick distributions land;
@@ -263,7 +264,7 @@ if E('WALKRIG', '1') != '0':
                 hemh = sum((hips[f].z - floorz) for f in frames) / len(frames)
                 L = max(L, hemh * float(E('SLACK', 1.02)))
                 print('WALKRIG', ch, 'hem %.2f HW, leg %.2f HW, profile' % (hemh / HW, L / HW), {k_: round(v, 2) for k_, v in PR.items() if k_ != 'rnd'}, 'mood', MOOD.get(ch, MOOD.get(ch.split('_', 1)[1], '-')))   # our hem sits ~1.4 HW up (Rick legs 1.0-1.2 HW): legs never longer than reach, soft knee at contact
-                HIPX = .12 * HW
+                HIPX = .12 * HW; HIPF = float(E('HIPF', .1)) * HW; HIPLAT = float(E('HIPLAT', .25))
                 mats = {+1: inkmat('walkleg_ink', 0.0), -1: inkmat('walkleg_far', FARGREY)}
                 legs = {}
                 for lg in (+1, -1):
@@ -305,7 +306,8 @@ if E('WALKRIG', '1') != '0':
                         dz = sm[f] - floorz; k_ = fz.keyframe_points.insert(f, base_[f] + dz / swz, options={'FAST'}); k_.interpolation = 'LINEAR'
                         hips[f] = hips[f] + Vector((0, 0, dz))
                     fz.update(); print('WALKRIG', ch, 'STEPS: body rides %.3f..%.3f m over the walk' % (min(sm.values()) - floorz, max(sm.values()) - floorz))
-                for lg in (+1, -1):
+                ANK = {}
+                for PASS, lg in ((0, +1), (0, -1), (1, +1), (1, -1)):   # pass 0 finds both ankles, pass 1 keys the legs
                     cons, land, LJ = LAND[lg]
                     ob, fo = legs[lg]
                     for f in frames:
@@ -329,6 +331,11 @@ if E('WALKRIG', '1') != '0':
                                     gz = ground_at(q_, ch, hips[f].z - .1 * HW)
                                     if gz is not None: need = max(need, gz + rad_ + .03 * HW - q_.z)
                                 ank.z += need
+                        if PASS == 0: ANK[(lg, f)] = ank.copy(); continue
+                        # the LEADING leg comes out of the FRONT of the torso, the trailing leg out of the back, swapping with the
+                        # stride (owner Dec 21 02:13Z; Rick #24/#07 side walks); only a little of the depth split stays
+                        lead_ = max(-1.0, min(1.0, (ank - ANK[(-lg, f)]).dot(tdir) / max(1e-6, .3 * L)))
+                        h = hips[f] + tdir * (lead_ * HIPF) + lat * (lg * HIPX * HIPLAT)
                         # IK knee in the plane of (hip->ankle, walk direction): bends FORWARD
                         v = ank - h; dd = v.length; l2 = L / 2
                         mid = h + v * .5

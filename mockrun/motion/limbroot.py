@@ -14,16 +14,20 @@ Per frame, every visible character:
             Kinks: control-polygon bend < KINK deg. Fix (whole arm track): free hands are moved along the shoulder->hand line so the
             reach fits the band (held/gripping frames keep the hand, eased 4 f around them), then the elbow controls _b3/_b3b are
             re-placed on an outward arc that makes the noodle its band length (Rick noodle arms keep their length and bow).
+  LIMBW     arms and legs the same thickness (Rick #24: both .062 HW, the outline weight; owner Dec 21 02:13Z 'arms skinnier than
+            legs'): noodle arm diameter vs leg stroke (leg card painted stroke, or walk-leg tube) within +-15 %, arms .05-.075 HW.
+            Fix: set the noodle bevel to ARMW/2 HW (default .062).
   python bpyrun.py -- X.blend limbroot.py OUT.json [--shots S05,S06] [--contacts C.json] [--fix OUT.blend]
   env MAXS 30 (provisional: Rick's body holds are 9 f, posed acting holds longer; arms in a held POSE are exempt via HOLD cues)
       EPS .002 HW/f, DZ .01 m
 """
 import bpy, sys, os, re, json, math, random, zlib
+import numpy as np
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 SHOTS = set(filter(None, (arg('--shots', '') or '').split(','))); FIX = arg('--fix'); CJ = arg('--contacts')
-E = os.environ.get; MAXS, EPS, DZ = int(E('MAXS', 30)), float(E('EPS', .002)), float(E('DZ', .01)); KINK = float(E('KINK', 70))
+E = os.environ.get; MAXS, EPS, DZ = int(E('MAXS', 30)), float(E('EPS', .002)), float(E('DZ', .01)); KINK = float(E('KINK', 70)); ARMW = float(E('ARMW', .062))
 BAND = dict(adult=(1.0, 1.25, 1.19), kid=(.85, 1.05, .95)); KIDRE = re.compile(E('KIDS', r'kid|girl|boy'), re.I)
 def arc_len(o):
     d = o.data; bd = d.bevel_depth; d.bevel_depth = 0; bpy.context.view_layer.update()
@@ -50,7 +54,7 @@ def hw_of(c):
     face = next((o for o in c.children_recursive if '_d_' in o.name and o.type == 'MESH'), None)
     return face.dimensions.x * 810 / 1024 if face else .43
 def centre(o): return sum((o.matrix_world @ Vector(v) for v in o.bound_box), Vector()) / 8
-res = {'faults': [], 'rows': {}}; legfix = {}; armfix = {}; shapefix = {}
+res = {'faults': [], 'rows': {}}; legfix = {}; armfix = {}; shapefix = {}; limbw = {}
 for S, (f0, f1) in sorted(shots.items()):
     if SHOTS and S not in SHOTS: continue
     cam = O.get('cam_' + S) or sc.camera
@@ -114,6 +118,26 @@ for S, (f0, f1) in sorted(shots.items()):
                 shapefix.setdefault(c.name, {})[sd] = dict(HW=HW, tgt=tgt, fr=shp['fr'])
                 res['faults'].append(dict(kind='ARMLEN', ch=c.name, what='arm %s: %d/%d frames outside %.2f-%.2f HW (p10/50/90 %.2f/%.2f/%.2f), %d kinked (first f%s)' % (sd, bad, n_, lo, hi, shp['len_p10'], shp['len_med'], shp['len_p90'], shp['kink'], shp['kink_at'])))
             shp.pop('fr', None)
+        # LIMBW: arm tube vs leg stroke thickness
+        lw = None
+        for o in legs:
+            im = None
+            for m in o.data.materials:
+                if m and m.node_tree:
+                    im = next((nd.image for nd in m.node_tree.nodes if nd.type == 'TEX_IMAGE' and nd.image), None)
+            if im:
+                w_, h_ = im.size; A_ = np.array(im.pixels[:], dtype=np.float32).reshape(h_, w_, 4)[:, :, 3] > .5
+                rows = [A_[int(h_ * q)] for q in (.25, .3, .35)]
+                runs_ = [len(x) for rw in rows for x in np.split(np.nonzero(rw)[0], np.nonzero(np.diff(np.nonzero(rw)[0]) > 1)[0] + 1) if len(x)]
+                if runs_: lw = float(np.median(runs_)) * o.dimensions.x / w_ / HW; break
+        wl = O.get(c.name + '_wleg+1')
+        if lw is None and wl: lw = 2 * wl.data.bevel_depth * wl.matrix_world.to_scale().x / HW
+        aw = [2 * n3.data.bevel_depth * n3.matrix_world.to_scale().x / HW for n3 in arms]
+        if aw:
+            r['limbw'] = dict(arm=round(min(aw), 3), leg=round(lw, 3) if lw else None)
+            if min(aw) < .05 or max(aw) > .075 or (lw and not .85 <= min(aw) / lw <= 1.15):
+                res['faults'].append(dict(kind='LIMBW', ch=c.name, what='arm %.3f HW vs leg %s HW thick (Rick: both .062)' % (min(aw), '%.3f' % lw if lw else '?')))
+                limbw[c.name] = (arms, HW)
         if r['legorder']: res['faults'].append(dict(kind='LEGORDER', ch=c.name, f=r['legorder_at'], what='leg card in FRONT of the torso in %d frames (legs show inside the body)' % r['legorder']))
         if r['notorso']: res['faults'].append(dict(kind='NOTORSO', ch=c.name, what='legs/arms visible with no torso in %d frames' % r['notorso']))
 kinds = {}
@@ -121,7 +145,12 @@ for x in res['faults']: kinds[x['kind']] = kinds.get(x['kind'], 0) + 1
 print('LIMBROOT %s %d characters | faults %s' % ('OK' if not kinds else 'FAIL', len(res['rows']), kinds))
 for x in res['faults']: print('  ', x['kind'], x['ch'], x['what'])
 json.dump(res, open(OUTJ, 'w'), indent=1, default=str)
-if FIX and (legfix or armfix or shapefix):
+if FIX and (legfix or armfix or shapefix or limbw):
+    for cn, (arms_, HW_) in limbw.items():
+        for n3 in arms_:
+            n3.data = n3.data.copy() if n3.data.users > 1 else n3.data
+            n3.data.bevel_depth = ARMW / 2 * HW_ / n3.matrix_world.to_scale().x
+        print('LIMBROOT_FIX', cn, 'arms set to %.3f HW thick' % ARMW)
     for n, dz in legfix.items():           # static push behind the torso along the shot camera axis
         for o in [O[n]] + ([O[n + '_SHW']] if O.get(n + '_SHW') else []):
             S = o.name.split('_')[0]; cam = O.get('cam_' + S) or sc.camera; sc.frame_set(shots[S][0])

@@ -3,8 +3,8 @@
 
 | What | Rick | old | new |
 |---|---|---|---|
-| Sound attacks around the voice (music+effects)/s | 2.9-3.3 | 2.5 | see gate run, ~3.2 |
-| Stereo-side attacks/s | 3.7-4.6 (median 4.2) | 2.75 | 3.3 (still low) |
+| Sound attacks around the voice (music+effects)/s | 2.9-3.3 | 2.5 | 3.1 |
+| Stereo-side attacks/s | 3.7-4.6 (median 4.2) | 2.75 | 3.2 (still low) |
 | Bed 500-1000 Hz vs voice p90, median | -30..-38 dB (his plucked lead lives here) | -43.5 | ~-32 |
 | Bed 4-8 kHz loud moments (p97) | -24..-36 | -31 | ~-22 (slightly brighter than Rick) |
 | Mix level in voice pauses, 1-14 kHz | median -39..-45 | about 5 dB lower | within ~1-4 dB |

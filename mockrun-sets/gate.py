@@ -88,20 +88,50 @@ def build():
         S.box('gt_buttcap', (bx, WY - 0.35, 5.35), (0.9, 0.6, 0.5), lime, 0.03, rot=(math.radians(-30), 0, 0))
     # arch surround: voussoirs, rope moulding (Manueline flavour), pinnacles, a blank shield + cross-less niche
     r = GW / 2; spring = GH - r
-    for k in range(15):
-        a = math.pi * k / 14; x = -(r + 0.22) * math.cos(a); z = spring + (r + 0.22) * math.sin(a)
-        o = S.box('gt_vous', (x, WY - 0.08, z), (0.42, 0.22, 0.30), lime, 0.015); o.rotation_euler = (0, -(a - math.pi / 2), 0)
-    # jambs 2 cm behind the arch stones' face: the springing stone overlaps the jamb top and a shared face plane rendered a black square (seamcheck, Dec 20)
-    for side in (-1, 1): S.box('gt_jamb', (side * (r + 0.22), WY - 0.07, spring / 2), (0.44, 0.18, spring), lime, 0.015)
-    for k in range(70):   # twisted rope: tilted ellipsoids along the outer arch + jambs
-        t = k / 69; L_ = 2 * spring + math.pi * (r + 0.5)
-        dpos = t * L_
-        if dpos < spring: x, z, ang = -(r + 0.5), dpos, 0
-        elif dpos < spring + math.pi * (r + 0.5):
-            a = (dpos - spring) / (r + 0.5); x, z, ang = -(r + 0.5) * math.cos(a), spring + (r + 0.5) * math.sin(a), a - math.pi / 2
-        else: x, z, ang = (r + 0.5), L_ - dpos, 0
-        o = S.cyl('gt_rope', (x, WY - 0.14, z), 0.07, 0.2, lime, 10); o.scale = (1, 1, 1.4)
-        o.rotation_euler = (math.radians(35), -ang, 0)
+    # arch surround, Rick stone-arch read (owner Dec 21: the old tumbling cubes + bead rope looked off): true wedge
+    # voussoirs on one ring with a proud keystone, quoined jambs (long/short blocks), 1 cm recessed dark mortar
+    # joints (Rick's dark contact crevices), a smooth roll moulding outside, slight per-stone tint.
+    mortar = M.plaster('gt_mortar', (0.20, 0.18, 0.15))
+    def wedge(name, a0, a1, r0, r1, y0, y1, mat):
+        me = bpy.data.meshes.new(name); bm = bmesh.new(); vs = []
+        for yy in (y0, y1):
+            for (aa, rr) in ((a0, r0), (a1, r0), (a1, r1), (a0, r1)):
+                vs.append(bm.verts.new((-rr * math.cos(aa), yy, spring + rr * math.sin(aa))))
+        for f in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)): bm.faces.new([vs[i] for i in f])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); me.materials.append(mat)
+        o = bpy.data.objects.new(name, me); S.link(o); bv = o.modifiers.new('bv', 'BEVEL'); bv.width = 0.012; bv.segments = 2; return o
+    tints = [M.stone(f'gt_lime{k}', c) for k, c in enumerate(((0.68, 0.63, 0.53), (0.64, 0.58, 0.47), (0.70, 0.66, 0.57)))]
+    NV = 13; gap = 0.010 / (r + 0.2)   # 1 cm joint, as an angle at the ring's mid radius
+    for k in range(NV):
+        a0 = math.pi * k / NV + gap / 2; a1 = math.pi * (k + 1) / NV - gap / 2
+        key = k == NV // 2
+        wedge('gt_vous', a0, a1, r + 0.01, r + (0.50 if key else 0.40), WY - (0.24 if key else 0.20), WY + 0.02, lime if key else tints[k % 3])
+    # mortar ring behind the stones (shows in the joints), set back 1 cm from the stones' face
+    me = bpy.data.meshes.new('gt_mortar_ring'); bm = bmesh.new(); NS = 48; rows = []
+    for i in range(NS + 1):
+        aa = math.pi * i / NS
+        rows.append([bm.verts.new((-rr * math.cos(aa), yy, spring + rr * math.sin(aa))) for (rr, yy) in ((r + 0.02, WY - 0.19), (r + 0.39, WY - 0.19), (r + 0.39, WY + 0.02), (r + 0.02, WY + 0.02))])
+    for i in range(NS):
+        for j in range(4): bm.faces.new((rows[i][j], rows[i][(j + 1) % 4], rows[i + 1][(j + 1) % 4], rows[i + 1][j]))
+    bm.faces.new(rows[0]); bm.faces.new(list(reversed(rows[-1])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); me.materials.append(mortar)
+    S.link(bpy.data.objects.new('gt_mortar_ring', me))
+    # quoined jambs: alternating long/short blocks with mortar joints
+    z = 0.0; k = 0; hb = spring / 7
+    for side in (-1, 1):
+        S.box('gt_jamb_mortar', (side * (r + 0.22), WY - 0.08, spring / 2), (0.40, 0.18, spring), mortar)
+    while z < spring - 0.01:
+        for side in (-1, 1):
+            wq = 0.46 if k % 2 == 0 else 0.34
+            S.box('gt_jamb', (side * (r + 0.01 + wq / 2), WY - 0.09, z + hb / 2), (wq, 0.22, hb - 0.01), tints[(k + (side > 0)) % 3], 0.012)
+        z += hb; k += 1
+    # smooth roll moulding outside the voussoirs (replaces the beaded rope)
+    rp = [(-(r + 0.47) * math.cos(math.pi * t / 32), WY - 0.16, spring + (r + 0.47) * math.sin(math.pi * t / 32)) for t in range(33)]
+    rp = [(-(r + 0.47), WY - 0.16, 0.0)] + rp + [((r + 0.47), WY - 0.16, 0.0)]
+    cu = bpy.data.curves.new('gt_roll', 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('POLY'); sp.points.add(len(rp) - 1)
+    for p_, c_ in zip(sp.points, rp): p_.co = (*c_, 1)
+    cu.bevel_depth = 0.06; cu.bevel_resolution = 3; cu.materials.append(lime)
+    ro = bpy.data.objects.new('gt_roll', cu); S.link(ro)
     for side in (-1, 1):
         S.cyl('gt_pinnacle', (side * (r + 0.6), WY - 0.1, GH + 0.9), 0.14, 1.2, lime, 8, r2=0.0)
         S.box('gt_pinbase', (side * (r + 0.6), WY - 0.1, GH + 0.2), (0.32, 0.32, 0.3), lime, 0.02)
@@ -145,6 +175,18 @@ def build():
         o.modifiers.new('sub', 'SUBSURF').levels = 2
     S.box('gt_bench', (3.4, 1.9, 0.45), (1.8, 0.45, 0.1), lime, 0.02)
     for sx in (-0.7, 0.7): S.box('gt_benchleg', (3.4 + sx, 1.9, 0.2), (0.2, 0.4, 0.4), lime, 0.02)
+    # dressing to Rick's ~8 props per frame: wall lanterns either side, potted plants, barrel + crates, a cart wheel
+    for side in (-1, 1): S.lantern(f'gt_lantern{side}', (side * (r + 1.05), WY - 0.25, 2.9), 0.0, wall_y=WY - 0.0)
+    pot = M.flat('gt_terracotta', (0.50, 0.20, 0.08), 0.85); green = M.cloth('gt_potleaf', (0.10, 0.22, 0.06))
+    for px in (-(r + 1.5), (r + 1.5)):
+        S.cyl('gt_pot', (px, WY - 0.6, 0.25), 0.26, 0.5, pot, 16, r2=0.2)
+        o = S.cyl('gt_potplant', (px, WY - 0.6, 0.75), 0.36, 0.55, green, 12); o.modifiers.new('sub', 'SUBSURF').levels = 2
+    bw_ = M.planks('gt_barrelwood', (0.30, 0.16, 0.07), board=0.11); hp_ = M.flat('gt_hoop', (0.09, 0.09, 0.085), 0.45, 0.7)
+    S.barrel((-3.3, WY - 0.7, 0.0), bw_, hp_)
+    cm = M.planks('gt_crate', (0.42, 0.28, 0.13), board=0.1)
+    S.box('crate', (-3.0, WY - 1.45, 0.25), (0.6, 0.5, 0.5), cm, 0.012); S.box('crate', (-3.05, WY - 1.4, 0.75), (0.5, 0.45, 0.5), cm, 0.012)
+    wh = S.cyl('gt_cartwheel', (2.55, WY - 0.25, 0.55), 0.55, 0.08, M.planks('gt_wheel', (0.28, 0.16, 0.07), axis='Z'), 24, rot=(math.radians(90), math.radians(12), 0))
+    wh['grounded'] = False; wh['hangs'] = True   # leans on the wall
     # houses across the street edge (left/right) to close the frame in wide shots
     for k, (hx, w_, c) in enumerate(((-16, 6, (0.62, 0.45, 0.25)), (15.5, 7, (0.58, 0.30, 0.24)))):
         S.box(f'gt_house{k}', (hx, 1.0, 4.5), (w_, 6, 9), M.plaster(f'gt_house{k}', c))

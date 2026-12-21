@@ -184,11 +184,13 @@ def shopfront(x, era, rnd, glow_E):
     box('shop_wsill', (wx, FY - 0.1, 0.70), (ww + 0.35, 0.22, 0.08), frame_m, 0.01)
     box('shop_wlintel', (wx, FY - 0.06, 2.415), (ww + 0.35, 0.14, 0.27), frame_m, 0.01)   # hangs 7 cm into the opening: hides the unlit cut head (seamcheck)
     box('shop_riser', (wx, FY - 0.03, 0.36), (ww + 0.2, 0.08, 0.68), door_m, 0.006)
-    # sign board over door + window
-    sign_m = M.planks('st_sign', (0.30, 0.22, 0.10) if era == 'old' else (0.02, 0.05, 0.18), board=0.2, axis='X')
-    box('shop_sign', (x + 1.1, FY - 0.12, 3.0), (4.4, 0.06, 0.5), sign_m, 0.01)
+    # shop name exactly once (owner Dec 21: the word ran across the sign AND the door frame, looked off):
+    # old era = a sign board that sits wholly ABOVE the stone lintel (lintel top z 3.0); now era = on the awning valance only
     word = 'AÇÚCAR' if era == 'old' else 'PASTELARIA'
-    text(word, (x + 1.1, FY - 0.16, 3.0), 0.36, M.flat('st_signink', (0.85, 0.70, 0.25) if era == 'old' else (0.90, 0.90, 0.86), 0.4, 0.3 if era == 'old' else 0.0), name='shop_word', extrude=0.008)
+    if era == 'old':
+        sign_m = M.planks('st_sign', (0.30, 0.22, 0.10), board=0.2, axis='X')
+        box('shop_sign', (x + 1.1, FY - 0.14, 3.23), (4.4, 0.06, 0.44), sign_m, 0.01)
+        text(word, (x + 1.1, FY - 0.178, 3.23), 0.30, M.flat('st_signink', (0.85, 0.70, 0.25), 0.4, 0.3), name='shop_word', extrude=0.008)
     # warm interior light behind the window (lit in the dusk variant / visible glow)
     ld = bpy.data.lights.new('ST_shopglow', 'AREA'); ld.energy = glow_E; ld.color = (1.0, 0.72, 0.42); ld.size = 1.4
     lo = bpy.data.objects.new('ST_shopglow', ld); lo.location = (wx, FY + 0.5, 2.2); lo.rotation_euler = (math.radians(90), 0, 0); link(lo, coll('LIGHTS'))
@@ -199,7 +201,8 @@ def shopfront(x, era, rnd, glow_E):
         me = bpy.data.meshes.new('awning'); vs = [(-2.6, 0, 0), (2.6, 0, 0), (2.6, -1.3, -0.55), (-2.6, -1.3, -0.55)]
         me.from_pydata(vs, [], [(0, 1, 2, 3)]); o = bpy.data.objects.new('awning', me); o.location = (x + 1.1, FY - 0.15, 3.45)
         me.materials.append(aw); link(o); o.modifiers.new('sol', 'SOLIDIFY').thickness = 0.02
-        box('awning_valance', (x + 1.1, FY - 1.45, 2.80), (5.2, 0.02, 0.22), aw)
+        box('awning_valance', (x + 1.1, FY - 1.45, 2.69), (5.2, 0.02, 0.42), aw)
+        text(word, (x + 1.1, FY - 1.468, 2.69), 0.28, M.flat('st_signink_now', (0.90, 0.90, 0.86), 0.4), name='shop_word', extrude=0.006)
     return frame_m
 
 def sack(loc, rnd, m):

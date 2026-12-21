@@ -114,6 +114,12 @@ def mix(plan, out):
         if lift.any():
             gl = np.interp(np.arange(N), (np.arange(nb) + 0.5) * win, lift); gl = ss.sosfiltfilt(ss.butter(1, 1.0, 'lp', fs=SR, output='sos'), gl)
             B = B * 10 ** (np.maximum(gl, 0) / 20)
+    # fast sidechain (Dec 21): Rick's music comes up between words (mix p95-p5 19-23 dB, bed side moves against the voice, corr -0.15);
+    # ours stayed ducked through short gaps (27 dB, corr +0.2). Duck by the voice envelope: full bed in word gaps, duck_fast_db under vowels.
+    if plan.get('duck_fast_db'):
+        ev = blk(V.mean(0), 240); hi = np.percentile(ev, 95); q = np.clip((ev - (hi - 26)) / 16, 0, 1)
+        gq = smooth_env(-plan['duck_fast_db'] * q, 0.006, plan.get('duck_fast_rel', 0.07), 240 / SR)
+        B = B * 10 ** (np.interp(np.arange(N), np.arange(len(gq)) * 240 + 120, gq) / 20)
     # calibrate the bed to the audscore B1 target (Rick stems median 20.0, band 17.4-21.4) with the same formula the gate uses
     tgt = plan.get('vo_over_bed_db', 20.8)   # Rick stems 17.4-21.4, median 20.0; higher end gives SFX room (bench)
     for it in range(3):

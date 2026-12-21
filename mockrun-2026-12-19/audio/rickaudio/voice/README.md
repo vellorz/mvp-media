@@ -13,3 +13,8 @@ Why the old finish sounded cheap (vs 7 Rick videos, 1/3 octave, speech frames, 0
 | mix side 1-4 kHz while speaking | -24..-35 | -44 | -31 |
 Causes: match EQ clamped at +-9 dB and one curve for vowels and hiss; 4:1 compressor + limiter + loudnorm LRA 3; asetrate + atempo + rubberband in series; no top octave.
 New mixer params: presence_side_db -31, bed_bright_db 13 (INFERRED: music alone is dark, bed+SFX was already in Rick's band), vo_over_bed_db 19, bed_range_max_db 7, gap_swell_db 8, hero_boost_db 6.5.
+
+## v2 + the other reference channels (4 Celyxi, 3 WinkLore, 8 Segment Zero; full mixes)
+- Tone: Celyxi and WinkLore are far darker than Rick above 5 kHz (8-14 kHz -37..-42 dB at -16 LUFS vs Rick -32..-35), Segment Zero -35..-41. We stay on Rick (rule 604): v1/v2 -33.7.
+- Space: Segment Zero runs the widest, fullest mixes (side 1-4 kHz mostly -7..-29 dB, pause depth 17-21 dB). Rick 19-23 dB pause depth, v1 27, v2 24.3.
+- v2 = v1 + mixer duck_fast_db 9: music rises between words and ducks under vowels; voice, SFX and the voice/music ratio are unchanged (B1 18.9). 6 / 9 / 12 dB gave 25.1 / 24.3 / 24.5.

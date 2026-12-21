@@ -52,7 +52,12 @@ def hero_of(sh):    # per-shot rig of the role (S05_monk for S05 although subjec
     h = plan.get('subjects', {}).get(fs.get('hero'), fs.get('hero')) or ''
     alt = shot + '_' + h.split('_', 1)[-1]
     return alt if alt in O else h
-rep = rickframe.place_journeys(plan, hero_of=hero_of)
+import os
+if plan.get('beats') and os.environ.get('BEATS', '1') != '0' and hasattr(rickframe, 'place_beats'):   # K e0680bb Q17 beat framing (script-driven)
+    plan['beats'] = [b for b in plan['beats'] if b.get('shot') in want]; plan['beat_mode'] = True
+    rep = rickframe.place_beats(plan, hero_of=hero_of)
+else:
+    rep = rickframe.place_journeys(plan, hero_of=hero_of)
 json.dump(rep, open('$WD/rickframe.json', 'w'), indent=1, default=str); print('RF', json.dumps(rep, default=str)[:1500])
 bpy.ops.wm.save_as_mainfile(filepath='$B'); print('RICKFRAME_APPLIED', len(rep))
 EOF

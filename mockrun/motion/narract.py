@@ -35,6 +35,11 @@ ACTS (rig-local, in head widths HW):
   laugh_bob    one chuckle: torso dips and rocks once, head bobs .19 HW           (Q15 .34/min)
   arms_up      = arm_fling (Q15 .50/min, 1.17 HW)
   Background mannerisms between cued acts are planned by mannerisms.py (Rick ~14/min per video) and run through this file.
+  move         ANY new mannerism, written as body parts + timing (mannerisms/METHOD.md; mannerplan.py checks and compiles it):
+               cue["recipe"] = {"parts": {"head": {"tilt": deg, "dz": HW}, "torso": {"tilt": deg, "dz": HW, "dx": HW}, "shoulders": {"dz": HW},
+               "hand_a" / "hand_b": {"to": anchor, "dx": HW, "dz": HW}}, "phases": [...]}; every part may carry "delay" f and "gain_beat"
+               (repeats); phases = [{"at": f, "parts": {...}}] chains poses inside one act. Anchors: belly hip chest chin mouth cheek
+               brow temple top side up out ear. hand_a = the hand on the dir / target side, hand_b = the other one.
   look_back, resolve, squint, grin_snap: face or turn-card acts (track C cards / turnsync); narract logs and skips them.
 
 RICK TIMING (B's Astra mannerism catalogue, Dec 21: assembly/rick-mannerisms/catalog.json, 23 annotations / 12 videos):
@@ -48,7 +53,10 @@ RICK TIMING (B's Astra mannerism catalogue, Dec 21: assembly/rick-mannerisms/cat
   Source cue list for Lisbon: the lead's mockrun-2026-12-19/lead/plan/lisbon_cues_lead.json (branch rnzi6r); acting/lisbon_cues.json is the first draft.
 """
 import bpy, sys, os, re, json, math, random, zlib
-from mathutils import Vector
+import numpy as np
+from mathutils import Vector, Matrix
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beancard
 a = sys.argv[sys.argv.index('--') + 1:]; CUES, WORDS, OUTB = a[0], a[1], a[2]
 LOG = a[a.index('--log') + 1] if '--log' in a else None
 O = bpy.data.objects; sc = bpy.context.scene
@@ -93,6 +101,19 @@ def wenv(f, a_, b_, att, rel, ease_out=1.0):
 def local_scale(o):
     return o.parent.matrix_world.to_scale().x if o.parent else 1.0
 
+_PC = {}
+def painted_centre(o):
+    k = o.name
+    if k not in _PC:
+        im = beancard.image_of(o); vs = [v.co for v in o.data.vertices]
+        lo = Vector([min(v[i] for v in vs) for i in range(3)]); hi = Vector([max(v[i] for v in vs) for i in range(3)]); c = (lo + hi) / 2
+        if im is not None:
+            ys, xs = np.nonzero(beancard.raw(im)[:, :, 3] > .5)
+            if len(xs):
+                ax = sorted(range(3), key=lambda i: lo[i] - hi[i])[:2]; iv = 2 if 2 in ax else max(ax); iu = [i for i in ax if i != iv][0]
+                c[iu] = lo[iu] + (hi[iu] - lo[iu]) * float(xs.mean()) / im.size[0]; c[iv] = lo[iv] + (hi[iv] - lo[iv]) * float(ys.mean()) / im.size[1]
+        _PC[k] = c
+    return o.matrix_world @ _PC[k]
 def to_parent_space(o, P):
     """world point -> o.location space (respects matrix_parent_inverse)"""
     pm = (o.parent.matrix_world @ o.matrix_parent_inverse) if o.parent else None
@@ -106,7 +127,7 @@ def prof(c):
         PROF[c.name] = dict(amp=r.uniform(.8, 1.25), rate=r.uniform(.85, 1.2), side=r.choice([-1, 1]), att=r.choice([1, 1, 2]))
     return PROF[c.name]
 
-SLUMP = {}
+SLUMP = {}; MHOLD = json.loads(sc.get('move_hold', '[]'))
 # (dur, hold, amp HW, anticipation f) from the mannerism catalogue (medians where 2-3 annotations); None = not measured yet
 PRE = dict(belly_laugh=(26, 13, .29, 2), point=(20, 14, .84, 4), shrug=(24, 16, .6, 3), perk=(20, 16, .22, 4), puff=(46, 38, .08, 3),
            lean_in=(50, 37, .34, 2), nod=(22, 8, .18, 2), startle=(28, 24, .22, 1), arm_fling=(22, 14, 1.25, 2), palm_out=(12, 6, .72, 2),
@@ -151,7 +172,7 @@ def act(c, kind, f0, f1, cue, rr):
             # the visible hand mesh sits off the _h3 origin (rig gotcha): aim the MESH centre at the pose, move _h3 by the same delta
             hm = [m for m in h.children_recursive if m.type == 'MESH' and '_hand' in m.name and not m.hide_render and '_SHW' not in m.name]
             if hm:
-                mc = sum((hm[0].matrix_world @ Vector(v) for v in hm[0].bound_box), Vector()) / 8
+                mc = painted_centre(hm[0])      # the drawn mitten, not the card: its canvas is mostly empty, .3 HW above the mitten
                 Pw = Pw - (mc - h.matrix_world.translation)
             tgt_l = to_parent_space(h, Pw); cur = h.location.copy()
             for i in range(3): add(h, 'location', i, f, w * (tgt_l[i] - cur[i]))
@@ -331,6 +352,74 @@ def act(c, kind, f0, f1, cue, rr):
             if hp: add(hp, 'rotation_euler', 1, f, -w * g * .18 * P['side'])
             if hp: add(hp, 'location', 2, f, w * g * .05 * hwl)
             add(lean, 'rotation_euler', 1, f, -w * g * .06 * P['side'])
+    elif kind == 'move':
+        R = cue['recipe']; sg = side_to(tgt) if tgt else cue.get('dir', P['side']); hpw = hp
+        # anchors: offset from the head pivot or from the hand's own shoulder, (dx outward, dz up) in HW
+        HEAD = dict(chin=(.12, .02), mouth=(.16, .14), cheek=(.42, .22), temple=(.46, .45), brow=(.2, .52), top=(.1, .95), ear=(.5, .35))
+        SHO = dict(belly=(-.12, -.62), hip=(.12, -.72), chest=(-.16, -.25), side=(.1, -.95), up=(.2, .95), out=(.95, .05))
+        ph = R.get('phases') or [dict(at=0, parts=R['parts'])]; att_ = R.get('attack', att); rel_ = R.get('release', rel); ant = R.get('antic', 0)
+        n_ = len(ph); st = [f0 + int(x['at']) for x in ph] + [f1 + 1]
+        def weights(f, dl):          # weight of every phase pose at frame f: snap from pose to pose, hold, one release at the end
+            f = f - dl; w = [0.0] * n_
+            if f <= f0 - att_:
+                if ant and f0 - att_ - ant < f < f0 - att_: w[0] = -.22 * math.sin(math.pi * (f - (f0 - att_ - ant)) / ant)
+                return w
+            if f > f1 + rel_: return w
+            if f > f1: w[-1] = (1 - (f - f1) / max(1, rel_)) ** 2; return w
+            k = max([i for i in range(n_) if f >= st[i] - (att_ if i else 0)] or [0])
+            t = min(1.0, (f - (st[k] - att_)) / max(1, att_)); t = 1 - (1 - max(0.0, t)) ** 2
+            w[k] = t
+            if k: w[k - 1] = 1 - t
+            return w
+        def beat(f, v):              # repeats: {n, period, depth}: re-accents the held pose, each one a little smaller
+            b = v.get('beat')
+            if not b or f < f0: return 1.0
+            i = (f - f0) / b['period']
+            return 1.0 if i >= b.get('n', 2) else 1 - b.get('depth', .4) * (.75 ** int(i)) * math.sin(math.pi * (i % 1.0))
+        names = sorted({q for x in ph for q in x['parts']}); span = range(f0 - att_ - ant - 6, f1 + rel_ + 12)
+        for part in names:
+            pv = [x['parts'].get(part) for x in ph]; dl = next((v.get('delay', 0) for v in pv if v), 0)
+            def total(f, key): return sum(w * v.get(key, 0) * beat(f, v) for w, v in zip(weights(f, dl), pv) if v)
+            if part in ('head', 'torso'):
+                o = hpw if part == 'head' else lean
+                if not o: continue
+                u = hwl / max(local_scale(o) / s_l, 1e-6) if part == 'head' else hwl
+                for f in span:
+                    add(o, 'rotation_euler', 1, f, g * math.radians(total(f, 'tilt')) * sg)
+                    add(o, 'location', 2, f, g * total(f, 'dz') * u); add(o, 'location', 0, f, g * total(f, 'dx') * u * sg)
+            elif part == 'shoulders':
+                for sd in ('-1', '1'):
+                    if aps.get(sd):
+                        for f in span: add(aps[sd], 'location', 2, f, g * total(f, 'dz') * hwl)
+            elif part in ('hand_a', 'hand_b'):
+                # a hand that lands ON the body or face must be the camera-side one, else the body hides it; hand_b is the other
+                sc.frame_set(f0); cp = sc.camera.matrix_world.translation; dist = {q: (ap_world(q, f0) - cp).length for q in ('-1', '1') if aps.get(q)}
+                on_body = any(v and (v['to'] in HEAD or v['to'] in ('belly', 'hip', 'chest')) for x in ph for q, v in x['parts'].items() if q.startswith('hand_a'))
+                a_sd = min(dist, key=dist.get) if on_body and len(dist) == 2 and abs(dist['1'] - dist['-1']) > .05 * HW else ('1' if sg > 0 else '-1')
+                want = a_sd if part == 'hand_a' else ('-1' if a_sd == '1' else '1'); h = hands.get(want)
+                if not h or holding(h): print('NARRACT move', cue.get('move'), part, 'keeps its prop'); continue
+                def pose(f, sd=want):
+                    x, z = card_axes(f); W_ = [max(0.0, w) if v else 0.0 for w, v in zip(weights(f, dl), pv)]; tw = sum(W_) or 1.0; P_ = Vector()
+                    for w, v in zip(W_, pv):
+                        if not w: continue
+                        a_ = v['to']; on_head = a_ in HEAD and hpw
+                        ox, oz = HEAD[a_] if a_ in HEAD else SHO[a_]
+                        c_ = hpw.matrix_world.translation if on_head else ap_world(sd, f)
+                        ddx, ddz = float(sd) * (ox + v.get('dx', 0)), oz + v.get('dz', 0) * beat(f, v)
+                        if on_head:              # the head tilts and drops in the same act: the hand stays on the face
+                            hd = lambda key: g * sum(q_ * (y_['parts'].get('head') or {}).get(key, 0) for q_, y_ in zip(weights(f, 0), ph))
+                            th = math.radians(hd('tilt')) * sg; ddx, ddz = ddx * math.cos(th) + ddz * math.sin(th), ddz * math.cos(th) - ddx * math.sin(th) + hd('dz')
+                        p_ = c_ + x * (ddx * HW) + z * (ddz * HW)
+                        if on_head or a_ in ('belly', 'hip', 'chest'):          # in front of the body and face cards, same place on screen
+                            cm_ = sc.camera.matrix_world; ax_ = -cm_.to_3x3().col[2].normalized(); cp_ = cm_.translation
+                            near_ = min((o.matrix_world.translation - cp_).dot(ax_) for o in tops + [hpw] + [q_ for q_ in c.children_recursive if q_.type == 'MESH' and ('_d_' in q_.name or q_.name.endswith('_head')) and not q_.hide_render] if o) - .1 * HW
+                            dep = (p_ - cp_).dot(ax_)
+                            if dep > near_: p_ = cp_ + (p_ - cp_) * (near_ / dep)
+                        P_ += (w / tw) * p_
+                    return P_
+                if on_body or any(v and v['to'] in HEAD for v in pv): MHOLD.append([c.name, want, f0, f1])   # limbroot must not move a hand that touches the body
+                hand_to(want, pose, lambda f: min(1.0, sum(max(0.0, w) for w, v in zip(weights(f, dl), pv) if v)))
+        log.append(dict(ch=c.name, act='move:' + cue.get('move', '?'), f0=f0, f1=f1, word=cue.get('at'), gain=round(g, 2))); return
     elif kind in FACEONLY:
         print('NARRACT %s is a face/turn act: track C expression cards (or turnsync for look_back) carry it; skipped' % kind); return
     else:
@@ -372,4 +461,5 @@ for (on, path, idx), d in D.items():
 print('NARRACT %d acts on %d characters, %d curves, %d keys' % (len(log), len({x['ch'] for x in log}), len(D), n_keys))
 for x in log: print('  ', x)
 if LOG: json.dump(dict(acts=log, profiles=PROF), open(LOG, 'w'), indent=1)
+sc['move_hold'] = json.dumps(MHOLD)
 sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=OUTB); print('NARRACT_OK', OUTB)

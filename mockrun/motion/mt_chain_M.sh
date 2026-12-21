@@ -27,6 +27,7 @@ step blcollide0 $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl0.json
 step bodyfix    $RUN $B $MO/bodyfix.py $WD/p2.json $B $WD/contacts_bl0.json
 step probe3     $RUN $B $MO/motionprobe.py $WD/p3.json
 step narract    $RUN $B $MO/narract.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $B --log $WD/narract.json
+if grep -q '"faces"' "${CUES:-/dev/null}"; then step facekey $RUN $B $MO/facekey.py $CUES $KIT/face2cards $B; fi   # face half of each planned move
 # Rick's background mannerisms (Q15 ~5.2 body beats per visible actor-minute incl. the cued acts; listener deadpan during quotes)
 step mannerisms $RUN $B $MO/mannerisms.py $WD/mann_cues.json --acts $WD/narract.json --quotes ${QUOTES:-/home/user/mt/quotes_lisbon.json}
 echo '[]' > $WD/nowords.json
@@ -67,6 +68,7 @@ step attachfix  $RUN $B $RP/attachcheck.py --fix --out $B
 step armpose    $RUN $B $MO/armpose.py $WD/armpose1.json --contacts $CT --fix $B
 step propground $RUN $B $MO/propground.py $WD/propground1.json --fix $B
 step propground2 $RUN $B $MO/propground.py $WD/propground2.json --fix $B
+step armcap     $RUN $B $MO/armcap.py $WD/armcap1.json --fix $B   # round arm root ends (Q44)
 step hipjoin    $RUN $B $MO/hipjoin.py $WD/hipjoin1.json --fix $B
 step talk       $RUN $B $MO/talk.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $B --report $WD/talk.json
 step handjitter $RUN $B $MO/handjitter.py $WD/handjitter1.json --contacts $CT --cues "${HJCUES:-}" --fix $B
@@ -82,6 +84,7 @@ step limbroot_end $RUN $B $MO/limbroot.py $WD/limbroot_end.json --contacts $CT
 step shoulder_end $RUN $B $MO/shouldergap.py $WD/shoulder_end.json
 step armpose_end $RUN $B $MO/armpose.py $WD/armpose_end.json --contacts $CT
 step propground_end $RUN $B $MO/propground.py $WD/propground_end.json
+step armcap_end $RUN $B $MO/armcap.py $WD/armcap_end.json
 step hipjoin_end $RUN $B $MO/hipjoin.py $WD/hipjoin_end.json
 step walkstance_end $RUN $B $MO/walkstance.py $WD/walkstance_end.json
 step footlock_end $RUN $B $MO/footlock.py $WD/footlock_end.json

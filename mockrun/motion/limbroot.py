@@ -61,6 +61,7 @@ def hw_of(c):
     face = next((o for o in c.children_recursive if '_d_' in o.name and o.type == 'MESH'), None)
     return face.dimensions.x * 810 / 1024 if face else .43
 def centre(o): return sum((o.matrix_world @ Vector(v) for v in o.bound_box), Vector()) / 8
+for ch_, sd_, a_, b_ in json.loads(sc.get('move_hold', '[]')): grip.setdefault((ch_, sd_), []).append((a_, b_))   # narract moves: hand on the body/face
 res = {'faults': [], 'rows': {}}; legfix = {}; armfix = {}; shapefix = {}; limbw = {}
 for S, (f0, f1) in sorted(shots.items()):
     if SHOTS and S not in SHOTS: continue

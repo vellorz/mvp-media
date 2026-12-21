@@ -11,7 +11,20 @@ sc = bpy.context.scene; cam = bpy.data.objects['cam_S25']
 END = next(o for o in bpy.data.objects if o.type == 'CAMERA' and o.name.startswith('S2_CAM_S25_END'))
 F1 = sc.frame_end + 1
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
-sc.frame_set(P0); bpy.context.view_layer.update()
+# base location / rotation / lens have their last key early in the shot: pin their value at P0-1, else the new keys at P0 bend every frame in between (review Q52)
+sc.frame_set(P0 - 1)
+for idb, p in ((cam, 'location'), (cam, 'rotation_euler'), (cam.data, 'lens')):
+    idb.keyframe_insert(p, frame=P0 - 1)
+    for fc in idb.animation_data.action.fcurves:
+        if fc.data_path == p:
+            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+# aim further left while the men talk (review Q54): lens shift eased in before the pull
+SHL = -0.09
+for f in range(1884, P0):
+    sc.frame_set(f); v = cam.data.shift_x; cam.data['_s%d' % f] = v
+vals = {f: cam.data['_s%d' % f] for f in range(1884, P0)}
+for f, v in vals.items(): cam.data.shift_x = v + SHL * ease((f - 1884) / 10.0); cam.data.keyframe_insert('shift_x', frame=f); del cam.data['_s%d' % f]
+sc.frame_set(P0 - 1); bpy.context.view_layer.update()   # last frame of the follow: K's offsets drop to 0 at P0, which made the picture jump (review Q52)
 M0 = cam.matrix_world.copy(); L0 = cam.data.lens; sx0, sy0 = cam.data.shift_x, cam.data.shift_y
 ME = END.matrix_world.copy(); LE = END.data.lens
 cam.rotation_mode = 'XYZ'

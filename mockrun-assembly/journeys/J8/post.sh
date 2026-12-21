@@ -5,7 +5,7 @@ PY=/home/user/bpyenv/bin/python; W=/home/user/w; MO=$W/8no9kp/mockrun/motion; H=
 R="$PY $MO/bpyrun.py --"; B=$J/${j}_out.blend; CT=$J/${j}_build.contacts.json; L=$J/post.log; : > $L
 s(){ echo "== $1 $(date +%T)" >> $L; shift; "$@" >> $L 2>&1; }
 cp $J/chain/out.blend $B
-[ $J = J8 ] && s pull $R $B code/j8_pull.py $B
+[ $J = J8 ] && s pull $R $B code/j8_pull.py $B && s j8fix $R $B code/j8_fix.py $B 1917 11
 s hands $R $B code/j78_handworld.py $CT $B
 for i in 1 2; do
  s armpose $R $B $MO/armpose.py $J/ap.json --contacts $CT --fix $B

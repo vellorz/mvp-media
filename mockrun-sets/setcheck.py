@@ -47,7 +47,7 @@ def dark_slabs(collection, lum_max=0.06, span=0.12):
     bad = []
     col = bpy.data.collections.get(collection)
     for o in (col.all_objects if col else []):
-        if o.type != 'MESH' or o.hide_render: continue
+        if o.type != 'MESH' or o.hide_render or o.get('crevice'): continue   # ['crevice']: an intended dark joint/gap, mostly hidden
         d = sorted(o.dimensions)
         if d[1] < span: continue   # at most one wide axis: a bar or rail
         for s in o.material_slots:

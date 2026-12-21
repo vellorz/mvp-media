@@ -38,8 +38,8 @@ def ashlar(m):
     L.new(sep.outputs['X'], comb.inputs['X']); L.new(sep.outputs['Z'], comb.inputs['Y'])
     br = N.new('ShaderNodeTexBrick'); br.offset = 0.5
     br.inputs['Color1'].default_value = (0.72, 0.66, 0.55, 1); br.inputs['Color2'].default_value = (0.60, 0.54, 0.44, 1)   # S: softer, warmer (0.47 grey read as a cold brick wall)
-    br.inputs['Mortar'].default_value = (0.20, 0.19, 0.18, 1); br.inputs['Scale'].default_value = 1.0
-    br.inputs['Mortar Size'].default_value = 0.015; br.inputs['Mortar Smooth'].default_value = 0.3
+    br.inputs['Mortar'].default_value = (0.035, 0.032, 0.03, 1); br.inputs['Scale'].default_value = 1.0
+    br.inputs['Mortar Size'].default_value = 0.02; br.inputs['Mortar Smooth'].default_value = 0.3
     br.inputs['Bias'].default_value = 0.0; br.inputs['Brick Width'].default_value = 0.85; br.inputs['Row Height'].default_value = 0.40   # S: monastery ashlar, not brick
     L.new(comb.outputs[0], br.inputs['Vector'])
     # grime band at the base (0-0.6 m): warm grey-green
@@ -48,7 +48,7 @@ def ashlar(m):
     mr.inputs['To Min'].default_value = 0.55; mr.inputs['To Max'].default_value = 0.0
     g = N.new('ShaderNodeMix'); g.data_type = 'RGBA'; g.blend_type = 'MULTIPLY'
     L.new(mr.outputs[0], g.inputs[0]); L.new(br.outputs['Color'], g.inputs[6]); g.inputs[7].default_value = (0.55, 0.52, 0.42, 1)
-    out = _ao_mul(m, g.outputs[2], 0.5, 0.25)
+    out = _ao_mul(m, g.outputs[2], 0.7, 0.3)
     L.new(out, b.inputs['Base Color'])
     bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.35; bump.invert = True
     L.new(br.outputs['Fac'], bump.inputs['Height']); L.new(bump.outputs['Normal'], b.inputs['Normal'])
@@ -61,7 +61,7 @@ def varied_stone(m):
     oi = N.new('ShaderNodeObjectInfo'); ramp = N.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].color = (0.42, 0.39, 0.34, 1); ramp.color_ramp.elements[1].color = (0.80, 0.73, 0.60, 1)
     L.new(oi.outputs['Random'], ramp.inputs['Fac'])
-    L.new(_ao_mul(m, ramp.outputs['Color'], 0.55, 0.12), b.inputs['Base Color'])
+    L.new(_ao_mul(m, ramp.outputs['Color'], 0.7, 0.3), b.inputs['Base Color'])
     b.inputs['Roughness'].default_value = 0.8
 
 
@@ -123,8 +123,9 @@ def apply(set_coll='SET_GATE'):
     ashlar(mats['gt_whitewash'])
     for n in ('gt_lime', 'gt_lime0', 'gt_lime1', 'gt_lime2'):
         if n in mats: varied_stone(mats[n])
-    ao_wrap(mats['gt_gatewood'], 0.6, 0.05)
-    bpy.data.objects['GT_fill'].data.energy *= 0.6
+    ao_wrap(mats['gt_gatewood'], 0.7, 0.08)
+    ao_wrap(mats['gt_iron'], 0.7, 0.05) if mats['gt_iron'].node_tree and any(l.to_socket.name == 'Base Color' for l in mats['gt_iron'].node_tree.links) else None
+    bpy.data.objects['GT_fill'].data.energy *= 0.4
     w = bpy.context.scene.world.node_tree.nodes
     for n in w:
         if n.type == 'BACKGROUND':

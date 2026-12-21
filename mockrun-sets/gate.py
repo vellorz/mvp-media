@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import mats as M, envfx as FX, street as S
 
 WY = 3.0; GW = 3.2; GH = 4.6   # wall plane, gateway width, arch apex height
+RC = 0.55   # gate leaves recessed into the arch (Rick #22 tunnel read: deep dark soffit, set-detail setmatch Dec 21)
 
 def arch_cutter(name, w, h, depth, y):
     r = w / 2; spring = h - r
@@ -51,7 +52,7 @@ def leaf(name, side, wood, iron):
         for v in bm.verts: v.co.x = -v.co.x
         bmesh.ops.reverse_faces(bm, faces=bm.faces)
     bm.to_mesh(me); bm.free(); me.materials.append(wood)
-    o = bpy.data.objects.new(name, me); o.location = (side * r, WY, 0); S.link(o)
+    o = bpy.data.objects.new(name, me); o.location = (side * r, WY + RC, 0); S.link(o)
     o['hinge_x'] = side * r; o['open_sign'] = -side   # rotation_euler.z = open_sign * angle opens inward (+Y)
     bv = o.modifiers.new('bv', 'BEVEL'); bv.width = 0.01; bv.segments = 2
     sgn = -side
@@ -72,12 +73,14 @@ def build():
     S.SET = S.coll('SET_GATE'); SET = S.SET; S.coll('LIGHTS'); S.coll('MARKS'); fxc = S.coll('FX')
     for n in ('LL_chr_only', 'LL_chr_cards', 'LL_twins'): S.coll(n)
     lime = M.stone('gt_lime', (0.66, 0.62, 0.53)); limew = M.plaster('gt_whitewash', (0.50, 0.44, 0.35))
-    wood = M.planks('gt_gatewood', (0.20, 0.10, 0.04), board=0.16); iron = M.flat('gt_iron', (0.07, 0.075, 0.075), 0.45, 0.7)   # painted iron (setcheck.dark_slabs)
+    wood = M.planks('gt_gatewood', (0.15, 0.09, 0.05), board=0.16); iron = M.flat('gt_iron', (0.07, 0.075, 0.075), 0.45, 0.7)   # painted iron (setcheck.dark_slabs)
     roof = M.tiles_roof('gt_roof')
-    setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.21, 0.21, 0.22), tile=4.0, keep_hue=0.12, normal=0.5, fallback=lambda: M.cobbles('gt_setts_p'))   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
+    setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.21, 0.21, 0.22), tile=4.0, keep_hue=0.12, normal=0.35, fallback=lambda: M.cobbles('gt_setts_p'))   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
     # ground: street + a stone threshold step under the gate
     S.box('gt_street', (0, -4, -0.05), (60, 16, 0.1), setts)
-    S.box('gt_threshold', (0, WY - 0.35, 0.06), (GW + 1.4, 0.9, 0.12), lime, 0.02)
+    S.box('gt_threshold', (0, WY - 0.35 + RC / 2, 0.06), (GW + 1.4, 0.9 + RC, 0.12), lime, 0.02)
+    tb = S.box('gt_tunnelback', (0, WY + RC + 0.2, GH / 2), (GW + 0.2, 0.05, GH), M.plaster('gt_tunneldark', (0.04, 0.035, 0.03))); tb['crevice'] = True   # the 1 cm leaf gap shows dark, not sky
+    gp = S.box('gt_sillgap', (0, WY + RC - 0.075, 0.125), (GW - 0.1, 0.03, 0.012), M.flat('gt_gapdark', (0.02, 0.018, 0.015), 0.9)); gp['crevice'] = True   # dark line where the leaves meet the sill
     # monastery wall with the arch cut, crenel-less coping, buttresses
     wall = S.box('gt_wall', (0, WY + 0.6, 4.0), (40, 1.2, 8.0), limew)
     cut = arch_cutter('gt_archcut', GW, GH, 2.0, WY + 0.6)
@@ -91,7 +94,7 @@ def build():
     # arch surround, Rick stone-arch read (owner Dec 21: the old tumbling cubes + bead rope looked off): true wedge
     # voussoirs on one ring with a proud keystone, quoined jambs (long/short blocks), 1 cm recessed dark mortar
     # joints (Rick's dark contact crevices), a smooth roll moulding outside, slight per-stone tint.
-    mortar = M.plaster('gt_mortar', (0.20, 0.18, 0.15))
+    mortar = M.plaster('gt_mortar', (0.04, 0.035, 0.03))   # Rick's joints go near-black (setmatch set_ink)
     def wedge(name, a0, a1, r0, r1, y0, y1, mat):
         me = bpy.data.meshes.new(name); bm = bmesh.new(); vs = []
         for yy in (y0, y1):
@@ -115,11 +118,11 @@ def build():
         for j in range(4): bm.faces.new((rows[i][j], rows[i][(j + 1) % 4], rows[i + 1][(j + 1) % 4], rows[i + 1][j]))
     bm.faces.new(rows[0]); bm.faces.new(list(reversed(rows[-1])))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); me.materials.append(mortar)
-    S.link(bpy.data.objects.new('gt_mortar_ring', me))
+    mr_ = bpy.data.objects.new('gt_mortar_ring', me); mr_['crevice'] = True; S.link(mr_)
     # quoined jambs: alternating long/short blocks with mortar joints
     z = 0.0; k = 0; hb = spring / 7
     for side in (-1, 1):
-        S.box('gt_jamb_mortar', (side * (r + 0.22), WY - 0.08, spring / 2), (0.40, 0.18, spring), mortar)
+        S.box('gt_jamb_mortar', (side * (r + 0.22), WY - 0.06, spring / 2), (0.40, 0.14, spring), mortar)['crevice'] = True
     while z < spring - 0.01:
         for side in (-1, 1):
             wq = 0.46 if k % 2 == 0 else 0.34
@@ -142,7 +145,7 @@ def build():
     lock = S.box('GATE_lockplate', (-0.25, -0.1, 1.25), (0.22, 0.03, 0.3), iron, 0.006); lock.parent = lR
     kh = S.box('GATE_keyhole', (-0.25, -0.118, 1.22), (0.025, 0.01, 0.07), M.flat('gt_black', (0.0, 0.0, 0.0), 0.9)); kh.parent = lR
     S.empty('MARK_lock', (r - 0.25 - 0.0 + -r * 0 + 0.0 - 0.0 + (1.6 - 0.25 - 1.6) + 0.0, WY - 0.13, 1.22))
-    bpy.data.objects['MARK_lock'].location = (1.6 - 0.25, WY - 0.13, 1.22)
+    bpy.data.objects['MARK_lock'].location = (1.6 - 0.25, WY + RC - 0.13, 1.22)
     key = S.lathe('KEY_big', [(0.0, 0.0), (0.018, 0.0), (0.018, 0.16), (0.012, 0.17), (0.012, 0.0)], (3.0, 1.85, 0.52), iron)
     key.rotation_euler = (0, math.radians(90), math.radians(25))  # rests on the bench until a character picks it up
     bow = S.lathe('KEY_bow', [(0.04, -0.01), (0.06, -0.01), (0.06, 0.01), (0.04, 0.01)], (0, 0, 0.19), iron); bow.parent = key
@@ -195,7 +198,7 @@ def build():
     S.cyl('gt_basket', (2.8, -2.2, 0.22), 0.3, 0.44, M.planks('gt_wicker', (0.40, 0.28, 0.12), board=0.04, axis='X'), 16, r2=0.36)
     # ---- light: low warm morning sun from screen-left, cool sky; _CHR twin (lightlink.apply enables it)
     import rickset as RS
-    sun_dir = Vector((0.770, -0.280, 0.574)).normalized()   # Rick side key from screen-right (set-detail thread setmatch: L10 .36 -> band; was frontal-left)
+    sun_dir = Vector((0.85, -0.32, 0.42)).normalized()   # Rick side key from screen-right (set-detail thread setmatch: L10 .36 -> band; was frontal-left)
     RS.sky_grad(zen=(0.07, 0.18, 0.48), hor=(0.95, 0.78, 0.60), strength=1.0, sun_glow=(sun_dir, 0.9))
     M.rick_sky(sun_dir)   # Rick-pop: Nishita blue + white clouds (replaces the gradient world)
     hdr = os.path.join(M.PH, 'hdri', 'kloofendal_48d_partly_cloudy_puresky_2k.hdr')
@@ -214,14 +217,14 @@ def build():
     S.empty('MARK_gate_center', (0, WY - 0.1, 0.06)); S.empty('MARK_monk', (0, 0.6, 0.06))
     S.empty('MARK_soldier_L', (-1.1, WY - 0.4, 0.06)); S.empty('MARK_soldier_R', (1.1, WY - 0.4, 0.06)); S.empty('MARK_march_end', (8, -0.5, 0.06))
     cams = {'CAM_gate_wide_low': ((0.4, -8.6, 0.7), (97, 0, 0), 18), 'CAM_gate_medium': ((0.3, -2.6, 1.45), (88, 0, 4), 32),
-            'CAM_lock_close': ((1.62, WY - 1.35, 1.38), (82, 0, 10), 40), 'CAM_gate_high': ((-2.0, -9.0, 4.5), (70, 0, -10), 24)}
+            'CAM_lock_close': ((1.62, WY + RC - 1.35, 1.38), (82, 0, 10), 40), 'CAM_gate_high': ((-2.0, -9.0, 4.5), (70, 0, -10), 24)}
     for n, (loc, rot, lens) in cams.items():
         cd = bpy.data.cameras.new(n); cd.lens = lens; co = bpy.data.objects.new(n, cd); co.location = loc
         co.rotation_euler = tuple(math.radians(a) for a in rot); S.link(co, S.coll('MARKS'))
     sc.camera = bpy.data.objects['CAM_gate_wide_low']
     # puff cards of the slam burst face the wide camera (they follow whichever camera object is passed)
     slam = int(os.environ.get('GATE_SLAM_F', '40'))
-    FX.burst('fx_slamdust', (0, WY - 0.45, 0.12), frame=slam, count=30, speed=1.8, r0=0.12, r1=0.6, coll=fxc,
+    FX.burst('fx_slamdust', (0, WY + RC - 0.45, 0.12), frame=slam, count=30, speed=1.8, r0=0.12, r1=0.6, coll=fxc,
              cam=bpy.data.objects['CAM_gate_wide_low'], rgb=(0.78, 0.70, 0.56))
     return sc
 

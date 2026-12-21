@@ -109,6 +109,39 @@ if 'grade' in steps:
         hs=nt.nodes.new('CompositorNodeHueSat'); hs.inputs['Saturation'].default_value=1.3
         nt.links.new(rl[0].outputs['Image'],g.inputs['Image']); nt.links.new(g.outputs['Image'],hs.inputs['Image']); nt.links.new(hs.outputs['Image'],comp[0].inputs['Image'])
     else: print('no comp nodes', [n.type for n in nt.nodes])
+if 'pop' in steps:
+    E=os.environ
+    if E.get('POPVT'): s.view_settings.view_transform=E['POPVT']; s.view_settings.look='None' if E['POPVT']!='AgX' else s.view_settings.look
+    if E.get('POPLOOK'): s.view_settings.look=E['POPLOOK']
+    if E.get('POPEXP'): s.view_settings.exposure=float(E['POPEXP'])
+    hk=float(E.get('POPHEAD','0')); ck=float(E.get('POPCARD','1')); 
+    for o in s.objects:
+        if not o.name.startswith('S06_') or o.type!='MESH' or not o.active_material: continue
+        m=o.active_material; nt=m.node_tree; p=[n for n in nt.nodes if n.type=='BSDF_PRINCIPLED']
+        if not p: continue
+        p=p[0]
+        if o.name.endswith('_head') and hk>0:
+            src=p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].is_linked else None
+            if src: nt.links.new(src,p.inputs['Emission Color'])
+            p.inputs['Emission Strength'].default_value=hk
+        elif ck!=1 and p.inputs['Emission Strength'].default_value>0.3:
+            p.inputs['Emission Strength'].default_value*=ck
+    if E.get('POPWIN'):
+        # Rick's windows read as sky reflections (lavender/blue panes 0.45-0.7), never black holes
+        gm=bpy.data.materials.new('rick_glass'); gm.use_nodes=True; pb=gm.node_tree.nodes['Principled BSDF']
+        pb.inputs['Base Color'].default_value=(0.10,0.12,0.18,1); pb.inputs['Roughness'].default_value=0.06; pb.inputs['Metallic'].default_value=0.0
+        pb.inputs['Specular IOR Level'].default_value=1.0; pb.inputs['Coat Weight'].default_value=1.0; pb.inputs['Coat Roughness'].default_value=0.03
+        n=0
+        for o in s.objects:
+            if o.type=='MESH' and (o.name.startswith('win_hole') or 'glass' in o.name.lower()):
+                o.data.materials.clear(); o.data.materials.append(gm); n+=1
+        print('POPWIN glass',n)
+    if E.get('POPSAT') and s.node_tree:
+        for n in s.node_tree.nodes:
+            if n.type=='HUE_SAT': n.inputs['Saturation'].default_value=float(E['POPSAT'])
+    if E.get('POPBORDER'):
+        x0,y0,x1,y1=[float(v) for v in E['POPBORDER'].split(',')]; s.render.use_border=True; s.render.use_crop_to_border=False
+        s.render.border_min_x,s.render.border_min_y,s.render.border_max_x,s.render.border_max_y=x0,y0,x1,y1
 s.render.resolution_x=540; s.render.resolution_y=960; s.render.resolution_percentage=100
 s.cycles.samples=16; s.cycles.use_denoising=True; s.render.image_settings.file_format='JPEG'
 print("CAMERA",s.camera.name, tuple(s.camera.location));s.render.filepath=out; bpy.ops.render.render(write_still=True)

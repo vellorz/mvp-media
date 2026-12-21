@@ -711,8 +711,8 @@ def build(variant):
         L_.new(ck_.outputs['Result'], mx_.inputs['Factor']); L_.new(skS.outputs['Vector'], mx_.inputs[6])
         mx_.inputs[7].default_value = (0.95, 0.95, 0.95, 1.0)
         L_.new(mx_.outputs[2], bg_grad.inputs['Color']); bg_grad.inputs['Strength'].default_value = 1.0
-    M.ambient_cut(0.6 if variant != 'QUEUE_DUSK' else 0.6)   # sky lights the set at 0.6x, camera still sees the full sky (deeper Rick shade)
-    sd = bpy.data.lights.new('ST_sun', 'SUN'); sd.energy = V['sun_E']; sd.color = V['sun_rgb']; sd.angle = math.radians(1.2)
+    M.ambient_cut(0.6 if variant != 'QUEUE_DUSK' else 0.85)   # sky lights the set at 0.6x, camera still sees the full sky (deeper Rick shade)
+    sd = bpy.data.lights.new('ST_sun', 'SUN'); sd.energy = V['sun_E']; sd.color = V['sun_rgb']; sd.angle = math.radians(1.2 if variant != 'QUEUE_DUSK' else 14.0)   # soft moon/sky key: hard shadow left a black wall strip
     so = bpy.data.objects.new('ST_sun', sd); link(so, coll('LIGHTS'))
     so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()
     fd = bpy.data.lights.new('ST_fill', 'AREA'); fd.energy = V['fill_E'] * 6;   # x0.3 (setmatch L10 Dec 21: shadows still too lifted)

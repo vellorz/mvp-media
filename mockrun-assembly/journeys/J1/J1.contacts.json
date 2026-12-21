@@ -22,8 +22,8 @@
   "char": "S01_soldier",
   "hand": "h31",
   "prop": "KEY_big",
-  "grab": 63,
-  "release": 101,
+  "grab": 50,
+  "release": 271,
   "kind": "hold"
  },
  {

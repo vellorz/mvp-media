@@ -23,18 +23,18 @@ KEYS = [
  (68,  Vector((lock.x - .16, 3.25, lock.z + .12)), 1.65, 30, 'io'), (94, Vector((lock.x - .14, 3.25, lock.z + .10)), 1.35, 34, 'io'),
  (107, Vector((lock.x - .24, 3.1, lock.z + .10)), 1.75, 24, 'io'),            # back off so his face turns to us
  # Owner 22:30Z: 15 s must not stay on one gate view. Hard cuts round the monk (track K, Rick: 6-11 backgrounds in the first 16 s, none > 7.25 s)
- (108, W(.98, 52), 3.2, 52, 'cut'), (150, W(.98, 50), 2.5, 50, 'io'),           # 'a monk was left in the street': wall, banner, sky behind him
+ (108, W(1.02, -50), 3.2, -50, 'cut'), (150, W(1.0, -48), 2.5, -48, 'io'),           # 'a monk was left in the street': houses and street behind him
  (153, Z(m, .95, .10), 3.7, -4, 'cut'), (158, Z(m, .95, .08), 3.6, -4, 'io'), (164, Z(m, .95, .03), 2.5, -1, 'out'), (199, Z(m, .97, .03), 2.3, 0, 'io'),   # the spoon; both soldiers guard the gate behind him, faces to us
  (201, Vector((.85, 1.6, 2.7)), 8.6, 6, 'cut'), (260, Vector((1.05, 1.6, 2.5)), 7.8, 9, 'io'),   # 'closed every monastery': wide, sky over the wall, the soldiers march out
- # S03: No / No / No = three snap punch-ins from the other side; room top right for the thought bubbles
- (261, W(1.12, -52, .32), 2.9, -52, 'cut'), (272, W(1.12, -52, .30), 2.75, -52, 'io'),
- (276, W(1.14, -52, .24), 2.05, -52, 'out'), (300, W(1.16, -53, .28), 2.65, -53, 'io'), (305, W(1.14, -53, .22), 1.95, -53, 'out'), (323, W(1.18, -54, .28), 2.65, -54, 'io'),
- (328, W(1.14, -54, .22), 1.95, -54, 'out'), (347, W(1.13, -55, .22), 1.88, -55, 'io'),
- # S04: back to the banner side, creep to the head, snap on the spoon tap
- (348, W(.98, 38), 2.3, 38, 'cut'), (369, W(1.0, 37), 2.0, 37, 'io'), (375, W(mf.z - m.z, 37, mf.x - m.x), 1.35, 37, 'out'), (400, W(mf.z - m.z - .03, 35, mf.x - m.x), 1.27, 35, 'io'),
- # S05: street side: dive to the recipe, hold on it, ease up to face + chest for the tuck-back
- (401, W(.95, -46), 2.0, -46, 'cut'), (411, W(.92, -45), 1.85, -45, 'io'), (424, W(rec.z - m.z + .19, -43, rec.x - m.x + .05), 1.25, -43, 'io'), (446, W(rec.z - m.z + .19, -41, rec.x - m.x + .05), 1.16, -41, 'io'),
- (460, W(.98, -40), 1.75, -40, 'io'), (467, W(.98, -39), 1.7, -39, 'io')]
+ # S03: No / No / No = three snap punch-ins from the town side (gate set d2a1abd7: hill town and sky); room top right for the thought bubbles
+ (261, W(1.12, 62, .32), 2.9, 62, 'cut'), (272, W(1.12, 62, .30), 2.75, 62, 'io'),
+ (276, W(1.14, 62, .24), 2.05, 62, 'out'), (300, W(1.16, 62, .28), 2.65, 62, 'io'), (305, W(1.14, 62, .22), 1.95, 62, 'out'), (323, W(1.18, 61, .28), 2.65, 61, 'io'),
+ (328, W(1.14, 61, .22), 1.95, 61, 'out'), (347, W(1.13, 60, .22), 1.88, 60, 'io'),
+ # S04: house side, creep to the head, snap on the spoon tap
+ (348, W(.98, -38), 2.3, -38, 'cut'), (369, W(1.0, -37), 2.0, -37, 'io'), (375, W(mf.z - m.z, -37, mf.x - m.x), 1.35, -37, 'out'), (400, W(mf.z - m.z - .03, -35, mf.x - m.x), 1.27, -35, 'io'),
+ # S05: town side: dive to the recipe, hold on it, ease up to face + chest for the tuck-back
+ (401, W(.95, 54), 2.0, 54, 'cut'), (411, W(.92, 53), 1.85, 53, 'io'), (424, W(rec.z - m.z + .19, 52, rec.x - m.x + .05), 1.25, 52, 'io'), (446, W(rec.z - m.z + .19, 50, rec.x - m.x + .05), 1.16, 50, 'io'),
+ (460, W(.98, 49), 1.75, 49, 'io'), (467, W(.98, 48), 1.7, 48, 'io')]
 def eio(u): return u * u * (3 - 2 * u)
 def eout(u): return 1 - (1 - u) ** 3
 for idb in (cam, cd): idb.animation_data_clear()

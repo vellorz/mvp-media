@@ -1,0 +1,5 @@
+{"cam": "cam_S10", "rig": "S10_monk", "f0": 749, "f1": 888, "cuts": [888], "inserts": [
+ {"f0": 749, "f1": 781, "objects": ["S10_monk_d_*", "S10_monk_body"], "height": 0.27, "down": 4, "lens": 28, "zoom": 0.1},
+ {"f0": 783, "f1": 796, "objects": ["S10_bowl", "egg_S10"], "fill": 0.36, "down": 22, "zoom": 0.12},
+ {"f0": 807, "f1": 836, "objects": ["S10_bowl", "whisk_S10"], "fill": 0.48, "down": 22, "zoom": 0.15},
+ {"f0": 840, "f1": 888, "objects": ["S10_tray"], "fill": 0.3, "down": 26, "zoom": 0.2}]}

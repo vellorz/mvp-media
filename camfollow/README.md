@@ -148,3 +148,8 @@ push pass needed) and pans to keep a moving subject where it was framed. apply_p
 `python -I beatcheck.py BLEND plan/camera_plan.json OUT --shots S05,...` -> OUT/beats_<blend>.csv (Q17 framefill input + object, land_f)
 and OUT/beatcheck_<blend>.json (MISSING, LATE, LOST, HIDDEN, INSIDE, JUMP, BELLY). S06-S08: PASS; a planted wall and a wrong pan are caught
 (HIDDEN, LOST). INSIDE, JUMP, LATE, MISSING and BELLY have not been tried on a planted fault yet. `rickframe.resolve()` picks the shot's own rig (S05_monk) before the subjects map.
+
+### insertcam.py: prop close-ups over a built shot (Dec 21)
+`python -I insertcam.py IN.blend plan/inserts/J3.json OUT.blend`, as the LAST camera step. Lays framed windows (prop area, or width/height share)
+over the shot's own camera. The camera only slides on the line rig -> shot camera, so card yaw and hand contacts do not move
+(measured on J3 and J6: yaw change 0.00 deg, hands 0.000 m, S11 camera unchanged). Sheet test/K_inserts_J3_J6.jpg.

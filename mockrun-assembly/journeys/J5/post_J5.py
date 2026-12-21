@@ -20,18 +20,15 @@ for m in bpy.data.materials:
             if n.type == 'EMISSION': n.inputs[0].default_value = (0.028, 0.017, 0.022, 1)
 fcs = cam.animation_data.action.fcurves; rx, rz = [next(fc for fc in fcs if fc.data_path == 'rotation_euler' and fc.array_index == i) for i in (0, 2)]; lz = cam.data.animation_data.action.fcurves.find('lens')
 # doorway light only while the camera looks at the open door
-dl = O['S2_vault_door_leak']; dl.hide_render = True; dl.keyframe_insert('hide_render', frame=1399); dl.hide_render = False; dl.keyframe_insert('hide_render', frame=1443)
+dl = O['S2_vault_door_leak']; dl.hide_render = True; dl.keyframe_insert('hide_render', frame=1399); dl.hide_render = False; dl.keyframe_insert('hide_render', frame=1446)
 for k in next(fc for fc in dl.animation_data.action.fcurves if fc.data_path == 'hide_render').keyframe_points: k.interpolation = 'CONSTANT'
-for n in ('key_S20', 'keybow_S20'):   # key comes into the hand after the paper is gone, not across it
-    for k in next(fc for fc in O[n].animation_data.action.fcurves if fc.data_path == 'hide_render').keyframe_points:
-        if k.co.x == 1414: k.co.x = 1426
 # S20 camera: whip in, close-up on the recipe going into the box, closer on the key, then one eased move to the doorway (no jump)
 def sm_(a, b, f): u = max(0.0, min(1.0, (f - a) / float(b - a))); return u * u * (3 - 2 * u)
-T = Vector((0.06, 101.30, 1.03)); T2 = O['S2_ironbox_padlock'].matrix_world.translation + Vector((0.0, 0, 0.09)); new = {}
+T = Vector((0.12, 101.45, 1.04)); T2 = O['S2_ironbox_padlock'].matrix_world.translation + Vector((0.0, 0, 0.09)); new = {}
 for f in range(1401, 1510):
-    sc.frame_set(f); p = cam.matrix_world.translation.copy(); k2 = sm_(1429, 1434, f); e = (T.lerp(T2, k2) - p).to_track_quat('-Z', 'Y').to_euler('XYZ')
-    w = sm_(1401, 1408, f); ex, ez, el = rx.evaluate(f) + w * (e.x - rx.evaluate(f)), rz.evaluate(f) + w * (e.z - rz.evaluate(f)), 31 * (1 + w * (1.30 + 0.65 * k2))
-    v = sm_(1442, 1453, f); yaw = math.radians(16.5 + 2.0 * sm_(1455, 1482, f) + 6.5 * sm_(1482, 1496, f)); ll = 26 - 2 * sm_(1455, 1490, f)
+    sc.frame_set(f); p = cam.matrix_world.translation.copy(); k2 = sm_(1431, 1437, f); e = (T.lerp(T2, k2) - p).to_track_quat('-Z', 'Y').to_euler('XYZ')
+    w = sm_(1401, 1408, f); ex, ez, el = rx.evaluate(f) + w * (e.x - rx.evaluate(f)), rz.evaluate(f) + w * (e.z - rz.evaluate(f)), 31 * (1 + w * (1.75 + 0.20 * k2))
+    v = sm_(1445, 1455, f); yaw = math.radians(16.5 + 2.0 * sm_(1455, 1482, f) + 6.5 * sm_(1482, 1496, f)); ll = 26 - 2 * sm_(1455, 1490, f)
     new[f] = (ex + v * (math.pi / 2 - 0.02 - ex), ez + v * (yaw - ez), el + v * (ll - el))
 for f, v in new.items():
     for fc, x in zip((rx, rz, lz), v): fc.keyframe_points.insert(f, x).interpolation = 'LINEAR'

@@ -77,7 +77,7 @@ tw = [o for c in bpy.data.collections if c.name.startswith('SHC_') for o in c.al
 lightlink.apply(cast, tw); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('LIGHTLINK_OK', len(cast), len(tw))
 EOF
 step lightlink  $RUN $B $WD/ll.py
-step lightfx    $RUN $B $S/mt_light_fx.py $B $CT S06_monk
+step lightfx    $RUN $B $S/mt_light_fx.py $B $CT ${WALKERS:-S06_monk}   # S: rule 723 light-on-character pass + event FX; WALKERS = the journey's walker roots
 RP=$W/40i0lc/rick-pop
 step seamfix    $RUN $B $HERE/seamfix.py $B
 step shouldergap2 $RUN $B $MO/shouldergap.py $WD/shoulder2.json --fix $B

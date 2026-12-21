@@ -1230,8 +1230,8 @@
    "subject": "monk",
    "shot": "S03",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.64,
+    "face_h": 0.24
    },
    "hold_zoom": 0.016
   },
@@ -1260,8 +1260,8 @@
    "subject": "monk",
    "shot": "S04",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.64,
+    "face_h": 0.24
    },
    "hold_zoom": 0.144
   },
@@ -1333,8 +1333,8 @@
    "subject": "monk",
    "shot": "S07",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.64,
+    "face_h": 0.24
    },
    "hold_zoom": 0.016
   },
@@ -1363,8 +1363,8 @@
    "subject": "shopman",
    "shot": "S08",
    "target": {
-    "char_h": 0.4,
-    "face_h": 0.1
+    "char_h": 0.58,
+    "face_h": 0.21
    },
    "hold_zoom": 0.1
   },
@@ -1393,8 +1393,8 @@
    "subject": "shopman",
    "shot": "S09",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.64,
+    "face_h": 0.24
    },
    "hold_zoom": 0.025
   },
@@ -1522,8 +1522,8 @@
    "subject": "shopman",
    "shot": "S13",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.64,
+    "face_h": 0.24
    },
    "hold_zoom": 0.032
   },
@@ -1566,8 +1566,8 @@
    "subject": "boy",
    "shot": "S16",
    "target": {
-    "char_h": 0.4,
-    "face_h": 0.1
+    "char_h": 0.58,
+    "face_h": 0.21
    },
    "hold_zoom": 0.065
   },

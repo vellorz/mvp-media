@@ -156,3 +156,5 @@ over the shot's own camera. The camera only slides on the line rig -> shot camer
 J3_tins_first.json (tins on "tiny cups", custard bowl on "yellow cream") is the one that matches the words; J3.json fits the first build's action order. The f0 insert sets the shot's opening size.
 Sizes tuned to Q17: framefill PASS on J3 (tins first, 5 beats) and J6 (2 beats); beatcheck PASS on both.
 place_beats clamps every beat to its camera's no-cut run and the scene end (a beat past the end tilted the camera 15-22 deg; reproduced and fixed).
+Size changes between neighbouring character beats (Dec 21): Rick changes size >= 1.2x in 79 % of 38 pairs, median 1.5x; one size runs p90 3.0 s,
+longest 4.5 s. beats_lisbon.py alternates a median and a big target, big on quoted lines; beatcheck flags SAME over 4.5 s (WARN over 3.0 s).

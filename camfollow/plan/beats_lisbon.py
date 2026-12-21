@@ -61,6 +61,11 @@ FILL = {"char": {"char_h": 0.45, "face_h": 0.14}, "char_action": {"char_h": 0.40
 # 7 videos, 174 holds; 63 % of holds push in, 24 % pull out, 7 % still). Beats of a class cycle through the three.
 HOLD = {"char": (15.7, 8.0, 2.3), "char_action": (5.9, 1.9, -4.3), "crowd": (16.6, 8.4, 5.8), "place": (13.4, 1.1, -11.1),
         "prop": (15.2, 5.0, -1.1)}
+# Neighbouring character beats change size: in Rick's labelled beats 79 % of such pairs differ by 1.2x or more, median 1.5x
+# (38 pairs, Q17 csv). Quoted lines take the big size (Q16: the speaker's face goes big); a beat too close to the one
+# before it takes the other size. Both stay inside Q17 p10..p90 (char 30-70 %, action 19-61 %).
+BIG = {"char": {"char_h": 0.64, "face_h": 0.24}, "char_action": {"char_h": 0.58, "face_h": 0.21}}
+QUOTES = ("I can bake.", "Sweets? From a monk?", "Nobody will buy that.", "burnt.")
 if __name__ == "__main__":
     seen = {}
     p = sys.argv[1]; j = json.load(open(p)); shots = j["shots"]; out = []
@@ -70,6 +75,13 @@ if __name__ == "__main__":
         out.append({"t0": t0, "t1": t1, "f0": f0, "f1": f1, "words": w, "named": c, "subject": sub, "shot": sh, "target": FILL[c],
                     "hold_zoom": round(max(-0.30, min(0.30, HOLD[c][seen.get(c, 0) % 3] / 100 * (t1 - t0))), 3)})
         seen[c] = seen.get(c, 0) + 1
+    prev = None
+    for b in out:
+        if b["named"] in BIG:
+            sizes = [FILL[b["named"]], BIG[b["named"]]]; want = sizes[1] if b["words"] in QUOTES else sizes[0]
+            if prev and max(prev, want["char_h"]) / min(prev, want["char_h"]) < 1.3: want = sizes[0] if want is sizes[1] else sizes[1]
+            b["target"] = dict(want); prev = want["char_h"]
+        else: prev = None
     j["beats"] = out
     j["subjects"].update(bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
     j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "

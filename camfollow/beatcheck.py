@@ -10,6 +10,7 @@ Faults (frames are sampled every 2; joins and snaps between beats are left out o
   MISSING  the named thing has no object in the blend          LATE    framed later than 15 f after the word (Q17: 0.5 s)
   LOST     its centre is off screen (a prop: shows under 2 % of the frame) in > 5 % of the hold       HIDDEN  scenery (not another character) blocks > 50 % of its sample rays in > 20 % of the hold
   INSIDE   scenery closer than 0.15 m fills > 20 % of frame    JUMP    camera leaps in one frame where the plan has no cut or whip
+  SAME     character beats in a row keep one size (< 1.2x change) for > 4.5 s (Rick p90 3.0 s, longest 4.5 s; > 3.0 s = WARN)
   BELLY    a char beat's face is off screen (rule: land on faces, props or actions, never the torso)
 Bars are ours (INFERRED) except LATE; they need our scene's geometry, so they cannot be run on Rick's videos.
 """
@@ -109,6 +110,15 @@ def main():
         if lost > 0.05 * hold: fault(b, b["f0"], b["f1"], "LOST", "%s leaves the screen while named ('%s')" % (ob.name, b["words"]), round(lost / hold, 2))
         if hid > 0.2 * hold: fault(b, b["f0"], b["f1"], "HIDDEN", "%s is behind scenery ('%s')" % (ob.name, b["words"]), round(hid / hold, 2))
         if noface > 0.05 * hold: fault(b, b["f0"], b["f1"], "BELLY", "%s's face is off screen ('%s')" % (ob.name, b["words"]), round(noface / hold, 2))
+    run = []
+    for b, row in list(zip(plan["beats"], rows)) + [(None, None)]:
+        h = row["char_h"] if row and row["named"] in ("char", "char_action") and row["match"] else 0
+        if run and h and b["f0"] - run[-1][0]["f1"] < 3 and max(h, run[-1][1]) / min(h, run[-1][1]) < 1.2: run.append((b, h)); continue
+        if len(run) > 1:
+            sec = (run[-1][0]["f1"] - run[0][0]["f0"]) / 30
+            if sec > 4.5: fault(run[0][0], run[0][0]["f0"], run[-1][0]["f1"], "SAME", "%d beats in a row at one character size" % len(run), round(sec, 1))
+            elif sec > 3.0: print("WARN SAME", run[0][0]["shot"], run[0][0]["f0"], run[-1][0]["f1"], round(sec, 1), "s")
+        run = [(b, h)] if h else []
     # one-frame camera leaps: view direction or position, compared with the frames around them
     for s in plan["shots"]:
         cam = bpy.data.objects[s["cam"]]; pv, sp = None, []

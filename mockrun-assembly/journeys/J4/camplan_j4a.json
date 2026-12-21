@@ -110,7 +110,7 @@
     "cam_h_rel": 0.72,
     "tilt_deg": 0,
     "lens": 24,
-    "yaw": 30,
+    "yaw": 45,
     "hero_h": 0.18,
     "fg": false,
     "sky": true,
@@ -152,8 +152,8 @@
     "note": "insert punch-in",
     "cam_h_rel": 0.72,
     "tilt_deg": 0,
-    "yaw": 10,
-    "side": -1
+    "yaw": 25,
+    "side": 1
    }
   }
  ],

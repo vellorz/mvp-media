@@ -418,6 +418,39 @@ tr12, T12 = tray('J4_tray_S12', col12); hold(tr12, mh, (-0.10, -0.03, 0.0))
 key_hide(tr12, J4R)
 for t in T12:
     for o in [t] + list(t.children_recursive): key_hide(o, J4R)
+# ---- running object (IDEA_PASS): chalkboard on the wall left of the door counts the days: SOLD 0, SOLD 1, SOLD OUT ----
+def chalkboard(name, lines, ranges, x=-1.62, y=2.598, z=1.98, w=0.98, h=0.80, d=0.045):
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    W_, H_ = 980, 800; g_ = random.Random(name); im = Image.new('RGB', (W_, H_), (38, 46, 42)); sm = Image.new('L', (W_, H_), 0); ds = ImageDraw.Draw(sm)
+    for _ in range(26):          # wiped chalk clouds
+        cx, cy = g_.randint(0, W_), g_.randint(0, H_); ds.ellipse([cx - 170, cy - 60, cx + 170, cy + 60], fill=g_.randint(8, 30))
+    im.paste((150, 155, 148), mask=sm.filter(ImageFilter.GaussianBlur(45)))
+    tx = Image.new('L', (W_, H_), 0); F_ = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+    for k, t in enumerate(lines):      # hand-set letters: each one a little turned and shifted
+        ft = ImageFont.truetype(F_, 300); ws = [ft.getlength(c) for c in t]; xp = (W_ - sum(ws) - 12 * (len(t) - 1)) / 2; yc = H_ * (0.29 + 0.42 * k)
+        for c, wc in zip(t, ws):
+            L_ = Image.new('L', (420, 420), 0); ImageDraw.Draw(L_).text((210, 210), c, font=ft, fill=255, anchor='mm')
+            L_ = L_.rotate(g_.uniform(-6, 6), resample=Image.BICUBIC); tx.paste(255, (int(xp + wc / 2 - 210), int(yc - 210 + g_.randint(-12, 12))), L_); xp += wc + 12
+    grain = Image.effect_noise((W_, H_), 70).point(lambda v: 255 if v > 92 else 150)
+    from PIL import ImageChops
+    im.paste((244, 240, 226), mask=ImageChops.multiply(tx, grain).filter(ImageFilter.GaussianBlur(0.8)))
+    pth = os.path.join(os.path.dirname(OUT), name + '.png'); im.save(pth); img = bpy.data.images.load(pth); img.pack()
+    m = mat(name + '_chalk', (0.03, 0.04, 0.035), 0.95); nt = m.node_tree; ti = nt.nodes.new('ShaderNodeTexImage'); ti.image = img; bs = nt.nodes['Principled BSDF']
+    nt.links.new(ti.outputs['Color'], bs.inputs['Base Color']); nt.links.new(ti.outputs['Color'], bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value = 0.22   # still readable at dusk
+    me = bpy.data.meshes.new(name); yf = y - d
+    me.from_pydata([(x - w / 2, yf, z - h / 2), (x + w / 2, yf, z - h / 2), (x + w / 2, yf, z + h / 2), (x - w / 2, yf, z + h / 2)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new(); [setattr(uv.data[i], 'uv', q) for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]
+    o = bpy.data.objects.new(name, me); me.materials.append(m); qroot_col.objects.link(o); key_hide(o, ranges); return o
+qroot_col = bpy.data.objects['S12_monk'].users_collection[0] if 'S12_monk' in bpy.data.objects else bpy.context.scene.collection
+qroot_col = next((c for c in bpy.data.collections if any(o.name.startswith('bld5_wall') for o in c.objects)), qroot_col)    # same collection (and light links) as the wall
+chalkboard('J4_sign_day1', ('SOLD', '0'), [(a12, b14)])
+chalkboard('J4_sign_day2', ('SOLD', '1'), [(a15, b16)])
+chalkboard('J4_sign_day3', ('SOLD', 'OUT'), [(a17, b18)])
+for nm, (cx, cz, sx, sz) in {'top': (0, .43, 1.10, .07), 'bot': (0, -.43, 1.10, .07), 'l': (-.52, 0, .07, .80), 'r': (.52, 0, .07, .80)}.items():
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(-1.62 + cx, 2.565, 1.98 + cz)); fr = bpy.context.object; fr.name = 'J4_sign_frame_' + nm
+    fr.data.transform(__import__('mathutils').Matrix.Diagonal((sx, .066, sz, 1))); fr.data.materials.append(mat('J4_sign_wood', (0.30, 0.17, 0.08), 0.7))
+    for c in list(fr.users_collection): c.objects.unlink(fr)
+    qroot_col.objects.link(fr)
 CONTACTS.append({'shot': 'S12', 'char': 'S12_monk', 'hand': 'h31', 'prop': tr12.name, 'grab': F0, 'release': F1 - 1, 'kind': 'hold'})
 # small weight shifts so the monk never freezes (body joins: lean on the offer, settle)
 wl = monk['objs']['S12_monk_lean']; w0 = wl.location.copy(); g = random.Random(1201); f = F0

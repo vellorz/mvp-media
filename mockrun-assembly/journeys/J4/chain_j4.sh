@@ -24,7 +24,7 @@ s propground $RUN $B $MO/propground.py $WD/propground1.json --fix $B
 s legjoin2 $RUN $B $MO/legjoin.py $WD/legjoin1.json --fix $B
 s despike $RUN $B $H/despike.py $B
 s attachfix $RUN $B $RP/attachcheck.py --fix --out $B
-s contactfix $RUN $B $RP/contactcheck.py --step 1 --fix --out $B
+# contactfix left out: on J4 every finding is the monk's own tray read as ground (438 skips, 0 fixes, 4-20 min); gates_j4.sh still checks it
 s coplanar $RUN $B $RP/coplanar.py --min-area 0.002 --fix --ignore "$IG" --out $B
 s coplanargrow $RUN $B $RP/coplanar.py --min-area 0.002 --fix --grow --ignore "$IG" --out $B
 s whipfix $RUN $B $J/whipfix.py $B

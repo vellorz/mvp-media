@@ -107,7 +107,7 @@
     "cam_h_rel": 0.72,
     "tilt_deg": 0,
     "lens": 24,
-    "yaw": 50,
+    "yaw": 55,
     "hero_h": 0.41,
     "fg": false,
     "sky": true,
@@ -138,18 +138,18 @@
    "nochain": [],
    "note": "slow push (chain); snap on the face drop",
    "journey": "J4",
-   "join_in": "move",
+   "join_in": "cut",
    "frame_spec": {
     "kind": "ext",
     "cam_h_rel": 0.72,
     "tilt_deg": 0,
     "lens": 24,
-    "yaw": 20,
+    "yaw": 28,
     "hero_h": 0.41,
     "fg": false,
     "sky": true,
     "hero": "shopman",
-    "side": -1,
+    "side": 1,
     "at": 0.3
    }
   }
@@ -202,7 +202,7 @@
   {
    "t0": 43.6,
    "t1": 45.3,
-   "f0": 1308,
+   "f0": 1307,
    "f1": 1357,
    "words": "and the shop man stopped laughing.",
    "named": "char",

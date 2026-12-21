@@ -1,0 +1,5 @@
+J4 part a v2 (S12-S13, f931-1077), 21 Dec ~22:40Z: passers-by now really step
+limbcheck PASS 0 | coplanar --min-area 0.002 PASS 0 | attachcheck PASS 0 | contactcheck without trays PASS 0
+contactcheck --step 1 FAIL 148 (held tray read as ground, false alarm)
+legfix recheck: walkstance OK, hipjoin OK, footlock OK, armcap OK, legjoin FAIL (WALKFEET 7, FEET 4; feet up to about 1 cm in the paving)
+All other checks: NOT RUN on this version. Stills looked at: f940, f966, f980, f995

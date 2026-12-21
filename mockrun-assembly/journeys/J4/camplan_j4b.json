@@ -116,7 +116,7 @@
     "cam_h_rel": 0.72,
     "tilt_deg": 0,
     "lens": 24,
-    "yaw": 20,
+    "yaw": 22,
     "hero_h": 0.41,
     "fg": true,
     "sky": true,
@@ -156,8 +156,8 @@
     "hero_h": 0.55,
     "cam_h_rel": 0.72,
     "tilt_deg": 0,
-    "yaw": 10,
-    "side": -1
+    "yaw": 40,
+    "side": 1
    }
   },
   {
@@ -196,12 +196,12 @@
     "cam_h_rel": 0.72,
     "tilt_deg": 0,
     "lens": 24,
-    "yaw": 20,
+    "yaw": 45,
     "hero_h": 0.41,
     "fg": false,
     "sky": true,
     "hero": "boy",
-    "side": -1,
+    "side": 1,
     "at": 0.3
    }
   }

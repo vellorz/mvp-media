@@ -20,8 +20,28 @@ SHADE = float(os.environ.get('LOC_SHADE', '0.41'))   # emission factor on the sh
 SHADE_B = float(os.environ.get('LOC_SHADE_B', '0.17'))  # base-colour factor on the shade side: the key twin must not light it,
                                                      # else a bright lit side clips and the shade side clips with it
 # white face cards clip on the lit side, so the same factors read weaker on a face than on a body: faces get their own
-SHADE_F = float(os.environ.get('LOC_SHADE_F', '0.32'))
-SHADE_BF = float(os.environ.get('LOC_SHADE_BF', '0.12'))
+# Owner Dec 21 03:25Z (card "Yes, cap face shading"): faces stay near-white like Rick in daylight (face card white
+# Lab L >= 85; Rick median 94, p10 76.5). Day = an enabled SUN with strength >= 2 above 8.6 deg (or LOC_DAY=1):
+# faces get .50/.28 (the card white clips on the lit side; measured on RIVER: shade side L 90, lit L 100). Night/interior: face shade factors are held at
+# least one stop (x2) above the body's, capped at 1. Bodies keep the rule-723 shade in both modes.
+def _is_day():
+    v = os.environ.get('LOC_DAY', 'auto')
+    if v in ('0', '1'): return v == '1'
+    try:
+        for o in bpy.context.scene.objects:
+            if o.type == 'LIGHT' and o.data.type == 'SUN' and not o.hide_render and o.data.energy >= 2.0:
+                d = o.matrix_world.to_3x3() @ mathutils.Vector((0, 0, 1))   # sun shines along -Z: d points to the sun
+                if d.normalized().z > 0.15: return True
+    except Exception as e:
+        print('LOC day detect fail', e)
+    return False
+DAY = _is_day()
+if DAY:
+    SHADE_F = float(os.environ.get('LOC_SHADE_F', '0.50'))
+    SHADE_BF = float(os.environ.get('LOC_SHADE_BF', '0.28'))
+else:
+    SHADE_F = float(os.environ.get('LOC_SHADE_F', str(min(1.0, 2 * SHADE))))
+    SHADE_BF = float(os.environ.get('LOC_SHADE_BF', str(min(1.0, 2 * SHADE_B))))
 K = float(os.environ.get('LOC_K', '0.15'))             # dome flatness: weight of the true card normal
 E0 = float(os.environ.get('LOC_E0', '-0.60'))         # terminator: dot(bent normal, light dir) from E0 (shade) ..
 E1 = float(os.environ.get('LOC_E1', '0.40'))          # .. to E1 (lit); E1-E0 sets the soft band width
@@ -266,7 +286,7 @@ def run():
             names = sorted(set((x[1] or '-') + ('+side' if x[4] else '') for x in smp))
             keys[r.name] = '/'.join(names)
     bpy.context.scene['lightonchar_keys'] = str(keys)
-    bpy.context.scene['lightonchar'] = f'SHADE={SHADE} SHADE_B={SHADE_B} SHADE_F={SHADE_F} SHADE_BF={SHADE_BF} K={K} VZ={VZ} E0={E0} E1={E1} objs={nobj} mats={nmat}'
+    bpy.context.scene['lightonchar'] = f'DAY={int(DAY)} SHADE={SHADE} SHADE_B={SHADE_B} SHADE_F={SHADE_F} SHADE_BF={SHADE_BF} K={K} VZ={VZ} E0={E0} E1={E1} objs={nobj} mats={nmat}'
     print('KEYS', keys, flush=True)
     print('LIGHTONCHAR', bpy.context.scene['lightonchar'], flush=True)
 

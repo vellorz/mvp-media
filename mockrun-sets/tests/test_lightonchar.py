@@ -87,3 +87,15 @@ if __name__=='__main__':
                     writer=csv.DictWriter(f,m)
                     writer.writeheader()
                 writer.writerow(m)
+
+@pytest.mark.parametrize('r,ok',[(.9,True),(.95,True),(.85,True),(.7,False),(.6,False)])
+def test_day_face_band(tmp_path,r,ok):
+    # owner Dec 21: day faces stay near-white; the face band in DAY shots is 0.82-0.98
+    y,x=np.mgrid[-120:121,-120:121]
+    t=np.clip(.5+.8*x/(200*.12),0,1)
+    R=x*x+y*y
+    pixels=np.where(R>100**2,128,np.where(R>97**2,12,235*(r+(1-r)*t)))
+    Image.fromarray(np.rint(pixels).astype('uint8')).save(tmp_path/'d.png')
+    e=dict(char='disc',on=1,light_dir=(1,0),head_box=[20,20,220,220])
+    row=lc.measure_frame(str(tmp_path/'d.png'),[e],day=True)[0]
+    assert row['face']['pass']==ok

@@ -23,6 +23,8 @@
 import json, math, os, sys
 
 RATIO_LO, RATIO_HI = 0.55, 0.80
+# owner Dec 21 03:25Z: in DAY shots faces stay near-white like Rick (face shade capped), so the face band is light-only
+DAY_FACE_LO, DAY_FACE_HI = 0.82, 0.98
 ANGLE_MAX = 45.0
 SHADOW_MAX = 30.0
 TERM_LO, TERM_HI = 0.08, 0.15   # Q4 (Dec 20): Rick shade is a soft gradient in 86 % of stills, flat two-tone 0 %: term >= TERM_LO gates
@@ -50,7 +52,7 @@ def probe(shot, frames, out_json):
         return [min(xs), min(ys), max(xs), max(ys)]
     col = bpy.data.collections.get('CHR_' + shot)
     roots = [o for o in col.all_objects if o.type == 'EMPTY' and o.parent is None]
-    out = {'shot': shot, 'W': W, 'H': H, 'frames': {}}
+    out = {'shot': shot, 'W': W, 'H': H, 'frames': {}, 'day': 'DAY=1' in str(sc.get('lightonchar', ''))}
     for f in frames:
         sc.frame_set(f); ents = []
         for r in roots:
@@ -186,7 +188,7 @@ def shadow_from_diff(Yon, Yoff, ents, thr=6.0):
         out[i] = {'area_px': int(k.sum()), 'angle': round(ang, 1), 'centroid_dist_px': round(n, 1)}
     return out
 
-def measure_frame(png, ents, off_png=None, ref_png=None):
+def measure_frame(png, ents, off_png=None, ref_png=None, day=False):
     from PIL import Image
     Y = _luma(Image.open(png)); res = []
     R = _luma(Image.open(ref_png)) if ref_png and os.path.exists(ref_png) else None
@@ -210,7 +212,9 @@ def measure_frame(png, ents, off_png=None, ref_png=None):
                 r['shadow'] = floor_shadow(Y, e['foot'], e['shadow_dir'], e['shadow_len_px'])
         for k in ('face', 'body'):
             m = r.get(k)
-            if m: m['pass'] = RATIO_LO <= m['ratio'] <= RATIO_HI and m['angle'] <= ANGLE_MAX and (m.get('term') is None or m['term'] >= TERM_LO)
+            if m and k == 'face' and day:   # light shade only: direction is a hint, white must stay near-white
+                m['pass'] = DAY_FACE_LO <= m['ratio'] <= DAY_FACE_HI; m['band'] = 'day'
+            elif m: m['pass'] = RATIO_LO <= m['ratio'] <= RATIO_HI and m['angle'] <= ANGLE_MAX and (m.get('term') is None or m['term'] >= TERM_LO)
         sh = r.get('shadow')
         if sh and 'pred_vs_mirror' in sh: sh['pass'] = sh['angle'] <= SHADOW_MAX and sh['pred_vs_mirror'] < 0.97
         elif sh: sh['pass'] = sh['area_px'] >= 30 and sh['angle'] is not None and sh['angle'] <= SHADOW_MAX
@@ -237,7 +241,7 @@ def main(argv):
         png = src if src.endswith('.png') else os.path.join(src, 'f_%04d.png' % int(f))
         if not os.path.exists(png): continue
         off = png[:-4] + '_noshw.png'; ref = png[:-4] + '_lcoff.png'   # shadow twins hidden / light pass off
-        rr = measure_frame(png, ents, off, ref); per[f] = rr; rows += rr
+        rr = measure_frame(png, ents, off, ref, day=pr.get('day', False)); per[f] = rr; rows += rr
     rep = {'shot': pr['shot'], 'verdict': verdict(rows), 'frames': per,
            'limits': {'ratio': [RATIO_LO, RATIO_HI], 'angle_max': ANGLE_MAX, 'shadow_max': SHADOW_MAX, 'term_warn': [TERM_LO, TERM_HI]}}
     s = json.dumps(rep, indent=1)

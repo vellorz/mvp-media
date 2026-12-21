@@ -61,7 +61,7 @@ def hw_of(c):
     face = next((o for o in c.children_recursive if '_d_' in o.name and o.type == 'MESH'), None)
     return face.dimensions.x * 810 / 1024 if face else .43
 def centre(o): return sum((o.matrix_world @ Vector(v) for v in o.bound_box), Vector()) / 8
-for ch_, sd_, a_, b_ in json.loads(sc.get('move_hold', '[]')): grip.setdefault((ch_, sd_), []).append((a_, b_))   # narract moves: hand on the body/face
+for ch_, sd_, a_, b_ in json.loads(sc.get('move_hold', '[]')): grip.setdefault((ch_, sd_), []).append((a_ - 6, b_ + 6))   # narract moves: hand on the body/face
 res = {'faults': [], 'rows': {}}; legfix = {}; armfix = {}; shapefix = {}; limbw = {}
 for S, (f0, f1) in sorted(shots.items()):
     if SHOTS and S not in SHOTS: continue
@@ -102,7 +102,7 @@ for S, (f0, f1) in sorted(shots.items()):
                         if u_.length > 1e-6 and v_.length > 1e-6: angs.append(math.degrees(u_.angle(v_)))
                     shp = r.setdefault('shape', {}).setdefault(sd, dict(L=[], kink=0, kink_at=None))
                     shp['L'].append(L); shp.setdefault('fr', []).append((f, L, held, mitt))
-                    if angs and min(angs) < KINK:
+                    if angs and min(angs) < KINK and not held:      # a hand on the face folds the elbow on purpose
                         shp['kink'] += 1; shp['kink_at'] = shp['kink_at'] or f
                 hm = [m for m in h.children_recursive if m.type == 'MESH' and '_hand' in m.name and vis(m)]
                 p = inv @ (centre(hm[0]) if hm else h.matrix_world.translation)
@@ -195,7 +195,7 @@ if FIX and (legfix or armfix or shapefix or limbw):
                     sc.frame_set(f); r1 = lean.rotation_euler[1]; sc.frame_set(f - lag); r0 = lean.rotation_euler[1]
                     # owner Dec 21 07:13Z ("arms move back and forth for no reason"): no pendulum sway by default (SWAY 0); Rick's
                     # hands hold and change on snapped beats (the gestures below), handjitter.py gates the drift
-                    dx = -(r1 - r0) * 1.5 * u + SWAY * amp * u * math.sin(2 * math.pi * (f - a_) / per + ph)
+                    dx = max(-.1, min(.1, -(r1 - r0) * 1.5)) * u + SWAY * amp * u * math.sin(2 * math.pi * (f - a_) / per + ph)
                     dzz = SWAY * amp * .4 * u * math.sin(2 * math.pi * (f - a_) / (per * .5) + ph * 2)
                     for gf in gests:      # small gesture: snap up/out 2 f, hold, settle 4 f (Rick snaps, M-A2)
                         k = f - gf; hold = rr.randint(5, 9)

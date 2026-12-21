@@ -15,6 +15,7 @@ def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 FIX = arg('--fix')
 SHOTS = set(filter(None, (arg('--shots', '') or '').split(','))); CJ = arg('--contacts')
 CUES = [tuple(int(x) for x in c.split('-')) for c in filter(None, (arg('--cues', '') or '').split(','))]
+MOVE = json.loads(bpy.context.scene.get('move_hold', '[]'))      # planned mannerisms (narract): a cause of their own
 E = os.environ.get; AMP, RET, WIN, MAXPM = float(E('AMP', .04)), float(E('RET', .5)), int(E('WIN', 40)), float(E('MAXPM', 2)); SNAP = float(E('SNAP', .03))
 O = bpy.data.objects; sc = bpy.context.scene; FPS = sc.render.fps or 30
 shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {})
@@ -42,7 +43,7 @@ for S, (f0, f1) in sorted(shots.items()):
                 if c.hide_render or n3.hide_render: continue
                 walking = any(not w.hide_render for w in (O.get(c.name + '_wleg+1'), O.get(c.name + '_wleg-1')) if w)
                 if walking: continue                                   # walk swing is Rick's (opposite the legs), not jitter
-                held = any(g - 4 <= f <= r + 4 for g, r in grip.get((c.name, sd), []) + grip.get((c.name, '*'), [])) or any(x <= f <= y for x, y in CUES)
+                held = any(g - 4 <= f <= r + 4 for g, r in grip.get((c.name, sd), []) + grip.get((c.name, '*'), [])) or any(x <= f <= y for x, y in CUES) or any(c_ == c.name and s_ == sd and x - 7 <= f <= y + 7 for c_, s_, x, y in MOVE)
                 if held: continue
                 m = cam.matrix_world.to_3x3(); d = h3.matrix_world.translation - ap.matrix_world.translation
                 P[f] = Vector((d.dot(m.col[0]), d.dot(m.col[1]))) / HW

@@ -35,6 +35,11 @@ if CJ and os.path.exists(CJ):
         if 'grab' in e and 'release' in e:
             sd = re.sub(r'^h3', '', e.get('hand', '')) or '*'
             grip.setdefault((e['char'], sd), []).append((e['grab'], e['release']))
+MOVE = {}          # planned mannerisms (narract act "move"): the hand is where the plan put it; only layer the arm in front of the body
+for ch_, sd_, a_, b_ in json.loads(sc.get('move_hold', '[]')): MOVE.setdefault((ch_, sd_), []).append((a_, b_))
+def mw(ch, sd, f):  # 1 inside a planned move incl. its 6 f in / out, easing to 0 over 4 f more
+    d = min((max(a_ - 6 - f, f - b_ - 6, 0) for a_, b_ in MOVE.get((ch, sd), [])), default=99)
+    return max(0.0, 1 - d / 4)
 chars = [o for o in O if o.type == 'EMPTY' and O.get(o.name + '_whole') and O.get(o.name + '_lean')]
 TORSO = re.compile(r'_btop(_y([+-]\d+))?$')
 def vis(o): return o is not None and not o.hide_render
@@ -88,18 +93,18 @@ for S, (f0, f1) in sorted(shots.items()):
                 ch = rel.length; nv = rel.normalized() if ch > 1e-6 else -U
                 w = b3.matrix_world.translation - (A + rel / 3); w = w - nv * w.dot(nv)
                 bow = w.dot(R) * F / L
-                back = F != 0 and not held and u < -BACK and v > -DROP
-                rev = F != 0 and not held and bow > BOW
+                pm_ = mw(c.name, sd, f); back = F != 0 and not held and not pm_ and u < -BACK and v > -DROP
+                rev = F != 0 and not held and not pm_ and bow > BOW
                 dt = min((centre(o) - cam.matrix_world.translation).dot(-cm.col[2].normalized()) for o in tv)
                 halfw = pfrac(tv[0]) * tv[0].dimensions.x / 2
                 tc = centre(tv[0]); tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
-                rows[f] = dict(halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev)
+                rows[f] = dict(mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev)
             for kind in ('back', 'rev'):
                 bad = sorted(f for f, x in rows.items() if x[kind])
                 if bad:
                     res['faults'].append(dict(kind='BACKREACH' if kind == 'back' else 'REVELBOW', ch=c.name, sd=sd, n=len(bad), first=bad[0], last=bad[-1]))
             res['rows']['%s %s' % (c.name, sd)] = dict(frames=len(rows), turned=sum(1 for x in rows.values() if x['F']))
-            if any(x['back'] or x['rev'] for x in rows.values()): work.append((c, sd, HW, L, rows, (ap, b3, b3b, h3)))
+            if any(x['back'] or x['rev'] or x['mv'] and x['F'] for x in rows.values()): work.append((c, sd, HW, L, rows, (ap, b3, b3b, h3)))
 kinds = {}
 for x in res['faults']: kinds[x['kind']] = kinds.get(x['kind'], 0) + x['n']
 print('ARMPOSE %s %d arms | faults %s' % ('OK' if not kinds else 'FAIL', len(res['rows']), kinds))
@@ -111,7 +116,7 @@ if FIX and work:
         fr = sorted(rows); tgt = {}
         for f in fr:                                    # target hand (world) on Rick's hang; untouched frames keep theirs
             x = rows[f]
-            if not x['F'] or x['held']: continue
+            if not x['F'] or x['held'] or x['mv'] == 1: continue
             side = abs(x['yaw']) >= 75 and sd == ('1' if x['F'] > 0 else '-1')
             if x['u'] >= -BACKLIM and not side: continue
             # Rick's hang: chord .82 of the noodle (same reach rule as limbroot), at most BACKLIM behind, depth kept small
@@ -140,7 +145,7 @@ if FIX and work:
             if not x['F'] or x['held']: continue
             sc.frame_set(f)
             A = ap.matrix_world.translation.copy(); H = h3.matrix_world.translation.copy()
-            dW = sm.get(f, Vector())
+            dW = sm.get(f, Vector()) * (1 - x['mv'])
             Hn = H + dW; vv = Hn - A; c_ = vv.length
             Tarc = L - x['mitt']; Lr = Tarc * 1.06
             def plen(sg): return math.hypot(c_ / 3, sg) + math.hypot(c_ / 3, .2 * sg) + math.hypot(c_ / 3, .8 * sg)
@@ -157,14 +162,14 @@ if FIX and work:
             W = {ap: A, h3: Hn}
             for o, t, k in ((b3, 1 / 3, 1.0), (b3b, 2 / 3, .8)):
                 P = A + vv * t + sag * k; old = o.matrix_world.translation.copy()
-                W[o] = old + (P - old) * wt(f) if wt(f) < 1 else P
+                q_ = wt(f) * (1 - x['mv']); W[o] = old + (P - old) * q_ if q_ < 1 else P
             # layering vs the torso card (Rick): the near arm lies wholly IN FRONT of the card (no gaps where the noodle dips
             # through it); on 3/4 and side views (|yaw| >= 45) the far arm (sd 1 facing screen-right, -1 facing left) lies wholly
             # BEHIND it. Each control slides along its own camera ray, so the arm keeps its exact screen position.
             # owner Dec 21 04:21Z (corrects 03:52Z), Rick #22 'drilled', #24 t=24 s: the arm on the camera side (the character's
             # right when he faces screen-right) is fully visible IN FRONT of the body; the far arm hides behind it, only its hand
             # showing past the outline. Applies on 3/4 and side views.
-            far = abs(x['yaw']) >= 45 and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
+            far = x['mv'] < .5 and abs(x['yaw']) >= 45 and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
             cp, tc, tn = x['cp'], x['tc'], x['tn']
             # clear the card by the noodle's full tube radius too: a tube only 1 cm behind pokes through as a thin sliver
             n3o = O['%s_n3%s' % (c.name, sd)]; dz_ = DZ + 1.5 * n3o.data.bevel_depth * abs(n3o.matrix_world.to_scale().x)

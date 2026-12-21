@@ -163,9 +163,7 @@ def add_char(inst, kind, shot, loc, faces_used, walker=False):
 S05, S06, S07 = SH['S05'], SH['S06'], SH['S07']
 mark_gate = wloc('MARK_monk'); ws, we = wloc('MARK_walk_start'), wloc('MARK_walk_end'); door = wloc('MARK_shopdoor')
 FACES_MONK = ['neutral', 'deadpan_tick', 'smug', 'side_eye', 'happy', 'determined', 'eager', 'proud', 'talkA', 'talkB', 'talkC', 'talkD', 'blink', 'back', 'innocent', 'grin']
-FACES_MONK = list(dict.fromkeys(list(FACES_MONK) + ['talkA', 'talkB', 'talkC', 'talkD']))   # C 8lsacm d61e573c talk aliases (hidden unless talk keys them)
 FACES_SHOP = ['neutral', 'deadpan_tick', 'skeptical', 'surprise', 'smug', 'blink', 'hmm_curly', 'laugh', 'laugh_squeeze', 'cry_laugh']
-FACES_SHOP = list(dict.fromkeys(list(FACES_SHOP) + ['talkA', 'talkB', 'talkC', 'talkD']))   # C 8lsacm d61e573c talk aliases (hidden unless talk keys them)
 def ground(x, y):
     """top surface under (x, y) by ray cast, skipping character cards/shadow twins (owner 22:23Z: feet sank into the pavement/step)"""
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); o_ = Vector((x, y, 0.6))

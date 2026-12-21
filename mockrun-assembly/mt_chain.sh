@@ -30,6 +30,7 @@ step snapsoften $RUN $B $MO/snapsoften.py $WD/p3.json $B
 step probe4     $RUN $B $MO/motionprobe.py $WD/p4.json
 step blcollide1 $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl1.json
 ARMEND=$WD/contacts_bl1.json step snapsoft2 $RUN $B $MO/snapsoften.py $WD/p4.json $B
+QUOTES=${QUOTES:-$CF/talk/quotes_lisbon.json} TALKDIR=$KIT/face2cards step lipflap $RUN $B $CF/bl_lipflap.py $B
 FACEVARDIR=$KIT/face2cards step facealive $RUN $B $CF/bl_facealive.py $B
 TURNPLAN=$TP TURNDIR=$KIT/face2cards BODYTURNDIR=$KIT/bodycards step turnsync $RUN $B $CF/bl_turnsync.py $B
 step shouldergap $RUN $B $MO/shouldergap.py $WD/shoulder.json --fix $B
@@ -99,6 +100,7 @@ step armpose_end $RUN $B $MO/armpose.py $WD/armpose_end.json --contacts $CT
 step propground_end $RUN $B $MO/propground.py $WD/propground_end.json
 step hipjoin_end $RUN $B $MO/hipjoin.py $WD/hipjoin_end.json
 step footlock_end $RUN $B $MO/footlock.py $WD/footlock_end.json
+step lipflap_end $RUN $B $CF/checks/lipflap.py ${QUOTES:-$CF/talk/quotes_lisbon.json} $WD/lipflap_end.json
 step talkcheck_end $RUN $B $MO/talkcheck.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $WD/talkcheck_end.json
 step handjitter_end $RUN $B $MO/handjitter.py $WD/handjitter_end.json --contacts $CT --cues "${HJCUES:-600-655}"
 cp $B $WD/out.blend; echo "CHAIN_DONE $WD/out.blend" | tee -a $LOG

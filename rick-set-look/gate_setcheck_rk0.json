@@ -1,0 +1,91 @@
+{
+ "files": [
+  "gate_CAM_gate_high_rk0_yt.jpg",
+  "gate_CAM_gate_medium_rk0_yt.jpg",
+  "gate_CAM_gate_wide_low_rk0_yt.jpg",
+  "gate_CAM_lock_close_rk0_yt.jpg"
+ ],
+ "fails": 5,
+ "metrics": {
+  "fine": {
+   "value": 1.0934,
+   "status": "PASS"
+  },
+  "mid": {
+   "value": 1.9574,
+   "status": "PASS"
+  },
+  "coarse": {
+   "value": 1.8863,
+   "status": "PASS"
+  },
+  "grain": {
+   "value": 0.5595,
+   "status": "WARN"
+  },
+  "weak_edge": {
+   "value": 0.2622,
+   "status": "WARN"
+  },
+  "strong_edge": {
+   "value": 0.018,
+   "status": "FAIL"
+  },
+  "calm": {
+   "value": 0.2802,
+   "status": "PASS"
+  },
+  "rich": {
+   "value": 0.1646,
+   "status": "FAIL"
+  },
+  "tile_col_std": {
+   "value": 5.3914,
+   "status": "PASS"
+  },
+  "chroma_p50": {
+   "value": 16.1889,
+   "status": "PASS"
+  },
+  "chroma_p90": {
+   "value": 28.772,
+   "status": "PASS"
+  },
+  "colourful": {
+   "value": 39.0045,
+   "status": "PASS"
+  },
+  "sat_share": {
+   "value": 0.0001,
+   "status": "FAIL"
+  },
+  "hue_spread": {
+   "value": 2.0,
+   "status": "WARN"
+  },
+  "warm_share": {
+   "value": 0.9082,
+   "status": "FAIL"
+  },
+  "L10": {
+   "value": 0.3547,
+   "status": "WARN"
+  },
+  "L50": {
+   "value": 0.4747,
+   "status": "PASS"
+  },
+  "L90": {
+   "value": 0.8983,
+   "status": "WARN"
+  },
+  "set_ink": {
+   "value": 0.0001,
+   "status": "FAIL"
+  },
+  "wc_split": {
+   "value": 6.2749,
+   "status": "PASS"
+  }
+ }
+}

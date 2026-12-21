@@ -8,7 +8,8 @@ with Rick timing: snap into the pose in 1-2 f (M-A2/M-A3b: Rick snaps, never eas
 Amplitudes, rates and timing are drawn per character and per cue (seeded by name + word), so no two beats are copies (REPEATCHECK).
 
 ACTS (rig-local, in head widths HW):
-  belly_laugh  torso card jiggles in width (belly shake, 5-8 Hz, decaying), head thrown up/back, body rocks, hands to the belly
+  belly_laugh  Q15: whole torso rocks and bounces on 'ha' peaks 4-6 f apart (snap up, 3 f down), head thrown back and held, hands
+               to the belly; no belly scale/jiggle (Rick never does it)
   point        hand on the target's side snaps out to shoulder height toward the target, holds, snaps back
   shrug        shoulders up, both hands out and up, head sinks; hold
   slump        body sinks and tilts forward, head drops (stacks: repeated "no ... no ... no" slumps deeper each time)
@@ -134,19 +135,28 @@ def act(c, kind, f0, f1, cue, rr):
     def card_axes(f):
         sc.frame_set(f); m = lean.matrix_world.to_3x3().normalized(); return m.col[0].normalized(), m.col[2].normalized()
     if kind == 'belly_laugh':
-        hz = rr.uniform(5, 8) * P['rate']; ph = rr.uniform(0, 6.28); rock = rr.uniform(1.6, 2.6) * P['rate']
+        # Q15 (Rick 01-18, 263 mannerism examples, Dec 21): the belly laugh is a WHOLE-TORSO rock and bounce under a held grin,
+        # one 'ha' peak every 4-6 f (irregular), head thrown back and held; the belly never scales or jiggles on its own.
+        peaks = []; t_ = f0 + att
+        while t_ < f1 - 2: peaks.append(t_); t_ += rr.randint(4, 6)
+        def ha(f):      # each 'ha': up in 1-2 f (snap), down over 3 f
+            v = 0.0
+            for k, pk in enumerate(peaks):
+                d = f - pk
+                if -2 <= d < 0: v = max(v, (d + 2) / 2)
+                elif 0 <= d <= 3: v = max(v, 1 - d / 3)
+            return v
+        side_of = {pk: (1 if k % 2 else -1) for k, pk in enumerate(peaks)}
         for f in span:
             w = wenv(f, f0, f1, att, rel + 4, 1.5)
             if w <= 0: continue
-            t = (f - f0) / FPS; dec = .6 + .4 * math.exp(-max(0, t) * .8)
-            jig = math.sin(2 * math.pi * hz * t + ph)
-            for o in tops: add(o, 'scale', 0, f, w * g * .07 * dec * jig)            # belly shakes in width
-            for o in tops: add(o, 'scale', 2, f, -w * g * .03 * dec * jig)
-            add(lean, 'rotation_euler', 1, f, w * g * (.07 * math.sin(2 * math.pi * rock * t) - .05 * P['side']))  # rocks, leans back
-            add(lean, 'location', 2, f, w * g * .05 * hwl * abs(math.sin(2 * math.pi * rock * t)))       # shoulders bounce with each 'ha'
+            pk = max([p_ for p_ in peaks if p_ <= f + 2] or [peaks[0] if peaks else f0])
+            dec = .6 + .4 * math.exp(-max(0, (f - f0) / FPS) * .8)
+            add(lean, 'rotation_euler', 1, f, w * g * (.05 * side_of.get(pk, 1) * ha(f) * dec - .06 * P['side']))   # rock + lean back
+            add(lean, 'location', 2, f, w * g * .06 * hwl * ha(f) * dec)                                         # torso bounces
             if hp:
-                add(hp, 'location', 2, f, w * g * .06 * hwl / max(local_scale(hp) / s_l, 1e-6))      # head thrown up/back
-                add(hp, 'rotation_euler', 1, f, w * g * (-.12 * P['side'] + .05 * math.sin(2 * math.pi * rock * t + 1)))
+                add(hp, 'location', 2, f, w * g * .06 * hwl / max(local_scale(hp) / s_l, 1e-6))                 # head thrown up/back, held
+                add(hp, 'rotation_euler', 1, f, w * g * (-.12 * P['side'] - .03 * ha(f)))
         def belly(sd):
             def fn(f):      # belly = below the shoulder root, a little toward the middle (card bbox includes empty canvas: don't use it)
                 x, z = card_axes(f); return ap_world(sd, f) - z * (.62 * HW) - x * (float(sd) * .08 * HW)
@@ -225,7 +235,8 @@ def act(c, kind, f0, f1, cue, rr):
                 x, z = card_axes(f); return ap_world(sd, f) + x * (float(sd) * .45 * HW) + z * (.35 * HW)
             hand_to(sd, fn, lambda f: wenv(f, f0, min(f1, f0 + 8), 1, rr.choice([3, 4])))
     else:
-        print('NARRACT unknown act', kind); return
+        if kind != 'talk': print('NARRACT unknown act', kind)   # talk is done by talk.py (face cards)
+        return
     log.append(dict(ch=c.name, act=kind, f0=f0, f1=f1, word=cue.get('at'), gain=round(g, 2)))
 
 for i, cue in enumerate(C['cues']):

@@ -1126,7 +1126,7 @@
    "subject": null,
    "shot": "S01",
    "target": {
-    "char_h": 0.08
+    "char_h": 0.1
    }
   },
   {
@@ -1139,8 +1139,8 @@
    "subject": "soldier",
    "shot": "S01",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -1153,7 +1153,7 @@
    "subject": "gate_leaf",
    "shot": "S01",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1166,8 +1166,8 @@
    "subject": "monk",
    "shot": "S02",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1180,7 +1180,7 @@
    "subject": "spoon",
    "shot": "S02",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1193,7 +1193,7 @@
    "subject": null,
    "shot": "S02",
    "target": {
-    "char_h": 0.08
+    "char_h": 0.1
    }
   },
   {
@@ -1206,8 +1206,8 @@
    "subject": "monk",
    "shot": "S03",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1220,8 +1220,8 @@
    "subject": "monk",
    "shot": "S03",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1234,8 +1234,8 @@
    "subject": "monk",
    "shot": "S03",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1248,8 +1248,8 @@
    "subject": "monk",
    "shot": "S04",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1262,7 +1262,7 @@
    "subject": "recipe",
    "shot": "S05",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1275,8 +1275,8 @@
    "subject": "monk",
    "shot": "S06",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -1289,7 +1289,7 @@
    "subject": null,
    "shot": "S06",
    "target": {
-    "char_h": 0.08
+    "char_h": 0.1
    }
   },
   {
@@ -1302,8 +1302,8 @@
    "subject": "monk",
    "shot": "S07",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -1316,8 +1316,8 @@
    "subject": "monk",
    "shot": "S07",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1330,8 +1330,8 @@
    "subject": "shopman",
    "shot": "S08",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1344,8 +1344,8 @@
    "subject": "shopman",
    "shot": "S08",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -1358,8 +1358,8 @@
    "subject": "shopman",
    "shot": "S09",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1372,8 +1372,8 @@
    "subject": "shopman",
    "shot": "S09",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1386,8 +1386,8 @@
    "subject": "monk",
    "shot": "S10",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -1400,7 +1400,7 @@
    "subject": "tray",
    "shot": "S10",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1413,7 +1413,7 @@
    "subject": "tray",
    "shot": "S10",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1426,7 +1426,7 @@
    "subject": null,
    "shot": "S12",
    "target": {
-    "char_h": 0.08
+    "char_h": 0.1
    }
   },
   {
@@ -1452,8 +1452,8 @@
    "subject": "shopman",
    "shot": "S13",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1466,8 +1466,8 @@
    "subject": "shopman",
    "shot": "S13",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1480,7 +1480,7 @@
    "subject": null,
    "shot": "S14",
    "target": {
-    "char_h": 0.08
+    "char_h": 0.1
    }
   },
   {
@@ -1493,8 +1493,8 @@
    "subject": "boy",
    "shot": "S15",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -1507,8 +1507,8 @@
    "subject": "boy",
    "shot": "S16",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -1534,7 +1534,7 @@
    "subject": null,
    "shot": "S17",
    "target": {
-    "char_h": 0.08
+    "char_h": 0.1
    }
   },
   {
@@ -1560,8 +1560,8 @@
    "subject": "shopman",
    "shot": "S18",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1574,7 +1574,7 @@
    "subject": "oven1",
    "shot": "S19",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1587,7 +1587,7 @@
    "subject": "key",
    "shot": "S20",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1613,8 +1613,8 @@
    "subject": "monk",
    "shot": "S21",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1627,8 +1627,8 @@
    "subject": "monk",
    "shot": "S21",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1641,7 +1641,7 @@
    "subject": "tart",
    "shot": "S22",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1667,7 +1667,7 @@
    "subject": null,
    "shot": "S23",
    "target": {
-    "char_h": 0.08
+    "char_h": 0.1
    }
   },
   {
@@ -1680,7 +1680,7 @@
    "subject": "private_door",
    "shot": "S23",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1693,8 +1693,8 @@
    "subject": "baker",
    "shot": "S24",
    "target": {
-    "char_h": 0.55,
-    "face_h": 0.2
+    "char_h": 0.4,
+    "face_h": 0.1
    }
   },
   {
@@ -1707,7 +1707,7 @@
    "subject": "tray",
    "shot": "S24",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   },
   {
@@ -1720,8 +1720,8 @@
    "subject": "shopman",
    "shot": "S25",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.16
+    "char_h": 0.45,
+    "face_h": 0.14
    }
   },
   {
@@ -1734,9 +1734,9 @@
    "subject": "poster",
    "shot": "S25",
    "target": {
-    "prop_fill": 0.43
+    "prop_fill": 0.3
    }
   }
  ],
- "beats_doc": "Q17 (bridge c24n6t 23b38a9, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90."
+ "beats_doc": "Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90."
 }

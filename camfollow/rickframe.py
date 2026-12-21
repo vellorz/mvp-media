@@ -343,7 +343,7 @@ def place_beats(plan, hero_of=None, clear=True):
                     cam.location, cam.rotation_euler, cam.data.lens = prev
                 else:
                     hh = b["target"].get("char_h", 0.4)
-                    if b["named"] == "place": hh = 0.12
+                    if b["named"] == "place": hh = 0.10   # Q17 v2: characters <= 15 % high on place words
                     if b["named"] == "prop": note = "prop not in blend: framed the hero"
                     place(cam, who, dict(fs, hero_h=hh, hero_x=0.5), f, key=False)
             pose = (cam.location.copy(), cam.rotation_euler.copy(), cam.data.lens)

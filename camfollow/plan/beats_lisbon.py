@@ -52,8 +52,9 @@ B = [
  (65.0, 65.9, "(poster payoff)", "prop", "poster"),
 ]
 # Rick Q17 medians (p10..p90) per class: the plan targets the median, the gate accepts p10..p90
-FILL = {"char": {"char_h": 0.58, "face_h": 0.16}, "char_action": {"char_h": 0.55, "face_h": 0.20},
-        "prop": {"prop_fill": 0.43}, "crowd": {"char_h": 0.35}, "place": {"char_h": 0.08}}
+# Q17 v2 (7 Rick videos, 199 beats, bridge c24n6t 192c88b, beat_bands_7.json): medians per class.
+FILL = {"char": {"char_h": 0.45, "face_h": 0.14}, "char_action": {"char_h": 0.40, "face_h": 0.10},
+        "prop": {"prop_fill": 0.30}, "crowd": {"char_h": 0.35}, "place": {"char_h": 0.10}}
 if __name__ == "__main__":
     p = sys.argv[1]; j = json.load(open(p)); shots = j["shots"]; out = []
     for t0, t1, w, c, sub in B:
@@ -61,7 +62,7 @@ if __name__ == "__main__":
         sh = next((s["shot"] for s in shots if s["f0"] <= (f0 + f1) // 2 < s["f1"]), shots[-1]["shot"])
         out.append({"t0": t0, "t1": t1, "f0": f0, "f1": f1, "words": w, "named": c, "subject": sub, "shot": sh, "target": FILL[c]})
     j["beats"] = out
-    j["beats_doc"] = ("Q17 (bridge c24n6t 23b38a9, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "
+    j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "
                       "new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.")
     json.dump(j, open(p, "w"), indent=1)
     from collections import Counter

@@ -135,3 +135,4 @@ prop insert at 43 % bbox area); 7-f snaps 2 f before the word inside a run, hard
 CLI: `rickframe.py BLEND plan OUT --beats [--only S06,S07] --apply`, then `--framefill` -> OUT/beats_ours.csv for Q17 framefill.py.
 S06-S08 on v3e: FRAMEFILL PASS (named on screen 1.00, fills in band 1.00, 6 beats). Sheet test/K_beats_S06-S08.jpg.
 Fix: place()/place_prop() keep the solved pose after measure() (its frame_set re-read old keys, so every beat had one pose).
+Q17 v2 (7 Rick videos, 199 beats): beat targets now char .45, char_action .40, crowd .35, place <= .10, prop area .30; S06-S08 framefill (7-video bands) PASS 6/6.

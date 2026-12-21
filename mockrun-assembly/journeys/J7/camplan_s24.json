@@ -85,9 +85,9 @@
    "follow": [],
    "crash": [
     {
-     "f": 1861,
-     "scale": 1.7,
-     "frames": 6,
+     "f": 1838,
+     "scale": 2.0,
+     "frames": 8,
      "target": "prop",
      "subject": "S24_tray",
      "close": false

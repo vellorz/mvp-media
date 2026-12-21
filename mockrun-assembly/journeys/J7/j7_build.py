@@ -132,8 +132,9 @@ f_sec = wf('secret', a)
 bk = add_char('S23_baker', kmap['S23']['baker_1'], 'S23', V(vroot, -1.15, 1.6, 0), ['determined', 'side_eye', 'smug', 'blink', 'content', 'neutral'])
 bk['root'].location.z = ground(bk['root'].location.x, bk['root'].location.y)
 show_char(bk, (a, b))
-k23 = [[a, -60], [b, -60]]; TURN['S23_baker'] = turnkeys(k23); set_yaw(bk, k23)
-face_seq(bk, [(a, 'determined'), (a + 30, 'blink'), (a + 33, 'determined'), (f_sec - 14, 'side_eye'), (f_sec + 2, 'smug')], b)
+# he notices us in the doorway, turns, shuts the door, locks it on 'secret', then looks at us again (lead's idea pass)
+k23 = [[a, -15], [a + 11, -15], [a + 14, -38], [a + 17, -60], [f_sec + 9, -60], [f_sec + 12, -38], [f_sec + 15, -15], [b, -15]]; TURN['S23_baker'] = turnkeys(k23); set_yaw(bk, k23)
+face_seq(bk, [(a, 'neutral'), (a + 4, 'blink'), (a + 7, 'side_eye'), (a + 14, 'determined'), (a + 30, 'blink'), (a + 33, 'determined'), (f_sec - 14, 'side_eye'), (f_sec + 2, 'smug')], b)
 idle(bk, a, b, 2323, 0.012)
 # the lantern table stood between camera and baker (stills): slide it to the side wall; tame the door leak light; wall behind the open door
 for o in vtop.all_objects:

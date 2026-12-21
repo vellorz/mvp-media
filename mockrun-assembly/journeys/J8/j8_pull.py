@@ -3,7 +3,7 @@ From PULL0 the camera eases (per-frame keys, smoothstep, slerp) from wherever ca
 (S2_CAM_S25_END: whole poster + oak frame + mat inside the 9:16 frame, no foreground), reached at HOLD and held to the end.
 camfollow's delta_location / delta_rotation_euler / shift_x / shift_y keys are zeroed over the span so nothing leaks in.
   python bpyrun.py -- X.blend j8_pull.py OUT.blend [PULL0 HOLD]"""
-import bpy, sys
+import bpy, sys, math
 from mathutils import Matrix
 a = sys.argv[sys.argv.index('--') + 1:]; OUT = a[0]
 P0 = int(a[1]) if len(a) > 1 else 1928; HOLD = int(a[2]) if len(a) > 2 else 1945
@@ -20,10 +20,13 @@ for idb, p in ((cam, 'location'), (cam, 'rotation_euler'), (cam.data, 'lens')):
             for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 # aim further left while the men talk (review Q54): lens shift eased in before the pull
 SHL = -0.09
-for f in range(1884, P0):
-    sc.frame_set(f); v = cam.data.shift_x; cam.data['_s%d' % f] = v
-vals = {f: cam.data['_s%d' % f] for f in range(1884, P0)}
-for f, v in vals.items(): cam.data.shift_x = v + SHL * ease((f - 1884) / 10.0); cam.data.keyframe_insert('shift_x', frame=f); del cam.data['_s%d' % f]
+for f in range(1876, P0):
+    sc.frame_set(f); bpy.context.view_layer.update()
+    yaw = math.degrees(cam.matrix_world.to_euler('XYZ').z)   # K16: never aim right of -2.2 deg once the whip lands, so the shop man is whole
+    aim = -2.2 + 1.5 * math.log1p(math.exp((yaw + 2.2) / 1.5)); ex = -math.tan(math.radians(aim - yaw)) * cam.data.lens / 36.0 * ease((f - 1875) / 5.0)
+    cam.data['_s%d' % f] = cam.data.shift_x + ex
+vals = {f: cam.data['_s%d' % f] for f in range(1876, P0)}
+for f, v in vals.items(): cam.data.shift_x = v + SHL * ease((f - 1874) / 10.0); cam.data.keyframe_insert('shift_x', frame=f); del cam.data['_s%d' % f]
 sc.frame_set(P0 - 1); bpy.context.view_layer.update()   # last frame of the follow: K's offsets drop to 0 at P0, which made the picture jump (review Q52)
 M0 = cam.matrix_world.copy(); L0 = cam.data.lens; sx0, sy0 = cam.data.shift_x, cam.data.shift_y
 ME = END.matrix_world.copy(); LE = END.data.lens

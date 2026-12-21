@@ -7,7 +7,7 @@ legjoin: LEGJOIN OK 4 characters | faults {}
 shoulder: SHOULDERGAP OK 4/4 arm tracks attached in every frame | faults {}
 armpose: ARMPOSE OK 4 arms | faults {}
 limbroot: LIMBROOT OK 2 characters | faults {}
-propground: PROPGROUND OK 5 props | faults {}
+propground: PROPGROUND OK 6 props | faults {}
 blcollide: CONTACTS_OK 65 frames
 hipjoin: HIPJOIN OK 2 characters | faults 0
 J8/gates/footlock.log:FOOTLOCK OK 3 planted spans | faults {}
@@ -15,6 +15,5 @@ J8/gates/handjitter.log:HANDJITTER OK 4 arms | faults 0
 SCREEN HEADLAP S25 S25_monk+S25_shopman frames 17 from 1922 to 1939 worst 0.27 least 0.15
 SCREEN LEGLEN S25 S25_shopman frames 15 from 1922 to 1937 worst 0.84 least 0.8
 SCREENCHECK FAIL faults 32 frames 1876 1974 characters measured 2
+FLAG f1882 pitch 0 roll -0 lens 24 head 1.10,0.53 
 FLAG f1936 pitch 2 roll 0 lens 29 head 1.21,0.34 
-SEAMCHECK J8/seam/cam_S25_f1912 PASS 0 []
-SEAMCHECK J8/seam/cam_S25_f1960 PASS 0 []

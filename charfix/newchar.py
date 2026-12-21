@@ -31,6 +31,11 @@ SPECS = {
     # boyL: head = kidS face2 cards with the pink knit cap re-dyed to a brown flat-cap tone; torso INFERRED period street boy:
     # cream shirt, brown braces, grey-brown short trousers as the bottom band of the torso card (legs stay Rick stick legs).
     'boyL': dict(head='kidS', body='kidS', cap=(112, 88, 64), shirt=(240, 232, 214), shorts=(92, 80, 66), braces=(120, 70, 40)),
+    # bakers (draft Dec 21, INFERRED from Rick's tradesman builds): white double-breasted baker's jacket, two button
+    # columns, red neckerchief, cream apron from the waist; heads = library aliases; 3D toque optional at build
+    'baker1': dict(head='organbuilder', body='girl', fn='baker', jacket=(246, 244, 238), apron=(232, 222, 200), scarf=(196, 52, 48)),
+    'baker2': dict(head='singerM', body='girl', fn='baker', jacket=(246, 244, 238), apron=(232, 222, 200), scarf=(196, 52, 48)),
+    'baker3': dict(head='archivist', body='girl', fn='baker', jacket=(246, 244, 238), apron=(232, 222, 200), scarf=(196, 52, 48)),
 }
 
 
@@ -299,11 +304,38 @@ def boy_body(bsrc, spec, back=False):
     return out
 
 
-BODYFN = {'monk': monk_body, 'shopman': shopman_body, 'soldier': soldier_body, 'boyL': boy_body}
+def baker_body(bsrc, spec, back=False):
+    base = load(os.path.join(bsrc, f"{spec['body']}_btop.png"))
+    sil = silhouette(base); H, W = sil.shape
+    out, cx, hw = flat_fill(sil, spec['jacket'], grad=0.10)
+    ys = np.nonzero(sil.any(1))[0]; y0, y1 = ys.min(), ys.max(); hh = y1 - y0
+    X = np.arange(W)[None, :]; Y = np.arange(H)[:, None]
+    apron = (Y > y0 + 0.58 * hh) if back else ((np.abs(X - cx) < hw * 0.70) & (Y > y0 + 0.56 * hh))
+    if not back:
+        # double-breasted front: overlap line off-centre and two button columns
+        cv2.line(out, (int(cx + hw * 0.18), int(y0 + 0.12 * hh)), (int(cx + hw * 0.18), int(y0 + 0.56 * hh)), (*INK, 255), 5, cv2.LINE_AA)
+        for k in range(3):
+            yb = int(y0 + (0.22 + 0.11 * k) * hh)
+            for s_ in (-0.12, 0.42):
+                cv2.circle(out, (int(cx + hw * s_), yb), 9, (*INK, 255), -1, cv2.LINE_AA)
+        # red neckerchief knot at the collar
+        pts = np.array([[cx - hw * 0.30, y0 + 0.02 * hh], [cx + hw * 0.30, y0 + 0.02 * hh], [cx, y0 + 0.16 * hh]], np.int32)
+        paint(out, shape_mask(H, W, lambda m: cv2.fillPoly(m, [pts], 255)), spec['scarf'], sil, ink=5)
+        paint(out, apron, spec['apron'], sil)
+    else:
+        paint(out, (Y < y0 + 0.07 * hh) & (np.abs(X - cx) < hw * 0.5), spec['scarf'], sil, ink=5)
+        paint(out, apron, spec['apron'], sil)
+        bow = shape_mask(H, W, lambda m: [cv2.ellipse(m, (int(cx + s * 26), int(y0 + 0.58 * hh)), (26, 16), 0, 0, 360, 255, -1) for s in (-1, 1)])
+        paint(out, bow, spec['apron'], sil, ink=5)
+    ink_ring(out, sil, 15)
+    return out
+
+
+BODYFN = {'monk': monk_body, 'shopman': shopman_body, 'soldier': soldier_body, 'boyL': boy_body, 'baker': baker_body}
 
 
 def bodies(bsrc, bout, kind, spec):
-    fn = BODYFN[kind]
+    fn = BODYFN[spec.get('fn', kind)]
     front, back = fn(bsrc, spec), fn(bsrc, spec, back=True)
     save(front, os.path.join(bout, f'{kind}_btop.png'))
     save(back, os.path.join(bout, f'{kind}_btopback.png'))

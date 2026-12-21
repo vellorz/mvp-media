@@ -1,0 +1,170 @@
+{
+ "kinds": {
+  "mum": {
+   "head": "womanS",
+   "body": "womanS",
+   "faces": 508,
+   "body_cards": 81
+  },
+  "dad": {
+   "head": "gent",
+   "body": "organbuilder",
+   "faces": 508,
+   "body_cards": 58
+  },
+  "gran": {
+   "head": "grandma",
+   "body": "grandma",
+   "faces": 508,
+   "body_cards": 61
+  },
+  "kid1": {
+   "head": "girl",
+   "body": "girl",
+   "faces": 508,
+   "body_cards": 56
+  },
+  "kid2": {
+   "head": "boyF",
+   "body": "boyF",
+   "faces": 508,
+   "body_cards": 60
+  },
+  "customer": {
+   "head": "guestW",
+   "body": "guestW",
+   "faces": 172,
+   "body_cards": 74
+  },
+  "extra1": {
+   "head": "fishwife",
+   "body": "fishwife",
+   "faces": 508,
+   "body_cards": 116
+  },
+  "extra2": {
+   "head": "sailor",
+   "body": "sailor",
+   "faces": 508,
+   "body_cards": 86
+  },
+  "extra3": {
+   "head": "teacher",
+   "body": "choirman",
+   "faces": 508,
+   "body_cards": 66
+  },
+  "crowd1": {
+   "head": "teen",
+   "body": "guestW",
+   "faces": 508,
+   "body_cards": 58
+  },
+  "crowd2": {
+   "head": "singerW",
+   "body": "guestW",
+   "faces": 208,
+   "body_cards": 58
+  },
+  "crowd3": {
+   "head": "girlF",
+   "body": "guestW",
+   "faces": 508,
+   "body_cards": 58
+  },
+  "crowd4": {
+   "head": "womanS",
+   "body": "guestW",
+   "faces": 508,
+   "body_cards": 58
+  },
+  "crowd5": {
+   "head": "sailor",
+   "body": "guestW",
+   "faces": 508,
+   "body_cards": 58
+  },
+  "crowd6": {
+   "head": "kidS",
+   "body": "guestW",
+   "faces": 508,
+   "body_cards": 58
+  },
+  "baker1": {
+   "head": "organbuilder",
+   "body": "baker jacket",
+   "faces": 508
+  },
+  "baker2": {
+   "head": "singerM",
+   "body": "baker jacket",
+   "faces": 208
+  },
+  "baker3": {
+   "head": "archivist",
+   "body": "baker jacket",
+   "faces": 208
+  }
+ },
+ "cast": {
+  "S06": {
+   "extra_1": "extra1",
+   "extra_2": "extra2"
+  },
+  "S12": {
+   "extra_1": "extra1",
+   "extra_2": "extra2",
+   "extra_3": "extra3"
+  },
+  "S16": {
+   "family_1": "mum",
+   "family_2": "dad",
+   "family_3": "gran",
+   "family_4": "kid1",
+   "family_5": "kid2"
+  },
+  "S19": {
+   "baker_1": "baker1",
+   "baker_2": "baker2"
+  },
+  "S20": {
+   "baker_1": "baker1",
+   "baker_2": "baker2",
+   "baker_3": "baker3"
+  },
+  "S23": {
+   "baker_1": "baker1"
+  },
+  "S24": {
+   "baker_1": "baker1",
+   "baker_2": "baker2",
+   "customer_1": "customer"
+  },
+  "S17": {
+   "crowd_1": "crowd1",
+   "crowd_2": "crowd2",
+   "crowd_3": "crowd3",
+   "crowd_4": "crowd4",
+   "crowd_5": "crowd5",
+   "crowd_6": "crowd6",
+   "crowd_7": "crowd1",
+   "crowd_8": "crowd2",
+   "crowd_9": "crowd3",
+   "crowd_10": "crowd4"
+  },
+  "S22": {
+   "crowd_1": "crowd1",
+   "crowd_2": "crowd2",
+   "crowd_3": "crowd3",
+   "crowd_4": "crowd4",
+   "crowd_5": "crowd5",
+   "crowd_6": "crowd6",
+   "crowd_7": "crowd1",
+   "crowd_8": "crowd2",
+   "crowd_9": "crowd3",
+   "crowd_10": "crowd4",
+   "crowd_11": "crowd5",
+   "crowd_12": "crowd6"
+  }
+ }
+}

@@ -6,10 +6,14 @@ O = bpy.data.objects; sc = bpy.context.scene; cam = O['cam_S10']; sc.frame_set(7
 base = cam.matrix_world.translation.copy(); mk = O['S10_monk'].matrix_world.translation.copy(); d = (mk - base); d.z = 0; d.normalize()
 bowl = O['S10_bowl'].matrix_world.translation.copy(); tray = O['S10_tray'].matrix_world.translation.copy()
 def P(fwd, z, tgt, lens): return (Vector((base.x, base.y, z)) + d * fwd, Vector(tgt), lens)
-UP = Vector((0, 0, 0.12))
-MED = P(0.0, 1.45, (mk.x + 0.02, mk.y, 1.19), 31); EGG = P(0.85, 1.62, bowl + Vector((-0.055, 0.02, 0.115)) + UP, 38)
-EGG2 = P(0.95, 1.60, bowl + Vector((-0.085, 0.02, 0.085)) + UP, 41); TIN = P(0.85, 1.62, tray + Vector((0.0, 0.03, 0.075)) + UP, 38); TIN2 = P(0.95, 1.60, tray + Vector((0.08, 0.03, 0.06)) + UP, 41)
-WHK = P(0.85, 1.64, bowl + Vector((0.0, 0.02, 0.095)) + UP, 39); WHK2 = P(1.02, 1.62, bowl + Vector((0.0, 0.01, 0.075)) + UP * 0.8, 44)
+def L(p, tgt, w): return (p, tgt, 20.25 * (tgt - p).length / w)   # lens that gives a picture w metres wide at the target
+C1, C2 = P(0.80, 1.62, (0, 0, 0), 0)[0], P(0.95, 1.60, (0, 0, 0), 0)[0]
+MED = P(0.0, 1.45, (mk.x + 0.02, mk.y, 1.19), 31)
+# egg and dough: whole face and prop both inside; whisk: so close that only hand and bowl show
+EGG, EGG2 = L(C1, Vector((bowl.x - 0.15, 2.75, 1.22)), 0.98), L(C2, Vector((bowl.x - 0.15, 2.75, 1.20)), 0.92)
+T1 = P(1.0, 1.85, (0, 0, 0), 0)[0]; T2 = P(1.1, 1.85, (0, 0, 0), 0)[0]
+TIN, TIN2 = L(T1, tray + Vector((0.0, 0, 0.035)), 0.50), L(T2, tray + Vector((0.0, 0, 0.035)), 0.45)
+WHK, WHK2 = L(T1, bowl + Vector((-0.01, 0, 0.04)), 0.48), L(T2, bowl + Vector((0.0, 0, 0.04)), 0.42)
 KEYS = [(749, MED), (760, MED), (768, EGG), (798, EGG2), (806, TIN), (838, TIN2), (847, WHK), (887, WHK2)]
 for idb in (cam, cam.data):
     if not (idb.animation_data and idb.animation_data.action): idb.keyframe_insert('location' if idb is cam else 'lens', frame=749)
@@ -32,14 +36,21 @@ for act in (A, cam.data.animation_data.action):
 # ---------------- S11: the oven ----------------
 import sys; sys.path.insert(0, '/home/user/j'); import setfix   # setfix.py lies beside this file
 setfix.pans(); setfix.spots()
+sc.render.use_motion_blur = False   # blur carried over the S10-S11 cut washed out f888
+fi = O['S10_bowl_fill']; fi.scale = (0.85 * fi.scale[0], 0.85 * fi.scale[1], fi.scale[2])   # the batter disc was wider than the bowl at that height and came out through the wall as a yellow ring
+for o in O:   # dough lining showed as a pale ring under the metal tin
+    if o.name.startswith('S10_tin') and o.name.endswith('_dough'): o.scale = [0.90 * v for v in o.scale]; o.location.z += 0.0075
 # cavity walls: near-black soot read as a hole at the top of the arch
 emb = bpy.data.materials['S2_embers'].node_tree.nodes['Principled BSDF']; emb.inputs['Emission Strength'].default_value = 0.35; emb.inputs['Emission Color'].default_value = (1.0, 0.14, 0.005, 1)
+eo = O['S2_oven_embers']; eo.scale = (0.32 * eo.scale[0], eo.scale[1], 0.45 * eo.scale[2]); bpy.context.view_layer.update()   # glowing bed stays behind the tray
+bb = [eo.matrix_world @ Vector(v) for v in eo.bound_box]; eo.matrix_world.translation += Vector((-2.60 - sum(v.x for v in bb) / 8, 0, 0.945 - max(v.z for v in bb)))
+tl = bpy.data.lights.new('oven_top_fill', 'POINT'); tl.energy = 1.2; tl.color = (1.0, 0.42, 0.16); tl.shadow_soft_size = 0.1; to = O.new('oven_top_fill', tl); bpy.data.collections['PROPS_S10'].objects.link(to); to.location = (-1.97, 3.0, 1.18)
 for o in O:
     if o.name.startswith('S2_oven_flame'): o.hide_render = True
 def em(name, rgb, s):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*rgb, 1); e.inputs[1].default_value = s
     nt.links.new(e.outputs[0], nt.nodes.new('ShaderNodeOutputMaterial').inputs[0]); return m
-O['S2_oven_cavity'].data.materials.clear(); O['S2_oven_cavity'].data.materials.append(em('oven_inside', (0.085, 0.028, 0.014), 1.0))
+O['S2_oven_cavity'].data.materials.clear(); O['S2_oven_cavity'].data.materials.append(em('oven_inside', (0.15, 0.052, 0.028), 1.0))
 MO_, MY_ = em('fire_outer', (0.90, 0.13, 0.004), 0.9), em('fire_inner', (1.0, 0.50, 0.04), 0.95)
 def tongue(name, r, h, lean, mat, loc, i):   # smooth drop-shaped flame with a curled tip, base sunk in the embers
     V, F, n, m = [], [], 28, 20
@@ -70,4 +81,6 @@ for f in range(888, 932):
     p, t, l = a[1].lerp(b[1], u), a[2].lerp(b[2], u), a[3] + (b[3] - a[3]) * u
     cam.location = p; cam.rotation_euler = (t - p).to_track_quat('-Z', 'Y').to_euler('XYZ'); cam.data.lens = l; cam.data.shift_x = cam.data.shift_y = 0
     for idb, path in ((cam, 'location'), (cam, 'rotation_euler'), (cam.data, 'lens'), (cam.data, 'shift_x'), (cam.data, 'shift_y')): idb.keyframe_insert(path, frame=f)
+for o in O:   # from the steep camera the leg card came in front of the torso
+    if o.name in ('S10_monk_body_blegs', 'S10_monk_body_blegs_SHW'): o.delta_location.y += 0.02
 bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath); print('POST_J3 OK')

@@ -37,7 +37,7 @@ def ashlar(m):
     comb = N.new('ShaderNodeCombineXYZ')  # wall runs along X, up Z -> brick UV = (x, z)
     L.new(sep.outputs['X'], comb.inputs['X']); L.new(sep.outputs['Z'], comb.inputs['Y'])
     br = N.new('ShaderNodeTexBrick'); br.offset = 0.5
-    br.inputs['Color1'].default_value = (0.72, 0.66, 0.55, 1); br.inputs['Color2'].default_value = (0.60, 0.54, 0.44, 1)   # S: softer, warmer (0.47 grey read as a cold brick wall)
+    br.inputs['Color1'].default_value = (0.50, 0.46, 0.40, 1); br.inputs['Color2'].default_value = (0.36, 0.34, 0.30, 1)   # S: softer, warmer (0.47 grey read as a cold brick wall)
     br.inputs['Mortar'].default_value = (0.016, 0.015, 0.014, 1); br.inputs['Scale'].default_value = 1.0
     br.inputs['Mortar Size'].default_value = 0.02; br.inputs['Mortar Smooth'].default_value = 0.3
     br.inputs['Bias'].default_value = 0.0; br.inputs['Brick Width'].default_value = 0.85; br.inputs['Row Height'].default_value = 0.40   # S: monastery ashlar, not brick

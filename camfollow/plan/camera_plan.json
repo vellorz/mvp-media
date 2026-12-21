@@ -1114,5 +1114,629 @@
   "place": 0.16,
   "torso_only": 0.0,
   "status": "P-Z1 (Astra, 35 videos) to confirm"
- }
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 1.1,
+   "f0": 0,
+   "f1": 33,
+   "words": "One morning,",
+   "named": "place",
+   "subject": null,
+   "shot": "S01",
+   "target": {
+    "char_h": 0.08
+   }
+  },
+  {
+   "t0": 1.1,
+   "t1": 2.3,
+   "f0": 33,
+   "f1": 69,
+   "words": "soldiers slammed",
+   "named": "char_action",
+   "subject": "soldier",
+   "shot": "S01",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.2
+   }
+  },
+  {
+   "t0": 2.3,
+   "t1": 3.6,
+   "f0": 69,
+   "f1": 108,
+   "words": "the big monastery gate shut,",
+   "named": "prop",
+   "subject": "gate_leaf",
+   "shot": "S01",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 3.6,
+   "t1": 5.1,
+   "f0": 108,
+   "f1": 153,
+   "words": "and a monk was left in the street",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S02",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 5.1,
+   "t1": 6.7,
+   "f0": 153,
+   "f1": 201,
+   "words": "with nothing but a wooden spoon.",
+   "named": "prop",
+   "subject": "spoon",
+   "shot": "S02",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 6.7,
+   "t1": 8.7,
+   "f0": 201,
+   "f1": 261,
+   "words": "The country had closed every monastery,",
+   "named": "place",
+   "subject": null,
+   "shot": "S02",
+   "target": {
+    "char_h": 0.08
+   }
+  },
+  {
+   "t0": 8.7,
+   "t1": 9.9,
+   "f0": 261,
+   "f1": 297,
+   "words": "so he had no home,",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S03",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 9.9,
+   "t1": 10.6,
+   "f0": 297,
+   "f1": 318,
+   "words": "no bed,",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S03",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 10.6,
+   "t1": 11.6,
+   "f0": 318,
+   "f1": 348,
+   "words": "and no soup.",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S03",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 11.6,
+   "t1": 13.4,
+   "f0": 348,
+   "f1": 402,
+   "words": "But he still had one thing in his head,",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S04",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 13.4,
+   "t1": 15.6,
+   "f0": 402,
+   "f1": 468,
+   "words": "a secret recipe only the monks knew.",
+   "named": "prop",
+   "subject": "recipe",
+   "shot": "S05",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 15.6,
+   "t1": 16.4,
+   "f0": 468,
+   "f1": 492,
+   "words": "So he walked",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S06",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.2
+   }
+  },
+  {
+   "t0": 16.4,
+   "t1": 17.6,
+   "f0": 492,
+   "f1": 528,
+   "words": "to the sugar shop by the river,",
+   "named": "place",
+   "subject": null,
+   "shot": "S06",
+   "target": {
+    "char_h": 0.08
+   }
+  },
+  {
+   "t0": 17.6,
+   "t1": 18.8,
+   "f0": 528,
+   "f1": 564,
+   "words": "knocked, and said,",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S07",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.2
+   }
+  },
+  {
+   "t0": 18.8,
+   "t1": 19.5,
+   "f0": 564,
+   "f1": 585,
+   "words": "I can bake.",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S07",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 19.5,
+   "t1": 20.7,
+   "f0": 585,
+   "f1": 621,
+   "words": "The shop man laughed",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S08",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 20.7,
+   "t1": 22.4,
+   "f0": 621,
+   "f1": 672,
+   "words": "so hard his belly shook.",
+   "named": "char_action",
+   "subject": "shopman",
+   "shot": "S08",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.2
+   }
+  },
+  {
+   "t0": 22.4,
+   "t1": 24.0,
+   "f0": 672,
+   "f1": 720,
+   "words": "Sweets? From a monk?",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S09",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 24.0,
+   "t1": 25.1,
+   "f0": 720,
+   "f1": 753,
+   "words": "Nobody will buy that.",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S09",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 25.1,
+   "t1": 26.7,
+   "f0": 753,
+   "f1": 801,
+   "words": "The monk baked anyway,",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S10",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.2
+   }
+  },
+  {
+   "t0": 26.7,
+   "t1": 28.1,
+   "f0": 801,
+   "f1": 843,
+   "words": "tiny cups of crispy pastry",
+   "named": "prop",
+   "subject": "tray",
+   "shot": "S10",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 28.1,
+   "t1": 30.9,
+   "f0": 843,
+   "f1": 927,
+   "words": "with yellow cream inside and black spots on top.",
+   "named": "prop",
+   "subject": "tray",
+   "shot": "S10",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 30.9,
+   "t1": 31.9,
+   "f0": 927,
+   "f1": 957,
+   "words": "On the first day,",
+   "named": "place",
+   "subject": null,
+   "shot": "S12",
+   "target": {
+    "char_h": 0.08
+   }
+  },
+  {
+   "t0": 31.9,
+   "t1": 33.4,
+   "f0": 957,
+   "f1": 1002,
+   "words": "people walked right past,",
+   "named": "crowd",
+   "subject": "passer1",
+   "shot": "S12",
+   "target": {
+    "char_h": 0.35
+   }
+  },
+  {
+   "t0": 33.4,
+   "t1": 35.6,
+   "f0": 1002,
+   "f1": 1068,
+   "words": "and the shop man took one look and said,",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S13",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 35.6,
+   "t1": 36.0,
+   "f0": 1068,
+   "f1": 1080,
+   "words": "burnt.",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S13",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 36.0,
+   "t1": 36.9,
+   "f0": 1080,
+   "f1": 1107,
+   "words": "On the second day,",
+   "named": "place",
+   "subject": null,
+   "shot": "S14",
+   "target": {
+    "char_h": 0.08
+   }
+  },
+  {
+   "t0": 36.9,
+   "t1": 38.3,
+   "f0": 1107,
+   "f1": 1149,
+   "words": "a little boy took one bite",
+   "named": "char_action",
+   "subject": "boy",
+   "shot": "S15",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.2
+   }
+  },
+  {
+   "t0": 38.3,
+   "t1": 39.4,
+   "f0": 1149,
+   "f1": 1182,
+   "words": "and ran home",
+   "named": "char_action",
+   "subject": "boy",
+   "shot": "S16",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.2
+   }
+  },
+  {
+   "t0": 39.4,
+   "t1": 40.4,
+   "f0": 1182,
+   "f1": 1212,
+   "words": "to fetch his whole family.",
+   "named": "crowd",
+   "subject": "family",
+   "shot": "S16",
+   "target": {
+    "char_h": 0.35
+   }
+  },
+  {
+   "t0": 40.4,
+   "t1": 41.3,
+   "f0": 1212,
+   "f1": 1239,
+   "words": "On the third day,",
+   "named": "place",
+   "subject": null,
+   "shot": "S17",
+   "target": {
+    "char_h": 0.08
+   }
+  },
+  {
+   "t0": 41.3,
+   "t1": 43.6,
+   "f0": 1239,
+   "f1": 1308,
+   "words": "the line went out the door and down the street,",
+   "named": "crowd",
+   "subject": "queue_tracker",
+   "shot": "S17",
+   "target": {
+    "char_h": 0.35
+   }
+  },
+  {
+   "t0": 43.6,
+   "t1": 45.3,
+   "f0": 1308,
+   "f1": 1359,
+   "words": "and the shop man stopped laughing.",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S18",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 45.3,
+   "t1": 46.7,
+   "f0": 1359,
+   "f1": 1401,
+   "words": "He built big hot ovens",
+   "named": "prop",
+   "subject": "oven1",
+   "shot": "S19",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 46.7,
+   "t1": 48.4,
+   "f0": 1401,
+   "f1": 1452,
+   "words": "and hid the recipe in a locked room",
+   "named": "prop",
+   "subject": "key",
+   "shot": "S20",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 48.4,
+   "t1": 50.3,
+   "f0": 1452,
+   "f1": 1509,
+   "words": "where only a few bakers were allowed.",
+   "named": "crowd",
+   "subject": "baker1",
+   "shot": "S20",
+   "target": {
+    "char_h": 0.35
+   }
+  },
+  {
+   "t0": 50.3,
+   "t1": 51.9,
+   "f0": 1509,
+   "f1": 1557,
+   "words": "You see, the monk",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S21",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 51.9,
+   "t1": 52.9,
+   "f0": 1557,
+   "f1": 1587,
+   "words": "was never just selling sweets,",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S21",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 52.9,
+   "t1": 54.3,
+   "f0": 1587,
+   "f1": 1629,
+   "words": "he was selling the custard tart",
+   "named": "prop",
+   "subject": "tart",
+   "shot": "S22",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 54.3,
+   "t1": 56.5,
+   "f0": 1629,
+   "f1": 1695,
+   "words": "that Lisbon still lines up for today.",
+   "named": "crowd",
+   "subject": "crowd",
+   "shot": "S22",
+   "target": {
+    "char_h": 0.35
+   }
+  },
+  {
+   "t0": 56.5,
+   "t1": 58.2,
+   "f0": 1695,
+   "f1": 1746,
+   "words": "Almost 200 years later,",
+   "named": "place",
+   "subject": null,
+   "shot": "S23",
+   "target": {
+    "char_h": 0.08
+   }
+  },
+  {
+   "t0": 58.2,
+   "t1": 60.0,
+   "f0": 1746,
+   "f1": 1800,
+   "words": "the recipe is still a secret,",
+   "named": "prop",
+   "subject": "private_door",
+   "shot": "S23",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 60.0,
+   "t1": 61.0,
+   "f0": 1800,
+   "f1": 1830,
+   "words": "still made by hand,",
+   "named": "char_action",
+   "subject": "baker",
+   "shot": "S24",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.2
+   }
+  },
+  {
+   "t0": 61.0,
+   "t1": 62.6,
+   "f0": 1830,
+   "f1": 1878,
+   "words": "and still burnt on top.",
+   "named": "prop",
+   "subject": "tray",
+   "shot": "S24",
+   "target": {
+    "prop_fill": 0.43
+   }
+  },
+  {
+   "t0": 62.6,
+   "t1": 65.0,
+   "f0": 1878,
+   "f1": 1950,
+   "words": "And the shop man never laughed at a monk again.",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S25",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.16
+   }
+  },
+  {
+   "t0": 65.0,
+   "t1": 65.9,
+   "f0": 1950,
+   "f1": 1977,
+   "words": "(poster payoff)",
+   "named": "prop",
+   "subject": "poster",
+   "shot": "S25",
+   "target": {
+    "prop_fill": 0.43
+   }
+  }
+ ],
+ "beats_doc": "Q17 (bridge c24n6t 23b38a9, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90."
 }

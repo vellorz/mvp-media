@@ -82,7 +82,9 @@ def place(cam, hero, spec, frame, key=True):
     if key:
         cam.keyframe_insert("location", frame=frame); cam.keyframe_insert("rotation_euler", frame=frame)
         cam.data.keyframe_insert("lens", frame=frame)
+    P = (cam.location.copy(), cam.rotation_euler.copy(), cam.data.lens)
     m = measure(cam, root, frame); m.update(dist=round(D, 2), yaw=round(yaw, 1), pan_deg=round(math.degrees(pan), 1), pitch_deg=round(math.degrees(pitch), 1))
+    cam.location, cam.rotation_euler, cam.data.lens = P   # measure()'s frame_set re-evaluates existing camera keys
     return m
 
 
@@ -249,6 +251,153 @@ def place_journeys(plan, hero_of=None, clear=True):
     return out
 
 
+BEAT_MOVE = 7    # frames: a beat change lands inside its word (Q17: landings within ~0.5 s of the word, not frame-locked);
+                 # Rick moves between nouns by fast whip / crash zoom, so the change is a short snap move
+BEAT_LEAD = 2    # the move starts 2 f before the word onset and lands 5 f after it
+
+
+def _obj(name):
+    return bpy.data.objects.get(name) if name else None
+
+
+def _head_box(cam, root):
+    sc = _sc(); n = root.name; pts = []
+    for o in sc.objects:
+        if (o.name.startswith(n + "_head") or o.name.startswith(n + "_d_") or o.name.startswith(n + "_face")) and o.type == "MESH" \
+                and not o.name.endswith("_SHW") and not o.hide_render:
+            pts += [o.matrix_world @ Vector(c) for c in o.bound_box]
+    if not pts: return None
+    v = [w2c(sc, cam, p) for p in pts]
+    return min(q.x for q in v), min(q.y for q in v), max(q.x for q in v), max(q.y for q in v)
+
+
+def _obj_box(cam, ob):
+    sc = _sc(); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pts = []
+    for m in [ob] + list(ob.children_recursive):
+        if m.type == "MESH" and not m.hide_render: pts += [m.evaluated_get(dg).matrix_world @ Vector(c) for c in m.bound_box]
+    if not pts: pts = [ob.matrix_world.translation.copy()]
+    v = [w2c(sc, cam, p) for p in pts]
+    if any(q.z <= 0.02 for q in v): return None
+    return min(q.x for q in v), min(q.y for q in v), max(q.x for q in v), max(q.y for q in v)
+
+
+def place_prop(cam, ob, fill, spec, frame, down_deg=20.0):
+    """Insert framing on a prop (Q17: prop words get the prop big, bbox area median 43 % of the frame): camera on the
+    shot's 3/4 side looking DOWN down_deg at the prop centre (Rick inserts: 35 % tilted down), distance solved so the
+    clipped bbox area = fill."""
+    sc = _sc(); s = dict(DEFAULT, **(spec or {})); sc.frame_set(frame)
+    cam.data.lens = s.get("lens", 24)
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pts = []
+    for m in [ob] + list(ob.children_recursive):
+        if m.type == "MESH": pts += [m.evaluated_get(dg).matrix_world @ Vector(c) for c in m.bound_box]
+    C = (sum(pts, Vector((0, 0, 0))) / len(pts)) if pts else ob.matrix_world.translation.copy()
+    a = math.radians(s.get("yaw", 20)) * s.get("side", 1); fwd = Vector((math.sin(-a), math.cos(-a), 0))
+    D = 1.5; dn = math.radians(down_deg)
+    for _ in range(12):
+        p = C - fwd * D * math.cos(dn) + Vector((0, 0, D * math.sin(dn)))
+        cam.location = p; cam.rotation_mode = "XYZ"; cam.rotation_euler = (C - p).to_track_quat("-Z", "Y").to_euler()
+        b = _obj_box(cam, ob)
+        if b is None: D *= 1.3; continue
+        area = max(1e-4, (min(1, b[2]) - max(0, b[0])) * (min(1, b[3]) - max(0, b[1])))
+        D = max(0.25, D * math.sqrt(area / fill) ** 0.8)
+    p = C - fwd * D * math.cos(dn) + Vector((0, 0, D * math.sin(dn)))
+    cam.location = p; cam.rotation_euler = (C - p).to_track_quat("-Z", "Y").to_euler()
+    return {"dist": round(D, 2)}
+
+
+def place_beats(plan, hero_of=None, clear=True):
+    """Q17 beat framing: one camera pose per narrated beat, so the screen shows what the current words name at Rick's
+    size: char (hero .58 of frame height), char_action (.55), crowd (.35), place (wide, hero .12 here: Rick .08 but our
+    sets are small), prop (insert, bbox area .43). Inside a shot and on "move" joins the camera snaps between beat poses
+    over BEAT_MOVE frames starting BEAT_LEAD before the word; at whip/cut/dissolve joins the pose switches on the join.
+    A beat whose subject is not in the blend falls back to the shot's frame_spec hero framing (reported as missing).
+    Set plan["beat_mode"] so camfollow.apply_plan drops the planned crashes (the beat snaps are the zooms) and keeps the
+    authored lens. Run BEFORE camfollow.apply_plan. Returns one dict per beat."""
+    sc = _sc(); subj = plan.get("subjects", {}); shots = {s["shot"]: s for s in plan["shots"]}; out = []
+    bycam = {}
+    for b in plan.get("beats", []):
+        s = shots[b["shot"]]; bycam.setdefault(s["cam"], []).append(b)
+    for cname, beats in bycam.items():
+        cam = bpy.data.objects.get(cname)
+        if cam is None: continue
+        beats.sort(key=lambda b: b["f0"])
+        if clear:
+            for idb, paths in ((cam, ("location", "rotation_euler", "delta_location", "delta_rotation_euler", "delta_rotation_quaternion")),
+                               (cam.data, ("lens", "shift_x", "shift_y"))):   # camfollow re-adds its deltas afterwards
+                if idb.animation_data and idb.animation_data.action:
+                    for fc in list(idb.animation_data.action.fcurves):
+                        if fc.data_path in paths: idb.animation_data.action.fcurves.remove(fc)
+        prev = None; prev_shot = None
+        for b in beats:
+            s = shots[b["shot"]]; fs = dict(s.get("frame_spec") or {}); f = (b["f0"] + b["f1"]) // 2
+            hero = hero_of(s) if hero_of else subj.get(fs.get("hero"), fs.get("hero"))
+            sub = subj.get(b["subject"], b["subject"]) if b.get("subject") else None
+            ob = _obj(sub); note = None
+            if b["named"] == "prop" and ob is not None:
+                place_prop(cam, ob, b["target"]["prop_fill"], fs, f)
+            else:
+                who = ob if (ob is not None and b["named"] != "prop") else _obj(hero)
+                if who is None:
+                    note = "no subject or hero in blend: kept the previous pose"
+                    if prev is None: out.append(dict(b, missing=note)); continue
+                    cam.location, cam.rotation_euler, cam.data.lens = prev
+                else:
+                    hh = b["target"].get("char_h", 0.4)
+                    if b["named"] == "place": hh = 0.12
+                    if b["named"] == "prop": note = "prop not in blend: framed the hero"
+                    place(cam, who, dict(fs, hero_h=hh, hero_x=0.5), f, key=False)
+            pose = (cam.location.copy(), cam.rotation_euler.copy(), cam.data.lens)
+            same_run = prev is not None and (prev_shot == b["shot"] or s.get("join_in") == "move" or b["f0"] != s["f0"])
+            def put(fr, P, interp="BEZIER"):
+                cam.location, cam.rotation_euler, cam.data.lens = P
+                for idb, path in ((cam, "location"), (cam, "rotation_euler"), (cam.data, "lens")):
+                    idb.keyframe_insert(path, frame=fr)
+                    for fc in idb.animation_data.action.fcurves:
+                        if fc.data_path == path:
+                            for kp in fc.keyframe_points:
+                                if int(kp.co[0]) == fr: kp.interpolation = interp
+            if prev is None: put(b["f0"], pose)
+            elif same_run:
+                put(max(b["f0"] - BEAT_LEAD, prev_f + 1), prev); put(b["f0"] - BEAT_LEAD + BEAT_MOVE, pose)
+            else:
+                put(b["f0"] - 1, prev, "CONSTANT"); put(b["f0"], pose)
+            put(max(b["f1"] - BEAT_LEAD - 1, b["f0"] - BEAT_LEAD + BEAT_MOVE), pose)
+            prev, prev_shot, prev_f = pose, b["shot"], max(b["f1"] - BEAT_LEAD - 1, b["f0"])
+            out.append(dict(b, missing=note, at=f))
+    plan["beat_mode"] = True
+    return out
+
+
+def framefill_rows(plan, hero_of=None, vid="ours"):
+    """Measure every beat at its middle frame on the scene camera of its shot -> rows in Q17 framefill.py's CSV format
+    (percent units): match (named thing on screen), char_h / face_h of the named character (else the shot hero),
+    prop_fill (clipped bbox area of the named prop)."""
+    sc = _sc(); subj = plan.get("subjects", {}); shots = {s["shot"]: s for s in plan["shots"]}; rows = []
+    for b in plan.get("beats", []):
+        s = shots[b["shot"]]; cam = bpy.data.objects.get(s["cam"]) or sc.camera; f = (b["f0"] + b["f1"]) // 2; sc.frame_set(f)
+        fs = s.get("frame_spec") or {}
+        hero = hero_of(s) if hero_of else subj.get(fs.get("hero"), fs.get("hero"))
+        sub = subj.get(b["subject"], b["subject"]) if b.get("subject") else None
+        ob = _obj(sub); who = ob if (ob is not None and b["named"] != "prop") else _obj(hero)
+        ch = fh = pf = 0.0; match = 0
+        if who is not None:
+            hb = hero_box(cam, who)
+            if hb and hb[4] > 0:
+                ch = max(0, min(1, hb[3]) - max(0, hb[1])); match = int(0 <= (hb[0] + hb[2]) / 2 <= 1 and 0 <= (hb[1] + hb[3]) / 2 <= 1)
+            hd = _head_box(cam, who)
+            if hd: fh = max(0, min(1, hd[3]) - max(0, hd[1]))
+        if b["named"] == "prop":
+            match = 0
+            if ob is not None:
+                pb = _obj_box(cam, ob)
+                if pb:
+                    pf = max(0, min(1, pb[2]) - max(0, pb[0])) * max(0, min(1, pb[3]) - max(0, pb[1])); match = int(pf > 0.02)
+        if b["named"] == "place": match = 1
+        rows.append({"vid": vid, "t0": b["t0"], "t1": b["t1"], "words": b["words"], "named": b["named"], "match": match,
+                     "char_h": round(100 * ch), "face_h": round(100 * fh), "prop_fill": round(100 * pf), "move_in": "beat"})
+    return rows
+
+
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     bpy.ops.wm.open_mainfile(filepath=a[0]); plan = json.load(open(a[1])); out = a[2]; os.makedirs(out, exist_ok=True)
@@ -256,6 +405,19 @@ if __name__ == "__main__":
     rep = []
     if "--journeys" in a:
         rep = place_journeys(plan); print(json.dumps(rep, indent=0)); shots = []
+    if "--beats" in a:
+        sel = a[a.index("--only") + 1].split(",") if "--only" in a else None
+        if sel: plan["beats"] = [b for b in plan["beats"] if b["shot"] in sel]
+        rep = place_beats(plan); print(json.dumps([{k: r.get(k) for k in ("shot", "words", "named", "missing")} for r in rep], indent=0)); shots = []
+    if "--framefill" in a:
+        import csv
+        sel = a[a.index("--only") + 1].split(",") if "--only" in a else None
+        if sel: plan["beats"] = [b for b in plan["beats"] if b["shot"] in sel]
+        rows = framefill_rows(plan)
+        with open(os.path.join(out, "beats_ours.csv"), "w", newline="") as fh_:
+            w_ = csv.DictWriter(fh_, fieldnames=list(rows[0])); w_.writeheader(); w_.writerows(rows)
+        for r in rows: print(r)
+        shots = []
     for s in plan["shots"]:
         if s["shot"] not in shots or not s.get("frame_spec"): continue
         fs = s["frame_spec"]; cam = bpy.data.objects.get(s["cam"]) or _sc().camera

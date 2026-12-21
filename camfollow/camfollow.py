@@ -443,6 +443,7 @@ def apply_plan(plan):
     (the same file camplan_check.py and camfollow_check.py read). Order: the shot's eased move chain first (between
     follow windows), then the follows (their framing guard sees the chain), then the crash zooms."""
     names = plan.get("subjects", {})          # role -> Blender object name, filled in by the shot builder
+    plan_beat_mode = bool(plan.get("beat_mode"))
     tol_in = plan.get("rig_yaw_tol_deg", plan.get("framing", {}).get("rig_yaw_tol_deg", RIG_YAW_TOL))
     plan = {"rig_yaw_tol_deg": tol_in, "shots": [dict(s, follow=[dict(fw, subject=names.get(fw["subject"], fw["subject"])) for fw in s.get("follow", [])])
                       for s in plan["shots"]]}
@@ -478,7 +479,7 @@ def apply_plan(plan):
         for t in plan["shots"][i + 1:]:
             if t["cam"] != s["cam"] or t.get("join_in") != "move": break
             seg_end = t["f1"]
-        for c in s.get("crash", []):
+        for c in ([] if plan_beat_mode else s.get("crash", [])):   # beat mode: the beat snaps ARE the zooms (Q17)
             sub = c.get("subject")
             sub = names.get(sub, sub) if sub else None
             done.append(crash(s["cam"], c["f"], c.get("scale", 2.0), c.get("frames", 10), until=seg_end,

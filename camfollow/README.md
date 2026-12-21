@@ -126,3 +126,12 @@ the character's height ('eye' 78 %, 'low' 4 %); yaw off facade ext p50 10-20 (p7
 p10/50/90 .16/.41/.62, interior .27/.48/.73, ext wide .05/.11/.22, tiny (<.15) 10 %; foreground in 21 % (ext) / 30 % (int)
 of frames covering .07-.21; sky top-20 % ext medium p50 .16. frame_spec now uses cam_h_rel 0.72 + tilt_deg 0 + yaw 20/10 +
 hero .41/.48, foreground on 6 of 25 shots; foreground() avoids every character box. Sheet test/K_framing_measured_vs_byeye.jpg.
+
+## Beat framing (Q17, Dec 21)
+`plan/beats_lisbon.py camera_plan.json` writes `beats` (46 narrated beats: words, what they name, subject, Rick median fill).
+`rickframe.place_beats(plan, hero_of)` keys one camera pose per beat (char .58 H, char_action .55, crowd .35, place wide,
+prop insert at 43 % bbox area); 7-f snaps 2 f before the word inside a run, hard switch at whip/cut joins. Then
+`camfollow.apply_plan(plan)` (beat_mode skips planned crashes: the beat snaps are the zooms).
+CLI: `rickframe.py BLEND plan OUT --beats [--only S06,S07] --apply`, then `--framefill` -> OUT/beats_ours.csv for Q17 framefill.py.
+S06-S08 on v3e: FRAMEFILL PASS (named on screen 1.00, fills in band 1.00, 6 beats). Sheet test/K_beats_S06-S08.jpg.
+Fix: place()/place_prop() keep the solved pose after measure() (its frame_set re-read old keys, so every beat had one pose).

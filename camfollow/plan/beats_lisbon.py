@@ -1,0 +1,68 @@
+"""beats_lisbon.py - script beats for the Lisbon mock run (Q17: Rick shows what the current words name, new framing every
+~1.5 s). Each beat: (t0, t1, words, named class, subject role). Classes = Q17: char / char_action / prop / crowd / place.
+Times from lead/vo/take2_final.words.json (30 fps, video starts with the VO). Writes the beats into camera_plan.json.
+usage: python -I beats_lisbon.py camera_plan.json"""
+import json, sys
+B = [
+ (0.0, 1.1, "One morning,", "place", None),
+ (1.1, 2.3, "soldiers slammed", "char_action", "soldier"),
+ (2.3, 3.6, "the big monastery gate shut,", "prop", "gate_leaf"),
+ (3.6, 5.1, "and a monk was left in the street", "char", "monk"),
+ (5.1, 6.7, "with nothing but a wooden spoon.", "prop", "spoon"),
+ (6.7, 8.7, "The country had closed every monastery,", "place", None),
+ (8.7, 9.9, "so he had no home,", "char", "monk"),
+ (9.9, 10.6, "no bed,", "char", "monk"),
+ (10.6, 11.6, "and no soup.", "char", "monk"),
+ (11.6, 13.4, "But he still had one thing in his head,", "char", "monk"),
+ (13.4, 15.6, "a secret recipe only the monks knew.", "prop", "recipe"),
+ (15.6, 16.4, "So he walked", "char_action", "monk"),
+ (16.4, 17.6, "to the sugar shop by the river,", "place", None),
+ (17.6, 18.8, "knocked, and said,", "char_action", "monk"),
+ (18.8, 19.5, "I can bake.", "char", "monk"),
+ (19.5, 20.7, "The shop man laughed", "char", "shopman"),
+ (20.7, 22.4, "so hard his belly shook.", "char_action", "shopman"),
+ (22.4, 24.0, "Sweets? From a monk?", "char", "shopman"),
+ (24.0, 25.1, "Nobody will buy that.", "char", "shopman"),
+ (25.1, 26.7, "The monk baked anyway,", "char_action", "monk"),
+ (26.7, 28.1, "tiny cups of crispy pastry", "prop", "tray"),
+ (28.1, 30.9, "with yellow cream inside and black spots on top.", "prop", "tray"),
+ (30.9, 31.9, "On the first day,", "place", None),
+ (31.9, 33.4, "people walked right past,", "crowd", "passer1"),
+ (33.4, 35.6, "and the shop man took one look and said,", "char", "shopman"),
+ (35.6, 36.0, "burnt.", "char", "shopman"),
+ (36.0, 36.9, "On the second day,", "place", None),
+ (36.9, 38.3, "a little boy took one bite", "char_action", "boy"),
+ (38.3, 39.4, "and ran home", "char_action", "boy"),
+ (39.4, 40.4, "to fetch his whole family.", "crowd", "family"),
+ (40.4, 41.3, "On the third day,", "place", None),
+ (41.3, 43.6, "the line went out the door and down the street,", "crowd", "queue_tracker"),
+ (43.6, 45.3, "and the shop man stopped laughing.", "char", "shopman"),
+ (45.3, 46.7, "He built big hot ovens", "prop", "oven1"),
+ (46.7, 48.4, "and hid the recipe in a locked room", "prop", "key"),
+ (48.4, 50.3, "where only a few bakers were allowed.", "crowd", "baker1"),
+ (50.3, 51.9, "You see, the monk", "char", "monk"),
+ (51.9, 52.9, "was never just selling sweets,", "char", "monk"),
+ (52.9, 54.3, "he was selling the custard tart", "prop", "tart"),
+ (54.3, 56.5, "that Lisbon still lines up for today.", "crowd", "crowd"),
+ (56.5, 58.2, "Almost 200 years later,", "place", None),
+ (58.2, 60.0, "the recipe is still a secret,", "prop", "private_door"),
+ (60.0, 61.0, "still made by hand,", "char_action", "baker"),
+ (61.0, 62.6, "and still burnt on top.", "prop", "tray"),
+ (62.6, 65.0, "And the shop man never laughed at a monk again.", "char", "shopman"),
+ (65.0, 65.9, "(poster payoff)", "prop", "poster"),
+]
+# Rick Q17 medians (p10..p90) per class: the plan targets the median, the gate accepts p10..p90
+FILL = {"char": {"char_h": 0.58, "face_h": 0.16}, "char_action": {"char_h": 0.55, "face_h": 0.20},
+        "prop": {"prop_fill": 0.43}, "crowd": {"char_h": 0.35}, "place": {"char_h": 0.08}}
+if __name__ == "__main__":
+    p = sys.argv[1]; j = json.load(open(p)); shots = j["shots"]; out = []
+    for t0, t1, w, c, sub in B:
+        f0, f1 = int(round(t0 * 30)), int(round(t1 * 30))
+        sh = next((s["shot"] for s in shots if s["f0"] <= (f0 + f1) // 2 < s["f1"]), shots[-1]["shot"])
+        out.append({"t0": t0, "t1": t1, "f0": f0, "f1": f1, "words": w, "named": c, "subject": sub, "shot": sh, "target": FILL[c]})
+    j["beats"] = out
+    j["beats_doc"] = ("Q17 (bridge c24n6t 23b38a9, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "
+                      "new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.")
+    json.dump(j, open(p, "w"), indent=1)
+    from collections import Counter
+    print(len(out), "beats", Counter(b["named"] for b in out), "median len", sorted(b["t1"] - b["t0"] for b in out)[len(out) // 2])

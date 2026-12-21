@@ -98,15 +98,9 @@ def ico(name, loc, r, mat, sub=1, scale=(1, 1, 1)):
 
 def shrub(name, loc, r, seed=0):
     """potted shrub: 5 leaf clumps in two greens on a short stem (a single smooth blob read as a mushroom, API review)"""
-    rr = random.Random(seed); x, y, z = loc
-    lg = [M.cloth('st_leafA', (0.07, 0.24, 0.04)), M.cloth('st_leafB', (0.14, 0.34, 0.05))]
-    root = ico(name, (x, y, z + r * 0.75), r * 0.62, lg[0])
-    kids = [cyl(name + '_stem', (x, y, z + r * 0.3), r * 0.08, r * 0.6, M.planks('st_stem', (0.22, 0.13, 0.06)), 8)]
-    for k in range(5):
-        a = k * 1.256 + rr.uniform(-0.3, 0.3); d = r * rr.uniform(0.38, 0.55)
-        kids.append(ico(name + '_leaf', (x + d * math.cos(a), y + d * math.sin(a), z + r * rr.uniform(0.7, 1.1)), r * rr.uniform(0.32, 0.45), lg[k % 2]))
-    root['prop'] = 1
-    return adopt(root, *kids)
+    import rick_tree   # leafy bush measured from Rick #24 (set-look thread); replaces the ball clumps
+    b = rick_tree.bush(name, loc, w=1.7 * r, h=1.4 * r, leaf=0.11 * r, seed=seed, coll=SET); b['prop'] = 1
+    return b
 
 def blossoms(name, loc, col, r=0.085, seed=0):
     """a real flower clump: leaf mound + 3 five-petal blooms with yellow centres tilted to the street (API review Dec 21:
@@ -343,6 +337,70 @@ def shopfront(x, era, rnd, glow_E):
         text(word, (x + 1.1, FY - 1.468, 2.69), 0.28, M.flat('st_signink_now', (0.90, 0.90, 0.86), 0.4), name='shop_word', extrude=0.006)
     return frame_m
 
+def shop_room(era):
+    """the room behind the double door, dressed for a camera that looks in when the door opens (draft fault D13: the door
+    had to stay shut because nothing was modelled behind it). Room: x -1.4..3.6, y FY+0.5..FY+3.4, seen through x +-0.75."""
+    wd = M.planks('st_counter', (0.20, 0.10, 0.04), axis='X'); tr_ = M.planks('st_roomtrim', (0.30, 0.16, 0.06), axis='X')
+    br = M.flat('st_brass', (0.55, 0.38, 0.12), 0.35, 1.0); BY = FY + 3.375   # face of the back wall
+    # entrance: floor and side cheeks from the door to the room, so no gap shows round the opening
+    fl = M.planks('st_shopfloor', (0.22, 0.12, 0.05), axis='Y')
+    box('room_entry', (0.0, FY + 0.36, 0.0), (1.62, 0.26, 0.05), fl)
+    # wainscot and tile band on the back wall, shelf uprights
+    box('room_wainscot', (1.1, BY - 0.02, 0.45), (4.9, 0.04, 0.90), M.planks('st_wainscot', (0.10, 0.17, 0.12), board=0.14), 0.0)
+    box('room_rail', (1.1, BY - 0.035, 0.93), (4.9, 0.07, 0.06), tr_, 0.006)
+    for ux in (-0.95, 0.15, 1.25, 2.35): box('room_upright', (ux, FY + 3.19, 1.62), (0.05, 0.33, 1.30), tr_, 0.004)
+    # goods on the three shelves: the shelf tops are at 0.82 / 1.42 / 2.02
+    r = random.Random(5); jars = [M.flat(f'st_jar{q}', c, 0.35) for q, c in enumerate(((0.10, 0.26, 0.46), (0.62, 0.24, 0.10), (0.78, 0.70, 0.52)))]
+    for si, zs in enumerate((1.4215, 2.0215)):
+        for q in range(9):
+            gx = -0.78 + q * 0.30
+            if min(abs(gx - ux) for ux in (-0.95, 0.15, 1.25, 2.35)) < 0.11: continue
+            if (q + si) % 3 == 2:
+                h_ = r.uniform(0.20, 0.27); j = lathe('room_jar', [(0.07, 0), (0.095, 0.04), (0.10, h_ * .6), (0.06, h_ * .85), (0.065, h_), (0.002, h_ + 0.02)], (gx, FY + 3.18, zs), jars[q % 3], 20)
+            elif era == 'old': loaf('room_loaf', (gx, FY + 3.18, zs), r.uniform(0.24, 0.34), r.uniform(0.075, 0.09))
+            else:
+                bx = box('room_box', (gx, FY + 3.18, zs + 0.09), (0.21, 0.20, 0.18), M.flat('st_pastrybox', (0.80, 0.72, 0.58), 0.8), 0.006)
+                adopt(bx, box('room_boxband', (gx, FY + 3.18, zs + 0.09), (0.216, 0.206, 0.045), M.flat('st_boxband', (0.05, 0.16, 0.42), 0.6)))
+    # counter (already there, front at FY+1.70, top z 1.0): panels, top board and goods in line with the door
+    CF = FY + 1.70
+    box('room_ctop', (1.4, FY + 2.0, 1.021), (2.74, 0.70, 0.04), tr_, 0.008)
+    for q in range(4): box('room_cpanel', (0.45 + q * 0.63, CF - 0.011, 0.50), (0.50, 0.022, 0.66), M.planks('st_cpanel', (0.28, 0.15, 0.06)), 0.006)
+    zt = 1.042
+    # brass balance scale
+    sb = lathe('room_scale', [(0.11, 0), (0.11, 0.02), (0.03, 0.04), (0.018, 0.10), (0.018, 0.34), (0.03, 0.36), (0.002, 0.40)], (0.62, FY + 1.92, zt), br, 24)
+    ks = [box('room_scale_beam', (0.62, FY + 1.92, zt + 0.35), (0.46, 0.016, 0.022), br, 0.004)]
+    for sx in (-1, 1):
+        ks.append(lathe('room_scale_pan', [(0.002, 0.0), (0.06, 0.008), (0.092, 0.035), (0.086, 0.035), (0.05, 0.014), (0.002, 0.010)], (0.62 + sx * 0.21, FY + 1.92, zt + 0.10), br, 24))
+        for a in (0, 2.094, 4.189):
+            p0 = Vector((0.62 + sx * 0.21, FY + 1.92, zt + 0.345)); p1 = Vector((0.62 + sx * 0.21 + 0.085 * math.cos(a), FY + 1.92 + 0.085 * math.sin(a), zt + 0.135)); d = p1 - p0
+            w = cyl('room_scale_wire', (p0 + p1) / 2, 0.003, d.length, br, 6); w.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); ks.append(w)
+    adopt(sb, *ks)
+    if era == 'old':
+        loaf('room_counterloaf', (0.24, FY + 1.95, zt), 0.36, 0.10); sugarbowl('room_bowl', (1.12, FY + 1.90, zt), 0.13)
+        sm = M.cloth('st_sacking', (0.30, 0.22, 0.12)); rs = random.Random(8)
+        sack((-0.86, FY + 1.35, 0.025), rs, sm); sack((-0.92, FY + 1.95, 0.025), rs, sm)
+    else:   # tray of tarts on the counter
+        t = box('room_tray', (1.15, FY + 1.92, zt + 0.006), (0.46, 0.34, 0.012), M.flat('st_tray', (0.55, 0.55, 0.56), 0.3, 1.0), 0.003); kk = []
+        for ix in range(3):
+            for iy in range(2):
+                tx, ty = 1.15 - 0.14 + ix * 0.14, FY + 1.92 - 0.075 + iy * 0.15
+                kk.append(cyl('room_tart', (tx, ty, zt + 0.036), 0.05, 0.045, M.flat('st_tartshell', (0.62, 0.34, 0.09), 0.7), 16, r2=0.063))
+                kk.append(cyl('room_custard', (tx, ty, zt + 0.0605), 0.053, 0.005, M.flat('st_custard', (0.98, 0.76, 0.22), 0.5), 16))
+        adopt(t, *kk)
+    # framed picture on the left wall and a hanging oil lamp that is the room's visible light source
+    # oil lamp: glass chimney over a small flame, brass font below (a bare bulb would be wrong for 1834)
+    P = (0.10, FY + 1.45, 1.98)
+    lb = lathe('room_lamp', [(0.008, 0.0), (0.020, 0.025), (0.016, 0.055), (0.002, 0.10)], (P[0], P[1], P[2] + 0.035), M.emit('st_roomlamp', (1.0, 0.62, 0.22), 9.0), 20); lb.visible_shadow = False
+    gl = lathe('room_lampglass', [(0.045, 0.0), (0.068, 0.05), (0.050, 0.12), (0.034, 0.20)], P, M.glass_clear(), 28); gl.visible_shadow = False
+    ft = lathe('room_lampfont', [(0.02, -0.12), (0.075, -0.09), (0.085, -0.05), (0.05, -0.01), (0.05, 0.004)], P, br, 28)
+    sh_ = lathe('room_lampshade', [(0.24, 0.20), (0.22, 0.225), (0.07, 0.31), (0.02, 0.33)], P, br, 32)
+    arms = [box('room_lamparm', (P[0] + sx * 0.10, P[1], P[2] + 0.09), (0.010, 0.010, 0.29), br) for sx in (-1, 1)]
+    arms.append(box('room_lamparm', (P[0], P[1], P[2] - 0.06), (0.21, 0.010, 0.012), br))
+    adopt(lb, gl, ft, sh_, *arms, cyl('room_lamprod', (P[0], P[1], 2.64), 0.008, 0.68, br, 8))
+    ld = bpy.data.lights.new('ST_roomlamp', 'POINT'); ld.energy = 70; ld.color = (1.0, 0.76, 0.46); ld.shadow_soft_size = 0.12
+    lo = bpy.data.objects.new('ST_roomlamp', ld); lo.location = (0.10, FY + 1.45, 2.09); link(lo, coll('LIGHTS'))
+
+
 def sack(loc, rnd, m):
     """tied burlap sack: sagging belly, folds gathered into a roped neck, open ruffle above it (the old cast cylinder read as an egg, SR6)"""
     ky = rnd.uniform(0.85, 1.0); rz = rnd.uniform(0, 3); SEG = 48
@@ -566,6 +624,10 @@ def build(variant):
             cut = box('cut', (cx, FY + 0.5, cz), (cw + 2 * grow, 1.4, ch + grow), M.flat('st_cut', (0, 0, 0)))
             cut.hide_render = True; cut.hide_viewport = True
             bm_ = tgt.modifiers.new('hole', 'BOOLEAN'); bm_.object = cut; bm_.operation = 'DIFFERENCE'; bm_.solver = 'EXACT'   # FAST fails here (coplanar faces)
+    # the building is a solid block: hollow the room out of it (the furnished room sat inside solid wall, so an open door
+    # showed a bare 1.2 m niche, draft faults D13 / L9)
+    rcut = box('cut_room', (1.1, FY + 1.855, 1.49), (5.05, 3.15, 3.08), M.flat('st_cut', (0, 0, 0))); rcut.hide_render = True; rcut.hide_viewport = True
+    bm_ = shopwall.modifiers.new('room', 'BOOLEAN'); bm_.object = rcut; bm_.operation = 'DIFFERENCE'; bm_.solver = 'EXACT'
     # shop interior box seen through the window/door: floor, side walls, ceiling (warm, lit by ST_shopglow)
     inm = M.plaster('st_shopwall', (0.40, 0.28, 0.16))
     box('shopin_floor', (1.1, FY + 2.0, 0.0), (5.0, 3.0, 0.05), M.planks('st_shopfloor', (0.22, 0.12, 0.05), axis='Y'))
@@ -574,6 +636,7 @@ def build(variant):
     for sx in (-1.4, 3.6): box('shopin_side', (sx, FY + 2.0, 1.6), (0.05, 3.0, 3.2), inm)
     for k in range(3): box('shopin_shelf', (1.1, FY + 3.2, 0.8 + k * 0.6), (4.0, 0.35, 0.04), M.planks('st_shelf', (0.22, 0.11, 0.04), axis='X'))
     box('shopin_counter', (1.4, FY + 2.0, 0.5), (2.6, 0.6, 1.0), M.planks('st_counter', (0.20, 0.10, 0.04), axis='X'), 0.01)
+    shop_room(era)
     # ---- dressing (Rick: 12 props per frame, foreground occluders)
     sackm = M.cloth('st_sacking', (0.30, 0.22, 0.12)); wood = M.planks('st_barrelwood', (0.28, 0.15, 0.06), board=0.11)
     hoop = M.flat('st_hoop', (0.09, 0.09, 0.085), 0.45, 0.7)   # painted iron, not a black hole
@@ -674,8 +737,8 @@ def build(variant):
     # stencilled crates by the shop; NOW gets warm accents (cafe chairs in warm wood, terracotta, a yellow bike)
     pot = M.flat('st_terracotta2', (0.55, 0.20, 0.07), 0.85); leafm = M.cloth('st_potleaf', (0.08, 0.26, 0.05))
     for (px, py, pr) in ((5.7, 2.3, 0.26), (-2.6, 2.4, 0.2), (8.2, 2.3, 0.3)):
-        cyl('pot', (px, py, 0.08 + pr), pr, 2 * pr, pot, 16, r2=pr * 0.8)
-        shrub('potplant', (px, py, 0.08 + 2 * pr - 0.02), pr * 1.5, seed=int(px * 10))
+        pt_ = cyl('pot', (px, py, 0.08 + pr), pr, 2 * pr, pot, 16, r2=pr * 0.8)
+        adopt(pt_, shrub('potplant', (px, py, 0.08 + 2 * pr - 0.02), pr * 1.5, seed=int(px * 10)))   # the plant belongs to its own pot
     bm_ = M.planks('st_bench', (0.38, 0.22, 0.09), axis='X')
     bx_ = -7.4 if era == 'old' else -9.8   # NOW: the cafe chairs stand at -7.2 (a chair passed through the bench)
     bn = box('bench', (bx_, 2.25, 0.5), (1.6, 0.42, 0.06), bm_, 0.006)

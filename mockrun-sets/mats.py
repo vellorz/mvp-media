@@ -339,7 +339,7 @@ def ambient_cut(k=0.6, world=None):
         break
 
 
-def window_grid(m, w=2.4, h=3.0, mortar=0.75, win=(0.10, 0.11, 0.14)):
+def window_grid(m, w=2.4, h=3.0, mortar=0.75, win=(0.10, 0.11, 0.14), frame=None):
     """far houses: rows of dark windows (object X/Z), so distant boxes read as buildings, not placeholders."""
     nt = m.node_tree
     if nt is None or 'WIN_grid' in nt.nodes: return m
@@ -356,6 +356,26 @@ def window_grid(m, w=2.4, h=3.0, mortar=0.75, win=(0.10, 0.11, 0.14)):
     if lk: L.new(lk.from_socket, mx.inputs[7])
     else: mx.inputs[7].default_value = p.inputs['Base Color'].default_value
     L.new(mx.outputs[2], p.inputs['Base Color'])
+    if frame:   # pale surround with a middle bar and a cross bar (plain dark squares read as holes)
+        def bk(mort, w_, h_, dx=0.0, dz=0.0):
+            b2 = N.new('ShaderNodeTexBrick'); b2.offset = 0.0; b2.squash = 1.0
+            b2.inputs['Scale'].default_value = 1.0; b2.inputs['Mortar Size'].default_value = mort; b2.inputs['Mortar Smooth'].default_value = 0.0
+            b2.inputs['Brick Width'].default_value = w_; b2.inputs['Row Height'].default_value = h_; L.new(cb.outputs['Vector'], b2.inputs['Vector'])
+            return b2.outputs['Fac']
+        outer = bk(mortar - 0.13, w, h)
+        def ma(op, a_, b_):
+            n = N.new('ShaderNodeMath'); n.operation = op
+            for q, v in enumerate((a_, b_)):
+                if hasattr(v, 'links'): L.new(v, n.inputs[q])
+                else: n.inputs[q].default_value = v
+            return n.outputs[0]
+        # distance from the window's middle line, in metres: |x mod w - w/2|
+        midx = ma('ABSOLUTE', ma('SUBTRACT', ma('FLOORED_MODULO', sp.outputs['X'], w), w / 2), 0.0)
+        midz = ma('ABSOLUTE', ma('SUBTRACT', ma('FLOORED_MODULO', sp.outputs['Z'], h), h * 0.58), 0.0)
+        bars = ma('MAXIMUM', ma('LESS_THAN', midx, 0.045), ma('LESS_THAN', midz, 0.045))
+        fac = ma('MULTIPLY', ma('SUBTRACT', 1.0, outer), ma('MAXIMUM', br.outputs['Fac'], bars))   # inside the surround, not glass
+        m2 = N.new('ShaderNodeMix'); m2.data_type = 'RGBA'; L.new(fac, m2.inputs[0]); L.new(mx.outputs[2], m2.inputs[6]); m2.inputs[7].default_value = (*frame, 1)
+        L.new(m2.outputs[2], p.inputs['Base Color'])
     return m
 
 

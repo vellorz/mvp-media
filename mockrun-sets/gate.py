@@ -115,7 +115,7 @@ def open_side(limew, lime, roof):
     for p in me.polygons: p.use_smooth = True
     S.link(bpy.data.objects.new('gt_hill', me))
     cols = ((0.72, 0.46, 0.18), (0.66, 0.30, 0.20), (0.80, 0.70, 0.48), (0.72, 0.52, 0.48), (0.82, 0.80, 0.74), (0.50, 0.60, 0.64))
-    hm = [M.window_grid(M.plaster(f'gt_town{k}', c), w=1.9, h=2.6, mortar=0.62) for k, c in enumerate(cols)]
+    hm = [M.window_grid(M.plaster(f'gt_town{k}', c), w=1.9, h=2.6, mortar=0.62, frame=(0.86, 0.84, 0.78)) for k, c in enumerate(cols)]
     rf = M.flat('gt_townroof', (0.56, 0.17, 0.06), 0.8); tr = M.flat('gt_towntree', (0.08, 0.20, 0.07), 0.9)
     rt = random.Random(21)
     for d in (46, 59, 73, 88, 104):
@@ -221,6 +221,22 @@ def build():
         wedge('gt_soffit', math.pi * k / NV + gap / 2, math.pi * (k + 1) / NV - gap / 2, r - 0.012, r + 0.03, y0_, y1_, tints[k % 3])
     for k in range(7):
         for side in (-1, 1): S.box('gt_sidestone', (side * (r + 0.009), (y0_ + y1_) / 2, k * hb + hb / 2), (0.042, y1_ - y0_, hb - 0.01), tints[(k + (side > 0)) % 3], 0.004)
+    # continuous stone edge at the mouth and at the back of the lining: the joints between the lining stones ended there as a
+    # row of short black dashes that read as stitching (set-look by eye, Dec 21)
+    for ye0, ye1 in ((y0_ - 0.014, y0_ + 0.006), (y1_ - 0.006, y1_ + 0.014)):
+        me = bpy.data.meshes.new('gt_lining_edge'); bm = bmesh.new(); rows = []
+        path = []
+        prof = [(-1, 0.13)] + [(-1, spring * q / 6) for q in range(1, 6)]
+        for sx, z in prof: path.append((sx * (r - 0.018), z, sx * (r + 0.032), z))
+        for q in range(49):
+            a = math.pi * q / 48; path.append((-(r - 0.018) * math.cos(a), spring + (r - 0.018) * math.sin(a), -(r + 0.032) * math.cos(a), spring + (r + 0.032) * math.sin(a)))
+        for sx, z in reversed([(1, z) for _, z in prof]): path.append((sx * (r - 0.018), z, sx * (r + 0.032), z))
+        for xi, zi, xo, zo in path: rows.append([bm.verts.new(v) for v in ((xi, ye0, zi), (xo, ye0, zo), (xo, ye1, zo), (xi, ye1, zi))])
+        for u, v in zip(rows, rows[1:]):
+            for j in range(4): bm.faces.new((u[j], u[(j + 1) % 4], v[(j + 1) % 4], v[j]))
+        bm.faces.new(rows[0]); bm.faces.new(list(reversed(rows[-1])))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); me.materials.append(tints[0])
+        S.link(bpy.data.objects.new('gt_lining_edge', me))
     # smooth roll moulding outside the voussoirs (replaces the beaded rope)
     rp = [(-(r + 0.47) * math.cos(math.pi * t / 32), WY - 0.16, spring + (r + 0.47) * math.sin(math.pi * t / 32)) for t in range(33)]
     rp = [(-(r + 0.47), WY - 0.16, 0.0)] + rp + [((r + 0.47), WY - 0.16, 0.0)]
@@ -316,23 +332,17 @@ def build():
         pk.append(S.box('gt_planter_tilein', (-5.7 + sx * 0.511, 1.6 + sy * 0.511, 0.40), (0.010 if sx else 0.50, 0.010 if sy else 0.50, 0.20), lime, 0.003))
     pk.append(S.box('gt_planter_soil', (-5.7, 1.6, 0.735), (0.90, 0.90, 0.04), M.flat('gt_soil', (0.10, 0.06, 0.035), 0.95)))
     S.adopt(pl, *pk)
-    bark = M.planks('gt_bark', (0.18, 0.14, 0.10), axis='Z')
-    tk = S.cyl('gt_olivetrunk', (-5.7, 1.6, 1.45), 0.11, 1.5, bark, 10, r2=0.07)
-    ol_ = [M.cloth(f'gt_oliveleaf{q}', c) for q, c in enumerate(((0.10, 0.19, 0.06), (0.16, 0.26, 0.09), (0.07, 0.14, 0.05)))]
-    tk_ = []
-    for k in range(34):   # many small leaf clumps, not seven balls
-        a_ = k * 2.399; u = 1 - 2 * (k + 0.5) / 34; q = math.sqrt(1 - u * u); jr = 0.62 + 0.14 * rnd.random()
-        tk_.append(S.ico('gt_olive', (-5.7 + jr * q * math.cos(a_), 1.6 + jr * q * math.sin(a_), 2.62 + 0.55 * u), rnd.uniform(0.17, 0.28), ol_[k % 3], 2, (1.0, 1.0, 0.85)))
-    tk_.append(S.ico('gt_olive', (-5.7, 1.6, 2.6), 0.58, ol_[2], 2))
-    S.adopt(tk, *tk_)
+    import rick_tree
+    rick_tree.tree(base=(-5.7, 1.6, 0.755), coll=S.SET)   # leafy crown measured from Rick #24 (set-look thread)
+    [rnd.random() for _ in range(68)]   # keep the draws the old crown used, later dressing stays put
     S.box('gt_bench', (3.4, 1.9, 0.45), (1.8, 0.45, 0.1), lime, 0.02)
     for sx in (-0.7, 0.7): S.box('gt_benchleg', (3.4 + sx, 1.9, 0.2), (0.2, 0.4, 0.4), lime, 0.02)
     # dressing to Rick's ~8 props per frame: wall lanterns either side, potted plants, barrel + crates, a cart wheel
     for side in (-1, 1): S.lantern(f'gt_lantern{side}', (side * (r + 1.05), WY - 0.25, 2.9), 0.0, wall_y=WY - 0.0)
     pot = M.flat('gt_terracotta', (0.50, 0.20, 0.08), 0.85); green = M.cloth('gt_potleaf', (0.10, 0.22, 0.06))
     for px in (-(r + 1.95), (r + 1.95)):   # clear of the barrel and the leaning cart wheel (setcheck.collisions)
-        S.cyl('gt_pot', (px, WY - 0.6, 0.25), 0.26, 0.5, pot, 16, r2=0.2)
-        S.shrub('gt_potplant', (px, WY - 0.6, 0.48), 0.42, seed=int(px * 10))
+        pt_ = S.cyl('gt_pot', (px, WY - 0.6, 0.25), 0.26, 0.5, pot, 16, r2=0.2)
+        S.adopt(pt_, S.shrub('gt_potplant', (px, WY - 0.6, 0.48), 0.42, seed=int(px * 10)))
     bw_ = M.planks('gt_barrelwood', (0.30, 0.16, 0.07), board=0.11); hp_ = M.flat('gt_hoop', (0.09, 0.09, 0.085), 0.45, 0.7)
     S.barrel((-2.6, WY - 0.7, 0.0), bw_, hp_)   # was -3.3: it passed through the potted plant (owner Dec 21)
     cm = M.planks('gt_crate', (0.42, 0.28, 0.13), board=0.1)
@@ -412,11 +422,13 @@ def build():
     fo = bpy.data.objects.new('GT_fill', fd); fo.location = (6, -25, 14); fo.rotation_euler = (math.radians(65), 0, math.radians(10)); S.link(fo, S.coll('LIGHTS'))
     t = so.copy(); t.data = so.data.copy(); t.name = 'GT_sun_CHR'; S.link(t, S.coll('LIGHTS')); t.hide_render = True; so['chr_twin'] = t.name
     # ---- FX
-    FX.leaves('fx_leaves', (-10, -4, 0.05), (10, WY - 0.3, 3.0), count=45, wind=(1.4, 0.15, -0.25), coll=fxc)
+    # leaves and dust stay behind the actors (y > 0.9): one near the lens read as a kite in the sky, a white lump (Q62) and a leaf on
+    # the monk's face (Q72)
+    FX.leaves('fx_leaves', (-10, 1.0, 0.05), (10, WY - 0.3, 3.0), count=24, wind=(1.4, 0.15, -0.25), coll=fxc)
     FX.birds('fx_pigeons', (-18, -1, 6.5), (18, 1, 9.0), count=3, span=0.55, flap_hz=5.0, rgb=(0.45, 0.47, 0.50), period=3.5, coll=fxc, seed=4)
     # Rick's #1 env FX (Q4/S-A2): soft sun shafts slanting down past the bell tower onto the gate (S02)
     FX.light_rays('fx_rays', (3.2, WY + 0.6, 5.2), tuple(-sun_dir), length=6.0, width=1.6, count=4, coll=fxc, rgb=(1.0, 0.86, 0.62), strength=0.16); bpy.data.objects['fx_rays']['source'] = 'GT_sun'
-    FX.motes('fx_dust', (-6, -3, 0.2), (6, WY - 0.3, 3.0), count=400, size=0.005, vel=(0.10, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.9, 0.75), emit=0.05)
+    FX.motes('fx_dust', (-6, 0.9, 0.2), (6, WY - 0.3, 3.0), count=130, size=0.005, vel=(0.10, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.9, 0.75), emit=0.05)
     # ---- marks + cams
     S.empty('MARK_gate_center', (0, WY - 0.1, 0.06)); S.empty('MARK_monk', (0, 0.6, 0.06))
     S.empty('MARK_soldier_L', (-1.1, WY - 0.4, 0.06)); S.empty('MARK_soldier_R', (1.1, WY - 0.4, 0.06)); S.empty('MARK_march_end', (8, -0.5, 0.06))

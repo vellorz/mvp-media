@@ -89,6 +89,11 @@ def window(x, z, w, h, wall_y, frame_m, shutter_m, glass_m, balcony=False, iron_
     # upper-floor walls are solid boxes (no boolean holes), so every window part sits IN FRONT of the wall face:
     # parts behind it were inside the wall volume and rendered pitch black (seamcheck, owner Dec 20 'black glitches')
     box('win_hole', (x, wall_y - 0.006, z), (w, 0.008, h), lit or glass_m)
+    # Rick dark contacts (setmatch set_ink): a recessed near-black reveal round the pane and a crevice under the sill
+    ink = M.flat('st_crevice', (0.016, 0.014, 0.012), 0.9)
+    for sx in (-1, 1): box('win_reveal', (x + sx * (w / 2 - 0.012), wall_y - 0.013, z), (0.024, 0.004, h), ink)['crevice'] = True
+    for sz in (-1, 1): box('win_reveal', (x, wall_y - 0.013, z + sz * (h / 2 - 0.012)), (w - 0.05, 0.004, 0.024), ink)['crevice'] = True
+    box('win_sillgap', (x, wall_y - 0.008, z - h / 2 - 0.1095), (w + 0.26, 0.012, 0.015), ink)['crevice'] = True
     for sx in (-1, 1): box('win_jamb', (x + sx * (w / 2 + 0.07), wall_y - 0.03, z), (0.14, 0.10, h + 0.28), frame_m, 0.01)
     box('win_lintel', (x, wall_y - 0.04, z + h / 2 + 0.10), (w + 0.34, 0.12, 0.2), frame_m, 0.01)
     box('win_sill', (x, wall_y - 0.07, z - h / 2 - 0.06), (w + 0.30, 0.18, 0.08), frame_m, 0.01)
@@ -130,6 +135,7 @@ def building(x0, w, floors, wall_m, frame_m, shutter_m, roof_m, iron_m, rnd, gro
     box(f'{name}_base', (x, FY - 0.04, 0.3), (w, 0.10, 0.6), M.stone('st_basestone', (0.40, 0.37, 0.32)), 0.01)
     # band runs between the pilasters and sits 1 cm behind their face: a shared face plane left a black strip where they met (owner Dec 20)
     box(f'{name}_band', (x, FY - 0.045, fh + 0.05), (w - 0.58, 0.11, 0.14), frame_m, 0.01)
+    box(f'{name}_contact', (x, FY - 0.1015, 0.0935), (w - 0.02, 0.02, 0.025), M.flat('st_crevice', (0.016, 0.014, 0.012), 0.9))['crevice'] = True   # dark wall-to-pavement line
     box(f'{name}_corn', (x, FY - 0.18, h - 0.05), (w + 0.1, 0.4, 0.22), frame_m, 0.02)
     # roof: canal-tile slope back from the cornice + eaves board
     rd = 3.4; rise = 1.5
@@ -290,9 +296,9 @@ def build(variant):
     frame_m = M.stone('st_lime'); shutter_m = M.planks('st_shutter', (0.06, 0.16, 0.10), board=0.09)
     roof_m = M.tiles_roof('st_roof'); iron_m = M.flat('st_iron', (0.07, 0.08, 0.075), 0.45, 0.6)
     # street, pavement, curb, quay
-    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.scan('st_setts', 'PavingStones138_2K-JPG', (0.21, 0.21, 0.22), tile=4.0, keep_hue=0.12, normal=0.35, fallback=lambda: M.cobbles('st_setts_p')))
+    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.scan('st_setts', 'PavingStones138_2K-JPG', (0.34, 0.31, 0.25), tile=4.0, keep_hue=0.12, normal=0.35, fallback=lambda: M.cobbles('st_setts_p')))
     box('pavement', (0, (1.6 + FY) / 2, 0.02), (80, FY - 1.6 + 0.01, 0.12),
-        M.cobbles('st_calcada', (0.70, 0.68, 0.62), (0.58, 0.56, 0.50), (0.25, 0.24, 0.22), 0.08) if era == 'old' else M.cobbles('st_calcada_now', (0.80, 0.78, 0.73), (0.70, 0.68, 0.62), (0.30, 0.29, 0.27), 0.08))   # pale calcada; the azulejo stripes read as piano keys (R, Dec 21)
+        M.cobbles('st_calcada', (0.74, 0.66, 0.50), (0.62, 0.54, 0.40), (0.25, 0.22, 0.17), 0.08) if era == 'old' else M.cobbles('st_calcada_now', (0.82, 0.74, 0.58), (0.72, 0.64, 0.48), (0.30, 0.26, 0.20), 0.08))   # warm limestone (setmatch Dec 21: grey setts pulled chroma/warm_share down)   # pale calcada; the azulejo stripes read as piano keys (R, Dec 21)
     box('curb', (0, 1.6, 0.04), (80, 0.18, 0.16), frame_m, 0.02)
     box('quay_coping', (0, -3.8, -0.02), (80, 0.6, 0.2), frame_m, 0.02)
     box('quay_wall', (0, -4.15, -0.75), (80, 0.3, 1.5), M.stone('st_quaystone', (0.42, 0.40, 0.35)), 0.0)

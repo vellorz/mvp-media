@@ -198,8 +198,16 @@ def build():
     # houses across the street edge (left/right) to close the frame in wide shots
     for k, (hx, w_, c) in enumerate(((-16, 6, (0.62, 0.45, 0.25)), (15.5, 7, (0.58, 0.30, 0.24)))):
         S.box(f'gt_house{k}', (hx, 1.0, 4.5), (w_, 6, 9), M.plaster(f'gt_house{k}', c))
-    # foreground occluders for low wides: a stone mounting block + a basket
-    S.box('gt_block', (-2.6, -2.4, 0.3), (0.8, 0.6, 0.6), lime, 0.03)
+    # foreground occluders for low wides: a stone water trough (owner Dec 21: the plain mounting block read as a blank
+    # white box) + a basket. Hollow stone walls, water surface, moss along the back rim.
+    tx, ty, TL, TW, TH, T = -2.6, -2.4, 1.3, 0.55, 0.5, 0.08
+    tst = M.stone('gt_troughstone', (0.42, 0.37, 0.29))   # weathered mid-tone stone, not the white lime (owner asked what the white box was)
+    tr = S.box('gt_trough', (tx, ty, T / 2), (TL, TW, T), tst, 0.02); tr['grounded'] = True
+    z0 = T / 2   # children use coordinates local to the trough base (parent without inverse, like the gate straps)
+    for sy in (-1, 1): S.box('gt_trough_side', (0, sy * (TW - T) / 2, T + (TH - T) / 2 + 0.001 - z0), (TL, T, TH - T), tst, 0.02).parent = tr
+    for sx in (-1, 1): S.box('gt_trough_end', (sx * (TL - T) / 2, 0, T + (TH - T) / 2 + 0.001 - z0), (T, TW - 2 * T - 0.004, TH - T), tst, 0.02).parent = tr
+    S.box('gt_trough_water', (0, 0, TH - 0.09 - z0), (TL - 2 * T - 0.01, TW - 2 * T - 0.01, 0.02), M.water('gt_trough_water', deep=(0.03, 0.12, 0.16), shallow=(0.10, 0.28, 0.30))).parent = tr
+    S.box('gt_trough_moss', (0.1, (TW - T) / 2, TH + 0.012 - z0), (TL * 0.7, T * 0.9, 0.02), M.flat('gt_moss', (0.12, 0.30, 0.05), 0.95), 0.008).parent = tr
     S.cyl('gt_basket', (2.8, -2.2, 0.22), 0.3, 0.44, M.planks('gt_wicker', (0.40, 0.28, 0.12), board=0.04, axis='X'), 16, r2=0.36)
     # ---- light: low warm morning sun from screen-left, cool sky; _CHR twin (lightlink.apply enables it)
     import rickset as RS

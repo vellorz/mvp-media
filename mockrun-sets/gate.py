@@ -60,6 +60,12 @@ def leaf(name, side, wood, iron):
         st = S.box(f'{name}_strap', (sgn * lw / 2, -0.075, zz), (lw - 0.1, 0.02, 0.12), iron, 0.004); st.parent = o
         for k in range(6):
             sd = S.cyl(f'{name}_stud', (sgn * (0.12 + k * (lw - 0.24) / 5), -0.09, zz), 0.022, 0.02, iron, 8, rot=(math.radians(90), 0, 0)); sd.parent = o
+    groove = M.flat('gt_groove', (0.016, 0.012, 0.01), 0.9)   # dark board joints between the planks (setmatch rich/strong_edge)
+    for k in range(1, int(lw / 0.16) + 1):
+        xx = k * 0.16
+        if xx > lw - 0.04: break
+        zt = spring + math.sqrt(max(0.0, r * r - (r - xx) ** 2)) - 0.08
+        g_ = S.box(f'{name}_groove', (sgn * xx, -0.0625, (zt + 0.04) / 2), (0.012, 0.003, zt - 0.04), groove); g_['crevice'] = True; g_.parent = o
     if side > 0:   # meeting batten over the 1.2 cm leaf gap (real double-door astragal): no tunnel/backdrop shows through
         zt = spring + math.sqrt(max(0.0, r * r - (r - lw) ** 2)) - 0.10
         bt = S.box(f'{name}_batten', (-(lw + 0.006), -0.072, zt / 2 + 0.03), (0.08, 0.02, zt - 0.02), wood, 0.004); bt.parent = o
@@ -76,9 +82,11 @@ def build():
     S.SET = S.coll('SET_GATE'); SET = S.SET; S.coll('LIGHTS'); S.coll('MARKS'); fxc = S.coll('FX')
     for n in ('LL_chr_only', 'LL_chr_cards', 'LL_twins'): S.coll(n)
     lime = M.stone('gt_lime', (0.66, 0.62, 0.53)); limew = M.plaster('gt_whitewash', (0.50, 0.44, 0.35))
-    wood = M.planks('gt_gatewood', (0.45, 0.25, 0.06), board=0.16); iron = M.flat('gt_iron', (0.07, 0.075, 0.075), 0.45, 0.7)   # painted iron (setcheck.dark_slabs)
+    wood = M.planks('gt_gatewood', (0.32, 0.18, 0.07), board=0.16)   # weathered brown, not orange (setmatch close cams)
+    iron = M.flat('gt_iron', (0.07, 0.075, 0.075), 0.45, 0.7)   # painted iron (setcheck.dark_slabs)
     roof = M.tiles_roof('gt_roof')
-    setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.21, 0.21, 0.22), tile=4.0, keep_hue=0.12, normal=0.35, fallback=lambda: M.cobbles('gt_setts_p'))   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
+    setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.34, 0.31, 0.25),   # warm limestone like the streets (setmatch Dec 21: grey went colourless under the deeper shade)
+                     tile=4.0, keep_hue=0.12, normal=0.35, fallback=lambda: M.cobbles('gt_setts_p'))   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
     # ground: street + a stone threshold step under the gate
     S.box('gt_street', (0, -4, -0.05), (60, 16, 0.1), setts)
     S.box('gt_threshold', (0, WY - 0.35 + RC / 2, 0.06), (GW + 1.4, 0.9 + RC, 0.12), lime, 0.02)

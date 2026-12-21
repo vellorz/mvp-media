@@ -140,6 +140,19 @@ def loaf(name, loc, h, r):
     twn = lathe(name + '_twine', [(r * 0.80, h * 0.40), (r * 0.90, h * 0.41), (r * 0.90, h * 0.435), (r * 0.80, h * 0.445)], loc, tw, 20)
     return adopt(o, pap, twn)
 
+def sugarbowl(name, loc, r=0.1):
+    """wooden bowl heaped with sugar lumps: tells you what the loaves are"""
+    b = lathe(name, [(r * 0.5, 0), (r * 0.85, r * 0.3), (r, r * 0.75), (r * 0.9, r * 0.75), (r * 0.7, r * 0.4), (0.002, r * 0.35)], loc, M.planks('st_bowl', (0.36, 0.19, 0.08), axis='X'), 24)
+    from mathutils import Matrix, Euler
+    me = bpy.data.meshes.new(name + '_lumps'); bm = bmesh.new(); rr = random.Random(int(loc[0] * 100))
+    for lay, (n, rad) in enumerate(((9, 0.68), (6, 0.40), (1, 0.0))):
+        for k in range(n):
+            a = 6.283 * k / n + lay * 0.4
+            bmesh.ops.create_cube(bm, size=r * 0.30, matrix=Matrix.Translation((r * rad * math.cos(a), r * rad * math.sin(a), r * (0.72 + 0.20 * lay))) @ Euler((rr.uniform(-.4, .4), rr.uniform(-.4, .4), a)).to_matrix().to_4x4())
+    bm.to_mesh(me); bm.free(); me.materials.append(M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7)); L_ = bpy.data.objects.new(name + '_lumps', me); L_.location = loc; link(L_)
+    mound = lathe(name + '_sugar', [(r * 0.84, r * 0.58), (r * 0.70, r * 0.74), (r * 0.40, r * 0.90), (0.002, r * 0.97)], loc, M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7), 24)
+    return adopt(b, L_, mound)
+
 def spoked_wheel(name, loc, R, rot, wood, iron, spokes=8):
     """cart wheel: iron tyre ring, wooden felloe ring, spokes, hub (a solid disc read as a blank wooden disc, API review)"""
     import mathutils
@@ -291,7 +304,9 @@ def shopfront(x, era, rnd, glow_E):
         for j in range(6):   # goods: sugar cones in blue paper (old) / tart boxes (now)
             gx = wx - ww / 2 + 0.15 + j * (ww - 0.3) / 5
             if era == 'old':
-                loaf('sugarcone', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.015), 0.31, 0.075)
+                zs = 1.0 + k * 0.5 + 0.015; kind = (j + 2 * k) % 4   # mixed goods: tall and short loaves, bowls of lumps (identical rows read as bullets, SR6)
+                if kind == 1: sugarbowl('sugarcone_bowl', (gx, FY + 0.58, zs), 0.105)
+                else: loaf('sugarcone', (gx, FY + 0.6, zs), (0.33, 0, 0.23, 0.29)[kind], (0.082, 0, 0.07, 0.075)[kind])
             else:
                 # pasteis de nata on a tray (API review SR6: plain grey boxes didn't read as pastries): golden shell,
                 # custard top, dark caramel spot
@@ -329,23 +344,19 @@ def shopfront(x, era, rnd, glow_E):
     return frame_m
 
 def sack(loc, rnd, m):
-    o = cyl('sack', (loc[0], loc[1], loc[2] + 0.32), 0.24, 0.62, m, 20)
-    o.scale = (1.15, rnd.uniform(0.85, 1.0), 0.85); o.rotation_euler[2] = rnd.uniform(0, 3)
-    tie = cyl('sack_tie', (loc[0], loc[1], loc[2] + 0.56), 0.05, 0.06, M.cloth('st_rope', (0.50, 0.38, 0.22)), 10)
-    sd = o.modifiers.new('fat', 'CAST'); sd.factor = 0.55; sd.cast_type = 'SPHERE'
-    sub = o.modifiers.new('sub', 'SUBSURF'); sub.levels = 2; sub.render_levels = 2
-    me = o.data; bm = bmesh.new(); bm.from_mesh(me)
-    for v in bm.verts:
-        if v.co.z > 0.25: v.co.x *= 0.55; v.co.y *= 0.55
-    bm.to_mesh(me); bm.free()
-    # seat the tie on the sack's evaluated neck top (track B Dec 21: ties floated 1-5 cm after the sacks were re-grounded)
-    # and parent it, so any later re-grounding of the sack carries the tie with it
-    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg)
-    mw = o.matrix_world; c = mw.translation
-    tops = [(mw @ v.co).z for v in ev.data.vertices if ((mw @ v.co).xy - c.xy).length < 0.08]
-    if tops: tie.location.z = max(tops) - 0.01 + 0.03          # tie bottom 1 cm into the neck top
-    bpy.context.view_layer.update(); tie.parent = o; tie.matrix_parent_inverse = o.matrix_world.inverted()
-    return o
+    """tied burlap sack: sagging belly, folds gathered into a roped neck, open ruffle above it (the old cast cylinder read as an egg, SR6)"""
+    ky = rnd.uniform(0.85, 1.0); rz = rnd.uniform(0, 3); SEG = 48
+    prof = [(0.0, 0.001, 0), (0.20, 0.001, 0), (0.255, 0.05, .02), (0.275, 0.14, .02), (0.262, 0.24, .035), (0.215, 0.34, .07), (0.135, 0.42, .14), (0.066, 0.47, .16), (0.058, 0.495, .16), (0.085, 0.53, .20), (0.125, 0.575, .24), (0.110, 0.572, .24), (0.05, 0.50, .10)]
+    me = bpy.data.meshes.new('sack'); bm = bmesh.new(); rings = []
+    for (r0, z0, f) in prof[1:]:
+        rings.append([bm.verts.new((r0 * (1 + f * math.sin(11 * a + 1.3 * math.sin(3 * a + rz))) * math.cos(a), r0 * (1 + f * math.sin(11 * a + 1.3 * math.sin(3 * a + rz))) * math.sin(a), z0 + 0.012 * f * 10 * math.sin(5 * a + rz) * (z0 > 0.52))) for a in [2 * math.pi * k / SEG for k in range(SEG)]])
+    for A_, B_ in zip(rings[:-1], rings[1:]):
+        for k in range(SEG): bm.faces.new((A_[k], A_[(k + 1) % SEG], B_[(k + 1) % SEG], B_[k]))
+    bm.faces.new(list(reversed(rings[0]))); bm.faces.new(rings[-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    for q in me.polygons: q.use_smooth = True
+    o = bpy.data.objects.new('sack', me); me.materials.append(m); o.location = loc; o.scale = (1, ky, 1); o.rotation_euler[2] = rz; link(o)
+    tie = lathe('sack_tie', [(0.05, -0.02), (0.074, -0.018), (0.080, 0.0), (0.074, 0.018), (0.05, 0.02)], (loc[0], loc[1], loc[2] + 0.483), M.cloth('st_rope', (0.50, 0.38, 0.22)), 20)
+    return adopt(o, tie)
 
 def barrel(loc, m, hoop_m, h=0.9, r=0.30):
     prof = [(r * 0.86, 0), (r * 0.95, h * 0.2), (r, h * 0.5), (r * 0.95, h * 0.8), (r * 0.86, h)]
@@ -520,7 +531,7 @@ def build(variant):
     bm_.to_mesh(me); bm_.free(); ho = bpy.data.objects.new('fb_hill', me); link(ho)
     me.materials.append(M.window_grid(M.plaster('st_fbhill', (0.40, 0.48, 0.42)), w=7.0, h=5.0, mortar=4.0, win=(0.78, 0.72, 0.62)))   # pale house specks on a green hill
     for k in range(40):   # far bank houses: tiny pale boxes (read as a town across the river under haze)
-        fx = rnd.uniform(-300, 300); box('farhouse', (fx, -222, rnd.uniform(9, 16)), (rnd.uniform(4, 9), 4, rnd.uniform(3, 6)), M.plaster('st_farhouse', (0.75, 0.72, 0.65)))
+        [rnd.uniform(0, 1) for _ in range(4)]   # draws kept for the RNG layout; the blank boxes themselves floated in front of the windowed houses (SR8)
     # facades: run of buildings, the shop at x=0
     # shop building spans x -2.6..4.8 (door at 0, window at 2.15); others fill left and right
     spans = [(-2.6, 7.4)]; x = -2.6
@@ -574,12 +585,28 @@ def build(variant):
         TY = 1.9   # 10 cm off the wall: the back legs passed into the door-frame plinth (API review SR1, QUEUE_DAY)
         tt = box('table_top', (-5.0, TY, 0.85), (1.6, 0.7, 0.05), tm, 0.006)
         adopt(tt, *[box('table_leg', (-5.0 + sx * 0.7, TY + sy * 0.28, 0.45), (0.05, 0.05, 0.8), tm) for sx in (-1, 1) for sy in (-1, 1)])
+        # red market cloth with a pale stripe over the stall (a bare table read unfinished, SR8)
+        rc_ = M.cloth('st_stallcloth', (0.50, 0.05, 0.05)); pc_ = M.cloth('st_stallstripe', (0.84, 0.78, 0.64))
+        cl0 = box('table_cloth', (-5.0, TY, 0.878), (1.63, 0.73, 0.006), rc_)
+        dm = bpy.data.meshes.new('table_drape'); NX = 128; dv, df = [], []   # hanging front with soft folds, scalloped hem and broad stripes
+        for q in range(NX + 1):
+            u = q / NX; x_ = -0.815 + 1.63 * u; fold = 0.014 * math.sin(u * 2 * math.pi * 16); hem = 0.655 + 0.035 * abs(math.cos(u * math.pi * 8)) - 0.035
+            for v_, z_ in enumerate((0.881, 0.86, 0.76, hem)): dv.append((x_, -0.372 - fold * (0, .3, .8, 1)[v_] - (0, .006, .012, .016)[v_], z_))
+        for q in range(NX):
+            for v_ in range(3): df.append((q * 4 + v_, q * 4 + v_ + 1, q * 4 + v_ + 5, q * 4 + v_ + 4))
+        dm.from_pydata(dv, [], df); dm.materials.append(rc_); dm.materials.append(pc_)
+        for fi, f_ in enumerate(dm.polygons): f_.use_smooth = True; f_.material_index = (fi // 3) // 8 % 2
+        dro = bpy.data.objects.new('table_drape', dm); dro.location = (-5.0, TY, 0); link(dro); dro.modifiers.new('sol', 'SOLIDIFY').thickness = 0.004
+        adopt(tt, cl0, dro)
         # sugar loaves the way they were sold: white sugar cone, blue paper wrapped round the lower half, twine at the
         # paper's top edge (a fully blue cone read as an abstract primitive, API review SR6); 
         sug = M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7); bpap = M.cloth('st_bluepaper', (0.03, 0.08, 0.30)); tw = M.cloth('st_rope', (0.50, 0.38, 0.22))
         for k in range(5):
             cx_ = -5.6 + k * 0.28; tz = 0.875
-            loaf('cone', (cx_, TY, tz), 0.37, 0.09)
+            if k in (1, 3): sugarbowl('cone_bowl', (cx_, TY - 0.06, tz + 0.006), 0.115); continue
+            hh_ = (0.40, 0, 0.30, 0, 0.36)[k]; lf = loaf('cone', (cx_, TY, tz + 0.006), hh_, 0.095); sl_ = math.radians(8)
+            lb = box('cone_label', (cx_, TY - 0.0915, tz + 0.006 + hh_ * 0.17), (0.085, 0.004, 0.06), M.flat('st_label', (0.86, 0.80, 0.64), 0.8), rot=(-sl_, 0, 0))
+            adopt(lf, lb, text('A', (cx_, TY - 0.0945, tz + 0.006 + hh_ * 0.17), 0.045, M.flat('st_labelink', (0.45, 0.04, 0.04), 0.8), rot=(math.pi / 2 - sl_, 0, 0), name='cone_labeltxt', extrude=0.0))
         # a chalk slate sign leaning on the front loaf row
         sl = box('table_slate', (-4.55, TY - 0.2, tz + 0.13), (0.34, 0.02, 0.24), M.flat('st_slate', (0.13, 0.14, 0.14), 0.8), 0.004, rot=(math.radians(-12), 0, 0))
         adopt(sl, text('AÇÚCAR', (-4.55, TY - 0.214, tz + 0.13), 0.07, M.flat('st_chalk', (0.85, 0.85, 0.80), 0.9), rot=(math.radians(90 - 12), 0, 0), name='slate_txt', extrude=0.0))

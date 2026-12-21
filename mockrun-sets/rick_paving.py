@@ -31,7 +31,9 @@ def _noise(N, L, vec, scale, detail=2.0, rough=0.5, lo=0.0, hi=1.0):
 
 
 def slabs(m, w=0.95, h=0.62, joint_w=0.008, c1=(0.56, 0.40, 0.22), c2=(0.46, 0.33, 0.185),
-          joint=(0.11, 0.075, 0.045), mottle=0.20, mottle_scale=16.0, drift=0.10, bump=0.25):
+          joint=(0.11, 0.075, 0.045), mottle=0.20, mottle_scale=16.0, drift=0.10, bump=0.25, sat=1.0):
+    # sat: turn down under warm sun or beside a strongly coloured facade; keep sunlit ground chroma 20-29
+    m['rick_matched'] = 1   # rickify leaves tagged materials alone (its SAT 1.3 pushed ground chroma 24 -> 38)
     m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes, nt.links
     out = N.new('ShaderNodeOutputMaterial'); p = N.new('ShaderNodeBsdfPrincipled'); L.new(p.outputs[0], out.inputs[0])
     vec = N.new('ShaderNodeTexCoord').outputs['Object']
@@ -45,6 +47,7 @@ def slabs(m, w=0.95, h=0.62, joint_w=0.008, c1=(0.56, 0.40, 0.22), c2=(0.46, 0.3
     big = _noise(N, L, vec, 0.7, 1.0, 0.5, 1 - drift, 1 + drift)
     mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; L.new(cloud, mul.inputs[0]); L.new(big, mul.inputs[1])
     hs = N.new('ShaderNodeHueSaturation'); L.new(br.outputs['Color'], hs.inputs['Color']); L.new(mul.outputs[0], hs.inputs['Value'])
+    hs.inputs['Saturation'].default_value = sat
     L.new(_mix(N, L, hs.outputs[0], joint, br.outputs['Fac']), p.inputs['Base Color'])
     inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; L.new(br.outputs['Fac'], inv.inputs[1])
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.01

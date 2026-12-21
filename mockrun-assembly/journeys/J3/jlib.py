@@ -214,16 +214,26 @@ def tart_fix():
         zs = [v.co.z for v in me.vertices]; c = (min(zs) + max(zs)) / 2
         me.transform(Matrix.Translation((0, 0, c)) @ Matrix.Rotation(math.pi, 4, 'X') @ Matrix.Translation((0, 0, -c)))
     for me in {o.data for o in tops}: me.transform(Matrix.Diagonal((1.18, 1.18, 1, 1)))
-    g = random.Random(5); V, F = [], []
-    for x, y, r in ((0, .004, .0085), (.014, .011, .006), (-.014, .010, .007), (.013, -.012, .0075), (-.012, -.014, .006), (.001, -.019, .004), (.022, -.001, .004), (-.023, -.002, .0045), (.002, .021, .005)):
-        b = len(V); n = 9
-        for z, k in ((-.001, 1.0), (.0022, .85)):
-            for i in range(n):
-                t = 2 * math.pi * i / n; q = r * k * (1 + .18 * math.sin(3 * t + x * 900)); V.append((x + q * math.cos(t), y + q * math.sin(t), z + .002))
-        F.append(tuple(range(b + n, b + 2 * n))); F += [(b + i, b + (i + 1) % n, b + n + (i + 1) % n, b + n + i) for i in range(n)]
-    me = bpy.data.meshes.new('tart_spots'); me.from_pydata(V, [], F); me.materials.append(mat('tart_burnt', (.018, .008, .004), .35))
+    g = random.Random(11); ms = []
+    for v in range(4):   # four different scorch patterns: irregular blotches with a brown rim, some joined, some tiny
+        V, F, MI = [], [], []; pts = []
+        for i in range(15):
+            for _ in range(40):
+                q, d = g.uniform(0, 6.28), .027 * g.random() ** .5; r = g.choice((.0022, .003, .0042, .0055, .0075))
+                if all(((d * math.cos(q) - x) ** 2 + (d * math.sin(q) - y) ** 2) ** .5 > .55 * (r + r2) for x, y, r2 in pts) and d + r < .031: pts.append((d * math.cos(q), d * math.sin(q), r)); break
+        for x, y, r in pts:
+            a1, a2, a3, st = g.uniform(0, 6.28), g.uniform(0, 6.28), g.uniform(0, 6.28), g.uniform(.6, 1.0); n = 18
+            for k, z, m in ((1.38, .0012, 1), (1.0, .0017, 0)):
+                b0 = len(V)
+                for i in range(n):
+                    t = 2 * math.pi * i / n; w = r * k * (1 + .22 * math.sin(2 * t + a1) + .16 * math.sin(3 * t + a2) + .10 * math.sin(5 * t + a3)); u, h_ = w * math.cos(t), w * st * math.sin(t)
+                    V.append((x + u * math.cos(a1) - h_ * math.sin(a1), y + u * math.sin(a1) + h_ * math.cos(a1), z + .00002 * len(F) / 10))
+                F.append(tuple(range(b0, b0 + n))); MI.append(m)
+        me = bpy.data.meshes.new('tart_spots%d' % v); me.from_pydata(V, [], F); me.materials.append(mat('tart_burnt', (.018, .008, .004), 1.0)); me.materials.append(mat('tart_scorch', (.22, .075, .016), 1.0))
+        for p, m in zip(me.polygons, MI): p.material_index = m
+        ms.append(me)
     for o in tops:
-        s = bpy.data.objects.new('tartspots_' + o.name, me); (o.users_collection or [bpy.context.scene.collection])[0].objects.link(s)
+        s = bpy.data.objects.new('tartspots_' + o.name, g.choice(ms)); (o.users_collection or [bpy.context.scene.collection])[0].objects.link(s)
         s.parent = o; s.matrix_parent_inverse = Matrix.Identity(4); s.rotation_euler.z = g.uniform(0, 6.28); s.hide_render = o.hide_render
         if o.animation_data and o.animation_data.action and o.animation_data.action.fcurves.find('hide_render'):
             s['vis'] = o.get('vis', '[]'); rng = [[a, b + 1] for a, b in json.loads(s['vis'])]; key_hide(s, rng)

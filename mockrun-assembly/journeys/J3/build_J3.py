@@ -40,7 +40,7 @@ FACES = ['neutral', 'determined', 'eager', 'happy', 'proud', 'smug', 'grin', 'in
 mk = add_char('S10_monk', 'monk', cam, (FX, FY, jlib.ground(FX, FY)), FACES)
 print('MONK on step z %.3f' % mk['root'].location.z)
 show_char(mk, S10)
-face_seq(mk, [(S10[0], 'happy'), (764, 'eager'), (780, 'grin'), (803, 'eager'), (836, 'happy'), (852, 'eager'), (872, 'grin')], S10[1])
+face_seq(mk, [(S10[0], 'happy'), (758, 'eager'), (770, 'innocent'), (781, 'grin'), (796, 'happy'), (806, 'eager'), (836, 'innocent'), (862, 'happy')], S10[1])
 lean = mk['objs']['S10_monk_lean']; h = mk['objs']['S10_monk_h31']; hl = mk['objs']['S10_monk_h3-1']
 q0, l0 = h.location.copy(), hl.location.copy()
 sc.frame_set(S10[0]); bpy.context.view_layer.update()
@@ -95,7 +95,7 @@ for i, dx in enumerate((-0.105, 0, 0.105)):
         p.parent = tray; p.matrix_parent_inverse = Matrix.Identity(4); p.scale = [1.2 * v for v in p.scale]; p.location = (dx, 0, 0.012 + 1.2 * z)
         if part.endswith('dough'): LINE.append(p)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.034, segments=24, ring_count=12); b_ = link(bpy.context.object); b_.name = 'S10_doughball%d' % i; bpy.ops.object.shade_smooth()
-    b_.data.materials.append(O['S2_tin_dough'].data.materials[0]); b_.parent = tray; b_.matrix_parent_inverse = Matrix.Identity(4); b_.location = (dx, 0, 0.056); BALLS.append(b_)
+    b_.data.materials.append(O['S2_tin_dough'].data.materials[0]); b_.parent = tray; b_.matrix_parent_inverse = Matrix.Identity(4); b_.location = (dx, 0, 0.050); BALLS.append(b_)
     TINS.append(Vector((dx, 0, 0.056)))
 for o_ in PROPS.objects: o_.hide_viewport = False
 bpy.context.view_layer.update()
@@ -103,7 +103,7 @@ PRESS = (811, 821, 831)
 key_hide(sheet, [S10]); [key_hide(o, [S10]) for o in tray.children if o not in BALLS and o not in LINE and o is not sheet]
 for b_, l_, pf in zip(BALLS, LINE, PRESS):   # ball of dough -> pressed flat by the thumb -> thin lining in the tin
     key_hide(b_, [(S10[0], pf + 3)]); key_hide(l_, [(pf + 2, S10[1])])
-    for f_, sc_, dz in ((pf - 1, (1, 1, 1), 0), (pf + 2, (1.12, 1.12, 0.35), -0.022)):
+    for f_, sc_, dz in ((pf - 1, (1.06, 0.98, 0.62), -0.006), (pf + 2, (1.12, 1.12, 0.30), -0.022)):
         b_.scale = sc_; b_.keyframe_insert('scale', frame=f_); b_.location.z = 0.056 + dz; b_.keyframe_insert('location', frame=f_)
 for o in (bowl, fill, step): key_hide(o, [S10])
 WG = 844   # right hand takes the whisk out of its lean in the bowl

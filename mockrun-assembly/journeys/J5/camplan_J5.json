@@ -83,32 +83,8 @@
    "f1": 1399,
    "line": "He built big hot ovens and hid the recipe in a locked room where only a few bakers were allowed.",
    "lead_camera": "push following new oven doors swinging open",
-   "follow": [
-    {
-     "subject": "oven1",
-     "f0": 1361,
-     "f1": 1391,
-     "class": "carry"
-    }
-   ],
-   "crash": [
-    {
-     "f": 1372,
-     "scale": 1.2,
-     "frames": 6,
-     "close": false,
-     "target": "prop",
-     "subject": "oven1"
-    },
-    {
-     "f": 1384,
-     "scale": 1.2,
-     "frames": 6,
-     "close": false,
-     "target": "prop",
-     "subject": "oven1"
-    }
-   ],
+   "follow": [],
+   "crash": [],
    "nochain": [],
    "note": "follow the wheeled ovens; two snaps on 'Big ones' / 'Hot ones'",
    "journey": "J5",
@@ -126,7 +102,7 @@
     "at": 0.3
    },
    "chain": false,
-   "builder_note": "chain off: random tilt walk reached 29 deg (ceiling); authored pushes instead"
+   "builder_note": "own base pose: both ovens and both bakers in frame"
   },
   {
    "shot": "S20",
@@ -135,21 +111,7 @@
    "f1": 1509,
    "line": "He built big hot ovens and hid the recipe in a locked room where only a few bakers were allowed.",
    "lead_camera": "tilt following key into lock; then pan along bakers",
-   "follow": [
-    {
-     "subject": "key",
-     "f0": 1410,
-     "f1": 1443,
-     "class": "fall",
-     "track": 0.6
-    },
-    {
-     "subject": "baker1",
-     "f0": 1460,
-     "f1": 1498,
-     "class": "walk"
-    }
-   ],
+   "follow": [],
    "crash": [],
    "nochain": [],
    "note": "tilt with the key into the lock; then pan following the bakers in",
@@ -173,7 +135,7 @@
     "at": 0.6
    },
    "chain": false,
-   "builder_note": "chain off: random tilt walk reached 29 deg (ceiling); authored pushes instead"
+   "builder_note": "close-up and pan authored in post_J5.py"
   }
  ],
  "_budget": {

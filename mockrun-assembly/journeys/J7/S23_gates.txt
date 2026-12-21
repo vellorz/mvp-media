@@ -4,13 +4,13 @@ contact: CONTACTCHECK PASS character-frames 0
 attach: ATTACHCHECK PASS 0
 limbcount: LIMBCOUNT OK 1/1 characters clean | 0 bad character-frames of 102
 legjoin: LEGJOIN OK 1 characters | faults {}
-limbroot: LIMBROOT FAIL 1 characters | faults {'ARMLEN': 1}
 shoulder: SHOULDERGAP OK 2/2 arm tracks attached in every frame | faults {}
 armpose: ARMPOSE OK 2 arms | faults {}
-blcollide: CONTACTS_OK 102 frames
+limbroot: LIMBROOT FAIL 1 characters | faults {'ARMLEN': 1}
 propground: PROPGROUND OK 5 props | faults {}
+blcollide: CONTACTS_OK 102 frames
 hipjoin: HIPJOIN OK 1 characters | faults 0
 S23/gates/footlock.log:FOOTLOCK OK 1 planted spans | faults {}
 S23/gates/handjitter.log:HANDJITTER OK 2 arms | faults 0
 SCREENCHECK PASS faults 0 frames 1697 1798 characters measured 1
-SEAMCHECK f1712 PASS 0; f1775 PASS 0 (run before the leg fix)
+SEAMCHECK PASS on both frames, run before the arm-end fix

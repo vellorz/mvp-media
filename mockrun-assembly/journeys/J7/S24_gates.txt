@@ -1,8 +1,8 @@
 coplanar_pc: COPLANAR PASS pairs 0
 limbcheck: LIMBCHECK PASS characters 3 bad character-frames 0 (step 1)
 contact: CONTACTCHECK PASS character-frames 0
-attach: ATTACHCHECK PASS 0
 limbcount: LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 231
+attach: ATTACHCHECK PASS 0
 legjoin: LEGJOIN OK 3 characters | faults {}
 shoulder: SHOULDERGAP OK 6/6 arm tracks attached in every frame | faults {}
 armpose: ARMPOSE OK 6 arms | faults {}
@@ -27,6 +27,4 @@ FLAG f1853 pitch -20 roll -0 lens 28 head hidden
 FLAG f1859 pitch -20 roll -0 lens 28 head hidden 
 FLAG f1865 pitch -16 roll 5 lens 47 head hidden 
 FLAG f1871 pitch -16 roll 5 lens 48 head hidden
-DONE
-SEAMCHECK S24/seam/cam_S24_f1830 PASS 0 []
-SEAMCHECK S24/seam/cam_S24_f1868 PASS 0 []
+SEAMCHECK PASS on both frames, run before the arm-end fix

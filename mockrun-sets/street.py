@@ -80,6 +80,12 @@ def text(body, loc, size, mat, rot=(math.radians(90), 0, 0), name='st_txt', extr
     if os.path.exists(f): cu.font = bpy.data.fonts.load(f, check_existing=True)
     o = bpy.data.objects.new(name, cu); o.location = loc; o.rotation_euler = rot; cu.materials.append(mat); link(o); return o
 
+def adopt(parent, *kids):
+    """multi-part props move as one (setcheck.collisions / floating treat the root + children as one prop)"""
+    bpy.context.view_layer.update()
+    for k in kids: k.parent = parent; k.matrix_parent_inverse = parent.matrix_world.inverted()
+    return parent
+
 def empty(name, loc):
     o = bpy.data.objects.new(name, None); o.location = loc; o.empty_display_size = 0.3; link(o, coll('MARKS')); return o
 
@@ -135,7 +141,13 @@ def building(x0, w, floors, wall_m, frame_m, shutter_m, roof_m, iron_m, rnd, gro
     box(f'{name}_base', (x, FY - 0.04, 0.3), (w, 0.10, 0.6), M.stone('st_basestone', (0.40, 0.37, 0.32)), 0.01)
     # band runs between the pilasters and sits 1 cm behind their face: a shared face plane left a black strip where they met (owner Dec 20)
     box(f'{name}_band', (x, FY - 0.045, fh + 0.05), (w - 0.58, 0.11, 0.14), frame_m, 0.01)
-    box(f'{name}_contact', (x, FY - 0.1015, 0.0935), (w - 0.02, 0.02, 0.025), M.flat('st_crevice', (0.016, 0.014, 0.012), 0.9))['crevice'] = True   # dark wall-to-pavement line
+    # dark wall-to-pavement contact, broken like Rick's irregular stone joints (set-detail Dec 21): segments of random
+    # length/height with small gaps, not one ruled line
+    cr = M.flat('st_crevice', (0.016, 0.014, 0.012), 0.9); xx = x0 + 0.01; cr_r = random.Random(int(x0 * 100) + 7)   # own RNG: keeps the window/balcony layout
+    while xx < x0 + w - 0.12:
+        L_ = min(cr_r.uniform(0.25, 0.9), x0 + w - 0.01 - xx); hh = cr_r.uniform(0.012, 0.03)
+        box(f'{name}_contact', (xx + L_ / 2, FY - 0.1015, 0.081 + hh / 2), (L_, 0.02, hh), cr)['crevice'] = True
+        xx += L_ + cr_r.uniform(0.03, 0.12)
     box(f'{name}_corn', (x, FY - 0.18, h - 0.05), (w + 0.1, 0.4, 0.22), frame_m, 0.02)
     # roof: canal-tile slope back from the cornice + eaves board
     rd = 3.4; rise = 1.5
@@ -182,7 +194,7 @@ def shopfront(x, era, rnd, glow_E):
             gx = wx - ww / 2 + 0.15 + j * (ww - 0.3) / 5
             if era == 'old':
                 o = cyl('sugarcone', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.16), 0.07, 0.3, M.cloth('st_bluepaper', (0.03, 0.08, 0.30)), 16, r2=0.0)
-                cyl('sugarcone_tip', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.29), 0.032, 0.05, M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7), 12, r2=0.0)
+                adopt(o, cyl('sugarcone_tip', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.29), 0.032, 0.05, M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7), 12, r2=0.0))
             else:
                 box('tartbox', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.06), (0.2, 0.2, 0.1), M.flat('st_box', (0.80, 0.78, 0.72), 0.6), 0.005)
     box('shop_glass', (wx, FY - 0.0, 1.55), (ww, 0.015, wh), M.glass_clear())
@@ -214,13 +226,20 @@ def shopfront(x, era, rnd, glow_E):
 def sack(loc, rnd, m):
     o = cyl('sack', (loc[0], loc[1], loc[2] + 0.32), 0.24, 0.62, m, 20)
     o.scale = (1.15, rnd.uniform(0.85, 1.0), 0.85); o.rotation_euler[2] = rnd.uniform(0, 3)
-    cyl('sack_tie', (loc[0], loc[1], loc[2] + 0.56), 0.05, 0.06, M.cloth('st_rope', (0.50, 0.38, 0.22)), 10)
+    tie = cyl('sack_tie', (loc[0], loc[1], loc[2] + 0.56), 0.05, 0.06, M.cloth('st_rope', (0.50, 0.38, 0.22)), 10)
     sd = o.modifiers.new('fat', 'CAST'); sd.factor = 0.55; sd.cast_type = 'SPHERE'
     sub = o.modifiers.new('sub', 'SUBSURF'); sub.levels = 2; sub.render_levels = 2
     me = o.data; bm = bmesh.new(); bm.from_mesh(me)
     for v in bm.verts:
         if v.co.z > 0.25: v.co.x *= 0.55; v.co.y *= 0.55
     bm.to_mesh(me); bm.free()
+    # seat the tie on the sack's evaluated neck top (track B Dec 21: ties floated 1-5 cm after the sacks were re-grounded)
+    # and parent it, so any later re-grounding of the sack carries the tie with it
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg)
+    mw = o.matrix_world; c = mw.translation
+    tops = [(mw @ v.co).z for v in ev.data.vertices if ((mw @ v.co).xy - c.xy).length < 0.08]
+    if tops: tie.location.z = max(tops) - 0.01 + 0.03          # tie bottom 1 cm into the neck top
+    bpy.context.view_layer.update(); tie.parent = o; tie.matrix_parent_inverse = o.matrix_world.inverted()
     return o
 
 def barrel(loc, m, hoop_m, h=0.9, r=0.30):
@@ -269,12 +288,22 @@ def lantern(name, loc, E, wall_y=None):
     x, y, z = loc
     if wall_y is not None: box(f'{name}_arm', (x, (wall_y + y) / 2, z + 0.32), (0.04, abs(wall_y - y), 0.04), iron)
     box(f'{name}_cap', (x, y, z + 0.27), (0.24, 0.24, 0.05), iron)
+    cyl(f'{name}_roof', (x, y, z + 0.3355), 0.15, 0.08, iron, 4, rot=(0, 0, math.radians(45)), r2=0.02)   # pyramid hood
+    cyl(f'{name}_finial', (x, y, z + 0.4015), 0.018, 0.05, iron, 8)
+    box(f'{name}_base', (x, y, z - 0.17), (0.22, 0.22, 0.04), iron)
+    cyl(f'{name}_drop', (x, y, z - 0.2155), 0.05, 0.05, iron, 8, r2=0.01)
     for sx in (-1, 1):
         for sy in (-1, 1): box(f'{name}_post', (x + sx * 0.1, y + sy * 0.1, z + 0.05), (0.02, 0.02, 0.42), iron)
     on = E > 0
     gm = M.emit('st_flame_on' if on else 'st_flame_off', (1.0, 0.62, 0.25), 12.0 if on else 0.0)
     cyl(f'{name}_flame', (x, y, z + 0.02), 0.03, 0.10, gm, 10)
-    pane = M.flat('st_lanternglass', (0.9, 0.85, 0.7), 0.1)
+    # glass panes (owner Dec 21: a bare post frame threw a spidery shadow that did not read as a lantern). Panes sit
+    # 4 mm inside the posts; warm amber glass, a little emissive when lit, so the lantern and its shadow read solid
+    pane = M.emit('st_lanternglass_on' if on else 'st_lanternglass', (0.95, 0.80, 0.50), 1.5 if on else 0.0)
+    pb = pane.node_tree.nodes.get('Principled BSDF') if pane.node_tree else None
+    if pb is not None: pb.inputs['Base Color'].default_value = (0.85, 0.72, 0.45, 1); pb.inputs['Roughness'].default_value = 0.15
+    for sx in (-1, 1): box(f'{name}_pane', (x + sx * 0.094, y, z + 0.05), (0.004, 0.17, 0.36), pane)
+    for sy in (-1, 1): box(f'{name}_pane', (x, y + sy * 0.094, z + 0.05), (0.17, 0.004, 0.36), pane)
     ld = bpy.data.lights.new(name, 'POINT'); ld.energy = E; ld.color = (1.0, 0.62, 0.30); ld.shadow_soft_size = 0.05
     lo = bpy.data.objects.new(name, ld); lo.location = (x, y, z + 0.03); link(lo, coll('LIGHTS'))
     return lo
@@ -399,7 +428,7 @@ def build(variant):
         boat((6, -12, -1.0), rz=math.pi / 2, rgb=(0.85, 0.85, 0.82), seed=9, sail=False)
     # crates on the quay
     cm = M.planks('st_crate', (0.40, 0.26, 0.12), board=0.1)
-    for k, (cx, cy) in enumerate(((-6.5, -3.0), (-6.0, -2.95), (7.5, -3.05))):
+    for k, (cx, cy) in enumerate(((-6.5, -3.0), (-5.82, -2.95), (7.5, -3.05))):   # 6 cm apart (they passed through each other)
         box('crate', (cx, cy, 0.30), (0.62, 0.5, 0.5), cm, 0.012)
     # more near props toward Rick's ~8 per frame (setmatch): terracotta planters, a wooden bench, a lamp post,
     # stencilled crates by the shop; NOW gets warm accents (cafe chairs in warm wood, terracotta, a yellow bike)
@@ -408,8 +437,9 @@ def build(variant):
         cyl('pot', (px, py, 0.08 + pr), pr, 2 * pr, pot, 16, r2=pr * 0.8)
         o = cyl('potplant', (px, py, 0.08 + 2 * pr + pr * 0.7), pr * 1.4, pr * 1.6, leafm, 12); o.modifiers.new('sub', 'SUBSURF').levels = 2
     bm_ = M.planks('st_bench', (0.38, 0.22, 0.09), axis='X')
-    box('bench', (-7.4, 2.25, 0.5), (1.6, 0.42, 0.06), bm_, 0.006); box('bench_back', (-7.4, 2.44, 0.8), (1.6, 0.04, 0.36), bm_, 0.006)
-    for sx in (-0.7, 0.7): box('bench_leg', (-7.4 + sx, 2.25, 0.29), (0.06, 0.38, 0.42), iron_m)
+    bx_ = -7.4 if era == 'old' else -9.8   # NOW: the cafe chairs stand at -7.2 (a chair passed through the bench)
+    bn = box('bench', (bx_, 2.25, 0.5), (1.6, 0.42, 0.06), bm_, 0.006)
+    adopt(bn, box('bench_back', (bx_, 2.44, 0.8), (1.6, 0.04, 0.36), bm_, 0.006), *[box('bench_leg', (bx_ + sx, 2.25, 0.29), (0.06, 0.38, 0.42), iron_m) for sx in (-0.7, 0.7)])
     lp = lathe('post', [(0.09, 0), (0.07, 0.3), (0.045, 0.4), (0.04, 3.6), (0.0, 3.62)], (-3.7, 1.8, 0.08), iron_m)
     lantern('ST_postlamp', (-3.7, 1.8, 3.62 + 0.12), V['lanterns'] * 0.8)
     sm = M.planks('st_crate2', (0.46, 0.30, 0.13), board=0.1)
@@ -420,18 +450,20 @@ def build(variant):
         cw = M.planks('st_chairwood', (0.45, 0.24, 0.08), axis='X')
         for cx in (-5.5, -7.2):
             for sx in (-1, 1):
-                box('chair', (cx + sx * 0.55, 2.0, 0.45), (0.4, 0.4, 0.04), cw, 0.005); box('chair_back', (cx + sx * 0.72, 2.0, 0.7), (0.04, 0.4, 0.5), cw, 0.005)
-                for lx in (-0.16, 0.16):
-                    for ly in (-0.16, 0.16): box('chair_leg', (cx + sx * 0.55 + lx, 2.0 + ly, 0.265), (0.03, 0.03, 0.37), cw)
+                ch = box('chair', (cx + sx * 0.55, 2.0, 0.45), (0.4, 0.4, 0.04), cw, 0.005)
+                adopt(ch, box('chair_back', (cx + sx * 0.72, 2.0, 0.7), (0.04, 0.4, 0.5), cw, 0.005),
+                      *[box('chair_leg', (cx + sx * 0.55 + lx, 2.0 + ly, 0.265), (0.03, 0.03, 0.37), cw) for lx in (-0.16, 0.16) for ly in (-0.16, 0.16)])
         yb = M.flat('st_bikeyellow', (0.85, 0.62, 0.04), 0.4)
         tyre = M.flat('st_tyre', (0.08, 0.08, 0.08), 0.8)
+        bparts = []
         for wx_ in (9.6, 10.6):   # open tyre rings (a solid black disc fails dark_slabs and reads wrong)
             bpy.ops.mesh.primitive_torus_add(major_radius=0.32, minor_radius=0.03, location=(wx_, 1.95, 0.42), rotation=(math.radians(90), 0, 0))
             tw = bpy.context.active_object; tw.name = 'bike_wheel'; tw.data.materials.append(tyre)
             for c_ in list(tw.users_collection): c_.objects.unlink(tw)
-            link(tw)
-            box('bike_spoke', (wx_, 1.95, 0.42), (0.6, 0.01, 0.01), yb); box('bike_spoke', (wx_, 1.95, 0.42), (0.01, 0.01, 0.6), yb)
-        box('bike_frame', (10.1, 1.95, 0.62), (1.0, 0.05, 0.06), yb); box('bike_post', (10.3, 1.95, 0.75), (0.05, 0.05, 0.4), yb)
+            link(tw); bparts.append(tw)
+            bparts += [box('bike_spoke', (wx_, 1.95, 0.42), (0.6, 0.01, 0.01), yb), box('bike_spoke', (wx_, 1.95, 0.42), (0.01, 0.01, 0.6), yb)]
+        bf = box('bike_frame', (10.1, 1.95, 0.62), (1.0, 0.05, 0.06), yb); bf['grounded'] = True
+        adopt(bf, box('bike_post', (10.3, 1.95, 0.75), (0.05, 0.05, 0.4), yb), *bparts)   # one bike: frame + wheels + spokes
     # street lanterns on wall brackets (lit only at dusk)
     lan = []
     for k, lx in enumerate((-6.0, 3.4, 12.0)):
@@ -461,15 +493,16 @@ def build(variant):
         L_.new(ck_.outputs['Result'], mx_.inputs['Factor']); L_.new(skS.outputs['Vector'], mx_.inputs[6])
         mx_.inputs[7].default_value = (0.95, 0.95, 0.95, 1.0)
         L_.new(mx_.outputs[2], bg_grad.inputs['Color']); bg_grad.inputs['Strength'].default_value = 1.0
+    M.ambient_cut(0.6)   # sky lights the set at 0.6x, camera still sees the full sky (deeper Rick shade)
     sd = bpy.data.lights.new('ST_sun', 'SUN'); sd.energy = V['sun_E']; sd.color = V['sun_rgb']; sd.angle = math.radians(1.2)
     so = bpy.data.objects.new('ST_sun', sd); link(so, coll('LIGHTS'))
     so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()
-    fd = bpy.data.lights.new('ST_fill', 'AREA'); fd.energy = V['fill_E'] * 8;   # x0.4 (setmatch L10: shadows too lifted)
+    fd = bpy.data.lights.new('ST_fill', 'AREA'); fd.energy = V['fill_E'] * 6;   # x0.3 (setmatch L10 Dec 21: shadows still too lifted)
     fd.color = V['fill_rgb']; fd.size = 30
     fo = bpy.data.objects.new('ST_fill', fd); fo.location = (0, -25, 12); fo.rotation_euler = (math.radians(70), 0, 0); link(fo, coll('LIGHTS'))
     fo.data.cycles.cast_shadow = False if hasattr(fo.data, 'cycles') else None
     # street bounce: sunlit setts/pavement light the undersides of balconies, sills and lintels (they rendered near-black)
-    bd = bpy.data.lights.new('ST_bounce', 'AREA'); bd.energy = V['fill_E'] * 2; bd.color = (1.0, 0.86, 0.70); bd.shape = 'RECTANGLE'; bd.size = 40; bd.size_y = 4
+    bd = bpy.data.lights.new('ST_bounce', 'AREA'); bd.energy = V['fill_E'] * 1.5; bd.color = (1.0, 0.86, 0.70); bd.shape = 'RECTANGLE'; bd.size = 40; bd.size_y = 4
     bo = bpy.data.objects.new('ST_bounce', bd); bo.location = (0, FY - 2.0, 0.4); bo.rotation_euler = (math.radians(180 - 20), 0, 0); link(bo, coll('LIGHTS'))
     bo.visible_shadow = False; bd.use_shadow = False
     for L in [so] + lan + [bpy.data.objects['ST_shopglow']]:

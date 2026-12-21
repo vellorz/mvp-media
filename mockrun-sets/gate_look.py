@@ -156,10 +156,17 @@ def vista(name='RK_vista'):
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
         o = bpy.data.objects.new(f'{name}{i}', me); bpy.context.scene.collection.objects.link(o)
         m = bpy.data.materials.new(f'{name}{i}_mat'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = _bsdf(m)
-        tc = N.new('ShaderNodeTexCoord'); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.02; nz.inputs['Detail'].default_value = 4
+        tc = N.new('ShaderNodeTexCoord'); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.035; nz.inputs['Detail'].default_value = 6   # forest/field patches
         L.new(tc.outputs['Object'], nz.inputs['Vector'])
         ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (*[c * 0.82 for c in rgb], 1); ramp.color_ramp.elements[1].color = (*[min(1, c * 1.12) for c in rgb], 1)
-        L.new(nz.outputs['Fac'], ramp.inputs['Fac']); L.new(ramp.outputs['Color'], b.inputs['Base Color']); L.new(ramp.outputs['Color'], b.inputs['Emission Color'])
+        L.new(nz.outputs['Fac'], ramp.inputs['Fac'])
+        # aerial perspective: the low slopes fade into the horizon haze (a flat teal band read as a wall behind the roof)
+        sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sep.inputs[0])
+        hz = N.new('ShaderNodeMapRange'); hz.inputs['From Min'].default_value = 0.0; hz.inputs['From Max'].default_value = h0 * 1.1
+        hz.inputs['To Min'].default_value = 0.85; hz.inputs['To Max'].default_value = 0.0; L.new(sep.outputs['Z'], hz.inputs['Value'])
+        mh = N.new('ShaderNodeMix'); mh.data_type = 'RGBA'; L.new(hz.outputs['Result'], mh.inputs[0])
+        L.new(ramp.outputs['Color'], mh.inputs[6]); mh.inputs[7].default_value = (0.62, 0.72, 0.84, 1)
+        L.new(mh.outputs[2], b.inputs['Base Color']); L.new(mh.outputs[2], b.inputs['Emission Color'])
         b.inputs['Emission Strength'].default_value = emi; b.inputs['Roughness'].default_value = 1.0
         o.data.materials.append(m); o.visible_shadow = False
 
@@ -179,7 +186,7 @@ def apply(set_coll='SET_GATE'):
         if n in mats: varied_stone(mats[n])
     ao_wrap(mats['gt_gatewood'], 0.7, 0.08)
     ao_wrap(mats['gt_iron'], 0.7, 0.05) if mats['gt_iron'].node_tree and any(l.to_socket.name == 'Base Color' for l in mats['gt_iron'].node_tree.links) else None
-    bpy.data.objects['GT_fill'].data.energy *= 0.4
+    bpy.data.objects['GT_fill'].data.energy *= 0.3
     w = bpy.context.scene.world.node_tree.nodes
     for n in w:
         if n.type == 'BACKGROUND':
@@ -188,6 +195,7 @@ def apply(set_coll='SET_GATE'):
             n.dust_density = 0.0; n.ozone_density = 2.5
         if n.type == 'HUE_SAT':
             n.inputs['Saturation'].default_value = max(n.inputs['Saturation'].default_value, 1.3)
+    import mats as M; M.ambient_cut(0.6)   # deeper shade, same sky (setmatch L10 Dec 21)
     before = set(bpy.data.objects)
     banner('RK_banner_L', -3.35, 5.75, (0.05, 0.22, 0.62), k=1.1)   # hangs above the lantern (its shadow read as a scribble)
     banner('RK_banner_R', 3.35, 5.75, (0.50, 0.04, 0.05), k=1.1, emblem='sphere')

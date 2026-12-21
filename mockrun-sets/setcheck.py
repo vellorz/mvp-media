@@ -96,8 +96,8 @@ def floating_props(collection, tol=0.01, reach=0.6, fix=True):
         o = bpy.data.objects[nm]
         if o.type != 'MESH' or o.parent or o.hide_render or o.get('hangs') or o.get('envfx'): continue
         if not _is_prop(o): continue
-        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
-        zmin = min(v.z for v in bb)
+        bb = [q.matrix_world @ Vector(c) for q in [o] + [q for q in o.children_recursive if q.type == 'MESH'] for c in q.bound_box]
+        zmin = min(v.z for v in bb)   # whole assembly (bench + legs, bike + wheels): its lowest point stands on the floor
         if zmin > 1.2 or max(o.dimensions) > 2.5 or zmin < 0.002: continue
         xs = [v.x for v in bb]; ys = [v.y for v in bb]
         pts = [((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)] + [(min(xs) * .7 + max(xs) * .3, min(ys) * .7 + max(ys) * .3),
@@ -124,6 +124,65 @@ def floating_props(collection, tol=0.01, reach=0.6, fix=True):
     print('SETCHECK floating', collection, len(out), out[:15], flush=True)
     return out
 
+DRESS = PROPS + ('gt_pot', 'gt_potplant', 'potplant', 'gt_basket', 'gt_cart', 'gt_trough', 'gt_cartwheel', 'chair',
+                 'bike', 'cafe_table', 'gt_lantern', 'crates')
+
+def _dress(o):
+    k = o.name.split('.')[0]
+    return _is_prop(o) or o.get('prop') or o.get('foliage') or k.startswith(DRESS) or '_clump' in k
+
+def collisions(collection, fix=True, rest=0.04):
+    """owner Dec 21 (barrel inside the potted plant / lawn clumps): dressing props must not pass through each other.
+    Groups = root object + all its mesh descendants. Two groups collide when their evaluated surfaces intersect
+    (BVH overlap) and their bboxes overlap more than `rest` vertically (a prop resting on another touches by < 4 cm).
+    Sacks may nest into sacks. fix=True deletes foliage clumps (['foliage'] or *_clump*) that a prop passes through;
+    any other collision is reported (and fails all_sets)."""
+    import bpy, bmesh
+    from mathutils.bvhtree import BVHTree
+    col = bpy.data.collections.get(collection)
+    if not col: return []
+    dg = bpy.context.evaluated_depsgraph_get()
+    roots = {}
+    for o in col.all_objects:
+        if o.type != 'MESH' or o.hide_render or o.get('envfx') or o.get('crevice'): continue
+        r = o
+        while r.parent: r = r.parent
+        if not (_dress(r) or _dress(o)): continue
+        roots.setdefault(r.name, []).append(o)
+    G = {}
+    for rn, objs in roots.items():
+        bm = bmesh.new(); zs = []; xs = []; ys = []
+        for o in objs:
+            ev = o.evaluated_get(dg); me = ev.to_mesh()
+            if me is None: continue
+            tmp = bmesh.new(); tmp.from_mesh(me); tmp.transform(o.matrix_world); ev.to_mesh_clear()
+            for v in tmp.verts: zs.append(v.co.z); xs.append(v.co.x); ys.append(v.co.y)
+            me2 = bpy.data.meshes.new('_cc'); tmp.to_mesh(me2); tmp.free(); bm.from_mesh(me2); bpy.data.meshes.remove(me2)
+        if not zs: bm.free(); continue
+        b = (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs))
+        if b[4] > 1.6 or max(b[1] - b[0], b[3] - b[2], b[5] - b[4]) > 2.6: bm.free(); continue
+        G[rn] = (BVHTree.FromBMesh(bm), b); bm.free()
+    names = sorted(G); out = []; drop = set()
+    for i, a in enumerate(names):
+        for c in names[i + 1:]:
+            if a in drop or c in drop: continue
+            ta, ba = G[a]; tc, bc = G[c]
+            ox = min(ba[1], bc[1]) - max(ba[0], bc[0]); oy = min(ba[3], bc[3]) - max(ba[2], bc[2]); oz = min(ba[5], bc[5]) - max(ba[4], bc[4])
+            if ox <= 0 or oy <= 0 or oz <= rest: continue
+            ka, kc = a.split('.')[0], c.split('.')[0]
+            if ka.startswith('sack') and kc.startswith('sack'): continue
+            if not ta.overlap(tc): continue
+            fa = bpy.data.objects[a].get('foliage') or '_clump' in ka; fc = bpy.data.objects[c].get('foliage') or '_clump' in kc
+            if fa and fc: continue   # foliage clumps merge into each other like one bush
+            if fix and (fa != fc):
+                d = a if fa else c; drop.add(d); continue
+            out.append((a, c))
+    for d in drop:
+        bpy.data.objects.remove(bpy.data.objects[d])
+    print('SETCHECK collide', collection, len(out), out[:12], 'dropped clumps', len(drop), flush=True)
+    return out
+
+
 def all_sets(collection, fix=None):
     import os
     if fix is None: fix = os.environ.get('SETCHECK_REPORT') != '1'
@@ -136,9 +195,10 @@ def all_sets(collection, fix=None):
         if not (fix and fl): break
         fl = floating_props(collection, fix=True)
     if fix: fl = floating_props(collection, fix=False)
+    cl = collisions(collection, fix=fix)
     ds = dark_slabs(collection); ls = light_sources()
     if os.environ.get('SETCHECK_REPORT') == '1': return
-    if ds or ls or fl or at: raise RuntimeError(f'set gates failed: darkslab {ds} lightsrc {ls} floating {fl} attach {at}')
+    if ds or ls or fl or at or cl: raise RuntimeError(f'set gates failed: darkslab {ds} lightsrc {ls} floating {fl} attach {at} collide {cl}')
 
 
 def attach(collection, fix=True, g=0.03):

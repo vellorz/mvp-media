@@ -273,3 +273,22 @@ def rick_sky(sun_dir, strength=0.40, hdr_name='kloofendal_48d_partly_cloudy_pure
         L_.new(col, mx.inputs[6]); mx.inputs[7].default_value = (0.95, 0.95, 0.95, 1.0); col = mx.outputs[2]
     L_.new(col, bg.inputs['Color']); bg.inputs['Strength'].default_value = 1.0
     return w
+
+
+def ambient_cut(k=0.6, world=None):
+    """deeper shade without a duller sky (setmatch Dec 21: L10 .31-.37 vs Rick .175): the world lights the set at k x
+    its strength but camera rays still see it at full strength. Idempotent (node 'AMB_cut')."""
+    import bpy
+    w = world or bpy.context.scene.world
+    if not w or not w.use_nodes: return
+    N_, L_ = w.node_tree.nodes, w.node_tree.links
+    if 'AMB_cut' in N_: N_['AMB_cut'].inputs[2].default_value = k; return
+    for bg in [n for n in N_ if n.type == 'BACKGROUND']:
+        s0 = bg.inputs['Strength'].default_value
+        lp = N_.new('ShaderNodeLightPath')
+        ma = N_.new('ShaderNodeMath'); ma.name = 'AMB_cut'; ma.operation = 'MULTIPLY_ADD'   # cam * (1-k) + k
+        ma.inputs[1].default_value = 1.0 - k; ma.inputs[2].default_value = k
+        L_.new(lp.outputs['Is Camera Ray'], ma.inputs[0])
+        mu = N_.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = s0
+        L_.new(ma.outputs[0], mu.inputs[0]); L_.new(mu.outputs[0], bg.inputs['Strength'])
+        break

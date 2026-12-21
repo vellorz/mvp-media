@@ -186,11 +186,11 @@ def build():
     # dressing to Rick's ~8 props per frame: wall lanterns either side, potted plants, barrel + crates, a cart wheel
     for side in (-1, 1): S.lantern(f'gt_lantern{side}', (side * (r + 1.05), WY - 0.25, 2.9), 0.0, wall_y=WY - 0.0)
     pot = M.flat('gt_terracotta', (0.50, 0.20, 0.08), 0.85); green = M.cloth('gt_potleaf', (0.10, 0.22, 0.06))
-    for px in (-(r + 1.5), (r + 1.5)):
+    for px in (-(r + 1.95), (r + 1.95)):   # clear of the barrel and the leaning cart wheel (setcheck.collisions)
         S.cyl('gt_pot', (px, WY - 0.6, 0.25), 0.26, 0.5, pot, 16, r2=0.2)
         o = S.cyl('gt_potplant', (px, WY - 0.6, 0.75), 0.36, 0.55, green, 12); o.modifiers.new('sub', 'SUBSURF').levels = 2
     bw_ = M.planks('gt_barrelwood', (0.30, 0.16, 0.07), board=0.11); hp_ = M.flat('gt_hoop', (0.09, 0.09, 0.085), 0.45, 0.7)
-    S.barrel((-3.3, WY - 0.7, 0.0), bw_, hp_)
+    S.barrel((-2.6, WY - 0.7, 0.0), bw_, hp_)   # was -3.3: it passed through the potted plant (owner Dec 21)
     cm = M.planks('gt_crate', (0.42, 0.28, 0.13), board=0.1)
     S.box('crate', (-3.0, WY - 1.45, 0.25), (0.6, 0.5, 0.5), cm, 0.012); S.box('crate', (-3.05, WY - 1.4, 0.75), (0.5, 0.45, 0.5), cm, 0.012)
     wh = S.cyl('gt_cartwheel', (2.55, WY - 0.25, 0.55), 0.55, 0.08, M.planks('gt_wheel', (0.28, 0.16, 0.07), axis='Z'), 24, rot=(math.radians(90), math.radians(12), 0))
@@ -198,16 +198,39 @@ def build():
     # houses across the street edge (left/right) to close the frame in wide shots
     for k, (hx, w_, c) in enumerate(((-16, 6, (0.62, 0.45, 0.25)), (15.5, 7, (0.58, 0.30, 0.24)))):
         S.box(f'gt_house{k}', (hx, 1.0, 4.5), (w_, 6, 9), M.plaster(f'gt_house{k}', c))
-    # foreground occluders for low wides: a stone water trough (owner Dec 21: the plain mounting block read as a blank
-    # white box) + a basket. Hollow stone walls, water surface, moss along the back rim.
-    tx, ty, TL, TW, TH, T = -2.6, -2.4, 1.3, 0.55, 0.5, 0.08
-    tst = M.stone('gt_troughstone', (0.42, 0.37, 0.29))   # weathered mid-tone stone, not the white lime (owner asked what the white box was)
-    tr = S.box('gt_trough', (tx, ty, T / 2), (TL, TW, T), tst, 0.02); tr['grounded'] = True
-    z0 = T / 2   # children use coordinates local to the trough base (parent without inverse, like the gate straps)
-    for sy in (-1, 1): S.box('gt_trough_side', (0, sy * (TW - T) / 2, T + (TH - T) / 2 + 0.001 - z0), (TL, T, TH - T), tst, 0.02).parent = tr
-    for sx in (-1, 1): S.box('gt_trough_end', (sx * (TL - T) / 2, 0, T + (TH - T) / 2 + 0.001 - z0), (T, TW - 2 * T - 0.004, TH - T), tst, 0.02).parent = tr
-    S.box('gt_trough_water', (0, 0, TH - 0.09 - z0), (TL - 2 * T - 0.01, TW - 2 * T - 0.01, 0.02), M.water('gt_trough_water', deep=(0.03, 0.12, 0.16), shallow=(0.10, 0.28, 0.30))).parent = tr
-    S.box('gt_trough_moss', (0.1, (TW - T) / 2, TH + 0.012 - z0), (TL * 0.7, T * 0.9, 0.02), M.flat('gt_moss', (0.12, 0.30, 0.05), 0.95), 0.008).parent = tr
+    # foreground occluder for low wides (owner Dec 21: the trough "looks off"): a monastery handcart, Rick-style dressing
+    # with a readable silhouette (two big spoked wheels, slatted bed, shafts on a prop stick) and a colour accent
+    # (a basket of oranges + a flour sack). One assembly: empty root on the ground, every part its child.
+    cart = bpy.data.objects.new('gt_cart', None); cart.location = (-2.7, -2.5, 0.0); cart.rotation_euler.z = math.radians(-24); S.link(cart)
+    cw_ = M.planks('gt_cartwood', (0.42, 0.27, 0.13), board=0.12); cw2 = M.planks('gt_cartwood2', (0.34, 0.20, 0.09), board=0.1)
+    parts = []
+    WR = 0.42; BZ = WR + 0.06                                  # wheel radius, bed underside height
+    parts.append(S.box('gt_cart_bed', (0, 0, BZ + 0.025), (1.25, 0.78, 0.05), cw_, 0.006))
+    for sy in (-1, 1):
+        parts.append(S.box('gt_cart_side', (0, sy * 0.372, BZ + 0.05 + 0.13), (1.24, 0.03, 0.26), cw_, 0.004))
+        for k in range(4): parts.append(S.box('gt_cart_stake', (-0.55 + k * 0.367, sy * 0.395, BZ + 0.05 + 0.15), (0.04, 0.012, 0.32), cw2, 0.003))
+        parts.append(S.box('gt_cart_shaft', (-1.05, sy * 0.30, BZ - 0.02), (0.95, 0.05, 0.05), cw2, 0.004))
+        w_ = S.cyl('gt_cart_wheel', (0.12, sy * 0.47, WR + 0.002), WR, 0.072, cw2, 28, rot=(math.radians(90), 0, 0)); parts.append(w_)
+        parts.append(S.cyl('gt_cart_hub', (0.12, sy * 0.51, WR + 0.002), 0.07, 0.06, iron, 12, rot=(math.radians(90), 0, 0)))
+        parts.append(S.cyl('gt_cart_tyre', (0.12, sy * 0.47, WR + 0.002), WR + 0.012, 0.064, iron, 28, rot=(math.radians(90), 0, 0)))
+    parts.append(S.box('gt_cart_end', (0.605, 0, BZ + 0.05 + 0.13), (0.03, 0.70, 0.26), cw_, 0.004))
+    parts.append(S.box('gt_cart_end', (-0.605, 0, BZ + 0.05 + 0.10), (0.03, 0.70, 0.20), cw_, 0.004))
+    parts.append(S.box('gt_cart_axle', (0.12, 0, WR + 0.002), (0.06, 0.88, 0.06), iron, 0.004))
+    parts.append(S.box('gt_cart_prop', (-1.40, 0, (BZ - 0.045) / 2 + 0.001), (0.05, 0.62, BZ - 0.047), cw2, 0.004))   # stick under the shafts
+    bk = M.planks('gt_cartbasket', (0.48, 0.32, 0.14), board=0.03, axis='X')
+    parts.append(S.cyl('gt_cart_basket', (0.22, -0.10, BZ + 0.05 + 0.14 + 0.001), 0.20, 0.28, bk, 16, r2=0.23))
+    orm = M.flat('gt_orange', (0.85, 0.32, 0.02), 0.5); lfm = M.flat('gt_orangeleaf', (0.08, 0.30, 0.05), 0.6)
+    rr = random.Random(11)
+    for k in range(9):
+        a_ = k * 2.4; rad = 0.0 if k == 0 else 0.15 + 0.03 * (k % 2)
+        o_ = S.cyl('gt_cart_orange', (0.22 + rad * math.cos(a_), -0.10 + rad * math.sin(a_), BZ + 0.05 + 0.29 + (0.05 if k == 0 else 0.0) + 0.01 * rr.random()), 0.055, 0.11, orm, 12, r2=0.055)
+        o_.modifiers.new('sub', 'SUBSURF').levels = 2; parts.append(o_)
+    parts.append(S.box('gt_cart_leaf', (0.24, -0.10, BZ + 0.05 + 0.40), (0.09, 0.04, 0.012), lfm))
+    sk = S.cyl('gt_cart_sack', (-0.25, 0.10, BZ + 0.05 + 0.15), 0.21, 0.30, M.cloth('gt_burlap', (0.50, 0.38, 0.22)), 16, r2=0.15)   # squat burlap sack (a pale smooth one read as an egg)
+    sk.modifiers.new('sub', 'SUBSURF').levels = 1; parts.append(sk)
+    parts.append(S.cyl('gt_cart_sacktie', (-0.25, 0.10, BZ + 0.05 + 0.31), 0.05, 0.05, M.cloth('st_rope', (0.50, 0.38, 0.22)), 10))
+    parts.append(S.cyl('gt_cart_sacktop', (-0.25, 0.10, BZ + 0.05 + 0.355), 0.07, 0.05, M.cloth('gt_burlap', (0.50, 0.38, 0.22)), 10, r2=0.03))
+    for p_ in parts: p_.parent = cart                          # local coords (parent without inverse, like the gate straps)
     S.cyl('gt_basket', (2.8, -2.2, 0.22), 0.3, 0.44, M.planks('gt_wicker', (0.40, 0.28, 0.12), board=0.04, axis='X'), 16, r2=0.36)
     # ---- light: low warm morning sun from screen-left, cool sky; _CHR twin (lightlink.apply enables it)
     import rickset as RS

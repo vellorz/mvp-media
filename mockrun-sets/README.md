@@ -21,3 +21,13 @@ a sun or a lit opening, never a door). `SETCHECK_REPORT=1` reports without fixin
 seamcheck.py: render-pass gate for black seams. `seamcheck.py render BLEND ALL|CAM,.. FRAME OUTDIR [PCT]` (bpy) then
 `python3 seamcheck.py check OUTDIR/<cam>_f<frame> ...` (numpy, scipy, PIL, OpenEXR). Flags light paint that gets no
 light AND looks black. All 20 set cameras pass (Dec 21). Assembly: run it on each shot's key frames before handing to R.
+
+## Dec 21: collision gate + standing pre-post review (owner: "catch these before I see them")
+- setcheck.collisions (in all_sets): dressing props (root + children = one prop) may not pass through each other;
+  resting contact < 4 cm is fine, sacks nest, foliage clumps a prop passes through are deleted. Multi-part props
+  (bench, chairs, bike, sugarcone tips, sack ties, gate cart) are parented so they move and ground as one.
+- floating_props now grounds the whole assembly (lowest child), not the root mesh alone.
+- Before ANY still goes to the owner: (1) set gates, (2) seamcheck all cams, (3) review/crops.py tiles and a look at
+  every tile, (4) PC apicheck job with review/set_review_rules.json (collisions, unjustified shadows, mismatched pairs,
+  floating, black glitches, blank primitives, duplicate text, Rick-gap note) on the PC stills.
+- Lighting: mats.ambient_cut(0.6) = world lights the set at 0.6x while the camera still sees the full sky.

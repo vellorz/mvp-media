@@ -364,6 +364,26 @@ for _ in range(6):
     _place(D); fh, _dd = _frac(c6, 'S06_monk'); D *= fh / 0.36
 _place(D); sc.frame_set(walk0); fs_ = _frac(c6, 'S06_monk')[0]; sc.frame_set(walk1 + 2)
 print('J2_FRAMING pop: cam %.2f m from the door, h 0.5 m, 20 mm, yaw 35; monk %.2f of frame at walk start -> %.2f at the door' % (D, fs_, _frac(c6, 'S06_monk')[0]))
+# owner 04:21Z: the tie on top of each sack floated. Seat every sack tie on the sack under it (ray cast from its own bottom, 1 cm embed)
+def _seat_ties():
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); n = 0
+    for o in [o for o in O if o.type == 'MESH' and re.match(r'sack_tie', o.name)]:
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; z0 = min(v.z for v in bb)
+        cx = sum(v.x for v in bb) / 8; cy = sum(v.y for v in bb) / 8
+        hit = None; ob = None
+        for dx, dy in ((0, 0), (.03, 0), (-.03, 0), (0, .03), (0, -.03), (.05, .05), (-.05, -.05)):   # sacks have an open neck: take the highest surface around it
+            src = Vector((cx + dx, cy + dy, max(v.z for v in bb) + 1.0))
+            for _ in range(6):
+                ok, loc, nrm, i_, ob_, mw_ = sc.ray_cast(dg, src, Vector((0, 0, -1)))
+                if not ok: break
+                if ob_ is o: src = loc - Vector((0, 0, .001)); continue
+                if hit is None or loc.z > hit.z: hit, ob = loc, ob_
+                break
+        if hit is not None and abs(z0 - (hit.z - 0.01)) > 0.003:
+            d = z0 - (hit.z - 0.01); o.matrix_world.translation.z -= d; n += 1
+            print('TIE_SEAT', o.name, 'moved %+.3f m onto' % -d, ob.name)
+    return n
+_seat_ties()
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = 0.0   # S sets' grade: AgX greys the white cards (pop report)
 sc.cycles.samples = 16; sc.cycles.use_denoising = True   # R: rvk7 standard 16 spp + denoise (Blender default 4096 was left in v1)
 # S07 marker shares the J2 camera (no cut on a 'move' join)

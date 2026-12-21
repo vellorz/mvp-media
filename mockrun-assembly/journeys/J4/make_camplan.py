@@ -1,7 +1,8 @@
-"""make_camplan.py (J4): K's camera_plan.json -> camplan_j4.json: only S12-S18, subjects renamed to the J4 objects.
-  python make_camplan.py camera_plan.json camplan_j4.json"""
+"""make_camplan.py (J4): K's camera_plan.json -> camplan_j4.json: only J4 shots, subjects renamed to the J4 objects.
+  python make_camplan.py camera_plan.json camplan_j4.json [S12,S13,...]"""
 import json, sys
-d = json.load(open(sys.argv[1])); W = ['S%02d' % i for i in range(12, 19)]
+d = json.load(open(sys.argv[1])); W = sys.argv[3].split(',') if len(sys.argv) > 3 else ['S%02d' % i for i in range(12, 19)]
+d['beat_mode'] = True
 d['shots'] = [s for s in d['shots'] if s['shot'] in W]; d['beats'] = [b for b in d.get('beats', []) if b['shot'] in W]
 d['subjects'].update(monk='S12_monk', shopman='S12_shopman', boy='S12_boy', passer1='S12_extra_1', family='S12_family_1',
                      queue_tracker='queue_tracker', tray='J4_tray_S12')

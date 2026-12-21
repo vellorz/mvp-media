@@ -167,6 +167,31 @@
    "to": "again.",
    "act": "puff",
    "who": "monk"
+  },
+  {
+   "at": "I",
+   "to": "bake.",
+   "act": "talk",
+   "who": "monk",
+   "mouth": "vo_flap",
+   "face_to": "shopman",
+   "note": "owner 07:10Z: quoted line, mouth must speak it"
+  },
+  {
+   "at": "Sweets?",
+   "to": "that.",
+   "act": "talk",
+   "who": "shopman",
+   "mouth": "vo_flap",
+   "face_to": "monk",
+   "clip_f": 748
+  },
+  {
+   "at": "burnt.",
+   "act": "talk",
+   "who": "shopman",
+   "mouth": "vo_flap",
+   "deadpan": true
   }
  ]
 }

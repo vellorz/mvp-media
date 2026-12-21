@@ -89,7 +89,7 @@ def build():
                      tile=5.0, keep_hue=0.12, normal=0.1, flatten=0.5, fallback=lambda: M.cobbles('gt_setts_p'))   # bigger, softer joints (setmatch weak_edge/calm)   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
     # ground: street + a stone threshold step under the gate
     S.box('gt_street', (0, -4, -0.05), (60, 16, 0.1), setts)
-    S.box('gt_path', (0, -3.0, 0.011), (2.6, 10.8, 0.02), M.cobbles('gt_pathflags', c1=(0.36, 0.33, 0.27), c2=(0.26, 0.24, 0.19), joint=(0.10, 0.09, 0.07), size=0.62, joint_w=0.035, bump=0.35), 0.006)   # big worn flagstones to the gate, procedural: one calm value per flag + thin dark joints (setmatch f4e03f2: the scan's lichen/blotches kept weak_edge .331 whatever the flatten; a plain slab read as concrete)
+    S.box('gt_path', (0, -3.0, 0.011), (2.6, 10.8, 0.02), M.cobbles('gt_pathflags', c1=(0.36, 0.33, 0.27), c2=(0.26, 0.24, 0.19), joint=(0.10, 0.09, 0.07), size=0.62, joint_w=0.035, bump=0.35, grain=0.045), 0.006)   # big worn flagstones to the gate, procedural: one calm value per flag + thin dark joints (setmatch f4e03f2: the scan's lichen/blotches kept weak_edge .331 whatever the flatten; a plain slab read as concrete)
     S.box('gt_threshold', (0, WY - 0.35 + RC / 2, 0.06), (GW + 1.4, 0.9 + RC, 0.12), lime, 0.02)
     # behind the gate: an open sunny courtyard (Rick #22: every opening shows something behind it); the leaf gap is
     # covered by the right leaf's batten, and the leaves can swing inward without hitting a back plate
@@ -238,7 +238,21 @@ def build():
     parts.append(S.cyl('gt_cart_sacktie', (-0.25, 0.10, BZ + 0.05 + 0.31), 0.05, 0.05, M.cloth('st_rope', (0.50, 0.38, 0.22)), 10))
     parts.append(S.cyl('gt_cart_sacktop', (-0.25, 0.10, BZ + 0.05 + 0.355), 0.07, 0.05, M.cloth('gt_burlap', (0.50, 0.38, 0.22)), 10, r2=0.03))
     for p_ in parts: p_.parent = cart                          # local coords (parent without inverse, like the gate straps)
-    S.cyl('gt_basket', (2.8, -2.2, 0.22), 0.3, 0.44, M.planks('gt_wicker', (0.40, 0.28, 0.12), board=0.04, axis='X'), 16, r2=0.36)
+    # wicker basket heaped with apples, rim + arched handle (API review SR6: the bare tan cylinder read as a featureless block)
+    wk_ = M.planks('gt_wicker', (0.40, 0.28, 0.12), board=0.04, axis='X')
+    bkt = S.cyl('gt_basket', (2.8, -2.2, 0.22), 0.3, 0.44, wk_, 16, r2=0.36)
+    kids = [S.cyl('gt_basket_rim', (2.8, -2.2, 0.44), 0.375, 0.035, wk_, 20)]
+    am_ = [M.flat('gt_apple_r', (0.62, 0.06, 0.04), 0.45), M.flat('gt_apple_g', (0.40, 0.55, 0.08), 0.45)]
+    for j in range(9):
+        rr = 0.0 if j == 0 else 0.2; a_ = j * 0.785
+        kids.append(S.ico('gt_basket_apple', (2.8 + rr * math.cos(a_), -2.2 + rr * math.sin(a_), 0.47 + (0.08 if j == 0 else 0.0)), 0.075, am_[j % 3 == 1], 1))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.33, minor_radius=0.018, location=(2.8, -2.2, 0.44), rotation=(math.pi / 2, 0, 0.6))
+    hd = bpy.context.active_object; hd.name = 'gt_basket_handle'; hd.data.materials.append(wk_)
+    bm_h = __import__('bmesh').new(); bm_h.from_mesh(hd.data)
+    __import__('bmesh').ops.delete(bm_h, geom=[v for v in bm_h.verts if v.co.y < -0.02], context='VERTS'); bm_h.to_mesh(hd.data); bm_h.free()
+    for c_ in list(hd.users_collection): c_.objects.unlink(hd)
+    S.link(hd); kids.append(hd)
+    S.adopt(bkt, *kids)
     # ---- light: low warm morning sun from screen-left, cool sky; _CHR twin (lightlink.apply enables it)
     import rickset as RS
     sun_dir = Vector((0.85, -0.32, 0.42)).normalized()   # Rick side key from screen-right (set-detail thread setmatch: L10 .36 -> band; was frontal-left)

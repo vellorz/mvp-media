@@ -47,7 +47,17 @@ def stone(name, rgb=(0.62, 0.58, 0.50), rough=0.8):
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.12; L.new(sp.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
     p.inputs['Roughness'].default_value = rough; return m
 
-def cobbles(name, c1=(0.42, 0.40, 0.36), c2=(0.30, 0.29, 0.27), joint=(0.10, 0.09, 0.08), size=0.16, joint_w=0.09, bump=0.6):
+def _grain(N, L, col, amt=0.04, scale=500.0):
+    """fine value grain AFTER the calm per-stone tone (setmatch Dec 21: procedural setts were too clean at 1-2 px, grain
+    .475 vs band): +-amt value from a fine noise, no mid-scale blotches."""
+    tc = N.new('ShaderNodeTexCoord'); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 1.0
+    L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.3; mr.inputs['From Max'].default_value = 0.7
+    mr.inputs['To Min'].default_value = 1 - amt; mr.inputs['To Max'].default_value = 1 + amt; L.new(nz.outputs['Fac'], mr.inputs['Value'])
+    mu = N.new('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs['Factor'].default_value = 1.0
+    L.new(col, mu.inputs[6]); L.new(mr.outputs['Result'], mu.inputs[7]); return mu.outputs[2]
+
+def cobbles(name, c1=(0.42, 0.40, 0.36), c2=(0.30, 0.29, 0.27), joint=(0.10, 0.09, 0.08), size=0.16, joint_w=0.09, bump=0.6, grain=0.0):
     """Lisbon-style street setts: rounded voronoi stones, per-stone value jitter, dark joints, bump."""
     m, nt = _new(name)
     if nt is None: return m
@@ -66,7 +76,7 @@ def cobbles(name, c1=(0.42, 0.40, 0.36), c2=(0.30, 0.29, 0.27), joint=(0.10, 0.0
     mx.inputs['A'].default_value = (*joint, 1); L.new(cr.outputs['Color'], mx.inputs['B'])
     dr, _ = _drift(N, L, (1, 1, 1), 0.08, 0.12)
     mm = N.new('ShaderNodeMix'); mm.data_type = 'RGBA'; mm.blend_type = 'MULTIPLY'; mm.inputs['Factor'].default_value = 1.0
-    L.new(mx.outputs[2], mm.inputs[6]); L.new(dr, mm.inputs[7]); L.new(mm.outputs[2], p.inputs['Base Color'])
+    L.new(mx.outputs[2], mm.inputs[6]); L.new(dr, mm.inputs[7]); L.new(_grain(N, L, mm.outputs[2], grain) if grain else mm.outputs[2], p.inputs['Base Color'])
     pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 0.5; L.new(j.outputs['Result'], pw.inputs[0])
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.02
     L.new(pw.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
@@ -85,7 +95,7 @@ def setts(name, c1=(0.38, 0.35, 0.29), c2=(0.26, 0.24, 0.19), joint=(0.10, 0.09,
     br.inputs['Color1'].default_value = (*c1, 1); br.inputs['Color2'].default_value = (*c2, 1); br.inputs['Mortar'].default_value = (*joint, 1)
     dr, _ = _drift(N, L, (1, 1, 1), 0.10, 0.08)
     mm = N.new('ShaderNodeMix'); mm.data_type = 'RGBA'; mm.blend_type = 'MULTIPLY'; mm.inputs['Factor'].default_value = 1.0
-    L.new(br.outputs['Color'], mm.inputs[6]); L.new(dr, mm.inputs[7]); L.new(mm.outputs[2], p.inputs['Base Color'])
+    L.new(br.outputs['Color'], mm.inputs[6]); L.new(dr, mm.inputs[7]); L.new(_grain(N, L, mm.outputs[2], 0.045), p.inputs['Base Color'])
     iv = N.new('ShaderNodeMath'); iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1.0; L.new(br.outputs['Fac'], iv.inputs[1])
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.02
     L.new(iv.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])

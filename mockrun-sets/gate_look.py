@@ -138,7 +138,19 @@ def verge(name, x0, x1):
         x = x0 + 0.15 + i / 4.0
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.2 + 0.07 * ((i * 7) % 3), location=(x, 2.2 + 0.25 * ((i * 5) % 3), 0.06))
         c = bpy.context.active_object; c.name = f'{name}_clump{i}'; c.scale = (1.2, 0.8, 0.7); c.data.materials.append(m)
+    # wild flowers in the verge (API review SR8: "plain grass patches"): small white / yellow / red heads in loose clusters
+    fl = [bpy.data.materials.get(n) or _flower_mat(n, c_) for n, c_ in (('gt_flw_w', (0.92, 0.90, 0.84)), ('gt_flw_y', (0.95, 0.72, 0.08)), ('gt_flw_r', (0.75, 0.08, 0.06)))]
+    import random as _r; rf = _r.Random(hash(name) % 1000)
+    for i in range(int((x1 - x0) * 6)):
+        x = rf.uniform(x0 + 0.1, x1 - 0.1); y = rf.uniform(1.4, 2.6)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.045, location=(x, y, 0.035))
+        f = bpy.context.active_object; f.name = f'{name}_clumpflower{i}'; f.scale = (1, 1, 0.6); f.data.materials.append(fl[i % 3])
     return o
+
+
+def _flower_mat(name, rgb):
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = _bsdf(m); b.inputs['Base Color'].default_value = (*rgb, 1); b.inputs['Roughness'].default_value = 0.6
+    return m
 
 
 def vista(name='RK_vista'):

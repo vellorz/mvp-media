@@ -259,7 +259,15 @@ def shopfront(x, era, rnd, glow_E):
                 o = cyl('sugarcone', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.16), 0.07, 0.3, M.cloth('st_bluepaper', (0.03, 0.08, 0.30)), 16, r2=0.0)
                 adopt(o, cyl('sugarcone_tip', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.29), 0.032, 0.05, M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7), 12, r2=0.0))
             else:
-                box('tartbox', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.06), (0.2, 0.2, 0.1), M.flat('st_box', (0.80, 0.78, 0.72), 0.6), 0.005)
+                # pasteis de nata on a tray (API review SR6: plain grey boxes didn't read as pastries): golden shell,
+                # custard top, dark caramel spot
+                tz = 1.0 + k * 0.5 + 0.015
+                tr = box('tart_tray', (gx, FY + 0.6, tz + 0.005), (0.24, 0.26, 0.01), M.flat('st_tray', (0.55, 0.55, 0.56), 0.3, 1.0))
+                for (ox, oy) in ((-0.06, -0.065), (0.06, -0.065), (0.0, 0.065)):
+                    sh = cyl('tart_shell', (gx + ox, FY + 0.6 + oy, tz + 0.03), 0.05, 0.04, M.flat('st_tartshell', (0.62, 0.34, 0.09), 0.7), 16, r2=0.06)
+                    cu = cyl('tart_custard', (gx + ox, FY + 0.6 + oy, tz + 0.051), 0.05, 0.004, M.flat('st_custard', (0.98, 0.76, 0.22), 0.5), 16)
+                    sp_ = cyl('tart_spot', (gx + ox + 0.012, FY + 0.6 + oy - 0.01, tz + 0.054), 0.017, 0.003, M.flat('st_caramel', (0.22, 0.10, 0.03), 0.6), 10)
+                    adopt(tr, sh, cu, sp_)
     box('shop_glass', (wx, FY - 0.0, 1.55), (ww, 0.015, wh), M.glass_clear())
     for sx in (-1, 1): box('shop_wjamb', (wx + sx * (ww / 2 + 0.08), FY - 0.05, 1.55), (0.16, 0.12, wh + 0.2), frame_m, 0.01)
     box('shop_wsill', (wx, FY - 0.1, 0.70), (ww + 0.35, 0.22, 0.08), frame_m, 0.01)
@@ -338,23 +346,33 @@ def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail
     if sail:
         parts.append(cyl('boat_mast', (0, length * 0.12, 3.3), 0.07, 5.6, trim, 12))
         parts.append(cyl('boat_yard', (0, length * 0.12, 4.6), 0.045, 4.4, trim, 10, rot=(0, math.radians(90), math.radians(rnd.uniform(-25, 25)))))
-        s = cyl('boat_sail', (0, length * 0.12, 4.45), 0.16, 3.6, M.cloth('st_sail', (0.75, 0.66, 0.50)), 14, rot=(0, math.radians(90), parts[-1].rotation_euler[2]))
-        s.scale = (1.0, 1.25, 1.0); parts.append(s)
-        # rigging so the furled sail hangs from the masthead (API review: it read as a cylinder floating on the mast)
-        import mathutils
-        mt = mathutils.Vector((0, length * 0.12, 6.05)); yr = parts[-2].rotation_euler[2]
+        # SET square sail hanging from the yard with a wind belly + painted band (API review SR6 x3: the furled tube with
+        # gaskets read as "blank cylinders/eggs"; an open sail reads instantly). Mesh in local coords, origin on the yard.
+        yr = parts[-1].rotation_euler[2]; import mathutils
+        sm_ = bpy.data.meshes.new('boat_sail'); sb_ = bmesh.new(); nu, nv = 12, 10; grid = []
+        for iv in range(nv + 1):
+            v_ = iv / nv; row = []
+            for iu in range(nu + 1):
+                u_ = iu / nu; half = 1.95 - 0.35 * v_   # a little narrower at the foot
+                row.append(sb_.verts.new(((u_ * 2 - 1) * half, 0.45 * math.sin(math.pi * u_) * math.sin(math.pi * min(1.0, v_ * 1.15)), -0.08 - 2.75 * v_)))
+            grid.append(row)
+        for iv in range(nv):
+            for iu in range(nu): sb_.faces.new((grid[iv][iu], grid[iv][iu + 1], grid[iv + 1][iu + 1], grid[iv + 1][iu]))
+        sb_.to_mesh(sm_); sb_.free()
+        for f_ in sm_.polygons: f_.use_smooth = True
+        sl_ = M.cloth('st_sailcloth', (0.86, 0.80, 0.66)); M.hull_band(sl_, -1.75, -1.35, (0.62, 0.10, 0.06)); sm_.materials.append(sl_)
+        s = bpy.data.objects.new('boat_sail', sm_); s.location = (0, length * 0.12, 4.6); s.rotation_euler = (0, 0, yr); link(s)
+        sd_ = s.modifiers.new('solid', 'SOLIDIFY'); sd_.thickness = 0.015; parts.append(s)
+        # rigging so the sail hangs from the masthead; sheets from the clews to the gunwale
+        mt = mathutils.Vector((0, length * 0.12, 6.05))
         rope = M.cloth('st_rope', (0.50, 0.38, 0.22))
         def line(nm, a_, b_):
             d = b_ - a_; c_ = cyl(nm, tuple((a_ + b_) / 2), 0.012, d.length, rope, 6); c_.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); parts.append(c_)
         for sgn in (-1, 1):
             end = mathutils.Vector((sgn * 2.0 * math.cos(yr), length * 0.12 + sgn * 2.0 * math.sin(yr), 4.6))
             line('boat_lift', mt, end)
-        for g in range(7):   # gaskets: rope ties round the furled sail (it read as a featureless cylinder)
-            t_ = -1.5 + g * 0.5; c_ = mathutils.Vector((t_ * math.cos(yr), length * 0.12 + t_ * math.sin(yr), 4.45))
-            bpy.ops.mesh.primitive_torus_add(major_radius=0.175, minor_radius=0.018, location=tuple(c_), rotation=(0, math.radians(90), yr))
-            gk = bpy.context.active_object; gk.name = 'boat_gasket'; gk.data.materials.append(rope)
-            for cc in list(gk.users_collection): cc.objects.unlink(gk)
-            link(gk); parts.append(gk)
+            clew = mathutils.Vector((sgn * 1.6 * math.cos(yr), length * 0.12 + sgn * 1.6 * math.sin(yr), 4.6 - 2.83))
+            line('boat_sheet', clew, mathutils.Vector((sgn * beam * 0.42, length * 0.12 + sgn * 1.8, 1.0)))
         line('boat_stayF', mt, mathutils.Vector((0, length * 0.47, 1.1))); line('boat_stayA', mt, mathutils.Vector((0, -length * 0.45, 1.0)))
         bpy.ops.mesh.primitive_torus_add(major_radius=0.1, minor_radius=0.025, location=(0, length * 0.12, 4.6))
         pr_ = bpy.context.active_object; pr_.name = 'boat_parrel'; pr_.data.materials.append(trim)
@@ -436,6 +454,14 @@ def build(variant):
         box('fb_house', (xx + ww / 2, yy, 6 + hh / 2), (ww - 0.3, 6, hh), fbm[rx.randrange(len(fbm))])
         cyl('fb_roof', (xx + ww / 2, yy, 6 + hh + 1.8), 3.7, ww + 0.2, fbr, 3, rot=(0, -math.pi / 2, 0)).scale = (0.6, 1.0, 1.0)   # gable prism
         xx += ww
+    # second row stepping up behind + dark-green tree clumps between (API review SR8: "flat low-detail boxes")
+    xx = -320.0; tg_ = M.flat('st_fbtree', (0.08, 0.20, 0.07), 0.9)
+    while xx < 320:
+        ww = rx.uniform(6, 11); hh = rx.uniform(6, 11); yy = -238 - rx.uniform(0, 5); z0_ = 6 + rx.uniform(7, 13)
+        box('fb_house2', (xx + ww / 2, yy, z0_ + hh / 2), (ww - 0.3, 6, hh), fbm[rx.randrange(len(fbm))])
+        cyl('fb_roof2', (xx + ww / 2, yy, z0_ + hh + 1.6), 3.4, ww + 0.2, fbr, 3, rot=(0, -math.pi / 2, 0)).scale = (0.6, 1.0, 1.0)
+        if rx.random() < 0.45: ico('fb_tree', (xx + ww + rx.uniform(-1, 1), yy + 6, z0_ + rx.uniform(1, 4)), rx.uniform(2.6, 4.2), tg_, 1, (1.0, 0.8, 1.3))
+        xx += ww + (rx.uniform(2, 6) if rx.random() < 0.3 else 0)
     # town silhouette detail (API review SR8: the far bank read as a flat block strip): church towers with spires and a
     # hazy hill line behind, with houses climbing it
     tow = M.window_grid(M.plaster('st_fbtower', (0.86, 0.84, 0.78)), w=3.0, h=6.0, mortar=1.6)
@@ -549,6 +575,18 @@ def build(variant):
         sp.points.add(len(pts) - 1)
         for p, (x, y, z) in zip(sp.points, pts): p.co = (x, y, z, 1)
         ro = bpy.data.objects.new('ropecoil', rope); ro.location = (cx, -3.2, 0.0); rope.materials.append(M.cloth('st_rope', (0.50, 0.38, 0.22))); link(ro)
+    # quay dressing in the reverse_river foreground (API review SR8: bare quay): a fish basket and a net pile with
+    # orange cork floats, on the coping (y < -3.5: behind the street-facing cameras, clear of the walk/queue marks)
+    wk_ = M.planks('st_wicker', (0.42, 0.29, 0.13), board=0.04, axis='X')
+    fb_ = cyl('fishbasket', (-0.9, -3.78, 0.08 + 0.17), 0.24, 0.34, wk_, 20, r2=0.28)
+    fk_ = [cyl('fishbasket_rim', (-0.9, -3.78, 0.08 + 0.345), 0.285, 0.03, wk_, 20)]
+    fm_ = M.flat('st_fish', (0.62, 0.66, 0.70), 0.3, 0.6)
+    for j in range(7):
+        a_ = j * 2.4; fk_.append(ico('fishbasket_fish', (-0.9 + 0.13 * math.cos(a_), -3.78 + 0.13 * math.sin(a_), 0.08 + 0.37 + 0.02 * (j % 2)), 0.05, fm_, 2, (2.4, 0.8, 0.6)))
+    adopt(fb_, *fk_)
+    nm_ = M.cloth('st_net', (0.16, 0.13, 0.07)); net_ = ico('netpile', (2.6, -3.8, 0.08 + 0.12), 0.32, nm_, 2, (1.5, 1.0, 0.42))
+    adopt(net_, ico('netpile_fold', (2.45, -3.72, 0.08 + 0.2), 0.2, nm_, 2, (1.3, 0.9, 0.7)), ico('netpile_fold', (2.82, -3.86, 0.08 + 0.17), 0.17, nm_, 2, (1.2, 1.0, 0.8)))   # lumpy brown net (a smooth teal disc read as a cushion)
+    adopt(net_, *[ico('netpile_float', (2.6 + 0.36 * math.cos(j * 1.3), -3.8 + 0.22 * math.sin(j * 1.3), 0.08 + 0.17 + 0.03 * (j % 2)), 0.055, M.flat('st_corkfloat', (0.90, 0.36, 0.06), 0.6), 1) for j in range(5)])
     if era == 'old':
         for k, (bx, by, rz, c) in enumerate(((-10, -8.5, 0.15, (0.35, 0.06, 0.04)), (2.5, -9.5, -0.1, (0.10, 0.16, 0.25)), (15, -8.8, 0.05, (0.30, 0.20, 0.06)))):
             boat((bx, by, -1.0), length=9.5, beam=2.8, rz=math.pi / 2 + rz, rgb=c, seed=k)

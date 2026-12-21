@@ -64,6 +64,8 @@ def main():
     for n, v, ok, band in lchecks(L): R.append((n, round(v, 2), ok, band))
     rep = json.load(open(os.path.join(out, 'mix_report.json'))); sfx = [e for e in rep['sfx'] if e.get('file')]
     fps = 30; Sst = load(os.path.join(out, 'stem_sfx.wav'))
+    # sync is judged on the contact hits alone: sweetener layers (cloth swish into a grab, riser) may start before the frame by design
+    lp_ = os.path.join(out, 'stem_layers.wav'); Hit = Sst - load(lp_) if os.path.exists(lp_) else Sst
     # S1 coverage
     cons = []
     for p in opt('--contacts'):
@@ -73,7 +75,7 @@ def main():
         R.append(('S1 contacts with SFX', f'{len(cons) - len(miss)}/{len(cons)}', not miss, 'all'))
         if miss: warn.append('S1 missing at frames ' + ','.join(str(m['f']) for m in miss[:20]))
     # S2 sync on the SFX stem (isolate each event: mute others within 0.2 s window by measuring on its own start)
-    d = [onset_near(Sst, e['frame'] / fps, fps=fps) for e in sfx]; dv = np.array([x for x in d if x is not None])
+    d = [onset_near(Hit, e['frame'] / fps, fps=fps) for e in sfx]; dv = np.array([x for x in d if x is not None])
     within = float(np.mean(np.abs(dv) <= 1.0)) if len(dv) else 0; med = float(np.median(np.abs(dv))) if len(dv) else 99
     R.append(('S2 sync within +-1 f', f'{within:.0%} (median |d| {med:.2f} f, n={len(dv)})', within >= 0.9 and med <= 1, '>=90 %, med<=1 f'))
     # S3 cuts

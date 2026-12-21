@@ -1,0 +1,3 @@
+[{"ch": "monk", "text": "I can bake"},
+ {"ch": "shopman", "text": "Sweets? From a monk? Nobody will buy that.", "stress": ["Sweets?", "Nobody"]},
+ {"ch": "shopman", "text": "burnt"}]

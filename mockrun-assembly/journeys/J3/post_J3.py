@@ -10,7 +10,7 @@ def L(p, tgt, w): return (p, tgt, 20.25 * (tgt - p).length / w)   # lens that gi
 C1, C2 = P(0.80, 1.62, (0, 0, 0), 0)[0], P(0.95, 1.60, (0, 0, 0), 0)[0]
 MED = P(0.0, 1.45, (mk.x + 0.02, mk.y, 1.19), 31)
 # egg and dough: whole face and prop both inside; whisk: so close that only hand and bowl show
-EGG, EGG2 = L(C1, Vector((bowl.x - 0.15, 2.75, 1.22)), 0.98), L(C2, Vector((bowl.x - 0.15, 2.75, 1.20)), 0.92)
+EGG, EGG2 = L(C1, Vector((bowl.x - 0.15, 2.75, 1.20)), 1.28), L(C2, Vector((bowl.x - 0.15, 2.75, 1.14)), 0.82)
 T1 = P(1.0, 1.85, (0, 0, 0), 0)[0]; T2 = P(1.1, 1.85, (0, 0, 0), 0)[0]
 TIN, TIN2 = L(T1, tray + Vector((0.0, 0, 0.035)), 0.50), L(T2, tray + Vector((0.0, 0, 0.035)), 0.45)
 WHK, WHK2 = L(T1, bowl + Vector((-0.01, 0, 0.04)), 0.48), L(T2, bowl + Vector((0.0, 0, 0.04)), 0.42)

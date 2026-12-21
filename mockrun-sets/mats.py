@@ -72,6 +72,25 @@ def cobbles(name, c1=(0.42, 0.40, 0.36), c2=(0.30, 0.29, 0.27), joint=(0.10, 0.0
     L.new(pw.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
     p.inputs['Roughness'].default_value = 0.75; return m
 
+def setts(name, c1=(0.38, 0.35, 0.29), c2=(0.26, 0.24, 0.19), joint=(0.10, 0.09, 0.07), w=0.30, h=0.17, mortar=0.012, bump=0.4):
+    """calm rectangular road setts (setmatch Dec 21: scan setts kept in-stone speckle, weak_edge ~.29 vs Rick .18):
+    one tone per sett (brick colour jitter), thin dark joints, low drift, soft bevel bump. Rows run along X."""
+    m, nt = _new(name)
+    if nt is None: return m
+    N, L = nt.nodes, nt.links; p = N['Principled BSDF']
+    tc = N.new('ShaderNodeTexCoord'); br = N.new('ShaderNodeTexBrick'); L.new(tc.outputs['Object'], br.inputs['Vector'])
+    br.offset = 0.5; br.squash = 1.0; br.inputs['Scale'].default_value = 1.0
+    br.inputs['Brick Width'].default_value = w; br.inputs['Row Height'].default_value = h
+    br.inputs['Mortar Size'].default_value = mortar; br.inputs['Mortar Smooth'].default_value = 0.6; br.inputs['Bias'].default_value = 0.0
+    br.inputs['Color1'].default_value = (*c1, 1); br.inputs['Color2'].default_value = (*c2, 1); br.inputs['Mortar'].default_value = (*joint, 1)
+    dr, _ = _drift(N, L, (1, 1, 1), 0.10, 0.08)
+    mm = N.new('ShaderNodeMix'); mm.data_type = 'RGBA'; mm.blend_type = 'MULTIPLY'; mm.inputs['Factor'].default_value = 1.0
+    L.new(br.outputs['Color'], mm.inputs[6]); L.new(dr, mm.inputs[7]); L.new(mm.outputs[2], p.inputs['Base Color'])
+    iv = N.new('ShaderNodeMath'); iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1.0; L.new(br.outputs['Fac'], iv.inputs[1])
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.02
+    L.new(iv.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
+    p.inputs['Roughness'].default_value = 0.8; return m
+
 def planks(name, rgb=(0.30, 0.17, 0.08), board=0.14, axis='Z', rough=0.7):
     """painted / oiled boards (doors, shutters, cart): board seams + grain streaks, clean (Rick wood L56 C34)."""
     m, nt = _new(name)

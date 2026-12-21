@@ -418,7 +418,7 @@ def build(variant):
     frame_m = M.stone('st_lime'); shutter_m = M.planks('st_shutter', (0.06, 0.16, 0.10), board=0.09)
     roof_m = M.tiles_roof('st_roof'); iron_m = M.flat('st_iron', (0.07, 0.08, 0.075), 0.45, 0.6)
     # street, pavement, curb, quay
-    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.scan('st_setts', 'PavingStones138_2K-JPG', (0.34, 0.31, 0.25), tile=4.0, keep_hue=0.12, normal=0.15, flatten=0.5, fallback=lambda: M.cobbles('st_setts_p')))
+    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.setts('st_setts'))   # procedural calm setts (setmatch 7660031: scan speckle kept NOW weak_edge .294; gate path fixed the same way)
     box('pavement', (0, (1.6 + FY) / 2, 0.02), (80, FY - 1.6 + 0.01, 0.12),
         M.cobbles('st_calcada', (0.74, 0.66, 0.50), (0.62, 0.54, 0.40), (0.25, 0.22, 0.17), 0.08) if era == 'old' else M.cobbles('st_calcada_now', (0.82, 0.74, 0.58), (0.72, 0.64, 0.48), (0.30, 0.26, 0.20), 0.08))   # warm limestone (setmatch Dec 21: grey setts pulled chroma/warm_share down)   # pale calcada; the azulejo stripes read as piano keys (R, Dec 21)
     box('curb', (0, 1.6, 0.04), (80, 0.18, 0.16), frame_m, 0.02)
@@ -593,8 +593,9 @@ def build(variant):
         bf = box('bike_frame', (10.1, 1.95, 0.62), (1.0, 0.05, 0.06), yb); bf['grounded'] = True
         adopt(bf, box('bike_post', (10.3, 1.95, 0.75), (0.05, 0.05, 0.4), yb), *bparts)   # one bike: frame + wheels + spokes
     # cast-iron street drain in the truck-shot foreground (API review SR8: half the frame was bare setts); flat, walkable
-    dg_ = M.flat('st_drain', (0.10, 0.10, 0.10), 0.5, 0.8); dr_ = box('drain_frame', (-5.3, -0.5, 0.004), (0.62, 0.42, 0.008), dg_)
-    adopt(dr_, *[box('drain_bar', (-5.3 - 0.24 + k * 0.06, -0.5, 0.010), (0.025, 0.34, 0.006), dg_) for k in range(9)])
+    dy_ = -1.75 if era == 'now' else -0.5   # NOW: clear of the tram rails (y -1.16/-0.44 crossed the grate)
+    dg_ = M.flat('st_drain', (0.10, 0.10, 0.10), 0.5, 0.8); dr_ = box('drain_frame', (-5.3, dy_, 0.004), (0.62, 0.42, 0.008), dg_)
+    adopt(dr_, *[box('drain_bar', (-5.3 - 0.24 + k * 0.06, dy_, 0.010), (0.025, 0.34, 0.006), dg_) for k in range(9)])
     # (puddles tried Dec 21: they mirrored the bright sky and read as blue cut-outs on the setts, so none; helper kept)
     # street lanterns on wall brackets (lit only at dusk)
     lan = []

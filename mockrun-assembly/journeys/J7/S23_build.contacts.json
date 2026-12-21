@@ -1,0 +1,44 @@
+[
+ {
+  "shot": "S23",
+  "char": "S23_baker",
+  "hand": "h31",
+  "prop": "S23_private_door",
+  "grab": 1714,
+  "release": 1727,
+  "kind": "push",
+  "hw": [
+   {
+    "f0": 1714,
+    "f1": 1727,
+    "prop": "S23_private_door",
+    "off": [
+     0.075,
+     0.34,
+     0.1
+    ]
+   }
+  ]
+ },
+ {
+  "shot": "S23",
+  "char": "S23_baker",
+  "hand": "h31",
+  "prop": "S23_key_bow",
+  "grab": 1765,
+  "release": 1789,
+  "kind": "hold",
+  "hw": [
+   {
+    "f0": 1765,
+    "f1": 1789,
+    "prop": "S23_key_pv",
+    "off": [
+     0.1,
+     0.0,
+     0.012
+    ]
+   }
+  ]
+ }
+]

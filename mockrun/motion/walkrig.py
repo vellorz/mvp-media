@@ -30,7 +30,7 @@ def _lin(fc, f, v):   # Blender 4.2: keyframe_points.insert can return None (Rey
 def kv(s): return {k: float(v) for k, v in (x.split(':') for x in s.split(','))}
 PER = kv(E('P', 'st:12,nm:10,br:8')); BOBA = kv(E('BOB', 'st:.12,nm:.18,br:.22')); LIFT = kv(E('LIFT', 'st:.45,nm:.7,br:1.0'))
 # LEGL Dec 20: legs 1.25 HW (rule 336 1.20-1.30; track C measured ours 1.09 = 12 % short)
-STAIRS = E('STAIRS', '1') != '0'
+STAIRS = E('STAIRS', '1') != '0'; STEPMAX = float(E('STEPMAX', .5))   # max riser per step, HW (~.22 m)
 # Rick #24: legs and arms both .062 HW thick (stroke = outline), so LEGR (radius) .031; both legs the same ink (FARGREY 0)
 LEGL = float(E('LEGL', 1.25)); LEGR = float(E('LEGR', .031)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', 0.0))
 # VARIATION (owner Dec 15: no fixed pattern, natural like Rick): every walk gets its own profile from (a) a per-character+span seed,
@@ -285,10 +285,15 @@ if E('WALKRIG', '1') != '0':
                     # contacts of this leg: w0 + ph0 + 2kP (and one before the span so the first frames have a planted foot)
                     cons = [w0 + ph0 + 2 * k * P for k in range(-1, (len(frames) // (2 * P)) + 3)]
                     land = {}; LJ = {c: 1 + PR['jit_lift'] * RN.uniform(-1, 1) for c in cons}
+                    prev_c = None
                     for c in cons:
                         cf = max(w0, min(w1, c)); h, g = hipg(cf, lg); land[c] = g + tdir * ((PR['lead'] + PR['jit_land'] * RN.uniform(-1, 1)) * L) + tdir * ((c - cf) * (D / max(1, n_)))
                         gz = ground_at(land[c], ch, hips[cf].z - .1 * HW) if STAIRS else None
-                        land[c].z = gz if gz is not None else floorz            # each foot lands ON the surface under it (steps)
+                        # a stair riser is at most STEPMAX; anything higher under the foot (a sack, a barrel, a sill) is not a step
+                        # (v3: a foot 'landed' on a sack top and lifted the monk .6 m), so keep the previous ground there
+                        pz = land[prev_c].z if prev_c is not None else floorz
+                        land[c].z = gz if gz is not None and abs(gz - pz) <= STEPMAX * HW else pz   # each foot ON the surface under it
+                        prev_c = c
                     LAND[lg] = (cons, land, LJ)
                 # body rides the steps: hips follow the ground under the planted foot (the higher one in double support), eased
                 rz = {}; last_ = floorz
@@ -329,7 +334,7 @@ if E('WALKRIG', '1') != '0':
                                 need = 0.0
                                 for q_, rad_ in ((ank, LEGR * HW), (toe_, LEGR * HW * 1.15), ((ank + toe_) / 2, LEGR * HW * 1.15)):
                                     gz = ground_at(q_, ch, hips[f].z - .1 * HW)
-                                    if gz is not None: need = max(need, gz + rad_ + .03 * HW - q_.z)
+                                    if gz is not None and gz <= max(land[c].z, land[nxt].z) + STEPMAX * HW: need = max(need, gz + rad_ + .03 * HW - q_.z)
                                 ank.z += need
                         if PASS == 0: ANK[(lg, f)] = ank.copy(); continue
                         # the LEADING leg comes out of the FRONT of the torso, the trailing leg out of the back, swapping with the

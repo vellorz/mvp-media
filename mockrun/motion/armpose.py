@@ -40,6 +40,13 @@ for ch_, sd_, a_, b_ in json.loads(sc.get('move_hold', '[]')): MOVE.setdefault((
 def mw(ch, sd, f):  # 1 inside a planned move incl. its 6 f in / out, easing to 0 over 4 f more
     d = min((max(a_ - 6 - f, f - b_ - 6, 0) for a_, b_ in MOVE.get((ch, sd), [])), default=99)
     return max(0.0, 1 - d / 4)
+# Rick's elbow rule (owner Dec 21 22:33Z "curved inward or outward incorrectly"): each arm bows AWAY from the body on its own side, elbow
+# down when the hand is out or up. Seen in #13 f540-628, #23 f136-240, #24, #03 f479-494; T010: far arm at 3/4 is off its own side or
+# behind the torso (13 of 13), idle hands never lie on the belly. Only in profile do both elbows point back.
+def outdir(sd, yaw, F): return float(-F) if abs(yaw) >= 75 else float(sd)      # +1 = screen right; sd 1 is the arm on the viewer's right
+def bowdir(sd, yaw, F, R, U, nv):
+    v = R * outdir(sd, yaw, F) - U; v = v - nv * v.dot(nv); n_ = v.length
+    return (v / n_, min(1.0, n_ / .35)) if n_ > 1e-6 else (-U, 0.0)
 chars = [o for o in O if o.type == 'EMPTY' and O.get(o.name + '_whole') and O.get(o.name + '_lean')]
 TORSO = re.compile(r'_btop(_y([+-]\d+))?$')
 def vis(o): return o is not None and not o.hide_render
@@ -92,19 +99,21 @@ for S, (f0, f1) in sorted(shots.items()):
                 rel = H - A; u = rel.dot(R) * F / L; v = rel.dot(U) / L
                 ch = rel.length; nv = rel.normalized() if ch > 1e-6 else -U
                 w = b3.matrix_world.translation - (A + rel / 3); w = w - nv * w.dot(nv)
-                bow = w.dot(R) * F / L
+                bd, _k = bowdir(sd, yaw, F, R, U, nv); bow = -w.dot(bd) / L * _k
                 pm_ = mw(c.name, sd, f); back = F != 0 and not held and not pm_ and u < -BACK and v > -DROP
-                rev = F != 0 and not held and not pm_ and bow > BOW
+                rev = bow > BOW
                 dt = min((centre(o) - cam.matrix_world.translation).dot(-cm.col[2].normalized()) for o in tv)
                 halfw = pfrac(tv[0]) * tv[0].dimensions.x / 2
-                tc = centre(tv[0]); tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
-                rows[f] = dict(mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev)
-            for kind in ('back', 'rev'):
+                tc = centre(tv[0]); sgn = outdir(sd, yaw, F)
+                hx = (H - tc).dot(R) * sgn; cross = abs(yaw) < 75 and not held and not pm_ and hx < .8 * halfw and -.95 * HW < (H - A).dot(U) < 0
+                tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
+                rows[f] = dict(mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, hx=hx)
+            for kind in ('back', 'rev', 'cross'):
                 bad = sorted(f for f, x in rows.items() if x[kind])
                 if bad:
-                    res['faults'].append(dict(kind='BACKREACH' if kind == 'back' else 'REVELBOW', ch=c.name, sd=sd, n=len(bad), first=bad[0], last=bad[-1]))
+                    res['faults'].append(dict(kind=dict(back='BACKREACH', rev='REVELBOW', cross='HANDCROSS')[kind], ch=c.name, sd=sd, n=len(bad), first=bad[0], last=bad[-1]))
             res['rows']['%s %s' % (c.name, sd)] = dict(frames=len(rows), turned=sum(1 for x in rows.values() if x['F']))
-            if any(x['back'] or x['rev'] or x['mv'] and x['F'] for x in rows.values()): work.append((c, sd, HW, L, rows, (ap, b3, b3b, h3)))
+            if rows: work.append((c, sd, HW, L, rows, (ap, b3, b3b, h3)))
 kinds = {}
 for x in res['faults']: kinds[x['kind']] = kinds.get(x['kind'], 0) + x['n']
 print('ARMPOSE %s %d arms | faults %s' % ('OK' if not kinds else 'FAIL', len(res['rows']), kinds))
@@ -116,9 +125,9 @@ if FIX and work:
         fr = sorted(rows); tgt = {}
         for f in fr:                                    # target hand (world) on Rick's hang; untouched frames keep theirs
             x = rows[f]
-            if not x['F'] or x['held'] or x['mv'] == 1: continue
-            side = abs(x['yaw']) >= 75 and sd == ('1' if x['F'] > 0 else '-1')
-            if x['u'] >= -BACKLIM and not side: continue
+            if x['held'] or x['mv'] == 1: continue
+            side = x['F'] and abs(x['yaw']) >= 75 and sd == ('1' if x['F'] > 0 else '-1')
+            if not x['cross'] and (not x['F'] or x['u'] >= -BACKLIM) and not side: continue
             # Rick's hang: chord .82 of the noodle (same reach rule as limbroot), at most BACKLIM behind, depth kept small
             C = .82 * (L - x['mitt']); rel = x['H'] - x['A']; Dc = x['R'].cross(x['U']).normalized()
             ru, rv, rd = rel.dot(x['R']) * x['F'], rel.dot(x['U']), rel.dot(Dc)
@@ -126,13 +135,17 @@ if FIX and work:
             if side:
                 # side view, FAR arm: behind the body, its hand hangs just past the FRONT outline so wrist+hand peek out
                 ru2 = min(.6 * C, (x['tc'] - x['A']).dot(x['R']) * x['F'] + x['halfw'] + .02 * HW)
-            ru2 = ru2; rd2 = max(-.3 * C, min(.3 * C, rd)); rv2 = -math.sqrt(max(0.0, C * C - ru2 * ru2 - rd2 * rd2))
-            tgt[f] = x['R'] * (x['F'] * (ru2 - ru)) + x['U'] * (rv2 - rv) + Dc * (rd2 - rd)
+            Fq = x['F']
+            if x['cross']:                           # the hand hangs past its own side of the body, never on the belly
+                sg_ = outdir(sd, x['yaw'], x['F']); Fq = 1; ru = rel.dot(x['R'])
+                ru2 = (x['tc'] - x['A']).dot(x['R']) + sg_ * (x['halfw'] + .08 * HW); ru2 = max(-.75 * C, min(.75 * C, ru2))
+            rd2 = max(-.3 * C, min(.3 * C, rd)); rv2 = -math.sqrt(max(0.0, C * C - ru2 * ru2 - rd2 * rd2))
+            tgt[f] = x['R'] * (Fq * (ru2 - ru)) + x['U'] * (rv2 - rv) + Dc * (rd2 - rd)
         # weight: 1 on turned free frames, eased 4 f toward held / front frames
-        hard = [f for f in fr if not rows[f]['F'] or rows[f]['held']]
+        hard = [f for f in fr if rows[f]['held']]
         def wt(f): return 1.0 if not hard else min(1.0, min(abs(f - g) for g in hard) / 4)
         sm = {}
-        okf = {f for f in fr if rows[f]['F'] and not rows[f]['held']}
+        okf = {f for f in fr if not rows[f]['held']}
         for f in okf:                                   # Gaussian over all turned free frames (0 where no fold): eases in/out on ones
             acc, ws = Vector(), 0.0
             for g in range(f - 6, f + 7):
@@ -142,7 +155,6 @@ if FIX and work:
         nfold = sum(1 for f in sm if sm[f].length > 1e-4)
         for f in fr:
             x = rows[f]
-            if not x['F'] or x['held']: continue
             sc.frame_set(f)
             A = ap.matrix_world.translation.copy(); H = h3.matrix_world.translation.copy()
             dW = sm.get(f, Vector()) * (1 - x['mv'])
@@ -155,21 +167,20 @@ if FIX and work:
                 if plen(mid) < Lr: lo_ = mid
                 else: hi_ = mid
             nv = vv.normalized() if c_ > 1e-6 else -x['U']
-            def pc(q): return q - nv * q.dot(nv)
-            perp = pc(-x['R'] * x['F']) + pc(-x['U']) * .35           # elbow points BACK (and a little down)
-            perp = perp.normalized() if perp.length > 1e-6 else -x['R'] * x['F']
-            sag = perp * lo_ * wt(f)
+            bd, k_ = bowdir(sd, x['yaw'], x['F'], x['R'], x['U'], nv)       # away from the body on its own side, down when reaching
+            sag = bd * lo_ * k_
             W = {ap: A, h3: Hn}
             for o, t, k in ((b3, 1 / 3, 1.0), (b3b, 2 / 3, .8)):
                 P = A + vv * t + sag * k; old = o.matrix_world.translation.copy()
-                q_ = wt(f) * (1 - x['mv']); W[o] = old + (P - old) * q_ if q_ < 1 else P
+                W[o] = P
             # layering vs the torso card (Rick): the near arm lies wholly IN FRONT of the card (no gaps where the noodle dips
             # through it); on 3/4 and side views (|yaw| >= 45) the far arm (sd 1 facing screen-right, -1 facing left) lies wholly
             # BEHIND it. Each control slides along its own camera ray, so the arm keeps its exact screen position.
             # owner Dec 21 04:21Z (corrects 03:52Z), Rick #22 'drilled', #24 t=24 s: the arm on the camera side (the character's
             # right when he faces screen-right) is fully visible IN FRONT of the body; the far arm hides behind it, only its hand
             # showing past the outline. Applies on 3/4 and side views.
-            far = x['mv'] < .5 and abs(x['yaw']) >= 45 and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
+            # T010: the far arm starts behind the torso edge on every 3/4 view; it stays in front only while its hand works on the body
+            far = x['mv'] < .5 and abs(x['yaw']) >= 22 and (x['hx'] > .8 * x['halfw'] or x['cross']) and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
             cp, tc, tn = x['cp'], x['tc'], x['tn']
             # clear the card by the noodle's full tube radius too: a tube only 1 cm behind pokes through as a thin sliver
             n3o = O['%s_n3%s' % (c.name, sd)]; dz_ = DZ + 1.5 * n3o.data.bevel_depth * abs(n3o.matrix_world.to_scale().x)
@@ -178,12 +189,12 @@ if FIX and work:
                 if abs(den) < 1e-6: continue
                 tpl = (tc - cp).dot(tn) / den
                 nd = max(dist, tpl + dz_) if far else min(dist, tpl - dz_)
-                W[o] = cp + dr * (dist + (nd - dist) * wt(f))
+                W[o] = cp + dr * nd
             for o, P in W.items():
                 dl = to_ps(o, P) - o.location
                 for i in range(3): D.setdefault((o.name, i), {}); D[(o.name, i)][f] = D[(o.name, i)].get(f, 0) + dl[i]
         print('ARMPOSE_FIX', c.name, 'arm', sd, 'hand folded to the hang on %d frames, far arm behind the torso on %d turned frames, elbow bowed back on %d turned frames' %
-              (nfold, nfar[0], sum(1 for f in fr if rows[f]['F'] and not rows[f]['held'])))
+              (nfold, nfar[0], len(fr)))
     for (n, i), d in D.items():
         o = O[n]; A_ = o.animation_data.action if o.animation_data and o.animation_data.action else None
         if not A_: o.animation_data_create(); A_ = bpy.data.actions.new(n + 'Action'); o.animation_data.action = A_

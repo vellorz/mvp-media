@@ -14,7 +14,7 @@ def measure(out, shot):
         p = os.path.join(out, f'f_{f:04d}')
         for r in lc.measure_frame(p + '.png', pr['frames'][str(f)], p + '_noshw.png', p + '_lcoff.png', day=pr['day']):
             r['frame'] = f; rows.append(r)
-            bits = [r.get('skip', '')] + ['%s %s %s' % (k, 'ok' if r[k].get('pass') else 'FAIL', {q: r[k][q] for q in ('ratio', 'angle', 'lit_luma', 'area_px') if q in r[k]})
+            bits = [r.get('skip', '')] + ['%s %s %s' % (k, 'ok' if r[k].get('pass') else 'FAIL', {q: r[k][q] for q in ('ratio', 'angle', 'lit_luma', 'area_px', 'ray', 'ray_back') if q in r[k]})
                                           for k in ('face', 'body', 'shadow') if r.get(k)]
             print(f'  f{f} {r["char"]}: ' + ' | '.join(x for x in bits if x))
     v = lc.verdict(rows); json.dump({'verdict': v, 'rows': rows}, open(os.path.join(out, f'report_{shot}.json'), 'w'), indent=1)

@@ -188,13 +188,27 @@ def shadow_from_diff(Yon, Yoff, ents, thr=6.0):
         out[i] = {'area_px': int(k.sum()), 'angle': round(ang, 1), 'centroid_dist_px': round(n, 1)}
     return out
 
+def shadow_ray(Yon, Yoff, e, sdir, thr=6.0):
+    """Share of the floor ray foot -> sdir (0.10-0.45 body heights, a band of +-4 %) that the character shadows darken.
+    The centroid test misjudges a correct shadow that climbs a wall or merges with a neighbour's (J2, Dec 21: 40 deg 'off');
+    this one asks only whether the shadow starts at the feet and runs the predicted way."""
+    import numpy as np
+    H, W = Yon.shape; fx, fy = e['foot']; h = max(20.0, fy - e['head_box'][1]); t = max(2, int(0.04 * h)); hit = n = 0
+    m = (Yon.astype(np.float64) - Yoff) < -thr
+    for r in np.linspace(0.10, 0.45, 15) * h:
+        x, y = int(fx + sdir[0] * r), int(fy + sdir[1] * r)
+        if not (t <= x < W - t and t <= y < H - t): continue
+        n += 1; hit += bool(m[y - t:y + t + 1, x - t:x + t + 1].any())
+    return None if n < 5 else round(hit / n, 2)
+
 def measure_frame(png, ents, off_png=None, ref_png=None, day=False):
     from PIL import Image
     Y = _luma(Image.open(png)); res = []
     R = _luma(Image.open(ref_png)) if ref_png and os.path.exists(ref_png) else None
     # S-A1: CLI always supplies a path, even without a twin.
     paired = off_png and os.path.isfile(off_png)
-    sd = shadow_from_diff(Y, _luma(Image.open(off_png)), ents) if paired else {}
+    Yoff = _luma(Image.open(off_png)) if paired else None
+    sd = shadow_from_diff(Y, Yoff, ents) if paired else {}
     for i, e in enumerate(ents):  # S-A1: preserve indices of duplicate entries
         if e.get('on', 0) < 0.5: res.append({'char': e['char'], 'skip': 'no motivated light'}); continue
         if e.get('side', 1) < SIDE_MIN:
@@ -205,7 +219,10 @@ def measure_frame(png, ents, off_png=None, ref_png=None, day=False):
         # S-A1: empty paired mask fails for visible feet, offscreen floor stays optional.
         if 'shadow_dir' in e and 'foot' in e:
             x, y = e['foot']
-            if i in sd: r['shadow'] = sd[i]
+            if paired and not (0 <= x < Y.shape[1] and 0 <= y < Y.shape[0]): pass   # feet out of frame: nothing to judge
+            elif i in sd:
+                r['shadow'] = sd[i]; sx, sy = e['shadow_dir']
+                r['shadow']['ray'] = shadow_ray(Y, Yoff, e, (sx, sy)); r['shadow']['ray_back'] = shadow_ray(Y, Yoff, e, (-sx, -sy))
             elif paired and 0 <= x < Y.shape[1] and 0 <= y < Y.shape[0]:
                 r['shadow'] = {'area_px': 0, 'angle': None}
             elif not paired and 'shadow_len_px' in e:
@@ -217,7 +234,10 @@ def measure_frame(png, ents, off_png=None, ref_png=None, day=False):
             elif m: m['pass'] = RATIO_LO <= m['ratio'] <= RATIO_HI and m['angle'] <= ANGLE_MAX and (m.get('term') is None or m['term'] >= TERM_LO)
         sh = r.get('shadow')
         if sh and 'pred_vs_mirror' in sh: sh['pass'] = sh['angle'] <= SHADOW_MAX and sh['pred_vs_mirror'] < 0.97
-        elif sh: sh['pass'] = sh['area_px'] >= 30 and sh['angle'] is not None and sh['angle'] <= SHADOW_MAX
+        elif sh:
+            ok = sh['area_px'] >= 30 and sh['angle'] is not None
+            ray, back = sh.get('ray'), sh.get('ray_back')
+            sh['pass'] = bool(ok and (sh['angle'] <= SHADOW_MAX or (ray is not None and ray >= 0.7 and (back is None or back <= ray - 0.3))))
         res.append(r)
     return res
 

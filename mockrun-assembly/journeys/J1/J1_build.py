@@ -225,7 +225,7 @@ S01, S02, S03, S04, S05 = (SH[k] for k in ('S01', 'S02', 'S03', 'S04', 'S05'))
 mk_monk = wloc('MARK_monk')
 FACES_MONK = ['neutral', 'deadpan', 'deadpan_tick', 'blink', 'look_up', 'side_eye', 'sad', 'eager', 'worried', 'queasy', 'hmm_curly',
               'surprise', 'starstruck', 'grin', 'smug', 'happy', 'back', 'innocent']
-FACES_SOL = ['stern', 'smug', 'determined', 'neutral', 'blink', 'back']
+FACES_SOL = ['angry_teeth', 'wince', 'smug_grin', 'stern', 'smug', 'determined', 'neutral', 'blink', 'back']
 HINGE = {'R': Vector((1.6, 3.55, 0)), 'L': Vector((-1.6, 3.55, 0))}
 LEAF = {'R': M('GATE_leafR'), 'L': M('GATE_leafL')}
 
@@ -285,13 +285,14 @@ dz_ = LOCKZ - wloc('MARK_lock').z
 for n_ in ('GATE_lockplate', 'GATE_keyhole', 'MARK_lock'): M(n_).location += Vector((-0.25, 0, dz_))   # also 25 cm away from the jamb, so a side view of the key is clear   # leaf children: z is unchanged by the leaf's z swing
 bpy.context.view_layer.update(); print('LOCK lowered to z %.3f' % LOCKZ)
 lock = wloc('MARK_lock'); KSC = 1.5; KEYLEN = 0.17 * KSC   # 'big key'
-rootR = sR['root']; rl = Vector((lock.x - 0.30, lock.y - KEYLEN - 0.28, 0)); rl.z = gz(rl)
+rootR = sR['root']; rl = Vector((lock.x - 0.30, lock.y - KEYLEN - 0.22, 0)); rl.z = gz(rl)
 kloc(rootR, 52, sR['end_push'], 'LINEAR'); kloc(rootR, 62, rl, 'LINEAR')
 kloc(sL['root'], 52, sL['end_push'])
-GRIP = Vector((0, -KEYLEN - 0.02, -0.075))   # mitten holds the lower edge of the bow, so the ring stays readable
+GRIP = Vector((0, -KEYLEN - 0.03, -0.045))   # mitten on the lower half of the bow: it still holds the ring while the key turns (Q57)
+DEEP = Vector((0, 0.075, 0))                 # the bit goes right through the plate (Q56)
 hand_in = lock + GRIP
 KI, KT0, KT1, KO = 70, 73, 85, 95
-wpk = [[SLAM + 10, 'cur'], [58, 'cur'], [64, list(hand_in + Vector((0, -0.10, 0.02)))], [KI, list(hand_in)], [KO - 3, list(hand_in)],
+wpk = [[SLAM + 10, 'cur'], [58, 'cur'], [64, list(hand_in + Vector((0, -0.10, 0.02)))], [KI, list(hand_in)], [KT0, list(hand_in + DEEP)], [KO - 4, list(hand_in + DEEP)], [KO - 1, list(hand_in)],
        [KO + 3, list(hand_in + Vector((0, -0.14, 0)))], [104, 'cur']]
 HANDWORLD.setdefault(hR.name, []).append(wpk)
 key = M('KEY_big'); key.animation_data_clear()
@@ -300,17 +301,21 @@ key.parent = None; key.matrix_parent_inverse = Matrix.Identity(4)
 cko = key.constraints.new('CHILD_OF'); cko.target = hR; cko.use_rotation_x = cko.use_rotation_y = cko.use_rotation_z = False
 cko.use_scale_x = cko.use_scale_y = cko.use_scale_z = False; cko.inverse_matrix = Matrix.Identity(4)
 key.scale = tuple(KSC * v for v in key.scale); key.rotation_mode = 'XYZ'; key.location = -GRIP   # bit end ahead of the mitten, bow in the mitten
-for f, ty in ((55, 90), (KT0, 90), (KT1, 270))   # half a turn: ring upright (in the mitten) before and after:
+for f, ty in ((55, 90), (KT0, 90), (KT1, 270)):   # half a turn: ring upright (in the mitten) before and after
     key.rotation_euler = (math.radians(90), math.radians(ty), 0); key.keyframe_insert('rotation_euler', frame=f)
-for f, dy in ((KI - 1, 0), (KT0, 0.06), (KO - 4, 0.06), (KO - 1, 0)):   # the bit goes into the lock, not just up to the plate
-    key.location = -GRIP + Vector((0, dy, 0)); key.keyframe_insert('location', frame=f)
-key_hide(key, [(63, 102)])
+key.location = -GRIP
+KVIS = (50, S02[1])   # taken out while the slam dust hides it, then he keeps it: hangs from the mitten on guard and on the march (Q67: it popped in and out)
+R0 = key.rotation_euler.to_matrix(); eu = key.rotation_euler.copy()
+for f in range(KO + 3, KO + 14):   # swing from 'pointing at the lock' to 'hanging down' about the mitten
+    q = Matrix.Rotation(-math.radians(90) * ease((f - KO - 3) / 10.0), 3, 'X'); eu = (q @ R0).to_euler('XYZ', eu)
+    key.rotation_euler = eu; key.keyframe_insert('rotation_euler', frame=f); key.location = q @ -GRIP; key.keyframe_insert('location', frame=f)
+key_hide(key, [KVIS])
 bowk = next(c for c in key.children if c.name.startswith('KEY_bow')); bowk.rotation_euler = (math.radians(90), 0, 0)   # S's ring lay across the shaft (a valve wheel): turn it into the key's plane
 brass = bpy.data.materials.new('key_brass'); brass.use_nodes = True; _b = brass.node_tree.nodes['Principled BSDF']
 _b.inputs['Base Color'].default_value = (0.80, 0.48, 0.08, 1); _b.inputs['Metallic'].default_value = 0.35; _b.inputs['Roughness'].default_value = 0.35
 for o_ in [key] + list(key.children): o_.data = o_.data.copy(); o_.data.materials.clear(); o_.data.materials.append(brass)
-for ch_ in M('KEY_big').children: key_hide(ch_, [(63, 102)])
-CONTACTS.append({'shot': 'S01', 'char': 'S01_soldier', 'hand': 'h31', 'prop': 'KEY_big', 'grab': 63, 'release': 101, 'kind': 'hold'})
+for ch_ in M('KEY_big').children: key_hide(ch_, [KVIS])
+CONTACTS.append({'shot': 'S01', 'char': 'S01_soldier', 'hand': 'h31', 'prop': 'KEY_big', 'grab': KVIS[0], 'release': KVIS[1] - 1, 'kind': 'hold'})
 # S02 march-off: turn to profile, step down off the threshold in front of the jamb, bench and pots, then along the street to +x
 MW0, MW1 = 195, S02[1]; SPEED = 1.25 / 30.0
 for ch, p0, way in ((sR, rl, [Vector((2.3, 1.45, 0)), Vector((9, 1.30, 0))]), (sL, sL['end_push'], [Vector((1.3, 1.65, 0)), Vector((9, 1.45, 0))])):
@@ -331,9 +336,11 @@ for ch, lr in ((sR, legsR), (sL, legsL)):
         for w0, w1 in WALKS[ch['inst']]:
             rr += [(f, min(f + 5, w1)) for f in range(w0 + 5 * i, w1, 10)]
         key_hide(w, rr)
-    face_seq(ch, [(F0, 'stern'), (SLAM + 2, 'smug'), (110, 'stern'), (180, 'blink'), (184, 'determined')], S02[1])
-TURN = {'S01_soldier': {'keys': [[F0, -150], [SLAM + 2, -150], [SLAM + 5, -180], [SLAM + 6, 180], [186, 180], [189, 150], [192, 120], [195, 90], [S02[1], 90]], 'kind': 'A'},
-        'S01_soldierL': {'keys': [[F0, 150], [SLAM + 3, 150], [SLAM + 6, 180], [184, 180], [187, 150], [190, 120], [193, 90], [S02[1], 90]], 'kind': 'A'}}
+    push = [(F0, 'angry_teeth'), (22, 'wince')] if ch is sR else [(F0, 'wince'), (18, 'angry_teeth')]   # straining faces from frame 0: the hook had no face for 3.8 s (L4)
+    face_seq(ch, push + [(SLAM + 2, 'smug_grin'), (64, 'smug'), (KT1, 'smug_grin'), (108, 'stern'), (180, 'blink'), (184, 'determined')], S02[1])
+# they push the leaves shut with their backs, faces to us; R turns to the lock (still 3/4), then both guard the gate facing us until the march
+TURN = {'S01_soldier': {'keys': [[F0, -30], [SLAM + 4, -30], [SLAM + 7, 0], [SLAM + 10, 30], [98, 30], [101, 0], [104, -30], [183, -30], [186, 0], [189, 30], [192, 60], [195, 90], [S02[1], 90]], 'kind': 'A'},
+        'S01_soldierL': {'keys': [[F0, 30], [187, 30], [190, 60], [193, 90], [S02[1], 90]], 'kind': 'A'}}
 
 # ---- monk: S02-S05 at MARK_monk; wooden spoon in the LEFT mitten throughout ----
 mo = add_char('S01_monk', 'monk', 'S01', (mk_monk.x, mk_monk.y, ground(mk_monk.x, mk_monk.y)), FACES_MONK)
@@ -367,9 +374,12 @@ kloc(hS, f_wood - 8, s0); kloc(hS, f_wood + 2, s0 + Vector((0.06, 0, 0.08))); sr
 kloc(hS, f_cty + 14, s0 + Vector((0.05, 0, 0.07))); srot(f_cty + 14, -5)
 kloc(hS, f_cty + 26, s0); srot(f_cty + 26, 20)
 # S03: belly pat with the right mitten on the third No (stomach growl)
-n3 = wf('no', wf('bed', S03[0]))
-belly = p0 + Vector((-0.10, 0, 0.0))
-kloc(hP, S02[0], p0); kloc(hP, n3 + 2, p0); kloc(hP, n3 + 7, belly); kloc(hP, n3 + 10, belly + Vector((0, 0, 0.03)))
+n3 = wf('no', wf('bed', S03[0])); n1 = wf('no', S03[0] - 2); n2 = wf('no', n1 + 5)
+belly = p0 + Vector((-0.10, 0, 0.09))   # on the stomach, not at the hem
+kloc(hP, S02[0], p0); kloc(hP, n1 - 4, p0)
+for f, d in ((n1 + 3, (.08, 0, .12)), (n1 + 10, (.08, 0, .11)), (n1 + 18, (0, 0, 0)), (n2 - 3, (0, 0, 0)), (n2 + 3, (.05, 0, .20)), (n2 + 8, (.06, 0, .18)), (n2 + 13, (0, 0, -.01))):   # Q73: No 1 = shrug, No 2 = hand thrown up and dropped, No 3 = belly
+    kloc(hP, f, p0 + Vector(d))
+kloc(hP, n3 + 2, p0); kloc(hP, n3 + 7, belly); kloc(hP, n3 + 10, belly + Vector((0, 0, 0.03)))
 kloc(hP, n3 + 13, belly); kloc(hP, n3 + 16, belly + Vector((0, 0, 0.03))); kloc(hP, n3 + 19, belly); kloc(hP, S04[0] + 4, p0)
 CONTACTS.append({'shot': 'S01', 'char': 'S01_monk', 'hand': 'h31', 'prop': 'S01_monk_btop', 'grab': n3 + 7, 'release': n3 + 19, 'kind': 'pat'})
 # S04: spoon taps the head on the crash (f374), eyes light up, 3/4 -> front
@@ -379,13 +389,14 @@ kloc(hS, S04[0] + 6, s0); srot(S04[0] + 6, 20); srot(TAP - 6, 2); kloc(hS, S04[1
 for t_ in (TAP, TAP2): srot(t_, 42); srot(t_ + 1, 42); srot(t_ + 3, 18)
 srot(S04[1] - 4, 20); kloc(hS, F1, s0); srot(F1, 20)
 # hand path from the head card (world, solved after the camera): bowl edge lands on the upper left of the head
-HIT, OFF = ['head', 'S01_monk', -0.285, -0.055], ['head', 'S01_monk', -0.37, -0.10]
+HIT, OFF = ['head', 'S01_monk', -0.215, -0.02], ['head', 'S01_monk', -0.33, -0.09]
+HANDWORLD['__faces_camera__'] = ['spoon_S01']   # tilt it in the picture plane whatever side the camera is on
 HANDWORLD.setdefault(hS.name, []).append([[TAP - 13, 'cur'], [TAP - 5, OFF], [TAP, HIT], [TAP + 1, HIT], [TAP + 3, OFF], [TAP2, HIT], [TAP2 + 1, HIT], [TAP2 + 4, OFF], [TAP2 + 14, 'cur']])
 CONTACTS.append({'shot': 'S01', 'char': 'S01_monk', 'hand': 'h3-1', 'prop': 'S01_monk_head', 'grab': TAP - 5, 'release': TAP2 + 4, 'kind': 'tap'})
 face_seq(mo, [(MON, 'deadpan'), (158, 'blink'), (163, 'deadpan_tick'), (f_wood + 2, 'look_up'), (f_cty, 'deadpan'),
               (wf('monastery', f_cty), 'side_eye'), (wf('so', f_cty), 'sad'),
-              (S03[0], 'eager'), (wf('home', S03[0]) + 2, 'worried'), (wf('no', wf('home', S03[0])), 'sad'), (n3, 'queasy'),
-              (S04[0], 'sad'), (wf('but', S04[0] - 4), 'hmm_curly'), (TAP, 'surprise'), (TAP + 6, 'starstruck'), (TAP + 16, 'grin'),
+              (S03[0], 'worried'), (wf('home', S03[0]) + 1, 'look_up'), (n2 - 5, 'sad'), (wf('bed', S03[0]) + 1, 'eager'), (n3 - 1, 'worried'), (wf('soup', S03[0]) + 1, 'starstruck'), (347, 'queasy'),   # hope while the thought bubble is up, sags when it bursts (bubbles.py)
+              (S04[0] + 4, 'sad'), (S04[0] + 9, 'hmm_curly'), (TAP, 'surprise'), (TAP + 6, 'starstruck'), (TAP + 16, 'grin'),
               (S05[0], 'deadpan_tick'), (wf('secret', S05[0] - 6), 'smug'), (wf('recipe', S05[0]), 'eager'),
               (wf('only', S05[0]), 'side_eye'), (wf('monks', S05[0]), 'smug')], F1)
 TURN['S01_monk'] = {'keys': [[S02[0], 30], [TAP + 2, 30], [TAP + 5, 15], [TAP + 8, 0], [F1, 0]], 'kind': 'A'}
@@ -408,6 +419,7 @@ def recipe_png(path):
         while x < (360 if i % 3 != 2 else 240): w_ = r_.randint(28, 70); d.line((x, y, min(x + w_, 370), y + r_.randint(-3, 3)), fill=ink, width=9); x += w_ + 20
     im.save(path); return path
 ti = pm.node_tree.nodes.new('ShaderNodeTexImage'); ti.image = bpy.data.images.load(recipe_png(os.path.splitext(OUT)[0] + '_recipe.png'))
+uvn = pm.node_tree.nodes.new('ShaderNodeTexCoord'); mpn = pm.node_tree.nodes.new('ShaderNodeMapping'); pm.node_tree.links.new(uvn.outputs['UV'], mpn.inputs['Vector']); pm.node_tree.links.new(mpn.outputs['Vector'], ti.inputs['Vector'])
 pm.node_tree.links.new(ti.outputs['Color'], pm.node_tree.nodes['Principled BSDF'].inputs['Base Color']); pm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.9
 bpy.ops.mesh.primitive_plane_add(size=0.20); paper = bpy.context.object; paper.name = 'recipe_S05'; paper.data.materials.append(pm)
 paper.rotation_euler = (math.radians(90), 0, math.radians(8)); paper.scale = (0.7, 1.0, 1.0)
@@ -418,6 +430,9 @@ key_hide(paper, [(f_rec - 2, b - 5)])
 for f, s_ in ((f_rec - 2, .05), (f_rec + 6, 1.0), (b - 13, 1.0), (b - 6, .05)):   # slides up out of the pocket and back in (Q: it popped into the hand in one frame)
     paper.scale = (0.7, s_, 1.0); paper.keyframe_insert('scale', frame=f)
     paper.location = (0.0, 0.006, -0.025 + 0.1 * s_); paper.keyframe_insert('location', frame=f)
+    # only the part that is out of the pocket shows, top edge first, never squashed (Q61, Q71)
+    mpn.inputs['Scale'].default_value = (1, s_, 1); mpn.inputs['Scale'].keyframe_insert('default_value', frame=f)
+    mpn.inputs['Location'].default_value = (0, 1 - s_, 0); mpn.inputs['Location'].keyframe_insert('default_value', frame=f)
 # the spoon arm joins in (Q: it held one bent pose through all of S05)
 kloc(hS, a + 4, s0); kloc(hS, f_only, s0 + Vector((-0.02, 0, 0.05))); kloc(hS, f_only + 9, s0 + Vector((-0.02, 0, 0.045))); kloc(hS, f_monks + 6, s0 + Vector((0.02, 0, -0.03)))
 srot(a + 4, 20); srot(f_only, 34); srot(f_only + 9, 30); srot(f_monks + 6, 8)
@@ -425,7 +440,7 @@ CONTACTS += [{'shot': 'S01', 'char': 'S01_monk', 'hand': 'h31', 'prop': 'recipe_
              {'shot': 'S01', 'char': 'S01_monk', 'hand': 'h31', 'prop': 'S01_monk_btop', 'grab': a + 6, 'release': a + 12, 'kind': 'pat'}]
 # body joins the hand beats on _lean x0.7 (fix 11); small seeded weight shifts so the monk never freezes
 wh = mo['objs']['S01_monk_lean']; w0 = wh.location.copy()
-beats = [(S02[0], (0, 0, 0)), (f_wood + 2, (0.015, 0, 0.015)), (f_cty + 26, (0, 0, 0)), (n3 + 8, (-0.012, 0, -0.02)), (n3 + 20, (0, 0, 0)),
+beats = [(S02[0], (0, 0, 0)), (f_wood + 2, (0.015, 0, 0.015)), (f_cty + 26, (0, 0, 0)), (n1 - 3, (0, 0, 0.01)), (n1 + 3, (0.045, 0, -0.045)), (n1 + 12, (0.03, 0, -0.01)), (n2 - 3, (0.01, 0, 0.01)), (n2 + 3, (-0.045, 0, -0.04)), (n2 + 13, (-0.03, 0, -0.01)), (n3 + 8, (0, 0, -0.065)), (n3 + 20, (0, 0, 0)),
          (TAP, (0.01, 0, -0.02)), (TAP + 6, (-0.01, 0, 0.025)), (TAP + 14, (0, 0, 0)),
          (a + 5, (-0.015, 0, -0.025)), (a + 12, (0, 0, 0)), (f_rec - 2, (0.0, 0, -0.01)), (f_rec + 8, (0.02, 0, 0.02)),
          (f_only + 2, (-0.02, 0, 0.0)), (f_monks + 2, (0.02, 0, 0.005)), (b - 6, (0, 0, -0.02)), (b, (0, 0, -0.005))]
@@ -435,7 +450,11 @@ for ch in (sR, sL):   # soldiers: lean into the push, settle after the slam
     for f, d in ((F0, (0, 0, 0)), (20, (0, 0, -0.01)), (40, (0, 0, -0.02)), (SLAM, (0, 0, -0.03)), (SLAM + 6, (0, 0, 0)), (S02[1], (0, 0, 0))):
         kloc(lw, f, l0 + 0.7 * Vector(d))
 _seat_ties()
-if 'fx_slamdust' in O: key_hide(O['fx_slamdust'], [(SLAM - 2, 62)])   # the camera passes through its cards on the way to the lock (hard-edged streak over the hat)
+if 'fx_slamdust' in O:   # the camera passes through its cards on the way to the lock: thin it out before that (Q68: cut off in one frame)
+    key_hide(O['fx_slamdust'], [(SLAM - 2, 63)])
+    mr = next(n for n in O['fx_slamdust_src'].material_slots[0].material.node_tree.nodes if n.type == 'MAP_RANGE').inputs['To Max']; v0 = mr.default_value
+    for f in range(52, 63): mr.default_value = v0 * (1 - ease((f - 52) / 10.0)); mr.keyframe_insert('default_value', frame=f)
+if 'fx_leaves' in O: key_hide(O['fx_leaves'], [(F0, TAP - 2)])   # gone during the snap zoom: one drifted over his face (Q72)
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = 0.0
 sc.cycles.samples = 8; sc.cycles.use_denoising = True   # DRAFT spec 8 spp
 byp = {}

@@ -21,7 +21,7 @@
  "framing": {
   "status": "MEASURED: P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames, labels INFERRED by calibrated agents)",
   "hero_prefixes": [
-   "monk"
+   "S01_monk"
   ],
   "hero_h": {
    "exterior_medium": [
@@ -44,7 +44,10 @@
     0.42,
     0.7
    ],
-   "tiny_share": 0.1
+   "tiny_share": 0.1,
+   "p10": 0.15,
+   "median": 0.42,
+   "p90": 0.7
   },
   "tiny_beat": {
    "below": 0.15,
@@ -95,10 +98,11 @@
     {
      "subject": "key",
      "f0": 70,
-     "f1": 107,
+     "f1": 95,
      "class": "fall",
      "track": 0.6,
-     "push": 0.15
+     "push": 0.15,
+     "note": "J1: key is pulled out at f94-95, then the pull-back starts"
     }
    ],
    "crash": [

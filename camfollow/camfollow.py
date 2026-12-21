@@ -442,6 +442,8 @@ def apply_plan(plan):
                           opt "whip_in": {"dir": 1|-1, "frames": 5, "deg": 35} (whip join from the previous shot)}]}
     (the same file camplan_check.py and camfollow_check.py read). Order: the shot's eased move chain first (between
     follow windows), then the follows (their framing guard sees the chain), then the crash zooms."""
+    if plan.get("beat_mode"):   # beats own framing and tracking; chain/follow offsets are held to the camera's last frame
+        plan = dict(plan, shots=[dict(s, chain=False, follow=[], nochain=[]) for s in plan["shots"]])   # and drift it off
     names = plan.get("subjects", {})          # role -> Blender object name, filled in by the shot builder
     plan_beat_mode = bool(plan.get("beat_mode"))
     tol_in = plan.get("rig_yaw_tol_deg", plan.get("framing", {}).get("rig_yaw_tol_deg", RIG_YAW_TOL))

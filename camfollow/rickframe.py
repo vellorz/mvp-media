@@ -305,6 +305,28 @@ def place_prop(cam, ob, fill, spec, frame, down_deg=20.0):
     return {"dist": round(D, 2)}
 
 
+def _hold_pose(cam, pose, who, f, gain, box):
+    """The beat's pose at frame f of its hold: same position, lens x gain, panned (yaw/pitch about the camera) so the
+    subject keeps the place in frame it has at the beat's middle frame (box = its centre there; None = no tracking)."""
+    sc = _sc(); sc.frame_set(f)
+    loc, rot, lens = pose; cam.location, cam.rotation_euler, cam.data.lens = loc, rot.copy(), lens
+    if who is not None and box is not None:
+        for _ in range(6):
+            b = _track_box(cam, who)
+            if b is None: break
+            vf = cam.data.view_frame(scene=sc); w = max(v.x for v in vf) - min(v.x for v in vf); h = max(v.y for v in vf) - min(v.y for v in vf); d = -vf[0].z
+            cam.rotation_euler.z -= math.atan((b[0] - box[0]) * w / d); cam.rotation_euler.x += math.atan((b[1] - box[1]) * h / d)
+            bpy.context.view_layer.update()
+    return loc.copy(), cam.rotation_euler.copy(), lens * gain
+
+
+def _track_box(cam, who):
+    b = hero_box(cam, who)
+    if b: return (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    b = _obj_box(cam, who)
+    return ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) if b else None
+
+
 def place_beats(plan, hero_of=None, clear=True):
     """Q17 beat framing: one camera pose per narrated beat, so the screen shows what the current words name at Rick's
     size: char (hero .58 of frame height), char_action (.55), crowd (.35), place (wide, hero .12 here: Rick .08 but our
@@ -312,7 +334,9 @@ def place_beats(plan, hero_of=None, clear=True):
     over BEAT_MOVE frames starting BEAT_LEAD before the word; at whip/cut/dissolve joins the pose switches on the join.
     A beat whose subject is not in the blend falls back to the shot's frame_spec hero framing (reported as missing).
     Set plan["beat_mode"] so camfollow.apply_plan drops the planned crashes (the beat snaps are the zooms) and keeps the
-    authored lens. Run BEFORE camfollow.apply_plan. Returns one dict per beat."""
+    authored lens. During the hold the camera keeps moving like Rick's (beatpush.py, 7 videos, 174 holds): lens drift of
+    b["hold_zoom"] (share, + in / - out, centred on the beat's middle so the measured fill holds there) plus a pan that
+    keeps a moving subject where it was framed. Run BEFORE camfollow.apply_plan. Returns one dict per beat."""
     sc = _sc(); subj = plan.get("subjects", {}); shots = {s["shot"]: s for s in plan["shots"]}; out = []
     bycam = {}
     for b in plan.get("beats", []):
@@ -332,9 +356,9 @@ def place_beats(plan, hero_of=None, clear=True):
             s = shots[b["shot"]]; fs = dict(s.get("frame_spec") or {}); f = (b["f0"] + b["f1"]) // 2
             hero = hero_of(s) if hero_of else subj.get(fs.get("hero"), fs.get("hero"))
             sub = subj.get(b["subject"], b["subject"]) if b.get("subject") else None
-            ob = _obj(sub); note = None
+            ob = _obj(sub); note = None; who = None
             if b["named"] == "prop" and ob is not None:
-                place_prop(cam, ob, b["target"]["prop_fill"], fs, f)
+                who = ob; place_prop(cam, ob, b["target"]["prop_fill"], fs, f)
             else:
                 who = ob if (ob is not None and b["named"] != "prop") else _obj(hero)
                 if who is None:
@@ -348,6 +372,11 @@ def place_beats(plan, hero_of=None, clear=True):
                     place(cam, who, dict(fs, hero_h=hh, hero_x=0.5), f, key=False)
             pose = (cam.location.copy(), cam.rotation_euler.copy(), cam.data.lens)
             same_run = prev is not None and (prev_shot == b["shot"] or s.get("join_in") == "move" or b["f0"] != s["f0"])
+            h0 = b["f0"] - BEAT_LEAD + BEAT_MOVE if same_run else b["f0"]     # the hold: first and last settled frame
+            h1 = max(b["f1"] - BEAT_LEAD - 1, h0 + 1)
+            g = math.sqrt(1 + b.get("hold_zoom", 0.0)); trk = who if b["named"] in ("char", "char_action", "prop") else None
+            bpy.context.view_layer.update(); box = _track_box(cam, trk) if trk is not None else None
+            A, Z = _hold_pose(cam, pose, trk, h0, 1 / g, box), _hold_pose(cam, pose, trk, h1, g, box)
             def put(fr, P, interp="BEZIER"):
                 cam.location, cam.rotation_euler, cam.data.lens = P
                 for idb, path in ((cam, "location"), (cam, "rotation_euler"), (cam.data, "lens")):
@@ -355,14 +384,10 @@ def place_beats(plan, hero_of=None, clear=True):
                     for fc in idb.animation_data.action.fcurves:
                         if fc.data_path == path:
                             for kp in fc.keyframe_points:
-                                if int(kp.co[0]) == fr: kp.interpolation = interp
-            if prev is None: put(b["f0"], pose)
-            elif same_run:
-                put(max(b["f0"] - BEAT_LEAD, prev_f + 1), prev); put(b["f0"] - BEAT_LEAD + BEAT_MOVE, pose)
-            else:
-                put(b["f0"] - 1, prev, "CONSTANT"); put(b["f0"], pose)
-            put(max(b["f1"] - BEAT_LEAD - 1, b["f0"] - BEAT_LEAD + BEAT_MOVE), pose)
-            prev, prev_shot, prev_f = pose, b["shot"], max(b["f1"] - BEAT_LEAD - 1, b["f0"])
+                                if int(round(kp.co[0])) == fr: kp.interpolation = interp
+            if prev is not None and not same_run: put(b["f0"] - 1, prev, "CONSTANT")
+            put(h0, A, "LINEAR"); put(h1, Z)          # prev beat's last key (h1) eases over BEAT_MOVE into this h0
+            prev, prev_shot, prev_f = Z, b["shot"], h1
             out.append(dict(b, missing=note, at=f))
     plan["beat_mode"] = True
     return out

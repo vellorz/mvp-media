@@ -1127,7 +1127,8 @@
    "shot": "S01",
    "target": {
     "char_h": 0.1
-   }
+   },
+   "hold_zoom": 0.147
   },
   {
    "t0": 1.1,
@@ -1141,7 +1142,8 @@
    "target": {
     "char_h": 0.4,
     "face_h": 0.1
-   }
+   },
+   "hold_zoom": 0.071
   },
   {
    "t0": 2.3,
@@ -1154,7 +1156,8 @@
    "shot": "S01",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": 0.198
   },
   {
    "t0": 3.6,
@@ -1168,7 +1171,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.235
   },
   {
    "t0": 5.1,
@@ -1181,7 +1185,8 @@
    "shot": "S02",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": 0.08
   },
   {
    "t0": 6.7,
@@ -1194,7 +1199,8 @@
    "shot": "S02",
    "target": {
     "char_h": 0.1
-   }
+   },
+   "hold_zoom": 0.022
   },
   {
    "t0": 8.7,
@@ -1208,7 +1214,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.096
   },
   {
    "t0": 9.9,
@@ -1222,7 +1229,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.016
   },
   {
    "t0": 10.6,
@@ -1236,7 +1244,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.157
   },
   {
    "t0": 11.6,
@@ -1250,7 +1259,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.144
   },
   {
    "t0": 13.4,
@@ -1263,7 +1273,8 @@
    "shot": "S05",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": -0.024
   },
   {
    "t0": 15.6,
@@ -1277,7 +1288,8 @@
    "target": {
     "char_h": 0.4,
     "face_h": 0.1
-   }
+   },
+   "hold_zoom": 0.015
   },
   {
    "t0": 16.4,
@@ -1290,7 +1302,8 @@
    "shot": "S06",
    "target": {
     "char_h": 0.1
-   }
+   },
+   "hold_zoom": -0.133
   },
   {
    "t0": 17.6,
@@ -1304,7 +1317,8 @@
    "target": {
     "char_h": 0.4,
     "face_h": 0.1
-   }
+   },
+   "hold_zoom": -0.052
   },
   {
    "t0": 18.8,
@@ -1318,7 +1332,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.016
   },
   {
    "t0": 19.5,
@@ -1332,7 +1347,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.188
   },
   {
    "t0": 20.7,
@@ -1346,7 +1362,8 @@
    "target": {
     "char_h": 0.4,
     "face_h": 0.1
-   }
+   },
+   "hold_zoom": 0.1
   },
   {
    "t0": 22.4,
@@ -1360,7 +1377,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.128
   },
   {
    "t0": 24.0,
@@ -1374,7 +1392,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.025
   },
   {
    "t0": 25.1,
@@ -1388,7 +1407,8 @@
    "target": {
     "char_h": 0.4,
     "face_h": 0.1
-   }
+   },
+   "hold_zoom": 0.03
   },
   {
    "t0": 26.7,
@@ -1401,7 +1421,8 @@
    "shot": "S10",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": 0.213
   },
   {
    "t0": 28.1,
@@ -1414,7 +1435,8 @@
    "shot": "S10",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": 0.14
   },
   {
    "t0": 30.9,
@@ -1427,7 +1449,8 @@
    "shot": "S12",
    "target": {
     "char_h": 0.1
-   }
+   },
+   "hold_zoom": 0.134
   },
   {
    "t0": 31.9,
@@ -1440,7 +1463,8 @@
    "shot": "S12",
    "target": {
     "char_h": 0.35
-   }
+   },
+   "hold_zoom": 0.249
   },
   {
    "t0": 33.4,
@@ -1454,7 +1478,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.3
   },
   {
    "t0": 35.6,
@@ -1468,7 +1493,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.032
   },
   {
    "t0": 36.0,
@@ -1481,7 +1507,8 @@
    "shot": "S14",
    "target": {
     "char_h": 0.1
-   }
+   },
+   "hold_zoom": 0.01
   },
   {
    "t0": 36.9,
@@ -1495,7 +1522,8 @@
    "target": {
     "char_h": 0.4,
     "face_h": 0.1
-   }
+   },
+   "hold_zoom": -0.06
   },
   {
    "t0": 38.3,
@@ -1509,7 +1537,8 @@
    "target": {
     "char_h": 0.4,
     "face_h": 0.1
-   }
+   },
+   "hold_zoom": 0.065
   },
   {
    "t0": 39.4,
@@ -1522,7 +1551,8 @@
    "shot": "S16",
    "target": {
     "char_h": 0.35
-   }
+   },
+   "hold_zoom": 0.084
   },
   {
    "t0": 40.4,
@@ -1535,7 +1565,8 @@
    "shot": "S17",
    "target": {
     "char_h": 0.1
-   }
+   },
+   "hold_zoom": -0.1
   },
   {
    "t0": 41.3,
@@ -1548,7 +1579,8 @@
    "shot": "S17",
    "target": {
     "char_h": 0.35
-   }
+   },
+   "hold_zoom": 0.133
   },
   {
    "t0": 43.6,
@@ -1562,7 +1594,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.039
   },
   {
    "t0": 45.3,
@@ -1575,7 +1608,8 @@
    "shot": "S19",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": -0.015
   },
   {
    "t0": 46.7,
@@ -1588,7 +1622,8 @@
    "shot": "S20",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": 0.258
   },
   {
    "t0": 48.4,
@@ -1601,7 +1636,8 @@
    "shot": "S20",
    "target": {
     "char_h": 0.35
-   }
+   },
+   "hold_zoom": 0.3
   },
   {
    "t0": 50.3,
@@ -1615,7 +1651,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.251
   },
   {
    "t0": 51.9,
@@ -1629,7 +1666,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.08
   },
   {
    "t0": 52.9,
@@ -1642,7 +1680,8 @@
    "shot": "S22",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": 0.07
   },
   {
    "t0": 54.3,
@@ -1655,7 +1694,8 @@
    "shot": "S22",
    "target": {
     "char_h": 0.35
-   }
+   },
+   "hold_zoom": 0.185
   },
   {
    "t0": 56.5,
@@ -1668,7 +1708,8 @@
    "shot": "S23",
    "target": {
     "char_h": 0.1
-   }
+   },
+   "hold_zoom": 0.228
   },
   {
    "t0": 58.2,
@@ -1681,7 +1722,8 @@
    "shot": "S23",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": -0.02
   },
   {
    "t0": 60.0,
@@ -1695,7 +1737,8 @@
    "target": {
     "char_h": 0.4,
     "face_h": 0.1
-   }
+   },
+   "hold_zoom": 0.019
   },
   {
    "t0": 61.0,
@@ -1708,7 +1751,8 @@
    "shot": "S24",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": 0.243
   },
   {
    "t0": 62.6,
@@ -1722,7 +1766,8 @@
    "target": {
     "char_h": 0.45,
     "face_h": 0.14
-   }
+   },
+   "hold_zoom": 0.055
   },
   {
    "t0": 65.0,
@@ -1735,7 +1780,8 @@
    "shot": "S25",
    "target": {
     "prop_fill": 0.3
-   }
+   },
+   "hold_zoom": 0.045
   }
  ],
  "beats_doc": "Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90."

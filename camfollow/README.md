@@ -136,3 +136,10 @@ CLI: `rickframe.py BLEND plan OUT --beats [--only S06,S07] --apply`, then `--fra
 S06-S08 on v3e: FRAMEFILL PASS (named on screen 1.00, fills in band 1.00, 6 beats). Sheet test/K_beats_S06-S08.jpg.
 Fix: place()/place_prop() keep the solved pose after measure() (its frame_set re-read old keys, so every beat had one pose).
 Q17 v2 (7 Rick videos, 199 beats): beat targets now char .45, char_action .40, crowd .35, place <= .10, prop area .30; S06-S08 framefill (7-video bands) PASS 6/6.
+
+### What the camera does while a beat holds (beatpush.py, Dec 21)
+Measured on the 199 Q17 beats of 7 Rick videos (rick7/beatpush7.json; longest run per beat without cut, crash or whip, 174 holds):
+63 % of holds push in > 2 %, 24 % pull out > 2 %, 7 % stay still. Net zoom p10/50/90 -12/+6/+36 %; push-ins alone median +13 %.
+Per second p25/50/75: char +2/+8/+16, crowd +6/+8/+17, prop -1/+5/+15, char_action -4/+2/+6, place -11/+1/+13 %.
+`beats[].hold_zoom` cycles through those quartiles per class x beat length (capped 30 %). place_beats keys it (no separate
+push pass needed) and pans to keep a moving subject where it was framed. apply_plan ignores chain/follow/nochain/crash in beat_mode.

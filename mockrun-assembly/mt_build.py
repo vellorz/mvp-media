@@ -283,7 +283,7 @@ hit = PM @ Pw; back = (PM @ Bw) - hit
 kloc(h7, a, q0); kloc(h7, min(walk1 - 4, KN[0] - 9), q0); kloc(h7, KN[0] - 4, hit + back + Vector((0, 0, -0.04)))   # reach starts on the last steps
 for k in KN:
     kloc(h7, k - 3, hit + back); kloc(h7, k, hit); kloc(h7, k + 1, hit); kloc(h7, k + 3, hit + back * 0.5)
-kloc(h7, KN[-1] + 9, q0 + Vector((0.05, 0, 0.18))); kloc(h7, f_bake - 2, q0 + Vector((0.08, 0, 0.42))); kloc(h7, b, q0 + Vector((0.08, 0, 0.42)))
+kloc(h7, KN[-1] + 9, q0 + Vector((0.05, 0, 0.18))); kloc(h7, f_bake - 2, q0 + Vector((-0.10, 0, 0.30))); kloc(h7, f_bake + 14, q0 + Vector((-0.10, 0, 0.30))); kloc(h7, f_bake + 24, q0); kloc(h7, b, q0)   # BX2: hand to the chest on 'I can bake' (was raised by the temple, read as a knob), then down
 # body joins each knock (fix 11): lean in on the hit, settle back; then small weight shifts so the monk never freezes
 wh6 = m6['objs']['S06_monk_whole']; w60 = wh6.location.copy(); kloc(wh6, walk1, w60)
 for k in KN:
@@ -318,8 +318,10 @@ CONTACTS += [{'shot': 'S07', 'char': 'S06_shopman', 'hand': 'h31', 'prop': 'shop
 ro7 = s7['root']; s0 = ro7.location.copy()
 SM_STEP = 1.40   # lead 07:06Z: shop man half a step further forward when the door opens (was 1.10: small, behind the monk)
 s0.z = ground(s0.x, s0.y); s1 = s0 + Vector((0, -SM_STEP, 0)); s1.z = ground(s1.x, s1.y)
-for _f in range(od + 8, od + 19):   # every frame grounded (interior floor -> threshold step), eased forward
-    _u = (_f - od - 8) / 10.0; _u = _u * _u * (3 - 2 * _u); _p = s0.lerp(s1, _u); _p.z = max(ground(_p.x, _p.y), min(s0.z, s1.z))
+SM_N = 18   # BX2 review: 10 f glide with legs spread read as sliding; 18 f with two up-and-over step bobs (Rick step ~9 f)
+for _f in range(od + 8, od + 9 + SM_N):   # every frame grounded (interior floor -> threshold step), eased forward
+    _u = (_f - od - 8) / float(SM_N); _u = _u * _u * (3 - 2 * _u); _p = s0.lerp(s1, _u); _p.z = max(ground(_p.x, _p.y), min(s0.z, s1.z))
+    _p.z += 0.03 * abs(math.sin(math.pi * 2 * (_f - od - 8) / SM_N))   # lift over the sill on each step
     kloc(ro7, _f, _p, 'LINEAR')
 print('GROUND shop man z %.3f -> %.3f' % (s0.z, s1.z))      # steps out into the doorway as the door opens (stays at the threshold)
 # shop man never freezes after the door opens (Rick idle p90 6 f): small weight shifts on _whole every 5-8 f, seeded

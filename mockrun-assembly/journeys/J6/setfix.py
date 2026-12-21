@@ -7,6 +7,7 @@ def pans(k=0.68):
         o.matrix_world = Matrix.Translation(c) @ Matrix.Scale(k, 4) @ Matrix.Translation(-c) @ o.matrix_world
 def spots():
     b = bpy.data.materials['tart_burnt'].node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = 1.0; b.inputs['Specular IOR Level'].default_value = 0.0
+    bpy.data.materials['tart_scorch'].node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.0
     m = bpy.data.materials['S2_tart_top'].node_tree
     for n in m.nodes:
         if n.type == 'BSDF_PRINCIPLED': n.inputs['Specular IOR Level'].default_value = 0.15

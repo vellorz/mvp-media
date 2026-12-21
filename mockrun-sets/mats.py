@@ -47,7 +47,7 @@ def stone(name, rgb=(0.62, 0.58, 0.50), rough=0.8):
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.12; L.new(sp.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
     p.inputs['Roughness'].default_value = rough; return m
 
-def cobbles(name, c1=(0.42, 0.40, 0.36), c2=(0.30, 0.29, 0.27), joint=(0.10, 0.09, 0.08), size=0.16):
+def cobbles(name, c1=(0.42, 0.40, 0.36), c2=(0.30, 0.29, 0.27), joint=(0.10, 0.09, 0.08), size=0.16, joint_w=0.09, bump=0.6):
     """Lisbon-style street setts: rounded voronoi stones, per-stone value jitter, dark joints, bump."""
     m, nt = _new(name)
     if nt is None: return m
@@ -58,7 +58,7 @@ def cobbles(name, c1=(0.42, 0.40, 0.36), c2=(0.30, 0.29, 0.27), joint=(0.10, 0.0
     L.new(tc.outputs['Object'], vc.inputs['Vector'])
     cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*c2, 1); cr.color_ramp.elements[1].color = (*c1, 1)
     L.new(vc.outputs['Color'], cr.inputs['Fac'])
-    j = N.new('ShaderNodeMapRange'); j.inputs['From Min'].default_value = 0.0; j.inputs['From Max'].default_value = 0.09
+    j = N.new('ShaderNodeMapRange'); j.inputs['From Min'].default_value = 0.0; j.inputs['From Max'].default_value = joint_w
     L.new(vo.outputs['Distance'], j.inputs['Value'])
     mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*joint, 1)
     L.new(j.outputs['Result'], mx.inputs['Factor']); L.new(mx.outputs[2], p.inputs['Base Color'])
@@ -68,7 +68,7 @@ def cobbles(name, c1=(0.42, 0.40, 0.36), c2=(0.30, 0.29, 0.27), joint=(0.10, 0.0
     mm = N.new('ShaderNodeMix'); mm.data_type = 'RGBA'; mm.blend_type = 'MULTIPLY'; mm.inputs['Factor'].default_value = 1.0
     L.new(mx.outputs[2], mm.inputs[6]); L.new(dr, mm.inputs[7]); L.new(mm.outputs[2], p.inputs['Base Color'])
     pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 0.5; L.new(j.outputs['Result'], pw.inputs[0])
-    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.6; bp.inputs['Distance'].default_value = 0.02
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.02
     L.new(pw.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
     p.inputs['Roughness'].default_value = 0.75; return m
 
@@ -193,10 +193,10 @@ def _maps(tex):
     for d in (os.path.join(PH, 'tex', tex), os.path.join(PH, 'acg', tex)):
         if not os.path.isdir(d): continue
         g = lambda *pats: next((p for pat in pats for p in glob.glob(os.path.join(d, pat))), None)
-        return dict(diff=g('diff_*.jpg', '*_Color.jpg'), nor=g('nor_gl*.jpg', 'nor_*.jpg', '*_NormalGL.jpg'), rough=g('rough_*.jpg', '*_Roughness.jpg'))
+        return dict(diff=g('diff_*.jpg', '*_Color.jpg'), nor=g('nor_gl*.jpg', 'nor_*.jpg', '*_NormalGL.jpg'), rough=g('rough_*.jpg', '*_Roughness.jpg'), disp=g('disp_*.jpg', '*_Displacement.jpg'))
     return None
 
-def scan(name, tex, rgb, tile=1.0, keep_hue=0.35, normal=1.0, fallback=None, flatten=0.0):
+def scan(name, tex, rgb, tile=1.0, keep_hue=0.35, normal=1.0, fallback=None, flatten=0.0, joint=(0.55, 0.85), jointmap=None):
     """scanned surface tinted so its AVERAGE linear colour ~ rgb (Rick: clean, value-matched; asset-lib lesson: raw scans
     render ~20 L too dark). Object-space box projection. Falls back to `fallback()` when the cache is missing."""
     m = bpy.data.materials.get(name)
@@ -224,10 +224,17 @@ def scan(name, tex, rgb, tile=1.0, keep_hue=0.35, normal=1.0, fallback=None, fla
     src = ti.outputs[2]
     if flatten > 0:   # calm faces, crisp joints (setmatch Dec 21: the speckle INSIDE each sett read as weak edges, Rick is calm)
         bw = N.new('ShaderNodeRGBToBW'); L.new(d.outputs['Color'], bw.inputs['Color'])
-        mk = N.new('ShaderNodeMapRange'); mk.inputs['From Min'].default_value = mean * 0.55; mk.inputs['From Max'].default_value = mean * 0.85
+        mk = N.new('ShaderNodeMapRange'); mk.inputs['From Min'].default_value = mean * joint[0]; mk.inputs['From Max'].default_value = mean * joint[1]   # below joint[0]*mean = joint (kept dark)
         mk.inputs['To Min'].default_value = 0.0; mk.inputs['To Max'].default_value = flatten; L.new(bw.outputs['Val'], mk.inputs['Value'])
         fl = N.new('ShaderNodeMix'); fl.data_type = 'RGBA'; fl.name = 'SCAN_flatten'; L.new(mk.outputs['Result'], fl.inputs[0])
         L.new(ti.outputs[2], fl.inputs[6]); fl.inputs[7].default_value = (*rgb, 1); src = fl.outputs[2]
+        if jointmap and mp_.get('disp'):   # (lo, hi, joint_rgb): joints from the height map, not from colour (lichen/blotches inside a
+            # flag read as joints with the colour mask -> meandering dark bands, setmatch weak_edge). Faces get a fixed flatten.
+            lo, hi, jrgb = jointmap; fl.inputs[0].default_value = flatten; L.remove(fl.inputs[0].links[0])
+            dz = img(mp_['disp'], True); jm = N.new('ShaderNodeMapRange'); jm.inputs['From Min'].default_value = lo; jm.inputs['From Max'].default_value = hi
+            L.new(dz.outputs['Color'], jm.inputs['Value'])
+            jx = N.new('ShaderNodeMix'); jx.data_type = 'RGBA'; jx.name = 'SCAN_joint'; L.new(jm.outputs['Result'], jx.inputs[0])
+            jx.inputs[6].default_value = (*jrgb, 1); L.new(fl.outputs[2], jx.inputs[7]); src = jx.outputs[2]
     L.new(src, t2.inputs[6]); L.new(dr, t2.inputs[7]); L.new(t2.outputs[2], p.inputs['Base Color'])
     if mp_['rough']:
         r = img(mp_['rough'], True); L.new(r.outputs['Color'], p.inputs['Roughness'])

@@ -349,11 +349,27 @@ def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail
         for sgn in (-1, 1):
             end = mathutils.Vector((sgn * 2.0 * math.cos(yr), length * 0.12 + sgn * 2.0 * math.sin(yr), 4.6))
             line('boat_lift', mt, end)
+        for g in range(7):   # gaskets: rope ties round the furled sail (it read as a featureless cylinder)
+            t_ = -1.5 + g * 0.5; c_ = mathutils.Vector((t_ * math.cos(yr), length * 0.12 + t_ * math.sin(yr), 4.45))
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.175, minor_radius=0.018, location=tuple(c_), rotation=(0, math.radians(90), yr))
+            gk = bpy.context.active_object; gk.name = 'boat_gasket'; gk.data.materials.append(rope)
+            for cc in list(gk.users_collection): cc.objects.unlink(gk)
+            link(gk); parts.append(gk)
         line('boat_stayF', mt, mathutils.Vector((0, length * 0.47, 1.1))); line('boat_stayA', mt, mathutils.Vector((0, -length * 0.45, 1.0)))
         bpy.ops.mesh.primitive_torus_add(major_radius=0.1, minor_radius=0.025, location=(0, length * 0.12, 4.6))
         pr_ = bpy.context.active_object; pr_.name = 'boat_parrel'; pr_.data.materials.append(trim)
         for c_ in list(pr_.users_collection): c_.objects.unlink(pr_)
         link(pr_); parts.append(pr_)
+    # deck cargo (an empty deck read unfinished): two barrels, a crate pair, a coiled rope
+    cw_ = M.planks('st_boatcargo', (0.40, 0.25, 0.11), board=0.1)
+    for bx_, by_ in ((-0.35, -length * 0.22), (0.3, -length * 0.26)):
+        parts.append(cyl('boat_barrel', (bx_, by_, 0.64 + 0.3), 0.24, 0.6, cw_, 16, r2=0.21))
+    parts.append(box('boat_crate', (0.25, length * 0.30, 0.64 + 0.2), (0.5, 0.45, 0.4), cw_, 0.01))
+    parts.append(box('boat_crate', (-0.3, length * 0.28, 0.64 + 0.15), (0.45, 0.4, 0.3), cw_, 0.01))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.22, minor_radius=0.05, location=(0.0, -length * 0.02, 0.64 + 0.05))
+    cl_ = bpy.context.active_object; cl_.name = 'boat_coil'; cl_.data.materials.append(M.cloth('st_rope', (0.50, 0.38, 0.22)))
+    for cc in list(cl_.users_collection): cc.objects.unlink(cl_)
+    link(cl_); parts.append(cl_)
     host = bpy.data.objects.new('boat', None); link(host)
     for p in parts: p.parent = host
     host.location = loc; host.rotation_euler[2] = rz
@@ -420,6 +436,21 @@ def build(variant):
         box('fb_house', (xx + ww / 2, yy, 6 + hh / 2), (ww - 0.3, 6, hh), fbm[rx.randrange(len(fbm))])
         cyl('fb_roof', (xx + ww / 2, yy, 6 + hh + 1.8), 3.7, ww + 0.2, fbr, 3, rot=(0, -math.pi / 2, 0)).scale = (0.6, 1.0, 1.0)   # gable prism
         xx += ww
+    # town silhouette detail (API review SR8: the far bank read as a flat block strip): church towers with spires and a
+    # hazy hill line behind, with houses climbing it
+    tow = M.window_grid(M.plaster('st_fbtower', (0.86, 0.84, 0.78)), w=3.0, h=6.0, mortar=1.6)
+    for k, tx_ in enumerate((-140.0, -35.0, 95.0, 210.0)):
+        th = 26 + 8 * (k % 2)
+        box('fb_tower', (tx_, -229.0, 6 + th / 2), (6, 6, th), tow)
+        cyl('fb_spire', (tx_, -229.0, 6 + th + 4.5), 4.6, 9.0, fbr, 4, r2=0.0, rot=(0, 0, math.pi / 4))
+    import bmesh as _bm
+    me = bpy.data.meshes.new('fb_hill'); bm_ = _bm.new(); top = []; bot = []
+    for k in range(121):
+        x_ = -900 + k * 15.0; z_ = 28 + 18 * math.sin(x_ * 0.008 + 1.0) + 9 * math.sin(x_ * 0.023)
+        bot.append(bm_.verts.new((x_, -300.0, -2.0))); top.append(bm_.verts.new((x_, -300.0, z_)))
+    for k in range(120): bm_.faces.new((bot[k], bot[k + 1], top[k + 1], top[k]))
+    bm_.to_mesh(me); bm_.free(); ho = bpy.data.objects.new('fb_hill', me); link(ho)
+    me.materials.append(M.window_grid(M.plaster('st_fbhill', (0.40, 0.48, 0.42)), w=7.0, h=5.0, mortar=4.0, win=(0.78, 0.72, 0.62)))   # pale house specks on a green hill
     for k in range(40):   # far bank houses: tiny pale boxes (read as a town across the river under haze)
         fx = rnd.uniform(-300, 300); box('farhouse', (fx, -222, rnd.uniform(9, 16)), (rnd.uniform(4, 9), 4, rnd.uniform(3, 6)), M.plaster('st_farhouse', (0.75, 0.72, 0.65)))
     # facades: run of buildings, the shop at x=0
@@ -438,7 +469,14 @@ def build(variant):
             nd = max(1, int(wbld / 2.4))
             for k in range(nd):
                 gx = xs + (k + 0.5) * wbld / nd
-                box('gf_door', (gx, FY + 0.02, 1.15), (1.0, 0.06, 2.3), M.planks(f'st_gfdoor{(i + k) % 3}', ((0.06, 0.12, 0.08), (0.25, 0.10, 0.05), (0.03, 0.06, 0.16))[(i + k) % 3], board=0.1), 0.006)
+                gm_ = M.planks(f'st_gfdoor{(i + k) % 3}', ((0.06, 0.12, 0.08), (0.25, 0.10, 0.05), (0.03, 0.06, 0.16))[(i + k) % 3], board=0.1)
+                gd = box('gf_door', (gx, FY + 0.02, 1.15), (1.0, 0.06, 2.3), gm_, 0.006)
+                # two raised panels + iron knob and key plate (API review SR8: flat handle-less doors read as blank slabs)
+                gk = [box('gf_panel', (gx, FY - 0.0165, zc), (0.74, 0.013, ph), gm_, 0.004) for zc, ph in ((1.62, 0.86), (0.62, 0.78))]
+                gk.append(cyl('gf_knob', (gx + 0.36, FY - 0.03, 1.08), 0.03, 0.03, iron_m, 12, rot=(math.radians(90), 0, 0)))
+                gk.append(box('gf_keyplate', (gx + 0.36, FY - 0.0145, 0.98), (0.05, 0.009, 0.12), iron_m, 0.003))
+                bpy.context.view_layer.update()
+                for kd in gk: kd.parent = gd; kd.matrix_parent_inverse = gd.matrix_world.inverted()
                 for sx in (-1, 1): box('gf_jamb', (gx + sx * 0.6, FY - 0.05, 1.2), (0.2, 0.12, 2.5), frame_m, 0.01)
                 box('gf_lintel', (gx, FY - 0.06, 2.5), (1.4, 0.14, 0.2), frame_m, 0.01)
     shopfront(0.0, era, rnd, V['shopglow'])
@@ -465,13 +503,25 @@ def build(variant):
     for (bx, by) in ((4.0, 2.05), (4.7, 2.2), (-3.2, 2.1)): barrel((bx, by, 0.08), wood, hoop)
     if era == 'old':   # trestle table with sugar cones (MARK_table), hand cart, quay bollards + rope, crates
         tm = M.planks('st_table', (0.30, 0.17, 0.07), axis='X')
-        box('table_top', (-5.0, 2.0, 0.85), (1.6, 0.7, 0.05), tm, 0.006)
-        for sx in (-1, 1):
-            for sy in (-1, 1): box('table_leg', (-5.0 + sx * 0.7, 2.0 + sy * 0.28, 0.45), (0.05, 0.05, 0.8), tm)
+        TY = 1.9   # 10 cm off the wall: the back legs passed into the door-frame plinth (API review SR1, QUEUE_DAY)
+        tt = box('table_top', (-5.0, TY, 0.85), (1.6, 0.7, 0.05), tm, 0.006)
+        adopt(tt, *[box('table_leg', (-5.0 + sx * 0.7, TY + sy * 0.28, 0.45), (0.05, 0.05, 0.8), tm) for sx in (-1, 1) for sy in (-1, 1)])
+        # sugar loaves the way they were sold: white sugar cone, blue paper wrapped round the lower half, twine at the
+        # paper's top edge (a fully blue cone read as an abstract primitive, API review SR6); 
+        sug = M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7); bpap = M.cloth('st_bluepaper', (0.03, 0.08, 0.30)); tw = M.cloth('st_rope', (0.50, 0.38, 0.22))
         for k in range(5):
-            cn = cyl('cone', (-5.6 + k * 0.3, 2.0, 1.05), 0.08, 0.36, M.cloth('st_bluepaper', (0.03, 0.08, 0.30)), 16, r2=0.0)
-            adopt(cn, cyl('cone_tip', (-5.6 + k * 0.3, 2.0, 1.177), 0.03, 0.11, M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7), 12, r2=0.0))   # white sugar loaf top: reads as sugar, not a blue cone
-        empty('MARK_table', (-5.0, 2.0, 0.875))
+            cx_ = -5.6 + k * 0.28; tz = 0.875
+            cn = cyl('cone', (cx_, TY, tz + 0.18), 0.08, 0.36, sug, 16, r2=0.0)
+            pap = cyl('cone_paper', (cx_, TY, tz + 0.1), 0.084, 0.2, bpap, 16, r2=0.05)
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.05, minor_radius=0.006, location=(cx_, TY, tz + 0.195))
+            tr_ = bpy.context.active_object; tr_.name = 'cone_twine'; tr_.data.materials.append(tw)
+            for c_ in list(tr_.users_collection): c_.objects.unlink(tr_)
+            link(tr_); adopt(cn, pap, tr_)
+        # a chalk slate sign leaning on the front loaf row
+        sl = box('table_slate', (-4.55, TY - 0.2, tz + 0.13), (0.34, 0.02, 0.24), M.flat('st_slate', (0.13, 0.14, 0.14), 0.8), 0.004, rot=(math.radians(-12), 0, 0))
+        adopt(sl, text('AÇÚCAR', (-4.55, TY - 0.214, tz + 0.13), 0.07, M.flat('st_chalk', (0.85, 0.85, 0.80), 0.9), rot=(math.radians(90 - 12), 0, 0), name='slate_txt', extrude=0.0))
+        sl['grounded'] = False; sl['hangs'] = True
+        empty('MARK_table', (-5.0, TY, 0.875))
         # hand cart on the street edge
         cm = M.planks('st_cart', (0.32, 0.20, 0.09), axis='Y')
         box('cart_bed', (-9.0, 0.6, 0.75), (1.1, 1.8, 0.08), cm, 0.008)
@@ -542,6 +592,9 @@ def build(variant):
             bparts += [box('bike_spoke', (wx_, 1.95, 0.42), (0.6, 0.01, 0.01), yb), box('bike_spoke', (wx_, 1.95, 0.42), (0.01, 0.01, 0.6), yb)]
         bf = box('bike_frame', (10.1, 1.95, 0.62), (1.0, 0.05, 0.06), yb); bf['grounded'] = True
         adopt(bf, box('bike_post', (10.3, 1.95, 0.75), (0.05, 0.05, 0.4), yb), *bparts)   # one bike: frame + wheels + spokes
+    # cast-iron street drain in the truck-shot foreground (API review SR8: half the frame was bare setts); flat, walkable
+    dg_ = M.flat('st_drain', (0.10, 0.10, 0.10), 0.5, 0.8); dr_ = box('drain_frame', (-5.3, -0.5, 0.004), (0.62, 0.42, 0.008), dg_)
+    adopt(dr_, *[box('drain_bar', (-5.3 - 0.24 + k * 0.06, -0.5, 0.010), (0.025, 0.34, 0.006), dg_) for k in range(9)])
     # (puddles tried Dec 21: they mirrored the bright sky and read as blue cut-outs on the setts, so none; helper kept)
     # street lanterns on wall brackets (lit only at dusk)
     lan = []

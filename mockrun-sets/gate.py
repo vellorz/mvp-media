@@ -89,7 +89,7 @@ def build():
                      tile=5.0, keep_hue=0.12, normal=0.1, flatten=0.5, fallback=lambda: M.cobbles('gt_setts_p'))   # bigger, softer joints (setmatch weak_edge/calm)   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
     # ground: street + a stone threshold step under the gate
     S.box('gt_street', (0, -4, -0.05), (60, 16, 0.1), setts)
-    S.box('gt_path', (0, -3.0, 0.011), (2.6, 10.8, 0.02), M.scan('gt_pathflags', 'PavingStones138_2K-JPG', (0.42, 0.38, 0.31), tile=11.0, keep_hue=0.12, normal=0.1, flatten=0.5, fallback=lambda: M.stone('gt_pathstone', (0.42, 0.38, 0.31))), 0.006)   # worn smooth big flagstone path (a plain slab read as concrete) to the gate: a calm area (Rick ~25 % calm tiles)
+    S.box('gt_path', (0, -3.0, 0.011), (2.6, 10.8, 0.02), M.cobbles('gt_pathflags', c1=(0.36, 0.33, 0.27), c2=(0.26, 0.24, 0.19), joint=(0.10, 0.09, 0.07), size=0.62, joint_w=0.035, bump=0.35), 0.006)   # big worn flagstones to the gate, procedural: one calm value per flag + thin dark joints (setmatch f4e03f2: the scan's lichen/blotches kept weak_edge .331 whatever the flatten; a plain slab read as concrete)
     S.box('gt_threshold', (0, WY - 0.35 + RC / 2, 0.06), (GW + 1.4, 0.9 + RC, 0.12), lime, 0.02)
     # behind the gate: an open sunny courtyard (Rick #22: every opening shows something behind it); the leaf gap is
     # covered by the right leaf's batten, and the leaves can swing inward without hitting a back plate

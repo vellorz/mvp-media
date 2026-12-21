@@ -42,7 +42,7 @@ def mask(img):
     for i, (x, y) in enumerate(zip(xs, ys)): kd.insert((float(x), float(y), 0.0), i)
     kd.balance(); MASK[img.name] = (px, kd, w, h); return MASK[img.name]
 def card_img(o):
-    for m in o.data.materials:
+    for m in [sl.material for sl in o.material_slots]:
         if m and m.node_tree:
             for nd in m.node_tree.nodes:
                 if nd.type == 'TEX_IMAGE' and nd.image: return nd.image

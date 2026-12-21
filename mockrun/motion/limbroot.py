@@ -131,7 +131,7 @@ for S, (f0, f1) in sorted(shots.items()):
         lw = None
         for o in legs:
             im = None
-            for m in o.data.materials:
+            for m in [sl.material for sl in o.material_slots]:
                 if m and m.node_tree:
                     im = next((nd.image for nd in m.node_tree.nodes if nd.type == 'TEX_IMAGE' and nd.image), None)
             if im:

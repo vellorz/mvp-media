@@ -5,6 +5,7 @@ painted stroke): the leg top, seen from the shot camera, must land on the PAINTE
 under/inside the bean, Rick's legs leave the bean's bottom outline). Faults:
   HIPOFF   leg top lands outside the bean silhouette by > TOL HW (beside the body, under a stub, or below a gap)
   HIPEDGE  walk-leg top inside the bean but its round cap (EDGE HW above, LEGR HW either side) pokes out past the outline
+  TAB      a visible torso card still has leg stubs painted under the bean (--fix clears them in the packed image)
   HIPLOW   leg top lands inside the silhouette but in its lowest LOWB band only when the bean is turned (side view legs that
            start at the very rim read as detached) -- reported only, no fix
 --fix keys the walkrig hip points (the first two control points of _wleg+-1 via its parent-space point coords, per frame) toward the
@@ -13,6 +14,8 @@ nearest painted pixel + INSET HW inside it. Card legs are not moved (their art i
 """
 import bpy, sys, os, re, json
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beancard
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
@@ -27,7 +30,7 @@ def hw_of(c):
     return face.dimensions.x * 810 / 1024 if face else .43
 _A = {}
 def alpha(o):
-    for m in o.data.materials:
+    for m in [sl.material for sl in o.material_slots]:
         if m and m.node_tree:
             for n in m.node_tree.nodes:
                 if n.type == 'TEX_IMAGE' and n.image:
@@ -36,6 +39,7 @@ def alpha(o):
                         w, h = im.size; _A[im.name] = np.array(im.pixels[:], dtype=np.float32).reshape(h, w, 4)[:, :, 3] > .5
                     return _A[im.name]
     return None
+def alpha_shape(o): return np.zeros(tuple(beancard.image_of(o).size)[::-1], bool)
 def frame_of(o):
     """card local frame: origin corner, u axis (image x), v axis (image y up), from the mesh bbox (cards are full-image quads)"""
     V = [v.co for v in o.data.vertices]; lo = Vector([min(v[i] for v in V) for i in range(3)]); hi = Vector([max(v[i] for v in V) for i in range(3)])
@@ -63,14 +67,16 @@ def leg_tops_card(o, A):
         r = ys[sel].max(); cs = xs[sel][ys[sel] == r]
         out.append(px_to_world(o, float(cs.mean()), float(r), A))
     return out
-res = {'faults': [], 'rows': {}}; fixes = {}
+res = {'faults': [], 'rows': {}}; fixes = {}; tabbed = {}
 for S, (f0, f1) in sorted(shots.items()):
     if SHOTS and S not in SHOTS: continue
     cam = O.get('cam_' + S) or sc.camera
     for c in [c for c in chars if c.name.split('_')[0] == S]:
         HW = hw_of(c); kids = [o for o in c.children_recursive if '_SHW' not in o.name and o.type in ('MESH', 'CURVE')]
         torsos = [o for o in kids if o.type == 'MESH' and TORSO.search(o.name)]
-        wlegs = [o for o in kids if re.search(r'_wleg[+-]1$', o.name)]
+        # walkrig links the leg curves unparented: look them up by NAME (until Dec 21 21:30Z this searched the character's children,
+        # found none, and passed every walk without testing it)
+        wlegs = [o for o in (O.get(c.name + '_wleg+1'), O.get(c.name + '_wleg-1')) if o]
         clegs = [o for o in kids if o.type == 'MESH' and re.search(r'_body_blegs\w*$', o.name)]
         r = res['rows'].setdefault(c.name, dict(frames=0, legs=0, off=[], low=0))
         for f in range(f0, f1 + 1):
@@ -78,8 +84,9 @@ for S, (f0, f1) in sorted(shots.items()):
             if c.hide_render: continue
             tv = [o for o in torsos if not o.hide_render]
             if not tv: continue
-            t = tv[0]; A = alpha(t)
+            t = tv[0]; A, tab = beancard.bean(t, HW)        # the bean only: a leg hanging from a painted tab is NOT joined
             if A is None: continue
+            if tab.any(): r['tabs'] = r.get('tabs', 0) + 1; tabbed.setdefault(t.name, (c.name, HW))
             h, w = A.shape; pxhw = w * HW / t.dimensions.x if t.dimensions.x else w / 2
             cp = cam.matrix_world.translation; r['frames'] += 1
             ys, xs = np.nonzero(A); ymin = ys.min()
@@ -117,16 +124,20 @@ for S, (f0, f1) in sorted(shots.items()):
             for nm, L in nn.items():
                 res['faults'].append(dict(kind='HIPOFF', ch=c.name, what='%s top off the bean in %d frames (f%d-f%d, worst %.3f HW)' % (nm.replace(c.name, ''), len(L), L[0][0], L[-1][0], max(d for _, d in L))))
         if r['low']: res.setdefault('review', []).append('%s leg tops on the bean rim of a turned card in %d leg-frames' % (c.name, r['low']))
-        r['off'] = len(r['off'])
+        r['off'] = len(r['off']); r['walklegs'] = len(wlegs)
+for tn, (cn, _) in sorted(tabbed.items()): res['faults'].append(dict(kind='TAB', ch=cn, what='%s still has leg tabs painted under the bean' % tn.replace(cn, '')))
 print('HIPJOIN %s %d characters | faults %d' % ('OK' if not res['faults'] else 'FAIL', len(res['rows']), len(res['faults'])))
 for x in res['faults']: print('  ', x['kind'], x['ch'], x['what'])
 for x in res.get('review', []): print('   REVIEW', x)
 json.dump(res, open(OUTJ, 'w'), indent=1)
-if FIX and fixes:
+if FIX:
+    for tn, (cn, hw_) in sorted(tabbed.items()): print('HIPJOIN_DESTUB', tn, beancard.destub(O[tn], hw_), 'px')
+    beancard._A.clear()
+if FIX and (fixes or tabbed):
     for nm, F in fixes.items():
         o = O[nm]; S = nm.split('_')[0]; cam = O.get('cam_' + S) or sc.camera; n_ = 0
         for f, (tn, col, row) in sorted(F.items()):
-            sc.frame_set(f); t = O[tn]; A = alpha(t)
+            sc.frame_set(f); t = O[tn]; A = alpha_shape(t)
             P = o.matrix_world @ o.data.splines[0].points[0].co.xyz
             T = px_to_world(t, col, row, A)
             cp = cam.matrix_world.translation; dP = (P - cp).length

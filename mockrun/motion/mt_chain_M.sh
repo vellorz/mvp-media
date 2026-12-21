@@ -17,6 +17,7 @@ B=$WD/b.blend; cp $IN $B
 step limbfix    $RUN $B $MO/limbcount.py $WD/limbs0.json --fix $B
 step legstretch $RUN $B $MO/legstretch.py $B
 step walkrig    $RUN $B $MO/walkrig.py   $B
+step walkstance $RUN $B $MO/walkstance.py $WD/walkstance1.json --fix $B   # straight planted leg, no rubber legs (J5 Q27)
 step footlock   $RUN $B $MO/footlock.py $WD/footlock0.json --fix $B
 step walkarms   $RUN $B $MO/walkarms.py  $B
 step probe1     $RUN $B $MO/motionprobe.py $WD/p1.json
@@ -82,6 +83,7 @@ step shoulder_end $RUN $B $MO/shouldergap.py $WD/shoulder_end.json
 step armpose_end $RUN $B $MO/armpose.py $WD/armpose_end.json --contacts $CT
 step propground_end $RUN $B $MO/propground.py $WD/propground_end.json
 step hipjoin_end $RUN $B $MO/hipjoin.py $WD/hipjoin_end.json
+step walkstance_end $RUN $B $MO/walkstance.py $WD/walkstance_end.json
 step footlock_end $RUN $B $MO/footlock.py $WD/footlock_end.json
 step talkcheck_end $RUN $B $MO/talkcheck.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $WD/talkcheck_end.json
 step handjitter_end $RUN $B $MO/handjitter.py $WD/handjitter_end.json --contacts $CT --cues "${HJCUES:-}"

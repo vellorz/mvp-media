@@ -46,7 +46,7 @@ _PF = {}
 def pfrac(o):
     """painted share of the card's width at the hip row (75 % down the painted height)"""
     import numpy as np
-    for m in o.data.materials:
+    for m in [sl.material for sl in o.material_slots]:
         if m and m.node_tree:
             for n in m.node_tree.nodes:
                 if n.type == 'TEX_IMAGE' and n.image:

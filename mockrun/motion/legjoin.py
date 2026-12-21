@@ -23,7 +23,7 @@ E = os.environ.get; TOLF, TOLS, EASE = float(E('TOLF', .02)), float(E('TOLS', .0
 O = bpy.data.objects; sc = bpy.context.scene
 shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {})
 def img(o):
-    for m in o.data.materials:
+    for m in [sl.material for sl in o.material_slots]:
         if m and m.node_tree:
             for nd in m.node_tree.nodes:
                 if nd.type == 'TEX_IMAGE' and nd.image: return nd.image

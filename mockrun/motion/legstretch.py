@@ -17,7 +17,7 @@ OUT = sys.argv[sys.argv.index('--') + 1]; E = os.environ.get
 LEG = float(E('LEG', 1.25)); ONLY = set(filter(None, E('SHOTS', '').split(','))); CHS = set(filter(None, E('CHARS', '').split(',')))
 O = bpy.data.objects; sc = bpy.context.scene
 def img(o):
-    for m in o.data.materials:
+    for m in [sl.material for sl in o.material_slots]:
         if m and m.node_tree:
             for nd in m.node_tree.nodes:
                 if nd.type == 'TEX_IMAGE' and nd.image: return nd.image

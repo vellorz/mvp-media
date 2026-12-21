@@ -77,6 +77,9 @@ def main():
             pts = [ob.matrix_world.translation] if named == "prop" else []
             meshes = [x for x in bpy.data.objects if x.name in fam and x.type == "MESH" and not x.hide_render and not x.name.endswith("_SHW")]
             C = [x.matrix_world @ (sum((Vector(c) for c in x.bound_box), Vector()) / 8) for x in meshes] or [ob.matrix_world.translation]
+            if named == "prop" and len(C) < 9:      # few meshes: sample the inside of their boxes, one ray at the centre is not enough
+                C = [x.matrix_world @ Vector([min(c[k] for c in x.bound_box) * (1 - w[k]) + max(c[k] for c in x.bound_box) * w[k] for k in range(3)])
+                     for x in meshes for w in ((i / 4, .5, j / 4) for i in range(1, 4) for j in range(1, 4))] or C
             blocked = 0
             for p in C:
                 d = p - o; blocked += ray(sc, dg, o, d.normalized(), d.length - 0.05, fam) is not None

@@ -41,7 +41,8 @@ import bpy, sys, json; sys.path.insert(0, '$K'); import rickframe
 plan = json.load(open('$RFPLAN')); want = set('$RFSHOTS'.split(',')); O = bpy.data.objects
 plan['shots'] = [s for s in plan['shots'] if s['shot'] in want and s['cam'] in O]
 for c in {s['cam'] for s in plan['shots']}: O[c].data.shift_x = O[c].data.shift_y = 0.0   # fresh base camera (K 07:09Z: no leftover lens shift)
-def hero_of(shot):    # per-shot rig of the role (S05_monk for S05 although subjects maps monk -> S06_monk)
+def hero_of(sh):    # per-shot rig of the role (S05_monk for S05 although subjects maps monk -> S06_monk); K passes the shot dict
+    shot = sh['shot'] if isinstance(sh, dict) else sh
     fs = next(s for s in plan['shots'] if s['shot'] == shot).get('frame_spec') or {}
     h = plan.get('subjects', {}).get(fs.get('hero'), fs.get('hero')) or ''
     alt = shot + '_' + h.split('_', 1)[-1]

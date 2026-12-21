@@ -133,7 +133,7 @@ def _hsv2rgb(h, s, v):
 
 
 def apply(skip=SKIP_DEFAULT):
-    done_m = set(); n_mat = n_ink = 0
+    done_m = {m.name for m in bpy.data.materials if m.get("rick_matched")}; n_mat = n_ink = 0
     for o in bpy.data.objects:
         nm = o.name.lower()
         if any(s in nm for s in skip) or any(h.lower() in nm for h in HERO):

@@ -46,6 +46,7 @@ s tartspots $RUN $F $J/tartspots.py $F      # burnt patches, not three dots (a s
 SH=${SHADOW:-/home/user/w/shadow/shadowfix.py}; s shadow $RUN $F $SH $F $T/sh.blend; [ -s $T/sh.blend ] && cp $T/sh.blend $F      # track S @40c203107: the floor shadow has the same feet and leg gap as the person
 s shadowcheck $RUN $F $SH $F check
 s worn $RUN $F $M/worn.py $T/worn.json --contacts $CT --fix $T/w.blend ${POPS:+--pop $POPS}; [ -s $T/w.blend ] && cp $T/w.blend $F      # heads bounce on steps, hats and hanging things spring back (M)
+s orphan $RUN $F $J/orphancheck.py --fix $T/or.blend; [ -s $T/or.blend ] && cp $T/or.blend $F      # rims of a hidden tray stayed in the picture (M)
 s fxclean $RUN $F $J/fxclean.py $F
 s passlimit $RUN $F $J/passlimit.py $F
 s embed $RUN $F ${EMBED:?} $CT $J/camplan_j4$p.json

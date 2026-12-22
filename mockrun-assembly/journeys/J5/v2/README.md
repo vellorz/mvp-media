@@ -13,3 +13,4 @@ Built from J5_draft.blend (9j1jvm a35aa549) by full.sh: build.py > gripfix --fro
 - Leg openings (owner, Dec 22 20:47Z): the hip joint sits behind the coat (perf.py, y .034), hem_clean.py cleans the body cards, hipsocket.py --check and legtop.py test it (legtop fails the build at fdf4bf7f, passes this one).
 - recipe_monk.png = the drawing on the monk's recipe in J1 (tart, border, lines), with thumbprint and custard stain; its colour is keyed because the lantern bleaches light paper in the own-eyes view.
 - A black burst (S19_sootpuff*, f1383-1390) leaves the oven and covers his face while it turns sooty.
+- Own view: the right hand leaves the picture f1436-1437 and comes back with the key; key in 1440-1442, turn 1442-1446, out 1449. The room door stands open into the room (168 degrees, turns unseen f1430-1440). Faces with a big painted mouth (hmm_curly, proud) are not used on bakers: they read as a moustache.

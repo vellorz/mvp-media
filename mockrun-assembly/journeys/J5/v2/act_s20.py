@@ -6,6 +6,7 @@ from mathutils import Vector, Matrix
 from perf import *
 from props2 import *
 from linklike import link_like
+DOOR = math.radians(168)
 A, V0, V1, B = 1399, 1408, 1462, 1509       # his own view: 54 frames, Rick's shortest is 53
 def lerp_keys(keys, f): return track(keys, f)
 def key1(o, path, idx, vals):
@@ -27,18 +28,18 @@ def run():
     off = [(1426, (-.17, -.05, -.02)), (1429, (-.050, -.012, .006)), (1432, (0.0, 0.0, 0.0))]
     for i in range(3): key1(sw, 'location', i, {f: base[i] + track(off, f)[i] for f in fr})
     jolt = lambda f: .10 * math.sin((f - 1435) * 1.5) * math.exp(-(f - 1435) / 2.) if f >= 1435 else 0
-    tug = lambda f: -.60 * math.sin(math.pi * (f - 1452) / 3.) ** 2 if 1452 <= f < 1458 else 0       # two real pulls: it holds
-    tip = [(1434.5, 0.0), (1436.4, -.92), (1439.6, -.92), (1441, -.62), (1443.6, -.62), (1444.8, -.92), (1449.8, -.92), (1451.6, -.04), (1453, 0.0)]
+    tug = lambda f: -.60 * math.sin(math.pi * (f - 1454) / 3.) ** 2 if 1454 <= f < 1460 else 0       # two real pulls: it holds
+    tip = [(1434.5, 0.0), (1436.4, -.92), (1441.6, -.92), (1443, -.62), (1445.6, -.62), (1446.8, -.92), (1451.4, -.92), (1453, -.04), (1454, 0.0)]
     key1(sw, 'rotation_euler', 0, {f: track(tip, f) + jolt(f) * .4 + tug(f) for f in fr})
     key1(sw, 'rotation_euler', 1, T((1426, .75), (1432, 0.0)))
     key1(lb, 'location', 2, {f: -.018 * (1 - sm((f - 1433.2) / 1.6)) for f in fr}); key1(lb, 'rotation_euler', 2, T((1426, .9), (1431, .55), (1433, 0.0)))
     # key: in from the right, lines up under the lock, slides in, quarter turn, back, out
-    k0 = ky.location.copy(); path = [(1434, (.20, .12, -.05)), (1436.4, (.045, .035, .030)), (1437.4, (.004, .001, .049)), (1438.2, (0.0, 0.0, .046)), (1440, (0.0, 0.0, 0.0)), (1444.5, (0.0, 0.0, 0.0)), (1446.5, (0.0, 0.0, .047)), (1447.4, (.035, .008, .046)), (1450.6, (.25, .04, .034)), (1452, (.34, .04, .03))]      # seat +z = down, out of the lock; +y = towards us
+    k0 = ky.location.copy(); path = [(1435, (.34, .05, .03)), (1436.6, (.26, .045, .032)), (1438.4, (.045, .035, .034)), (1439.4, (.004, .001, .049)), (1440.2, (0.0, 0.0, .046)), (1442, (0.0, 0.0, 0.0)), (1446.5, (0.0, 0.0, 0.0)), (1448.5, (0.0, 0.0, .047)), (1449.4, (.035, .008, .046)), (1452, (.25, .04, .034)), (1453.4, (.34, .04, .03))]      # seat +z = down, out of the lock; +y = towards us
     for i in range(3): key1(ky, 'location', i, {f: k0[i] + track(path, f)[i] for f in fr})
-    key1(ky, 'rotation_euler', 2, T((1440, 0.0), (1442.4, 1.57), (1443.4, 1.57), (1444.5, 0.0)))
+    key1(ky, 'rotation_euler', 2, T((1442, 0.0), (1444.4, 1.57), (1445.4, 1.57), (1446.5, 0.0)))
     tree = lambda o: [o] + [x for c in o.children for x in tree(c)]
     for o in tree(sw):
-        if o.type == 'MESH': o.animation_data_clear(); vis(o, (1426, B)) if not o.name.startswith('BOX_key') else vis(o, (1436, 1451))
+        if o.type == 'MESH': o.animation_data_clear(); vis(o, (1426, B)) if not o.name.startswith('BOX_key') else vis(o, (1436, 1453))
     bm_ = O['BOX_lock_face'].data.materials[0].copy(); bm_.name = 'v2_brass_flat'; p_ = next(n for n in bm_.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); p_.inputs['Metallic'].default_value = 0; p_.inputs['Roughness'].default_value = .9; L_ = bm_.node_tree.links; src = p_.inputs['Base Color'].links[0].from_socket; hs = bm_.node_tree.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Value'].default_value = .13; L_.new(src, hs.inputs['Color']); L_.new(hs.outputs[0], p_.inputs['Base Color']); L_.new(src, p_.inputs['Emission Color']); p_.inputs['Emission Strength'].default_value = .78
     for n in ('BOX_lock_face', 'S2_ironbox_padlock'):       # shiny brass flipped between yellow and orange as it tilted
         for q in O[n].material_slots: q.link = 'OBJECT'; q.material = bm_
@@ -49,7 +50,7 @@ def run():
     # ---- camera ------------------------------------------------------------------------------------------------------------------
     camkeys(cam, [(1401, (.38, 98.6, 1.02), (.06, 101.4, 1.10), 47), (V0, (.36, 98.7, 1.04), (.08, 101.4, 1.12), 52)], 1401, V0, put, curves)
     # one slow push onto the lock and one slow pull back, both under 2.5 % a frame
-    camkeys(cam, [(V0, (.20, 101.10, 1.36), (.20, 101.72, .905), 29), (1414, (.20, 101.10, 1.355), (.20, 101.72, .905), 29.3), (1440, (.20, 101.12, 1.25), (.20, 101.61, .850), 38.5), (1446, (.20, 101.12, 1.25), (.20, 101.61, .850), 38.5), (V1, (.20, 101.12, 1.26), (.20, 101.65, .900), 34)], V0, V1, put, curves)
+    camkeys(cam, [(V0, (.20, 101.10, 1.36), (.20, 101.72, .905), 29), (1414, (.20, 101.10, 1.355), (.20, 101.72, .905), 29.3), (1442, (.20, 101.12, 1.25), (.20, 101.61, .850), 38.5), (1448, (.20, 101.12, 1.25), (.20, 101.61, .850), 38.5), (V1, (.20, 101.12, 1.26), (.20, 101.65, .900), 34)], V0, V1, put, curves)
     camkeys(cam, [(V1, (.25, 99.0, 1.10), (-.08, 101.4, 1.10), 52), (1466, (.27, 98.95, 1.09), (-.10, 101.4, 1.08), 50), (1478, (.42, 98.6, 1.0), (-.66, 101.2, .86), 25), (1485, (.42, 98.6, 1.0), (-.78, 101.2, .84), 22.0), (B, (.42, 98.6, 1.0), (-.82, 101.2, .84), 21.5)], V1, B, put, curves)
     import s20cam; s20cam.apply()        # track K's closer view of the bakers
     for i in range(3):
@@ -108,7 +109,7 @@ def run():
     cord('S20_cord_a', A, V0, neck(-.046, .046, .345, lambda f: (.002, -.0075, TOP)))
     cord('S20_cord_b', V1, 1471, neck(-.046, .046, .345, lambda f: tuple(kpos(f) + Vector((0, 0, .012)))))
     cord('S20_cord_c', 1471, B, neck(-.074, .010, .345, lambda f: (-.052, -.0075, TOP)))
-    cord('S20_cord_pov', 1436, 1451, lambda f: (lambda a_, b_: [a_, a_.lerp(b_, .3) + Vector((.006, 0, -.012)), a_.lerp(b_, .65) + Vector((.012, 0, -.030)), b_])(grip.matrix_world @ Vector((0, 0, .026)), cam.matrix_world @ Vector((.02, -.150, -.20))), .0026)
+    cord('S20_cord_pov', 1436, 1453, lambda f: (lambda a_, b_: [a_, a_.lerp(b_, .3) + Vector((.006, 0, -.012)), a_.lerp(b_, .65) + Vector((.012, 0, -.030)), b_])(grip.matrix_world @ Vector((0, 0, .026)), cam.matrix_world @ Vector((.02, -.150, -.20))), .0026)
     # paper: chest hand first, then the left hand of his own view
     def papm(f):
         if f < V0: return Matrix.Translation(O['S20_shopman_h3-1'].matrix_world.translation) @ O['S20_shopman'].matrix_world.to_3x3().to_4x4() @ Matrix.Translation((.045, -.012 + .02, .062)) @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Scale(.95, 4)
@@ -141,6 +142,9 @@ def run():
     blot('stain_custard', .031, -.047, .0135, .0145, .13, [(1., (.24, .10, .012)), (.80, (.36, .16, .02))]); blot('stain_drop', .013, -.062, .004, .004, .1, [(1., (.24, .10, .012))])
     blot('thumb_flour', -.035, .050, .0115, .016, .04, [(1., P_), (.86, F_), (.70, P_), (.54, F_), (.36, P_), (.20, F_)])
     pov(cam, lgrip, grip, pap)
+    # the door of the locked room stands open INTO the room, so the leaf shows beside the doorway when the bakers come in (moves while we see through his eyes)
+    dr = O['S2_vault_door_pv']; dr.animation_data_clear(); dr.rotation_euler.z = 0
+    for f, r in ((A, 0), (1430, 0), (1440, -DOOR)): dr.rotation_euler.z = r; dr.keyframe_insert('rotation_euler', index=2, frame=f)
     bakers(cam)
 def pov(cam, lgrip, grip, pap):
     """his own two arms: ink arms from the bottom corners, a mitten with a thumb that closes round what it holds"""
@@ -151,7 +155,7 @@ def pov(cam, lgrip, grip, pap):
     lidP = lambda f: O['S2_ironbox_lid_pv'].matrix_world.translation + Vector((.070, -.155, .049))      # pats the lid twice: safe
     keyR = lambda f: grip.matrix_world @ Vector((0, 0, .019))
     seq = {'L': [(V0, papL), (1416, papL, 1), (1419, W(.115, 101.60, 1.005), 2), (1423, W(.02, 101.45, .90), 4), (1426, lockL, 3), (V1, lockL, 1)],
-           'R': [(V0, lidR), (1425, lidR, 1), (1427, haspR, 2), (1429, haspR, 1), (1432, lockB, 3), (1434, lockB, 1), (1436, keyR, 2), (1450.5, keyR, 1), (1452, W(.42, 101.52, .93), 1.5), (1455, W(.275, 101.70, 1.045), 3), (1457, lidP, 2), (1458.5, W(.272, 101.71, 1.036), 1.5), (1460, lidP, 1.5), (V1, W(.274, 101.71, 1.034), 2)]}
+           'R': [(V0, lidR), (1425, lidR, 1), (1427, haspR, 2), (1429, haspR, 1), (1432, lockB, 3), (1434, lockB, 1), (1436, W(.42, 101.52, .93), 2), (1437, keyR, 1), (1452, keyR, 1), (1453.4, W(.42, 101.52, .93), 1.4), (1456.2, W(.275, 101.70, 1.045), 2.8), (1457.8, lidP, 1.6), (1459.1, W(.272, 101.71, 1.036), 1.3), (1460.4, lidP, 1.3), (V1, W(.274, 101.71, 1.034), 1.6)]}
     pts = {}
     for f in range(V0, V1):
         sc.frame_set(f); M = cam.matrix_world.copy(); lens = cam.data.lens
@@ -178,7 +182,7 @@ def bakers(cam):
     # A: tall, struts in with a rolling pin on his shoulder, plants himself, fist on the hip
     a = Perf('S20_baker1', 'baker1', 1455, B, cam, 1.06, .95)
     a.set(x=[(1458, -1.50), (1480, -.68), (B, -.68)], y=[(1458, 100.95), (1480, 101.42)], yaw=[(1455, 45), (1482, 0)], lean=[(1455, -8), (1480, -9), (1484, 5), (1489, -3), (1499, -6), (B, -3)], hip=[(1480, 0), (1482, 0), (1485, -.108), (1488, .0)], hx=[(1485, 0), (1492, .02), (1503, -.015)],
-          head=[(1455, (0, 0, 3)), (1480, (0, 0, 3)), (1484, (0, -.01, -3)), (1490, (0, 0, 4)), (1502, (-.01, 0, -5))], face=[(1455, 'smug'), (1483, 'proud'), (1495, 'side_eye')])
+          head=[(1455, (0, 0, 3)), (1480, (0, 0, 3)), (1484, (0, -.01, -3)), (1490, (0, 0, 4)), (1502, (-.01, 0, -5))], face=[(1455, 'smug'), (1483, 'smug_grin'), (1495, 'side_eye')])
     a.walks = [(1458, 1480, 6, 1, {1: .125, -1: -.05})]; a.arm[-1] = [(1455, ('at', .06, .19)), (1482, ('at', -.15, .16), 3)]; a.arm[1] = [(1455, ('hang',)), (1487, ('hip',), 5)]; a.bake()
     pin = mesh('S20_rollpin', [flat('v2_pin', (.74, .49, .24)), flat('v2_pinend', (.45, .24, .10))], lambda bm: (cyl(bm, .040, .27, Matrix.Translation((.23, 0, 0)), seg=28), cyl(bm, .0125, .115, Matrix.Translation((.045, 0, 0)), mi=1), cyl(bm, .0125, .075, Matrix.Translation((.40, 0, 0)), mi=1)))
     vis(pin, (1455, B)); ang = [(1455, 142), (1480, 142), (1484, 98), (1492, 101), (B, 97)]
@@ -191,7 +195,7 @@ def bakers(cam):
     b.walks = [(1468, 1492, 6, -1, {1: .035, -1: -.04})]; b.arm = {1: [(1468, ('hang',)), (1494, ('at', .07, .06), 2)] + [(1497 + 3 * i, ('at', .02 if i % 2 else .085, .10 if i % 2 else .03), 3) for i in range(4)], -1: [(1468, ('at', .05, .05))] + [(1473 + 3 * i, ('at', .015 if i % 2 else .085, .02 if i % 2 else .09), 3) for i in range(6)] + [(1494, ('at', -.05, .05), 2)] + [(1497 + 3 * i, ('at', -.085 if i % 2 else -.02, .03 if i % 2 else .10), 3) for i in range(4)]}; b.bake()
     # C: young, small, long careful steps, a tray of tarts high on one palm and his eyes on it
     c = Perf('S20_baker3', 'baker3', 1481, B, cam, .88, .92)
-    c.set(x=[(1481, -1.98), (1501, -1.62), (B, -1.62)], y=[(1481, 100.735), (1501, 100.86), (B, 100.86)], yaw=[(1481, 45)], lean=[(1481, -5), (1490, 3), (1496, -5), (1501, 6), (1505, -2), (B, -2)], hip=[(1481, -.02), (1501, 0)], head=[(1481, (0, 0, -8)), (1498, (0, 0, -8)), (1504, (.01, 0, 3))], face=[(1481, 'nervous'), (1501, 'grin')])
+    c.set(x=[(1481, -1.98), (1501, -1.62), (B, -1.62)], y=[(1481, 100.735), (1501, 100.86), (B, 100.86)], yaw=[(1481, 45)], lean=[(1481, -5), (1490, 3), (1496, -5), (1501, 6), (1505, -2), (B, -2)], hip=[(1481, -.02), (1501, 0)], head=[(1481, (0, 0, -8)), (1498, (0, 0, -8)), (1504, (.01, 0, 3))], face=[(1481, 'neutral+lookR'), (1501, 'grin')])
     c.walks = [(1477, 1501, 11, 1, {1: .10, -1: -.09})]; c.arm[-1] = [(1481, ('at', .36, .34)), (1492, ('at', .365, .38)), (1501, ('at', .355, .33)), (B, ('at', .36, .35))]; c.bake()
     tray = mesh('S20_tray', [flat('v2_tray', (.10, .105, .12), rough=.5)], lambda bm: (box(bm, .30, .20, .010, Matrix.Translation((0, 0, .005)), bev=.003), box(bm, .31, .008, .022, Matrix.Translation((0, -.10, .012))), box(bm, .31, .008, .022, Matrix.Translation((0, .10, .012))), box(bm, .008, .20, .022, Matrix.Translation((-.152, 0, .012))), box(bm, .008, .20, .022, Matrix.Translation((.152, 0, .012)))))
     def tarts(bm):

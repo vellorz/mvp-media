@@ -9,3 +9,6 @@
 - The saved `j4c_v2.blend` had coat, eighth person, bushes and cloth added after the light and shadow steps, in that order; `run_j4c.sh` now does cloth and bushes before the light, but that order has not been run from start to end yet.
 - Preview: `bpyrun.py -- j4c_v2.blend preview.py OUTDIR 1211 1357 1` (360x640, needs the PC render script pcrender_mock.py, path in pcstill_v2.py).
 - Known reports that are not faults on screen: limbcheck `arm x0` (hidden far arms), limbroot LEGORDER on the boy from f1244 (he is out of the picture by then), contactcheck SINK of the monk into J4_tray (it reads the tray he holds as ground).
+- `reviewfix.py`: door light, dusk pool, softer change between the floor pools, push-in on the shop man counting (Q's review of 2dd260dc).
+- Dropped from the plan: the SOLD OUT board in S18. The monk stands in front of it from there, so the shop man's shock is about the queue and the cloth he let fall.
+- legjoin STUB reports are bumps of 0.011 head widths in the coat drawings, under a pixel or two at draft size; no gap or joint fault reported.

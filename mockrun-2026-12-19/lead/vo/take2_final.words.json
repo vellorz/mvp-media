@@ -7,11 +7,11 @@
  {
   "word": "morning,",
   "start": 0.4,
-  "end": 0.78
+  "end": 0.85
  },
  {
   "word": "soldiers",
-  "start": 1.12,
+  "start": 0.95,
   "end": 1.28
  },
  {
@@ -42,11 +42,11 @@
  {
   "word": "shut,",
   "start": 3.06,
-  "end": 3.42
+  "end": 3.51
  },
  {
   "word": "and",
-  "start": 3.66,
+  "start": 3.62,
   "end": 3.7
  },
  {
@@ -112,7 +112,7 @@
  {
   "word": "spoon.",
   "start": 6.14,
-  "end": 6.54
+  "end": 6.71
  },
  {
   "word": "The",
@@ -132,17 +132,17 @@
  {
   "word": "closed",
   "start": 7.32,
-  "end": 7.6
+  "end": 7.66
  },
  {
   "word": "every",
-  "start": 7.6,
+  "start": 7.66,
   "end": 8.02
  },
  {
   "word": "monastery,",
   "start": 8.02,
-  "end": 8.48
+  "end": 8.7
  },
  {
   "word": "so",
@@ -167,17 +167,17 @@
  {
   "word": "home,",
   "start": 9.44,
-  "end": 9.78
+  "end": 9.85
  },
  {
   "word": "no",
-  "start": 10.06,
+  "start": 9.96,
   "end": 10.2
  },
  {
   "word": "bed,",
   "start": 10.2,
-  "end": 10.46
+  "end": 10.56
  },
  {
   "word": "and",
@@ -192,7 +192,7 @@
  {
   "word": "soup.",
   "start": 11.1,
-  "end": 11.4
+  "end": 11.48
  },
  {
   "word": "But",
@@ -237,7 +237,7 @@
  {
   "word": "head,",
   "start": 13.14,
-  "end": 13.36
+  "end": 13.41
  },
  {
   "word": "a",
@@ -252,11 +252,11 @@
  {
   "word": "recipe",
   "start": 13.9,
-  "end": 14.34
+  "end": 14.41
  },
  {
   "word": "only",
-  "start": 14.34,
+  "start": 14.41,
   "end": 14.7
  },
  {
@@ -272,7 +272,7 @@
  {
   "word": "knew.",
   "start": 15.18,
-  "end": 15.5
+  "end": 15.57
  },
  {
   "word": "So",
@@ -322,26 +322,26 @@
  {
   "word": "river,",
   "start": 17.14,
-  "end": 17.4
+  "end": 17.5
  },
  {
   "word": "knocked,",
-  "start": 17.66,
-  "end": 17.92
+  "start": 17.61,
+  "end": 18.08
  },
  {
   "word": "and",
-  "start": 18.2,
+  "start": 18.19,
   "end": 18.32
  },
  {
   "word": "said,",
   "start": 18.32,
-  "end": 18.54
+  "end": 18.64
  },
  {
   "word": "I",
-  "start": 18.86,
+  "start": 18.75,
   "end": 18.86
  },
  {
@@ -352,7 +352,7 @@
  {
   "word": "bake.",
   "start": 19.04,
-  "end": 19.32
+  "end": 19.46
  },
  {
   "word": "The",
@@ -397,16 +397,16 @@
  {
   "word": "shook.",
   "start": 21.66,
-  "end": 22.04
+  "end": 22.12
  },
  {
   "word": "Sweets?",
-  "start": 22.48,
-  "end": 22.84
+  "start": 22.23,
+  "end": 22.96
  },
  {
   "word": "From",
-  "start": 23.1,
+  "start": 23.09,
   "end": 23.28
  },
  {
@@ -417,7 +417,7 @@
  {
   "word": "monk?",
   "start": 23.44,
-  "end": 23.76
+  "end": 23.86
  },
  {
   "word": "Nobody",
@@ -457,11 +457,11 @@
  {
   "word": "anyway,",
   "start": 25.92,
-  "end": 26.4
+  "end": 26.52
  },
  {
   "word": "tiny",
-  "start": 26.78,
+  "start": 26.6,
   "end": 26.88
  },
  {
@@ -527,11 +527,11 @@
  {
   "word": "top.",
   "start": 30.5,
-  "end": 30.78
+  "end": 30.88
  },
  {
   "word": "On",
-  "start": 31.12,
+  "start": 31.05,
   "end": 31.14
  },
  {
@@ -547,7 +547,7 @@
  {
   "word": "day,",
   "start": 31.48,
-  "end": 31.76
+  "end": 31.82
  },
  {
   "word": "people",
@@ -567,11 +567,11 @@
  {
   "word": "past,",
   "start": 32.78,
-  "end": 33.12
+  "end": 33.29
  },
  {
   "word": "and",
-  "start": 33.42,
+  "start": 33.41,
   "end": 33.5
  },
  {
@@ -612,12 +612,12 @@
  {
   "word": "said,",
   "start": 34.92,
-  "end": 35.18
+  "end": 35.23
  },
  {
   "word": "burnt.",
-  "start": 35.64,
-  "end": 35.72
+  "start": 35.36,
+  "end": 35.93
  },
  {
   "word": "On",
@@ -637,7 +637,7 @@
  {
   "word": "day,",
   "start": 36.48,
-  "end": 36.84
+  "end": 36.89
  },
  {
   "word": "a",
@@ -687,11 +687,11 @@
  {
   "word": "to",
   "start": 38.98,
-  "end": 39.16
+  "end": 39.17
  },
  {
   "word": "fetch",
-  "start": 39.16,
+  "start": 39.17,
   "end": 39.34
  },
  {
@@ -707,11 +707,11 @@
  {
   "word": "family.",
   "start": 39.84,
-  "end": 40.18
+  "end": 40.36
  },
  {
   "word": "On",
-  "start": 40.46,
+  "start": 40.45,
   "end": 40.56
  },
  {
@@ -727,7 +727,7 @@
  {
   "word": "day,",
   "start": 40.94,
-  "end": 41.22
+  "end": 41.27
  },
  {
   "word": "the",
@@ -742,11 +742,11 @@
  {
   "word": "went",
   "start": 41.72,
-  "end": 41.9
+  "end": 41.93
  },
  {
   "word": "out",
-  "start": 41.9,
+  "start": 41.93,
   "end": 42.18
  },
  {
@@ -777,7 +777,7 @@
  {
   "word": "street,",
   "start": 43.2,
-  "end": 43.5
+  "end": 43.58
  },
  {
   "word": "and",
@@ -807,7 +807,7 @@
  {
   "word": "laughing.",
   "start": 44.7,
-  "end": 45.18
+  "end": 45.26
  },
  {
   "word": "He",
@@ -907,21 +907,21 @@
  {
   "word": "allowed.",
   "start": 49.92,
-  "end": 50.22
+  "end": 50.32
  },
  {
   "word": "You",
-  "start": 50.4,
+  "start": 50.38,
   "end": 50.48
  },
  {
   "word": "see,",
   "start": 50.48,
-  "end": 50.7
+  "end": 50.78
  },
  {
   "word": "the",
-  "start": 50.92,
+  "start": 50.86,
   "end": 51.02
  },
  {
@@ -952,7 +952,7 @@
  {
   "word": "sweets,",
   "start": 52.3,
-  "end": 52.64
+  "end": 52.85
  },
  {
   "word": "he",
@@ -1017,16 +1017,16 @@
  {
   "word": "today.",
   "start": 55.9,
-  "end": 56.26
+  "end": 56.37
  },
  {
   "word": "Almost",
-  "start": 56.68,
-  "end": 56.72
+  "start": 56.46,
+  "end": 56.81
  },
  {
   "word": "200",
-  "start": 56.72,
+  "start": 56.81,
   "end": 57.26
  },
  {
@@ -1037,11 +1037,11 @@
  {
   "word": "later,",
   "start": 57.6,
-  "end": 58.0
+  "end": 58.07
  },
  {
   "word": "the",
-  "start": 58.22,
+  "start": 58.18,
   "end": 58.26
  },
  {
@@ -1067,11 +1067,11 @@
  {
   "word": "secret,",
   "start": 59.3,
-  "end": 59.62
+  "end": 59.71
  },
  {
   "word": "still",
-  "start": 60.08,
+  "start": 59.8,
   "end": 60.12
  },
  {
@@ -1087,11 +1087,11 @@
  {
   "word": "hand,",
   "start": 60.48,
-  "end": 60.8
+  "end": 60.84
  },
  {
   "word": "and",
-  "start": 61.02,
+  "start": 60.99,
   "end": 61.12
  },
  {
@@ -1112,11 +1112,11 @@
  {
   "word": "top.",
   "start": 62.04,
-  "end": 62.32
+  "end": 62.41
  },
  {
   "word": "And",
-  "start": 62.64,
+  "start": 62.62,
   "end": 62.74
  },
  {
@@ -1162,6 +1162,6 @@
  {
   "word": "again.",
   "start": 64.58,
-  "end": 64.94
+  "end": 65.13
  }
 ]

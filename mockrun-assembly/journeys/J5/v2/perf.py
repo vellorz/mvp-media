@@ -5,6 +5,7 @@ import bpy, math, os, re, sys, random, zlib
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.environ.get('MOTION', '/home/user/w/8no9kp/mockrun/motion'))
 from linklike import link_like
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 CF = os.environ.get('CHARFIX', '/home/user/w/8lsacm/charfix')
 CARDS = [CF + '/kit_lisbon', CF + '/kit_draft']
 O = bpy.data.objects
@@ -190,7 +191,7 @@ class Perf:
             ly = yaw; fwd = 0 if ly == 0 else (1 if ly > 0 else -1)
             for k in (1, -1):
                 x, y, h, u = s.foot(k, f); g = track(T['z'], f) + .016
-                hx = k * (.048 if fwd == 0 else .026) * s.girth; hipP = L @ Vector((hx, .012 + (0 if k != nr else -.004), HIPDY))
+                hx = k * (.048 if fwd == 0 else .026) * s.girth; hipP = L @ Vector((hx, .034 + (0 if k != nr else -.004), HIPDY))       # the whole tube starts behind the coat, or its top shows on the cloth like an opening
                 toe = Vector((fwd or k * .55, 0, 0)); X = (R.to_3x3() @ Vector((1, 0, 0))).normalized(); Yb = (R.to_3x3() @ Vector((0, 1, 0))).normalized()
                 ank = Vector((x, y, g + h)) + Yb * (.014 if k != nr else .006); t = ank + X * toe.x * .085 + up * (-.03 * math.sin(math.pi * u) if u and u < .6 else .02 * math.sin(math.pi * u) if u else 0)
                 t.z = max(t.z, g); d = ank - hipP; dl = d.length; LG = LEG * s.size if fwd else min(LEG * s.size, dl * 1.012); bend = .5 * math.sqrt(max(0.0, LG * LG - dl * dl)) if dl < LG else 0.0

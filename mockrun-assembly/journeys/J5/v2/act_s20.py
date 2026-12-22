@@ -114,7 +114,32 @@ def run():
         if f < V0: return Matrix.Translation(O['S20_shopman_h3-1'].matrix_world.translation) @ O['S20_shopman'].matrix_world.to_3x3().to_4x4() @ Matrix.Translation((.045, -.012 + .02, .062)) @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Scale(.95, 4)
         p = track([(V0, (.02, 101.55, .985)), (1411, (.10, 101.66, 1.07)), (1414, (.17, 101.735, 1.055)), (1419, (.17, 101.735, .865)), (1420, (.17, 101.735, .855))], f); r = track([(V0, 48), (1412, 62), (1416, 80)], f)
         return Matrix.Translation(p) @ Matrix.Rotation(math.radians(r), 4, 'X') @ Matrix.Rotation(math.radians(track([(V0, 14), (1414, 0)], f)), 4, 'Z') @ Matrix.Scale(1.05, 4)
+    # the monk's own recipe (drawing from J1, darker because the lantern bleaches light paper)
+    me = bpy.data.meshes.new('recipe_monk'); me.from_pydata([(-.053, -.0757, 0), (.053, -.0757, 0), (.053, .0757, 0), (-.053, .0757, 0)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new()
+    for l, c in zip(uv.data, ((0, 0), (1, 0), (1, 1), (0, 1))): l.uv = c
+    m = flat('recipe_monk', (1, 1, 1)); nt = m.node_tree; im = nt.nodes.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'recipe_monk.png')); im.image.pack()
+    mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1; nt.links.new(im.outputs[0], mul.inputs[6])
+    for n in nt.nodes:
+        for k in n.inputs:
+            if k.name in ('Base Color', 'Color') and n.type in ('BSDF_PRINCIPLED', 'BSDF_DIFFUSE', 'EMISSION'): nt.links.new(mul.outputs[2], k)
+    for f, v in ((A, (1.7, 1.6, 1.4, 1)), (V0 - 1, (1.7, 1.6, 1.4, 1)), (V0, (.50, .42, .30, 1))):      # at his chest the sheet is in his shade: lifted there
+        mul.inputs[7].default_value = v; mul.inputs[7].keyframe_insert('default_value', frame=f)
+    for c in nt.animation_data.action.fcurves:
+        for k in c.keyframe_points: k.interpolation = 'CONSTANT'
+    me.materials.append(m); pap.data = me
     vis(pap, (A, 1426)); follow(pap, A, 1426, papm)
+    # the same used sheet as at the gate (J1): floury thumbprint top left, custard stain bottom right
+    def blot(name, cx, cy, rx, ry, wob, cols):
+        me = bpy.data.meshes.new(name); V, F = [], []
+        for k, (rr, c) in enumerate(cols):
+            i0 = len(V); V += [(cx + rx * rr * (1 + wob * math.sin(3 * t_ + 1) + .6 * wob * math.sin(5 * t_)) * math.cos(t_), cy + ry * rr * (1 + wob * math.sin(3 * t_ + 1)) * math.sin(t_), .0018 + .0004 * k) for t_ in [i * math.pi / 14 for i in range(28)]]; F.append(tuple(range(i0, i0 + 28)))
+            me.materials.append(flat('v2_%s%d' % (name, k), c))
+        me.from_pydata(V, [], F)
+        for i, p_ in enumerate(me.polygons): p_.material_index = i
+        o = bpy.data.objects.new(name, me); coll().objects.link(o); o.parent = pap; o.visible_shadow = False; vis(o, (A, 1426))
+    P_, F_ = (.62, .50, .30), (.93, .90, .84)
+    blot('stain_custard', .031, -.047, .0135, .0145, .13, [(1., (.24, .10, .012)), (.80, (.36, .16, .02))]); blot('stain_drop', .013, -.062, .004, .004, .1, [(1., (.24, .10, .012))])
+    blot('thumb_flour', -.035, .050, .0115, .016, .04, [(1., P_), (.86, F_), (.70, P_), (.54, F_), (.36, P_), (.20, F_)])
     pov(cam, lgrip, grip, pap)
     bakers(cam)
 def pov(cam, lgrip, grip, pap):

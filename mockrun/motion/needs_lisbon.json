@@ -446,10 +446,11 @@
   },
   {
    "shot": "S23",
-   "f0": 1697,
+   "f0": 1786,
    "f1": 1798,
    "kind": "detail",
-   "what": "key on a chain at the belt, swings and settles"
+   "what": "key on a chain at the belt, swings and settles",
+   "has": "chain"
   },
   {
    "shot": "S24",

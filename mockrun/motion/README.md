@@ -16,6 +16,7 @@ Thresholds marked INFERRED are replaced by track Q's Rick bands (Q3, Q5, Q9a/b) 
 ## Limb and movement checks (owner's notes of Dec 22 02:31Z), one command: `limbchecks.sh X.blend CONTACTS.json [OUTDIR]`
 - `armlayer.py` far arm behind the body, near arm in front, nothing half in and half out; `armjump.py` one-frame jumps, morphs, blinks, both arms bent the same way.
 - `movecheck.py` wholebody, armswing, selfmove, bracecheck, gripcheck, footlevel, walkbounce, looseparts (one read of the blend; `--only a,b`).
+- `facedir.py` face, coat front and toes of a turned body point the same way as the camera sees them (mirrored coat or leg cards). A look over the shoulder: contacts `{kind: lookback, char, f0, f1}`.
 - `insertcheck.py` key in keyhole: position, turn, size, shape; `twohandcheck.py` one hand per job.
 - They read the evaluated scene through the camera (`rigread.py`). They cannot run on a Rick video: limits come from his measured numbers where the header says so, the rest are set by eye.
 - Contacts they need: every hand that holds, pushes or pulls something is an event {shot, char, hand, prop, grab, release, kind}. Extras: `"far": true` (a far arm that must show in a push),

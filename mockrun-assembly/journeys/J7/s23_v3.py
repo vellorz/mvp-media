@@ -1,4 +1,4 @@
-"""S23 final (owner 0:59), f1779-1798: key comes out of the lock, goes on the chain at his belt and swings; fist on the hip, other hand behind his back, he faces us, sly look, slow head shake. Key turn untouched. S23/v5.blend s23_v3.py OUT"""
+"""S23 final (owner 0:59), f1779-1798: key comes out of the lock, goes on the chain at his belt and swings; fist on the hip, other hand behind his back, he faces us, sly look, slow head shake. The approved key turn (f1764-1776) is copied frame by frame; then the key turns back to the slot (f1777-1780), because a key only comes out in line with its slot. S23/v5.blend s23_v3.py OUT"""
 import bpy, sys, math
 sys.path.insert(0, '/home/user/j78/code'); from armset import *
 from mathutils import Matrix, Quaternion
@@ -12,7 +12,9 @@ for sd in ('1', '-1'):
 L = O[C + '_lean']; sc.frame_set(1792); LX = 101.605 - L.matrix_world.translation.x
 def body(f): m = L.matrix_world.translation; return Vector((m.x + LX, 1.13, m.z - .611))      # middle of the bean, z measured from the pose at f1792
 def belt(f): return body(f) + Vector((.058, -.040, .728))
-sc.frame_set(1779); H0 = O[C + '_h31'].matrix_world.translation.copy(); SH = O['S23_key_shaft']; PV = O['S23_key_pv']; M0 = SH.matrix_world.copy(); REL = PV.matrix_world.inverted() @ M0; OFF = M0 @ Vector((0, 0, .088)) - H0; Q0 = M0.to_quaternion()
+SH = O['S23_key_shaft']; PV = O['S23_key_pv']; BASE = {}
+for f in range(1697, 1780): sc.frame_set(f); BASE[f] = PV.matrix_basis.copy()             # the turn lives in PV's euler keys: switching PV to quaternions without this freezes it
+sc.frame_set(1776); H76 = O[C + '_h31'].matrix_world.translation.copy(); sc.frame_set(1763); H0 = O[C + '_h31'].matrix_world.translation.copy(); M0 = SH.matrix_world.copy(); REL = PV.matrix_world.inverted() @ M0; OFF = M0 @ Vector((0, 0, .088)) - H0; Q0 = M0.to_quaternion()
 OUT = H0 + Vector((.03, -.11, .0)); LINK, NL = .0172, 1; TOP = LINK * NL + .045
 def theta(f): return 0 if f < 1788 else .55 * math.exp(-(f - 1788) / 4.5) * math.cos((f - 1788) * math.pi / 3.2)
 def bow(f):
@@ -20,22 +22,27 @@ def bow(f):
 def near(f):
     s = O[C + '_ap1'].matrix_world.translation; b = body(f); hip = b + Vector((.112, -.075, .725)); el = b + Vector((.27, -.05, .80))
     at = bow(f) + Vector((-.012, -.022, .012))
-    if f <= 1783: h = H0.lerp(OUT, e((f - 1780) / 3)); c = s.lerp(h, .5) + Vector((0, 0, -.05))
+    if f <= 1780: h = H76.lerp(H0, e((f - 1776) / 4)); c = s.lerp(h, .5) + Vector((0, 0, -.05))
+    elif f <= 1783: h = H0.lerp(OUT, e((f - 1780) / 3)); c = s.lerp(h, .5) + Vector((0, 0, -.05))
     elif f <= 1788: u = e((f - 1783) / 5); h = OUT.lerp(at, u) + Vector((0, 0, -.05 * math.sin(math.pi * u))); c = (s.lerp(OUT, .5) + Vector((0, 0, -.05))).lerp(b + Vector((.16, -.06, .80)), u)
     else: u = e((f - 1788.5) / 4); h = at.lerp(hip, u) + Vector((0, 0, .02 * math.sin(math.pi * u))); c = (b + Vector((.16, -.06, .80))).lerp(el, u)
     return h, c
-bend(C, '1', near, W(1779, 1, 1798, 0))
+bend(C, '1', near, W(1776, 1, 1798, 0))
 def far(f): b = body(f); return b + Vector((-.06, .085, .665)), b + Vector((-.25, .04, .77 + .008 * math.sin(f * .5)))
 bend(C, '-1', far, W(1782, 2, 1798, 0))
 # --- key: with the hand from f1780, on the chain from f1788
 P = {}
-for f in range(1779, 1799):
+for f in range(1781, 1799):
     sc.frame_set(f); h = O[C + '_h31'].matrix_world.translation.copy(); t = theta(f); u = e((f - 1783) / 5)
     Z = Vector((-math.sin(t), 0, math.cos(t))); Y = Vector((0, -1, 0)); X = Y.cross(Z); Q1 = Matrix((X, Y, Z)).transposed().to_quaternion(); q = Q0.slerp(Q1, u)
     b = h + OFF if f <= 1783 else (h + OFF).lerp(bow(f), e((f - 1785) / 3)) if f < 1788 else bow(f); S = Matrix.Translation(b) @ q.to_matrix().to_4x4() @ Matrix.Translation((0, 0, -.088)); P[f] = (S @ REL.inverted(), PV.parent.matrix_world.copy() @ PV.matrix_parent_inverse)
 PV.rotation_mode = 'QUATERNION'; L0 = PV.matrix_basis.copy(); prev = None
-for f, (m, p) in P.items():
-    l, q, s = (p.inverted() @ m).decompose(); q = q if prev is None or q.dot(prev) >= 0 else -q; prev = q
+B = dict(BASE)
+for f in range(1777, 1781):
+    u = e((f - 1776) / 4); la, qa, sa = BASE[1776].decompose(); lb, qb, sb = BASE[1763].decompose(); B[f] = Matrix.LocRotScale(la.lerp(lb, u), qa.slerp(qb, u), sa.lerp(sb, u))
+for f, (m, p) in P.items(): B[f] = p.inverted() @ m
+for f in sorted(B):
+    l, q, s = B[f].decompose(); q = q if prev is None or q.dot(prev) >= 0 else -q; prev = q
     PV.location = l; PV.rotation_quaternion = q; PV.scale = s; [PV.keyframe_insert(d, frame=f) for d in ('location', 'rotation_quaternion', 'scale')]
 # --- short chain on the belt: hangs empty, swings with him, takes the key
 import bmesh

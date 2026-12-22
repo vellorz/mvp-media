@@ -1,7 +1,8 @@
 """clipok.py BLEND OUT: the small touches that belong there, each looked at on the test clip"""
 import bpy, sys, os, json
 a = sys.argv[1:]; bpy.ops.wm.open_mainfile(filepath=a[0]); sc = bpy.context.scene; W = 'S22-S24 builder'
-T = {'S23': [('S23_chain0', 'S23_chain1', 'f1709-1789', 'two linked rings of one chain: they have to pass through each other')],
+T = {'S23': [('S23_chain0', 'S23_chain1', 'f1709-1789', 'two linked rings of one chain: they have to pass through each other')]
+           + [(x, y, 'f1697-1798', 'bolt runs in its guides and ends in its keeper; that is how a lock works') for x, y in (('S23_bolt', 'S23_bolt_guide'), ('S23_bolt', 'S23_bolt_keeper'), ('S23_bolt_guide', 'S2_vault_lockplate'))],
      'S24': [('SPOONCASE_clip', 'SPOONCASE_felt', 'f1799-1875', 'the clip holds the spoon on the felt of its case, it is screwed into it'),
              ('S24_clothband_L', 'S2_oven_tray_rim', 'f1840-1852', 'the cloth he grips the hot tray with is folded round its rim'), ('S24_clothband_R', 'S2_oven_tray_rim', 'f1840-1852', 'same, other hand')]}
 L = []

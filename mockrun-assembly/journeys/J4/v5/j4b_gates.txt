@@ -1,0 +1,48 @@
+# v4 blend, full list (before kneefix)
+coplanar: COPLANAR PASS pairs 0
+limbcheck_mw: LIMBCHECK PASS characters 8 bad character-frames 0 (step 1)
+limbcheck: LIMBCHECK FAIL characters 8 bad character-frames 48 (step 1)
+attach: ATTACHCHECK PASS 0
+propground: PROPGROUND OK 7 props | faults {}
+legmatch: LEGMATCH OK 0 faults
+hipjoin: HIPJOIN OK 8 characters | faults 0
+blcollide: CONTACTS_OK 134 frames
+contact_notray: CONTACTCHECK FAIL character-frames 47
+beatcheck: BEATCHECK PASS 0 faults, 5 beats
+screencheck: SCREENCHECK FAIL faults 359 frames 1078 1210 characters measured 8
+limbcount_1: LIMBCOUNT OK 4/4 characters clean | 0 bad character-frames of 299
+limbroot_1: LIMBROOT FAIL 4 characters | faults {'ARMLEN': 3}
+shoulder_1: SHOULDERGAP FAIL 4/8 arm tracks attached in every frame | faults {'GAP': 4}
+armpose_1: ARMPOSE FAIL 8 arms | faults {'HANDCROSS': 5, 'ROOTMERGE': 1}
+footlock_1: FOOTLOCK FAIL 6 planted spans | faults {'TRAVEL': 1}
+walkstance_1: WALKSTANCE OK 2 walkers | faults 0
+handjitter_1: HANDJITTER FAIL 8 arms | faults 2
+turnsync_1: TURNSYNC PASS frames 299 fail 0
+facealive_1: FACEALIVE PASS MAXRUN 139
+camprobe: CAMPROBE flags 3
+lipflap_1: LIPFLAP PASS
+talkcheck_1: TALKCHECK OK 0 quotes in range | faults 0
+walkphase_1: WALKPHASE OK 2/2 walks pass
+limbcount_2: LIMBCOUNT OK 4/4 characters clean | 0 bad character-frames of 244
+headgap_1: headgap PASS 296 char-frames, worst {'boy': (1099, np.float64(-0.079)), 'monk': (1170, np.float64(-0.103)), 'family1': (1210, np.float64(-0.133))} fails 0
+shoulder_2: SHOULDERGAP FAIL 4/8 arm tracks attached in every frame | faults {'GAP': 4}
+limbroot_2: LIMBROOT OK 4 characters | faults {}
+footlock_2: FOOTLOCK OK 6 planted spans | faults {}
+walkstance_2: WALKSTANCE OK 4 walkers | faults 0
+armpose_2: ARMPOSE FAIL 8 arms | faults {'HANDCROSS': 8, 'ROOTMERGE': 6}
+turnsync_2: TURNSYNC PASS frames 244 fail 0
+facealive_2: FACEALIVE PASS MAXRUN 139
+handjitter_2: HANDJITTER FAIL 8 arms | faults 2
+headgap_2: headgap PASS 240 char-frames, worst {'family2': (1210, np.float64(-0.142)), 'family3': (1210, np.float64(-0.158)), 'family4': (1192, np.float64(-0.203)), 'family5': (1210, np.float64(-0.216))} fails 0
+lipflap_2: LIPFLAP PASS
+talkcheck_2: TALKCHECK OK 0 quotes in range | faults 0
+walkphase_2: WALKPHASE OK 4/4 walks pass
+legjoin: LEGJOIN FAIL 20 characters | faults {'FEET': 2}
+handprop: HANDPROP FAIL {'SLIP': 6, 'POP': 1, 'THROUGH': 11, 'SLIDE': 2, 'SNAPRATE': 1}
+GATES_DONE
+# v5 = v4 + kneefix: leg checks again
+legmatch: LEGMATCH OK 0 faults
+hipjoin: HIPJOIN OK 8 characters | faults 0
+knee2: KNEE OK 16 walk legs | faults {}
+limbs: LIMBCHECK PASS characters 8 bad character-frames 0 (step 1)
+walkstance: WALKSTANCE OK 6 walkers | faults 0

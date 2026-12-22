@@ -29,7 +29,7 @@ Drop and knee are shares of the leg length. in / hold / out in frames.
 | shift | #04 f699-712 "couldn't be happier" | 5/14/5 (hold and out INFERRED, the camera leaves) | 0, one foot .22 out, body half of it | cheering, getting comfortable, taking room |
 Also seen, no tool yet: bow with one leg folded (#12 f376-390: 5 in, 5 hold, 4 out, coat about 30 degrees), sitting down (#24 f584-598: about 12 f, hips first,
 then the knees), throwing stance (#34 f0-36: wide, the knee on the side he leans to bends), sideways kick step (#12 f1714-1734).
-Always: feet stay where they are (except shift), knees are ROUND arcs, never corners; the leg starts with the word or one frame before; the arm and face move with it.
+Always: feet stay where they are (except shift), knees are ROUND arcs, never corners, and in bend they point where the toes point; the knee eases in and out (no straight-to-bent in one frame); the leg starts with the word or one frame before; the arm and face move with it.
 At most one leg move per person per shot.
 
 ## 3. Tool: legact.py (tested on the owner's scene S12-S13)

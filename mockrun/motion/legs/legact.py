@@ -11,7 +11,7 @@ Moves (Rick, LEG_AND_LIMB_RULES.md; frames in / hold / out; drop and knee as a s
   bend      5 / 8 / 10   both knees forward, drop 16 %       plants or picks up something low (#24 f6-25)
   shift     5 / 14 / 5   one foot steps out .22 leg lengths, body goes half way  cheers, gets comfortable (#04 f699-712)
 The plan is a list, "at" = the frame on which the pose must be reached (the word, the bang, the landing):
-  [{"char": "S13_shopman", "move": "knee_pop", "at": 1050, "side": 1}]           options: side (+1 / -1), size (1 = Rick's), hold, facing (+1 / -1: bend)
+  [{"char": "S13_shopman", "move": "knee_pop", "at": 1050, "side": 1}]           options: side (+1 / -1), size (1 = Rick's), hold, facing (+1 / -1: bend; left out = where the toes point)
 Rick's legs act rarely (5 of 63 gesture strips, rule 358): at most one leg move per person per shot, on the shot's biggest word. More = LEGBUSY.
   python bpyrun.py -- X.blend legact.py PLAN.json OUT.blend [--chars A,B]     a person in --chars without a move still gets the one steady pair of legs
 Order: after the acting, before hipsocket / hem_clean / hipover checks and before shadowfix. Hands on a fixed prop: run gripfix afterwards, the body sinks."""
@@ -85,7 +85,7 @@ for ch in sorted(CH):
     dz, dx, PT, FT, stretch = {}, {}, {0: {}, 1: {}}, {0: {}, 1: {}}, []
     for f in FR:
         c = card_at[f]; up = Vector((0, 0, 1)); X = root.matrix_world.to_3x3().col[0].normalized(); LG = [(L0[f] @ ref[c.name][k] - W[f][k][1]).length for k in (0, 1)]; LEN = sum(LG) / 2
-        E = [(p, env(p, f) * p.get('size', 1)) for p in J if f >= p['at'] - 12 and env(p, f) > 0]; drop = sum(MOVES[p['move']]['drop'] * e for p, e in E) * LEN
+        E = [(p, env(p, f) * p.get('size', 1)) for p in J if f >= p['at'] - 12 and env(p, f) > 0]; drop = sum(MOVES[p['move']]['drop'] * (e if p['move'] == 'duck' else e * e) for p, e in E) * LEN      # squared: a leg of fixed length bulges with the ROOT of the drop, so the knee itself eases and never snaps straight
         sh = Vector((0, 0, 0)); foot = [Vector((0, 0, 0)), Vector((0, 0, 0))]
         for p, e in E:
             if p['move'] == 'shift':
@@ -93,14 +93,14 @@ for ch in sorted(CH):
         dz[f], dx[f] = -drop, sh; cp = camof(f).matrix_world.translation
         for k in (0, 1):
             H = L0[f] @ ref[c.name][k] + sh - up * drop; A, Q = W[f][k][1] + foot[k], W[f][k][2] + foot[k]; H = cp + (H - cp) * (1 + BACK / (H - cp).length); D = A - H; d = D.length; s = -1 if k == 0 else 1
-            full = LG[k] * 1.003; side = X * (ART[c.name][0][k]['bow'] or 0); kn = 0.
+            R0 = L0[f] @ ref[c.name][k]; R0 = cp + (R0 - cp) * (1 + BACK / (R0 - cp).length); full = (R0 - W[f][k][1]).length * (1 + .003 * min(1., sum(e for p, e in E)) ** 2); side = X * (ART[c.name][0][k]['bow'] or 0); kn = 0.
             for p, e in E:      # rounded knee: the leg is an arc like Rick's, not two sticks
-                m = p['move']; fw = p.get('facing', 1)
+                m = p['move']; fw = p.get('facing') or (1 if (Q - A).dot(X) > 0 else -1)      # knees bend to where the toes point
                 if m == 'duck': full = d      # Rick shortens the legs, no knees
                 kn = max(kn, 0 if m == 'duck' else 1); dirv = {'knee_pop': X * (s if k == (0 if p.get('side', 1) < 0 else 1) else 0), 'land': X * s, 'bend': X * fw, 'shift': X * s if k == (0 if p.get('side', 1) < 0 else 1) else X * 0}.get(m)
                 if dirv is not None and dirv.length > .01: bend = MOVES[m].get('knee', 1.25) * .5 * math.sqrt(max(0., full * full - d * d)) if m != 'shift' else .16 * LEN * math.sin(math.pi * min(1., e)); side = side * (1 - min(1., e)) + dirv.normalized() * bend
             if d > full * 1.06: stretch.append(f)
-            K = H.lerp(A, .5) + side; PT[k][f] = [H, H.lerp(K, .62) + side * .10, K, A.lerp(K, .62) + side * .10, A]; FT[k][f] = [A, Q]
+            K = H.lerp(A, .5) + side; far = lambda v: cp + (v - cp) * (1 + .6 * BACK / (v - cp).length); PT[k][f] = [H, far(H.lerp(K, .62) + side * .10), far(K), A.lerp(K, .62) + side * .10, A]; FT[k][f] = [A, Q]      # far: a bent leg also stays clearly behind the coat
     if any(abs(v) > 1e-6 or dx[f].length > 1e-6 for f, v in dz.items()):
         par = lean.parent.matrix_world.to_3x3() if lean.parent else None; C = fcv(lean, 'delta_location', 3); old = {f: [c.evaluate(f) for c in C] for f in range(sc.frame_start, sc.frame_end + 1)}
         for i, c in enumerate(C):

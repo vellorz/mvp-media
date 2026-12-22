@@ -232,9 +232,10 @@ class Perf:
         src = next(o for o in O if o.name.startswith(ch + '_d_') and not o.name.endswith('_SHW') and '~' not in o.name and '+' not in o.name)
         for o in [o for o in O if o.name.startswith(ch + '_d_') and not o.name.endswith('_SHW')]: hide(o, set(), s.a, s.b)
         for (key, v), fs in V.items():
-            n = f'{ch}_d_{key}~{v}v2'; o = O.get(n)
+            n = f'{ch}_d_{key}~{v}'; o = O.get(n)       # worn.py reads the view from this name
+            if o is not None and not o.get('v2'): o.name = f'{ch}_d_old{key}~{v}'; o = None
             if o is None:
-                o = src.copy(); o.data = src.data.copy(); o.name = n; link_like(o, src); setimg(o, card(kind, 'face2cards', f'{kind}_h_{key}@{v}.png'))
+                o = src.copy(); o.data = src.data.copy(); o.name = n; o['v2'] = 1; link_like(o, src); setimg(o, card(kind, 'face2cards', f'{kind}_h_{key}@{v}.png'))
                 o.animation_data_clear(); o.hide_render = True; o.keyframe_insert('hide_render', frame=1300)
             hide(o, fs & on, s.a, s.b)
         bs = O[ch + '_btop']

@@ -42,7 +42,8 @@ def run():
     bm_ = O['BOX_lock_face'].data.materials[0].copy(); bm_.name = 'v2_brass_flat'; p_ = next(n for n in bm_.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); p_.inputs['Metallic'].default_value = 0; p_.inputs['Roughness'].default_value = .9; L_ = bm_.node_tree.links; src = p_.inputs['Base Color'].links[0].from_socket; hs = bm_.node_tree.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Value'].default_value = .13; L_.new(src, hs.inputs['Color']); L_.new(hs.outputs[0], p_.inputs['Base Color']); L_.new(src, p_.inputs['Emission Color']); p_.inputs['Emission Strength'].default_value = .78
     for n in ('BOX_lock_face', 'S2_ironbox_padlock'):       # shiny brass flipped between yellow and orange as it tilted
         for q in O[n].material_slots: q.link = 'OBJECT'; q.material = bm_
-    ks = O['BOX_key_seat']; kh = mesh('BOX_lock_keyhole', [flat('v2_keyhole', (.02, .015, .01))], lambda bm: box(bm, .010, .004, .0006))
+    ks = O['BOX_key_seat']; kh = mesh('BOX_lock_keyhole', [flat('v2_keyhole', (.02, .015, .01))], lambda bm: box(bm, .0160, .0092, .0006, Matrix.Translation((.0034, 0, 0)))      # the real opening: round hole plus slot, 16 x 9.2 mm
+                )
     kh.parent = lb; kh.matrix_parent_inverse = Matrix.Identity(4); kh.location = ks.location.copy(); kh.location.z = min((lb.matrix_world.inverted() @ m.matrix_world @ v.co).z for m in [x for x in O if x.name in ('BOX_lock_face', 'BOX_lock_pins')] for v in m.data.vertices) - .0004; vis(kh, (1426, B))
     for m in [o for o in O if o.name == 'S2_VAULT_motes']: vis(m, (A, V0), (V1, B))      # dust right at the lens reads as white dots in his own view
     # ---- camera ------------------------------------------------------------------------------------------------------------------
@@ -120,7 +121,7 @@ def bakers(cam):
     O = bpy.data.objects; C = 1300
     # A: tall, struts in with a rolling pin on his shoulder, plants himself, fist on the hip
     a = Perf('S20_baker1', 'baker1', 1455, B, cam, 1.06, .95)
-    a.set(x=[(1455, -1.50), (1475, -.68), (B, -.68)], y=[(1455, 100.95), (1475, 101.42)], yaw=[(1455, 45), (1477, 0)], lean=[(1455, -8), (1475, -9), (1479, 5), (1484, -3), (1496, -6), (B, -3)], hip=[(1475, 0), (1478, -.03), (1483, 0)], hx=[(1480, 0), (1488, .02), (1502, -.015)],
+    a.set(x=[(1455, -1.50), (1475, -.68), (B, -.68)], y=[(1455, 100.95), (1475, 101.42)], yaw=[(1455, 45), (1477, 0)], lean=[(1455, -8), (1475, -9), (1479, 5), (1484, -3), (1496, -6), (B, -3)], hip=[(1475, 0), (1477, 0), (1480, -.108), (1483, .0)], hx=[(1480, 0), (1488, .02), (1502, -.015)],
           head=[(1455, (0, 0, 3)), (1475, (0, 0, 3)), (1479, (0, -.01, -3)), (1486, (0, 0, 4)), (1500, (-.01, 0, -5))], face=[(1455, 'smug'), (1478, 'proud'), (1492, 'side_eye')])
     a.walks = [(1453, 1475, 6, 1, {1: .125, -1: -.05})]; a.arm[-1] = [(1455, ('at', .06, .19)), (1477, ('at', -.15, .16), 3)]; a.arm[1] = [(1455, ('hang',)), (1482, ('hip',), 5)]; a.bake()
     pin = mesh('S20_rollpin', [flat('v2_pin', (.74, .49, .24)), flat('v2_pinend', (.45, .24, .10))], lambda bm: (cyl(bm, .040, .27, Matrix.Translation((.23, 0, 0)), seg=28), cyl(bm, .0125, .115, Matrix.Translation((.045, 0, 0)), mi=1), cyl(bm, .0125, .075, Matrix.Translation((.40, 0, 0)), mi=1)))

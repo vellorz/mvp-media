@@ -130,7 +130,8 @@ def basket(par=None, w=1.25, d=.80, h=.56):
             for l, q in zip(f.loops, ((u[i], 0), (u[i + 1], 0), (u[i + 1], h), (u[i], h))): l[uv].uv = q
         O.append(obj('basket_' + nm, bm, m, par=par, smooth=50))
     bm = bmesh.new(); bm.faces.new([bm.verts.new(v) for v in ring(.02, -.03)]); O.append(obj('basket_floor', bm, m, par=par)); rim = mats.flat('vk_rim', (.20, .085, .03), .6)
-    O += [tube(ring(h, -.015), .030, rim, par, 'basket_rim', True), tube(ring(.03, -.02), .024, rim, par, 'basket_foot', True)]; O += [tube([Vector((s * (w / 2 - .05), -d / 2 - .002, .03)), Vector((s * (w / 2 - .05), -d / 2 - .004, h))], .016, rim, par, 'basket_post', order=2) for s in (-1, 0, 1)]; return O
+    O += [tube(ring(h, -.015), .030, rim, par, 'basket_rim', True), tube(ring(.03, -.02), .024, rim, par, 'basket_foot', True)]
+    c = lambda sx, z: Vector((sx * .855 * (w / 2), -.855 * (d / 2), z)) if sx else Vector((0, -d / 2, z)); O += [tube([c(sx, .03), c(sx, h)], .016, rim, par, 'basket_post', order=2) for sx in (-1, 0, 1)]; return O
 
 
 def balloon(par, R=3.0, z=6.4, cols=((.86, .78, .58), (.74, .10, .06)), gores=24, w=1.25, d=.80, h=.56):

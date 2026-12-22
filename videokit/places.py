@@ -108,7 +108,7 @@ def campfire(loc, s=1.0, watt=25):
 
 
 def field(col=((.20, .30, .06), (.27, .34, .09)), hill=None, size=90, loc=(0, 30, 0), name='grassland'):
-    return land(size, size, hill or (lambda x, y: .25 * math.sin(x * .11 + 1) * math.sin(y * .09) * min(1, max(0, (y + size / 2 - 12) / 14))), rickset.lawn_mat(name, *col), loc)
+    o = land(size, size, hill or (lambda x, y: .25 * math.sin(x * .11 + 1) * math.sin(y * .09) * min(1, max(0, (y + size / 2 - 12) / 14))), rickset.lawn_mat(name, *col), loc); o.visible_diffuse = False; return o      # no green bounce on people's things
 
 
 def dawnsky(): sky((.05, .10, .34), (1.0, .50, .26), 1.0, fill=(.45, .50, .78), fill_strength=.8); sun(DAWN, 3.0, (1, .66, .40), .03); light(0, DAWN, (1.05, .94, .84), (.50, .48, .58), (.80, .77, .84)); cloud((-60, 170, 34), 60, 3, (1, .66, .48), (.45, .32, .46), .35); cloud((40, 200, 52), 90, 8, (1, .66, .48), (.45, .32, .46), .35); cloud((90, 180, 22), 50, 4, (1, .66, .48), (.45, .32, .46), .35)
@@ -158,7 +158,10 @@ def carrotdome(loc):
 
 
 # ---- the hill in Africa ------------------------------------------------------------------------------------------------------------------------
-def hillz(x, y): return .55 * math.exp(-((x / 3.4) ** 2 + ((y - 1.6) / 2.6) ** 2) ** 2) + .10 * math.sin(x * .7 + 2) * math.sin(y * .5) * (1 - math.exp(-((x / 3.4) ** 2 + ((y - 1.6) / 2.6) ** 2)))
+HILL = [None]      # a scene may put its own ground height here
+
+
+def hillz(x, y): return HILL[0](x, y) if HILL[0] else .55 * math.exp(-((x / 3.4) ** 2 + ((y - 1.6) / 2.6) ** 2) ** 2) + .10 * math.sin(x * .7 + 2) * math.sin(y * .5) * (1 - math.exp(-((x / 3.4) ** 2 + ((y - 1.6) / 2.6) ** 2)))
 
 
 SUNP = Vector((0, 150, 88))
@@ -233,7 +236,7 @@ def bmat(B, f): return Matrix.Translation([c.evaluate(f) for c in fcs(B, 'locati
 
 def flash(p, d, f0, a, b, s=1.0):
     """muzzle flash and a puff of smoke at p on frame f0"""
-    p, d = Vector(p), Vector(d).normalized(); o = lathe([(0, 0), (.05, .06), (.03, .16), (0, .30)], mats.emit('vk_fire2', (1, .72, .16), 6.0), seg=8, name='flash', smooth=10); o.visible_shadow = False; hold(o, a, b, lambda f: aim(p, p + d) @ Matrix.Scale(s * (1.0 if f == f0 else .7), 4)); show(o, {f0, f0 + 1}, a, b); m = mats.emit('vk_gsmoke', (.80, .77, .78), .75)
+    p, d = Vector(p), Vector(d).normalized(); o = lathe([(0, 0), (.05, .06), (.03, .16), (0, .30)], mats.emit('vk_fire2', (1, .72, .16), 6.0), seg=8, name='flash', smooth=10); o.visible_shadow = False; hold(o, a, b, lambda f: aim(p, p + d) @ Matrix.Scale(s * (1.0 if f == f0 else .7), 4)); show(o, {f0, f0 + 1}, a, b); m = mats.flat('vk_gsmoke', (.50, .45, .50), .95)
     for i in range(4):
         q = lathe([(0, -1)] + [(math.cos(u), math.sin(u)) for u in (-1.5708 + 3.1416 * k / 8 for k in range(1, 8))] + [(0, 1)], m, seg=16, name='smoke', smooth=80); q.visible_shadow = False; dr = Vector((math.sin(i * 2.1) * .05, 0, .05 * i)); on = set(range(f0 + 1, f0 + 19)); show(q, on, a, b)
         hold(q, a, b, lambda f, i=i, dr=dr: Matrix.Translation(p + d * (.10 + .10 * i) + dr + Vector((0, 0, .008 * max(0, f - f0)))) @ Matrix.Scale(max(.001, s * (.05 + .012 * i) * min(1.6, .5 + .25 * max(0, f - f0)) * max(0.02, 1 - max(0, f - f0 - 5) / 14.)), 4))
@@ -253,7 +256,7 @@ def farland(z=-60, sea_x=None):
         for j in range(0, 13):
             x, y = i * 24 + R.uniform(-2, 2), 10 + j * 26
             if sea_x is not None and x > sea_x - 6: continue
-            box((23, 25, 1), C[R.randrange(5)], (x, y, z - 1), (0, 0, R.uniform(-.05, .05)), bev=0)
+            box((24.8, 27, 1), C[R.randrange(5)], (x, y, z - 1), (0, 0, R.uniform(-.05, .05)), bev=0)
             for k in range(4): lathe([(0, 0), (1.5, .4), (1.7, 1.4), (1.0, 2.6), (0, 3.0)], mats.flat('fl_tree', (.08, .17, .04), .9), (x - 10 + 6 * k, y - 12.3, z), seg=8, name='ftree', smooth=80)
             if R.random() < .16: box((3.4, 2.2, 2), mats.flat('fl_h', (.66, .56, .42)), (x, y, z), name='farm'); box((3.6, 2.4, 1.2), mats.flat('fl_r', (.36, .12, .06)), (x, y, z + 2), bev=.4)
     ground((900, 900), C[0], (0, 300, z - 1.2))
@@ -294,3 +297,41 @@ def chicken(par=None):
 
 def pitchfork(par=None):
     e = empty('FORK', par=par); st = mats.flat('vk_steel', (.30, .31, .34), .35, .6); tube([(0, 0, 0), (.005, 0, .5), (0, 0, .95)], .014, mats.flat('vk_pole', (.30, .16, .06), .7), e, 'shaft'); tube([(-.085, 0, 1.24), (-.08, 0, 1.0), (0, 0, .955), (.08, 0, 1.0), (.085, 0, 1.24)], .009, st, e, 'tines'); tube([(0, 0, .94), (0, 0, 1.26)], .009, st, e, 'tine', order=2); return e
+
+
+def crashsite(rest=True):
+    """the field where they came down: haystack, basket, farm behind"""
+    daysky(); field(((.22, .32, .06), (.36, .36, .10))); rick_tree.grass('cr_g', [(-3, -1.5, 3, 5)], 0.0, per_m2=45, height=(.05, .12), seed=4, avoid=[(-1.1, .8, .5, 2.0)]); tinyfarm((-3.6, 11, 0), 1.0); tinyfarm((4.8, 15, 0), 1.25, 2)
+    for i, (x, y, s) in enumerate(((3.0, 7, 1.0), (-1.6, 9.5, 1.0), (1.4, 12, 1.0))): haystack((x, y, 0), s, i + 3)
+    fw = mats.flat('vk_pole', (.30, .16, .06), .7)
+    for i in range(12): box((.07, .07, .75), fw, (-6 + i * 1.1, 5.6, .33), (0, .06 * math.sin(i * 2.3), 0), name='fpost', base=False)
+    for z in (.34, .60): box((13, .04, .07), fw, (0, 5.55, z), (0, .008, 0), name='frail', base=False)
+    for i, (x, y, z, s_) in enumerate(((-14, 60, 15, 14), (9, 70, 21, 17), (24, 60, 11, 12))): cloud((x, y, z), s_, 60 + i)
+    return haystack((.95, 1.75, 0), 1.0, 1)
+
+
+def tinyfarm(loc, s=1.0, seed=1):
+    e = empty('farm', loc); e.scale = (s,) * 3; w = mats.plaster('fm_w', (.76, .68, .54)); r = mats.flat('fm_r', (.34, .09, .04), .95); d = mats.flat('af_win', (.05, .06, .10), .5); bl = mats.flat('fm_b', (.10, .26, .42), .6); box((3.2, 2.2, 1.9), w, (0, 0, .93), par=e, name='farmhouse', base=False)
+    for sy in (-1, 1): box((3.6, 1.62, .09), r, (0, sy * .62, 2.32), (sy * -.72, 0, 0), par=e, name='froof', base=False)
+    for sx in (-1, 1):
+        bm = bmesh.new(); bm.faces.new([bm.verts.new(p) for p in ((sx * 1.6, -1.1, 1.86), (sx * 1.6, 1.1, 1.86), (sx * 1.6, 0, 2.86))]); obj('gable', bm, w, par=e)
+    box((.42, .42, 1.0), mats.flat('fm_ch', (.40, .20, .14), .8), (.95, 0, 3.0), par=e, name='chimney', base=False); box((.62, .05, 1.25), bl, (0, -1.11, .62), par=e, name='door', base=False)
+    for x in (-1.0, 1.0):
+        box((.50, .04, .56), d, (x, -1.11, 1.1), par=e, bev=0, name='win', base=False)
+        for q in (-1, 1): box((.22, .06, .60), bl, (x + q * .37, -1.13, 1.1), par=e, name='shutter', base=False)
+    return e
+
+
+def hatlegs(p, a, b, f0, lean=.0, on=None):
+    """two ink legs sticking out of the hay, kicking"""
+    for k in (1, -1):
+        o = tube([(0, 0, 0)] * 5, .0175, flatmat('RK_ink', INK), name='kick'); noshadow(o); rope_anim(o, lambda f, k=k: (lambda w: [Vector(p) + Vector((k * .055, 0, 0)), Vector(p) + Vector((k * .075 + w * .4, 0, .15)), Vector(p) + Vector((k * .09 + w * 1.3 + lean, 0, .31)), Vector(p) + Vector((k * .10 + w * 2.0 + lean, 0, .325)), Vector(p) + Vector((k * .175 + w * 2.0 + lean, 0, .335))])(.055 * math.sin((f - f0) * .62 + (0 if k > 0 else 2.6)) * (.45 + .8 * math.exp(-(f - f0) / 12.))), a, b)
+        if on: show(o, on, a, b)
+
+
+def show_all(e, on, a, b):
+    for o in [e] + list(e.children_recursive):
+        if o.type != 'EMPTY': show(o, on, a, b)
+
+
+def flatpuff(i): o = lathe([(0, -1), (.7, -.7), (1, 0), (.7, .7), (0, 1)], mats.emit('vk_steam', (.95, .93, .90), .9), seg=14, name='steam', smooth=80); noshadow(o); return o

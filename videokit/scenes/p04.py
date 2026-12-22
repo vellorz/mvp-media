@@ -42,16 +42,8 @@ def p04a(a, b):
     hold(sp, a, b, lambda f: aim(s.HW[1][f] + (s.HW[1][f] - hit(f)).normalized() * .06 + Vector((0, -.03, 0)), hit(f) if f < td + 6 else hit(td).lerp(s.HW[1][f] + Vector((.2, -.1, .4)), sm((f - td - 6) / 8.)))); cam.bake()
 
 
-@seg('p04b', CUT, C2)
+@seg('p04b', CUT, A1)
 def p04b(a, b):
     """the thought: the moon slides over the sun above Africa, and one chair is waiting with his name on it"""
     africa(a, b, moon=[(a, -1.0), (T.at(3, 'sun'), 0.0), (b, 0.0)]); dirchair((.62, 1.3, hillz(.62, 1.3)), 'ME', -.25); tele(None, (-.55, 1.55, hillz(-.55, 1.55)), Vector((.10, .9, .75)))
-    cam = Cam().shot(a, b, [(a, (.0, -3.2, .85), (0, 3, 1.95), 30), (b, (.0, -2.6, .85), (0, 3, 2.0), 30)]); puffs(cam, a, b); cam.bake()
-
-
-@seg('p04c', C2, A1)
-def p04c(a, b):
-    """back in the attic: hat pressed down with both hands, he storms off to pack"""
-    attic(); pic('calendar', .62, .76, None, (-.52, 2.36, 1.42)); g = T.at(3, 'be') - 4; cam = Cam().shot(a, b, [(a, (.02, -.9, 1.16), (0, 2.0, 1.16), 38), (b, (.05, -.6, 1.16), (0.02, 2.0, 1.16), 38)])
-    s = Actor('sci', 'crowd1', 'extra3'); s.hat('tophat', .62, .26); s.set(x=[(a, .10), (g, .10), (b + 6, 1.05, 'in')], y=[(a, 1.75)], yaw=[(a, 0), (g - 3, 45)], face=[(a, 'determined'), (g - 14, 'fired_up'), (g, 'angry_teeth')], hip=[(a, 0), (a + 8, -.07), (a + 15, .02, 'over'), (g - 5, -.06), (g + 3, 0)], lean=[(a, 0), (g - 5, -7), (g + 4, 13)], head=[(a, (0, 0, 0)), (a + 8, (0, -.03, 0)), (a + 15, (0, .01, 0), 'over')])
-    s.arm = {1: [(a, ('at', .26, .60)), (a + 8, ('at', .25, .57)), (g + 2, ('hang',), 8)], -1: [(a, ('at', -.26, .60)), (a + 8, ('at', -.25, .57)), (g + 2, ('hang',), 8)]}; s.walk(g, b + 6, 5, 1); s.bake(a, b, cam.pos); cam.bake()
+    cam = Cam().shot(a, b, [(a, (.0, -3.2, .85), (0, 3, 1.95), 30), (T.at(3, 'and') - 2, (.0, -2.7, .85), (0, 3, 2.0), 30), (T.at(3, 'be'), (.34, -.75, .98), (.58, 1.4, 1.06), 34), (b, (.36, -.65, .98), (.58, 1.4, 1.06), 34)]); puffs(cam, a, b); cam.bake()

@@ -74,6 +74,10 @@ step talk       $RUN $B $MO/talk.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:
 step handjitter $RUN $B $MO/handjitter.py $WD/handjitter1.json --contacts $CT --cues "${HJCUES:-}" --fix $B
 for i in 1 2 3; do step coplanarfix$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done
 for i in 1 2; do step coplanargrow$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --grow --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done
+step legmatch   $RUN $B $MO/legmatch.py $WD/legmatch1.json --fix $B
+step kneefix    $RUN $B $MO/kneefix.py $WD/knee1.json --fix $B        # last leg step
+step reactmove  $RUN $B $MO/reactmove.py $WD/react1.json --contacts $CT --fix $B
+for i in 1 2; do step armlast$i $RUN $B $MO/armpose.py $WD/armlast$i.json --contacts $CT --fix $B; done   # last arm step, twice
 step coplanar_end $RUN $B $RP/coplanar.py --min-area 0.002 --ignore '^win_hole|^fx_|FX|haze|dust|_src$'
 step limbcheck_end $RUN $B $RP/limbcheck.py --step 1
 step contact_end $RUN $B $RP/contactcheck.py --step 1
@@ -90,6 +94,10 @@ step walkstance_end $RUN $B $MO/walkstance.py $WD/walkstance_end.json
 step footlock_end $RUN $B $MO/footlock.py $WD/footlock_end.json
 step talkcheck_end $RUN $B $MO/talkcheck.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $WD/talkcheck_end.json
 step handjitter_end $RUN $B $MO/handjitter.py $WD/handjitter_end.json --contacts $CT --cues "${HJCUES:-}"
+step legmatch_end $RUN $B $MO/legmatch.py $WD/legmatch_end.json
+step knee_end $RUN $B $MO/kneefix.py $WD/knee_end.json
+step reactmove_end $RUN $B $MO/reactmove.py $WD/react_end.json --contacts $CT
+step passthrough_end $RUN $B $MO/passthrough.py $WD/passthrough_end.json
 cat > $WD/view.py <<'EOF'
 import bpy
 s = bpy.context.scene; s.view_settings.view_transform = 'Standard'; s.view_settings.look = 'Medium High Contrast'; s.view_settings.exposure = 0

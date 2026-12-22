@@ -11,7 +11,7 @@ Per frame, visible character, turned torso card (|yaw| >= 22), free hand (no ass
   BACKREACH  hand behind the shoulder by > BACK of the arm length and higher than DROP below it (arm held out behind).
   IDLEOUT    a free hand parked out near shoulder height for more than 45 f with no contact and no planned move (Rick holds a gesture 18-42 f).
              Fixed only for arms named in --idleout CHAR:SIDE,...; else either add the missing contact or name the arm.
-  HOLDSAG    a carried prop held out on a long sagging arm.  HANDCROSS idle hand on the belly.  ROOTMERGE root not at the shoulder edge.
+  HOLDSAG    a carried prop held out on a long sagging arm (skipped when the contact says "present": true: shown to someone or to the camera).  HANDCROSS idle hand on the belly.  ROOTMERGE root not at the shoulder edge.
   REVELBOW   the noodle's elbow controls bow FORWARD of the shoulder->hand chord by > BOW of the arm length (reversed elbow).
 Fix (--fix): hand folded to Rick's hang (behind-limit BACKLIM, hanging on a 0.85-length chord), eased 4 f at span ends and
 Gaussian-smoothed so the old sway survives; elbows re-arced so the noodle keeps its band length (1.19 HW incl. mitten) and bows
@@ -35,7 +35,7 @@ grip = {}; carry = {}          # carry: a prop that rides in the hand ("hold"); 
 O_ = bpy.data.objects
 def rides(e):                   # the prop follows the hand and is not at work on a fixed thing (key in a lock: contact "into", or a KEY prop)
     p = O_.get(e.get('prop', '')); h = O_.get('%s_%s' % (e['char'], e.get('hand', '')))
-    if e.get('kind') != 'hold' or e.get('into') or e.get('world') or not p or not h or re.match(r'KEY', p.name): return False
+    if e.get('kind') != 'hold' or e.get('into') or e.get('world') or e.get('present') or not p or not h or re.match(r'KEY', p.name): return False
     return any(k.type == 'CHILD_OF' and k.target == h for k in p.constraints) or h in (p.parent, p.parent and p.parent.parent)
 if CJ and os.path.exists(CJ):
     ev = json.load(open(CJ)); ev = ev.get('events', ev) if isinstance(ev, dict) else ev
@@ -60,7 +60,7 @@ def rootfix(sd, yaw, F, hw, xa, hx, cap):        # T010: roots sit at the should
     y = abs(yaw)                        # xa = root distance from the torso centre on its own side; returns the wanted one or None
     if 75 <= y <= 105: return None
     near = 22 <= y < 75 and sd == ('-1' if F > 0 else '1')
-    k = max(0.0, min(1.0, (hx / hw - .5) / .5)) if near else 1.0      # near arm: only a hand working in FRONT of the body earns the chest root;
+    k = max(0.0, min(1.0, (hx / hw - .5) / .5)) if near else 1.0      # near arm: only a hand resting or working in FRONT of the body earns the chest root (a push or a grip starts at the edge, Q118);
     k = k * k * (3 - 2 * k)                                          # a hand out on its own side starts at the shoulder edge (owner Dec 21 23:01Z, spoon arm)
     lo, want = (-.1 + .4 * k, .1 + .4 * k) if near else (.3, .5) if y < 22 else (.35, .62)
     want = min(want * hw, cap); lo = min(lo * hw, cap - .15 * hw)    # cap: on the painted torso at the shoulder's own height
@@ -156,7 +156,7 @@ for S, (f0, f1) in sorted(shots.items()):
                 sag_ = carr and not fixd and not pm_ and hx > .6 * halfw and -.33 < oy < .15 and math.hypot(ox, oy) > .42
                 cross = not 75 <= abs(yaw) <= 105 and not held and not pm_ and hx < .8 * halfw and -.95 * HW < (H - A).dot(U) < 0
                 crossf = not 75 <= abs(yaw) <= 105 and not held and not pm_ and hx < halfw + .08 * HW and -1.05 * HW < (H - A).dot(U) < 0    # fix zone is wider than the fault, so a hand near the limit does not flip in and out
-                xa = (A - tc).dot(RT) * sgn; near_ = not (22 <= abs(yaw) <= 105 and sd == ('1' if F > 0 else '-1')) and abs(yaw) <= 105; rfb = rootfix(sd, yaw, F, halfw, xa, hx, rowcap(tv[0], A, RT, sgn, HW, .08 if near_ else 0)); rf = rfb and rfb[0]; tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
+                xa = (A - tc).dot(RT) * sgn; near_ = not (22 <= abs(yaw) <= 105 and sd == ('1' if F > 0 else '-1')) and abs(yaw) <= 105; rfb = rootfix(sd, yaw, F, halfw, xa, 9 * halfw if fixd else hx, rowcap(tv[0], A, RT, sgn, HW, .08 if near_ else 0)); rf = rfb and rfb[0]; tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
                 eb = max((O['%s_%s%s' % (c.name, q_, sd)].matrix_world.translation for q_ in ('b3', 'b3b')), key=lambda p_: (p_ - A - nv * (p_ - A).dot(nv)).length)
                 PTS.append(dict(ch=c.name, side=sd, f=f, yaw=yaw, held=bool(held), hw=1.0, **{q_: [round((p_ - tc).dot(R) / HW, 3), round((p_ - tc).dot(U) / HW, 3)] for q_, p_ in (('shoulder', A), ('elbow', eb.copy()), ('hand', H), ('body', tc))}))
                 rows[f] = dict(RT=RT, mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, crossf=crossf, root=bool(rfb and rfb[1]), sag=bool(sag_), idle=False, up_=not held and not pm_ and not carr and ox > .3 and oy > -.45, carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)

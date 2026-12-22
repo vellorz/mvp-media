@@ -14,4 +14,5 @@ def slip(sd, f):
 sub("r = R[ch, sd, f]; p = r['p']; hw = HW[ch];", "r = R[ch, sd, f]; r['slip'] = slip(sd, f); p = r['p']; hw = HW[ch];")
 sub("* (1 - roll) + .40 * roll\n", "* (1 - roll) + .40 * roll + r.get('slip', 0.)\n")
 sub("+ (float(np.interp(s, np.linspace(0, 1, 65), down)),)\n", "+ (float(np.interp(s, np.linspace(0, 1, 65), down)),)\n    at_ = at; at = lambda s: at_(s) if s <= 1 else (at_(1.)[0] + at_(1.)[1] * (s - 1) * L,) + at_(1.)[1:]\n")
+sub("i = int(round(w[3] * 64)); x = w[:3]", "i = min(64, int(round(w[3] * 64))); x = w[:3]")        # --check: the slipped cuff hangs past the hand
 exec(compile(src, SLV, 'exec'))

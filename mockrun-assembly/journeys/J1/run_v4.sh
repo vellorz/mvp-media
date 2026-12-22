@@ -17,6 +17,7 @@ s finish $R $OUT $J/finish_j1.py
 s leafhide $R $OUT $J/leafhide.py
 s shadowfix $PY $S/shadowfix.py $OUT $T/6.blend; [ -s $T/6.blend ] && mv $T/6.blend $OUT
 s bodyshade $R $OUT $J/bodyshade.py
+s faceink $R $OUT $J/faceink.py          # drawn faces: one ink colour, no plum stripe
 # trees and bushes last (rick-foliage, kqj95e): the camera, acting and shadowfix steps are many times slower with them in the file
 FOL=${FOL-$H/w/fol/rick-foliage/foliage_pass.py}; [ -n "$FOL" ] && { s foliage $PY $FOL $OUT $T/f.blend; [ -s $T/f.blend ] && mv $T/f.blend $OUT; }
 rm -rf $T; echo RUN_V4_DONE $OUT

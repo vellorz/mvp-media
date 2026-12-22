@@ -110,3 +110,19 @@ sfx_story
 - Settings: hero -4.4, det -6, space 2.4, bed_range_max_db 10. Changing hero alone can fail gate B2 (range of music + effects), because three or four loud seconds decide it.
 - Shots are switched one by one: `V2=S19,S20 DOOR=550 SD=1722 bash example_build_v8.sh NAME ',"space":2.4,"hero":-4.4,"det":-6,"bed_range_max_db":10'`.
 - Still outside Rick's middle 80 %: time from a big hit to the next pause, total hit count (the splitter over-reads it), pause share (fixed by the voice take).
+
+## The premium pass (Dec 22, owner: "a more premium feel")
+What still separated our mix from Rick's 35 finished mixes (`premium.py`, `gapfill.py`):
+1. Between words our 2-12 kHz fell 8-10 dB lower than his. His voice keeps breath, consonant tails and air; ours went dead.
+2. Our bass (60-120 Hz) droned steadily under every gap; his pulses.
+3. Our music was dull at 2-4 kHz. 4. Our peaks were a little flat. 5. Our effects stopped dead; his ring on a little.
+
+Order of work for every video:
+1. `mixer.py` mix as before (`example_build_v8.sh`), giving a folder with stems.
+2. `python3 premium_master.py MIXFOLDER OUT` (settings are the defaults: quiet voice detail lifted, bass lower but moving, music 2-7.5 kHz opened, one small shared room for all effects, peaks left alone).
+3. `python3 premium.py RICKDIR OUT/mix.wav` = PREMIUM GATE, must say PASS. `rick_premium.json` beside it holds his numbers, so his audio is not needed.
+4. `audiogate.py` and the word check again on OUT.
+
+Proof: the version 2 sound FAILS on 5 points (PLR 11.4, move_60 9.7, depth_2000 15.6, depth_4000 19.5, depth_8000 19.1); the new pass PASSES, 0 of 233 words lost, narrator check clean, -14.0 LUFS.
+Traps: the settings were tuned on this one mix, so a new video may need vo_slope / vo_ref / sheen_db nudged; lifting the voice above its middle level brings hiss (V1 catches it); a louder shared room pushes the big hits over Rick's; do not open the music above 7.5 kHz (it gets brighter than his). The splitter counts voice breath as music above 8 kHz: check the real music stem.
+Still outside Rick's middle 80 %: effect tail (95 ms, his 94-526, short end), hits per minute (60 against 57 at most), short-term peak feel (crest 11.3, his 11.5-12.5).

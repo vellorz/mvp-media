@@ -2,7 +2,7 @@
 fix_coplanar(collection): runs coplanar.py --fix (push the smaller of two coplanar overlapping objects 4 mm out of the
 shared plane) until no pair is left (max 4 rounds); raises if any remain. Owner Dec 20: the black band on the shop sign
 was coplanar geometry; no set ships with it."""
-import os, sys
+import math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def _run(collection, fix):
@@ -184,6 +184,23 @@ def collisions(collection, fix=True, rest=0.04):
     return out
 
 
+def leaves(collection):
+    """door leaves must clear the floor and steps at every opening angle; the closed pose hides a leaf cutting through a step."""
+    import bpy
+    from mathutils import Vector
+    bpy.context.view_layer.update(); bad = []; C = bpy.data.collections[collection]
+    bb = lambda o: [o.matrix_world @ Vector(c) for c in o.bound_box]
+    for l in [o for o in C.all_objects if 'open_sign' in o and o.type == 'MESH']:
+        P = [v for k in [l, *l.children] for v in bb(k)]; z0 = min(v.z for v in P); hx, hy = l.matrix_world.translation.x, l.matrix_world.translation.y; R = max(math.hypot(v.x - hx, v.y - hy) for v in P)
+        for o in C.all_objects:
+            if o.type != 'MESH' or o.parent == l or 'open_sign' in o or o.hide_render: continue
+            Q = bb(o); top = max(v.z for v in Q)
+            if not (z0 + 0.002 < top < 0.5): continue
+            dx = max(min(v.x for v in Q) - hx, 0, hx - max(v.x for v in Q)); dy = max(min(v.y for v in Q) - hy, 0, hy - max(v.y for v in Q))
+            # reaches at least 5 cm into the opening (the jamb lining beside the hinge does not count)
+            if math.hypot(dx, dy) < R - 0.02 and (max(-math.copysign(1, hx) * (v.x - hx) for v in Q) > 0.05): bad.append((l.name, o.name, round(top - z0, 3)))
+    print('SETCHECK leaves', len(bad), bad[:10]); return bad
+
 def all_sets(collection, fix=None):
     import os
     if fix is None: fix = os.environ.get('SETCHECK_REPORT') != '1'
@@ -197,9 +214,9 @@ def all_sets(collection, fix=None):
         fl = floating_props(collection, fix=True)
     if fix: fl = floating_props(collection, fix=False)
     cl = collisions(collection, fix=fix)
-    ds = dark_slabs(collection); ls = light_sources()
+    ds = dark_slabs(collection); ls = light_sources(); lv = leaves(collection)
     if os.environ.get('SETCHECK_REPORT') == '1': return
-    if ds or ls or fl or at or cl: raise RuntimeError(f'set gates failed: darkslab {ds} lightsrc {ls} floating {fl} attach {at} collide {cl}')
+    if ds or ls or fl or at or cl or lv: raise RuntimeError(f'set gates failed: darkslab {ds} lightsrc {ls} floating {fl} attach {at} collide {cl} leaves {lv}')
 
 
 def attach(collection, fix=True, g=0.03):

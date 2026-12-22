@@ -42,7 +42,8 @@ def leaf(name, side, wood, iron):
         xa = (r - xx) if side < 0 else (r - xx)   # distance from the centre line
         zt = spring + math.sqrt(max(0.0, r * r - (r - xx) ** 2)) - 0.03
         prof.append((xx, zt))
-    vf = [bm.verts.new((0, -0.06, 0.02))] + [bm.verts.new((x_, -0.06, z_)) for x_, z_ in prof] + [bm.verts.new((lw, -0.06, 0.02))]
+    ZB = 0.13   # clears the 12 cm threshold: at 0.02 the open leaf cut through the step (set-look, Dec 22; setcheck.leaves)
+    vf = [bm.verts.new((0, -0.06, ZB))] + [bm.verts.new((x_, -0.06, z_)) for x_, z_ in prof] + [bm.verts.new((lw, -0.06, ZB))]
     vb = [bm.verts.new((v.co.x, 0.06, v.co.z)) for v in vf]
     bm.faces.new(vf); bm.faces.new(list(reversed(vb)))
     n = len(vf)
@@ -65,10 +66,10 @@ def leaf(name, side, wood, iron):
         xx = k * 0.32
         if xx > lw - 0.04: break
         zt = spring + math.sqrt(max(0.0, r * r - (r - xx) ** 2)) - 0.08
-        g_ = S.box(f'{name}_groove', (sgn * xx, -0.0625, (zt + 0.04) / 2), (0.008, 0.003, zt - 0.04), groove); g_['crevice'] = True; g_.parent = o
+        g_ = S.box(f'{name}_groove', (sgn * xx, -0.0625, (zt + ZB + 0.01) / 2), (0.008, 0.003, zt - ZB - 0.01), groove); g_['crevice'] = True; g_.parent = o
     if side > 0:   # meeting batten over the 1.2 cm leaf gap (real double-door astragal): no tunnel/backdrop shows through
         zt = spring + math.sqrt(max(0.0, r * r - (r - lw) ** 2)) - 0.10
-        bt = S.box(f'{name}_batten', (-(lw + 0.006), -0.072, zt / 2 + 0.03), (0.08, 0.02, zt - 0.02), wood, 0.004); bt.parent = o
+        bt = S.box(f'{name}_batten', (-(lw + 0.006), -0.072, (zt + 0.04 + ZB + 0.005) / 2), (0.08, 0.02, zt + 0.035 - ZB), wood, 0.004); bt.parent = o
     return o
 
 def meadow_mat():
@@ -126,6 +127,15 @@ def courtyard(limew, lime, roof):
     S.box('gt_courtside', (-6.6, (WY + 6.0 + CY) / 2, 3.0), (0.6, CY - WY - 6.0 + 0.2, 6.0), limew); S.box('gt_courtsidecap', (-6.6, (WY + 6.0 + CY) / 2, 6.06), (0.8, CY - WY - 6.0 - 0.6, 0.14), lime, 0.02)
     S.box('gt_courtreturn', (-5.6, WY + 5.95, 3.0), (1.5, 0.5, 5.98), limew)
 
+def dress_lawns():
+    """runs after gate_look.apply, which makes the shared grass tuft."""
+    rl = random.Random(77); tuft = bpy.data.meshes.get('gt_tuft')   # the front strip's grass, flowers and bushes on the lawns too
+    for sx in (-1, 1):
+        for q in range(150):
+            t = bpy.data.objects.new('gt_lawn_clumptuft', tuft); t.location = (sx * 3.0 + rl.uniform(-1.5, 1.5), WY + 9.6 + rl.uniform(-2.7, 2.7), 0.092); t.rotation_euler[2] = rl.uniform(0, 6.28); t.scale = (rl.uniform(0.8, 1.3),) * 3; S.link(t)
+        for q in range(9): S.blossoms('gt_lawn_clumpflower', (sx * 3.0 + rl.uniform(-1.3, 1.3), WY + 9.6 + rl.uniform(-2.5, 2.0), 0.092), q % 3, r=rl.uniform(0.09, 0.13))
+        for bx, by, br_ in ((sx * 3.9, WY + 11.6, 0.42), (sx * 2.2, WY + 11.7, 0.30)): S.shrub('gt_lawnbush', (bx, by, 0.09), br_, seed=int(bx * 10) + 60)
+
 def open_side(limew, lime, roof):
     """left of the gate block the high wall stops at a low parapet: town on a green hill and sky behind it, so a
     three-quarter camera has depth behind the monk instead of 12 s of gate wood (draft fault L5)."""
@@ -166,9 +176,9 @@ def open_side(limew, lime, roof):
     for d in (46, 59, 73, 88, 104):
         a = 30.0 + rt.uniform(0, 4)
         while a < 106:
-            w = rt.uniform(5.5, 9); h = rt.uniform(5, 9.5); da = math.degrees(w / d); dd = d + rt.uniform(-2, 2); x, y = pt(a + da / 2, dd); z = hz(dd) - 0.9
+            w = rt.choice((3.8, 7.6, 7.6)) + 0.3; h = rt.choice((5.2, 7.8)) + 0.25; da = math.degrees(w / d); dd = d + rt.uniform(-0.6, 0.6); x, y = pt(a + da / 2, dd); z = hz(dd)   # whole windows only (grid 1.9 x 2.6 from the box centre)
             rz = math.radians(a + da / 2)
-            S.box('gt_townhouse', (x, y, z + h / 2), (w - 0.3, 5, h), hm[rt.randrange(len(hm))], rot=(0, 0, rz))
+            S.box('gt_townhouse', (x, y, z + h - 5.2), (w - 0.3, 5, 10.4), hm[rt.randrange(len(hm))], rot=(0, 0, rz))
             me = bpy.data.meshes.new('gt_townroof'); hw = w / 2 + 0.05   # gable prism, ridge along the row
             me.from_pydata([(-hw, -2.9, 0), (hw, -2.9, 0), (hw, 2.9, 0), (-hw, 2.9, 0), (-hw, 0, 1.9), (hw, 0, 1.9)], [], [(0, 3, 2, 1), (0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5)]); me.materials.append(rf)
             o = bpy.data.objects.new('gt_townroof', me); o.location = (x, y, z + h + 0.002); o.rotation_euler.z = rz; S.link(o)
@@ -273,7 +283,7 @@ def build():
         for side in (-1, 1): S.box('gt_sidestone', (side * (r + 0.009), (y0_ + y1_) / 2, k * hb + hb / 2), (0.042, y1_ - y0_, hb - 0.01), tints[(k + (side > 0)) % 3], 0.004)
     # continuous stone edge at the mouth and at the back of the lining: the joints between the lining stones ended there as a
     # row of short black dashes that read as stitching (set-look by eye, Dec 21)
-    for ye0, ye1 in ((y0_ - 0.014, y0_ + 0.006), (y1_ - 0.006, y1_ + 0.014)):
+    for ye0, ye1 in ((y0_ - 0.034, y0_ + 0.010), (y1_ - 0.016, y1_ + 0.014)):   # deep enough to bury the bevelled joint ends of the jamb stones (black dashes)
         me = bpy.data.meshes.new('gt_lining_edge'); bm = bmesh.new(); rows = []
         path = []
         prof = [(-1, 0.13)] + [(-1, spring * q / 6) for q in range(1, 6)]
@@ -504,6 +514,7 @@ if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     outb = a[0]; build()
     import gate_look; gate_look.apply('SET_GATE')   # Rick set look (ashlar, varied stone, banners, verges, AO, rickify)
+    dress_lawns()
     import setcheck; setcheck.all_sets('SET_GATE')   # coplanar, floating props, black slabs, light sources (owner Dec 20)
     try: bpy.ops.file.pack_all()
     except Exception as e: print('PACK_WARN', e)

@@ -220,11 +220,16 @@ for r in roots:                                                                 
     r_at = r.matrix_world.translation; k = min(0.35, LIFT / max((e.matrix_world.translation - r_at).length, 0.1))
     e.scale = (1e-4,) * 3                                                            # location and scale both slide k of the way to the lamp: same shadow
     for t in ('COPY_LOCATION', 'COPY_SCALE'): c = r.constraints.new(t); c.name = 'SF_step'; c.target = e; c.influence = k
-for r in roots:                                                                      # show the light the nearer face of the twin: a half turn would swap the feet
+for r in roots:
     c = track(r); real = bpy.data.objects.get(r.name[:-4])
     if c.target is None or real is None or not span.get(r.name): continue
-    sc.frame_set(sum(span[r.name]) // 2); bpy.context.view_layer.update()
-    if (r.matrix_world.to_3x3() @ Vector((0, 1, 0))).dot(real.matrix_world.to_3x3() @ Vector((0, 1, 0))) < 0: c.track_axis = 'TRACK_Y'
+    sc.frame_set(sum(span[r.name]) // 2); bpy.context.view_layer.update(); ax = Vector((0, 1, 0)); rq = real.matrix_world.to_quaternion() @ ax
+    if (r.matrix_world.to_quaternion() @ ax).dot(rq) < 0: c.track_axis = 'TRACK_Y'; bpy.context.view_layer.update()   # nearer face: a half turn swaps the feet
+    # turn no further than a full shadow needs (lamp 45 degrees off the card): every degree swings the shadow's feet off the real feet
+    q = r.matrix_world.to_quaternion() @ ax; q.z = 0; rq.z = 0; yaw = math.degrees(q.angle(rq, 0.0)); c.influence = max(0.0, 1 - 45 / yaw) if yaw > 1 else 0.0
+    b = r.constraints.new('COPY_ROTATION'); b.name = 'SF_real'; b.target = real; r.constraints.move(len(r.constraints) - 1, list(r.constraints).index(c))   # turn from the real card, not from the rig's rest pose
+    sc.frame_set(sc.frame_current); bpy.context.view_layer.update(); q = r.matrix_world.to_quaternion() @ ax; q.z = 0
+    print('SHADOWFIX', r.name, 'full turn %.0f' % yaw, 'turned %.0f' % math.degrees(q.angle(rq, 0.0)))
 sc.cycles.use_light_tree = False   # Cycles 4.2: with the light tree on, a lamp's blocker list is ignored and the SF_key shadow is missing (seen Dec 22)
 sc['shadowfix'] = 1
 print('SHADOWFIX_OK', len(pick), 'of', len(roots), 'twins aimed; split', split, 'cards', len(cards), 'twins', len(twins))

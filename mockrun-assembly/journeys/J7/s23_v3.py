@@ -12,16 +12,18 @@ for sd in ('1', '-1'):
 L = O[C + '_lean']; sc.frame_set(1792); LX = 101.605 - L.matrix_world.translation.x
 def body(f): m = L.matrix_world.translation; return Vector((m.x + LX, 1.13, m.z - .611))      # middle of the bean, z measured from the pose at f1792
 def belt(f): return body(f) + Vector((.058, -.040, .728))
-SH = O['S23_key_shaft']; PV = O['S23_key_pv']; BASE = {}
+SH = O['S23_key_shaft']; PV = O['S23_key_pv']; BASE = {}; BW = O['S23_key_bow']; BW.scale = [1.4 * x for x in BW.scale]; BW.location.x = .103 if abs(BW.location.x) > .05 else BW.location.x; BW.location.z = .103 if abs(BW.location.z) > .05 else BW.location.z      # bigger ring: it has to show past his fist while it turns
 for f in range(1697, 1780): sc.frame_set(f); BASE[f] = PV.matrix_basis.copy()             # the turn lives in PV's euler keys: switching PV to quaternions without this freezes it
-sc.frame_set(1776); H76 = O[C + '_h31'].matrix_world.translation.copy(); sc.frame_set(1763); H0 = O[C + '_h31'].matrix_world.translation.copy(); M0 = SH.matrix_world.copy(); REL = PV.matrix_world.inverted() @ M0; OFF = M0 @ Vector((0, 0, .088)) - H0; Q0 = M0.to_quaternion()
-OUT = H0 + Vector((.03, -.11, .0)); LINK, NL = .0172, 1; TOP = LINK * NL + .045
+sc.frame_set(1776); H76 = O[C + '_h31'].matrix_world.translation.copy(); sc.frame_set(1763); H0 = O[C + '_h31'].matrix_world.translation.copy(); M0 = SH.matrix_world.copy(); REL = PV.matrix_world.inverted() @ M0; OFF = M0 @ Vector((0, 0, .103)) - H0; Q0 = M0.to_quaternion(); OL = Q0.inverted() @ OFF      # the fist keeps the same spot on the ring all the way to the chain
+def hang(f):
+    t = theta(f); Z = Vector((-math.sin(t), 0, math.cos(t))); Y = Vector((0, -1, 0)); return Matrix((Y.cross(Z), Y, Z)).transposed().to_quaternion()
+OUT = H0 + Vector((.03, -.11, .0)); LINK, NL = .0172, 1; TOP = LINK * NL + .060
 def theta(f): return 0 if f < 1788 else .55 * math.exp(-(f - 1788) / 4.5) * math.cos((f - 1788) * math.pi / 3.2)
 def bow(f):
     t = theta(f); return belt(f) + Vector((math.sin(t) * TOP, 0, -math.cos(t) * TOP))
 def near(f):
     s = O[C + '_ap1'].matrix_world.translation; b = body(f); hip = b + Vector((.112, -.075, .725)); el = b + Vector((.27, -.05, .80))
-    at = bow(f) + Vector((-.012, -.022, .012))
+    at = bow(f) - hang(f) @ OL
     if f <= 1780: h = H76.lerp(H0, e((f - 1776) / 4)); c = s.lerp(h, .5) + Vector((0, 0, -.05))
     elif f <= 1783: h = H0.lerp(OUT, e((f - 1780) / 3)); c = s.lerp(h, .5) + Vector((0, 0, -.05))
     elif f <= 1788: u = e((f - 1783) / 5); h = OUT.lerp(at, u) + Vector((0, 0, -.05 * math.sin(math.pi * u))); c = (s.lerp(OUT, .5) + Vector((0, 0, -.05))).lerp(b + Vector((.16, -.06, .80)), u)
@@ -35,7 +37,7 @@ P = {}
 for f in range(1781, 1799):
     sc.frame_set(f); h = O[C + '_h31'].matrix_world.translation.copy(); t = theta(f); u = e((f - 1783) / 5)
     Z = Vector((-math.sin(t), 0, math.cos(t))); Y = Vector((0, -1, 0)); X = Y.cross(Z); Q1 = Matrix((X, Y, Z)).transposed().to_quaternion(); q = Q0.slerp(Q1, u)
-    b = h + OFF if f <= 1783 else (h + OFF).lerp(bow(f), e((f - 1785) / 3)) if f < 1788 else bow(f); S = Matrix.Translation(b) @ q.to_matrix().to_4x4() @ Matrix.Translation((0, 0, -.088)); P[f] = (S @ REL.inverted(), PV.parent.matrix_world.copy() @ PV.matrix_parent_inverse)
+    b = h + q @ OL if f < 1788 else bow(f); S = Matrix.Translation(b) @ q.to_matrix().to_4x4() @ Matrix.Translation((0, 0, -.103)); P[f] = (S @ REL.inverted(), PV.parent.matrix_world.copy() @ PV.matrix_parent_inverse)
 PV.rotation_mode = 'QUATERNION'; L0 = PV.matrix_basis.copy(); prev = None
 B = dict(BASE)
 for f in range(1777, 1781):

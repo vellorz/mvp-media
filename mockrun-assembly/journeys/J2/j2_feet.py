@@ -25,6 +25,12 @@ if not sc.get('j2_feet'):
         for q in o.data.vertices:
             p = M @ q.co
             if p.z < .11: p.z = .124; q.co = I @ p
+    # the flower pot by the wall stood 12 cm inside the sack in front of it (propclip)
+    import json
+    o = O['sack.002']; o.scale = o.scale * .8; bpy.context.view_layer.update(); b = [o.matrix_world @ Vector(c) for c in o.bound_box]; ctr = [(min(p[i] for p in b) + max(p[i] for p in b)) / 2 for i in range(3)]
+    d = Vector((-2.55 - ctr[0], 1.99 - ctr[1], .08 - min(p.z for p in b))); o.location += (o.parent.matrix_world @ o.matrix_parent_inverse).inverted().to_3x3() @ d if o.parent else d
+    sc['clip_ok'] = json.dumps([dict(a='S06_shopman_h31', b='shop_doorR', who='track B', frames='f550-551', why='he holds the free edge of the leaf while he pulls it open; stills f550-552 looked at, mitten is behind the leaf'),
+        dict(a='shop_doorR', b='bld5_base', who='track B', frames='f546-550', why='the edge of the leaf turns inside its own rebate behind the stone jamb; stills f546-552 looked at, nothing shows')])
     # f552-563: the shop man's near hand went on through the open leaf and the wall; it comes to his side instead
     import math
     src = open(__file__.replace('j2_feet', 'j2_act2')).read(); ns = dict(math=math, ARM=.372); exec(src[src.index('def elbows('):src.index('keep = []')], ns); ns['ease'] = ease = lambda u: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, u)))

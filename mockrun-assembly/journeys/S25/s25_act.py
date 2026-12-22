@@ -196,7 +196,7 @@ def elbow(S, H, side, L=.330):
 FRONT, BEHIND = -.05, .03
 Ss = lambda f: (-.045, .262)
 Hs = path([(A, .185, .085), (1884, .185, .085), (1887, .175, .065), (1892, .195, .120), (1899, .195, .115), (1903, .180, .080), (1907, .185, .120), (1910, .190, .080), (1913, .185, .125),
-           (1916, .190, .080), (1918, .185, .110), (1920, .175, .135), (1923, .185, .085), (1925, .185, .110), (1927, .185, .095), (1929, .185, .115), (1931, .190, .110), (1936, .220, .160), (B, .220, .160)])
+           (1916, .190, .080), (1918, .185, .110), (1920, .175, .135), (1923, .185, .085), (1925, .185, .110), (1927, .185, .095), (1929, .185, .115), (1931, .200, .115), (1935, .245, .150), (B, .245, .150)])
 arm(SM, '-1', FRONT, Ss, elbow(Ss, Hs, 1), Hs)
 Sf = lambda f: (.045, .235)
 Hf = lambda f: (.030, .010)
@@ -259,18 +259,66 @@ pl, hand, tart = O['S25_plate'], O[SM + '_h3-1'], O['S25_plate_tart']; pos = {}
 for f in range(A, B + 1):
     sc.frame_set(f); bpy.context.view_layer.update(); R = O[SM].matrix_world.to_3x3()
     # he holds the plate by the rim, hand in front of it, so the hand always shows
-    pos[f] = hand.matrix_world.translation + R @ Vector((.100, .012, .008))
+    pos[f] = hand.matrix_world.translation + R @ Vector((.112, .012, .008))
 for i in range(3): bake(pl, 'location', i, lambda f: pos[f][i])
 hop = lambda f: sum(.022 * math.sin(math.pi * (f - a) / 5.0) for a in (1907, 1913) if a < f < a + 5) + (.04 * math.sin(math.pi * (f - 1919) / 6.0) if 1919 < f < 1925 else 0)
-# the burnt top is the point of the story: plate tipped toward the lens (level again in the bow, seen from above), tart a fifth bigger, browner, larger scorch marks
-tip = track([(A, 20), (1931, 20), (1938, 0), (B, 0)]); pl.rotation_mode = 'XYZ'; bake(pl, 'rotation_euler', 0, lambda f: math.radians(tip(f)))
-tart.scale = [1.2 * x for x in tart.scale]; tart.location.z += .003
-O['tartspots_S25_plate_tart_top'].scale = [1.35 * x if i < 2 else x for i, x in enumerate(O['tartspots_S25_plate_tart_top'].scale)]
-bpy.data.materials['j8_custard_burnt'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.36, .15, .035, 1)
+# full-size render: the plate and tarts were 20 to 28 flat sides. 72 smooth ones, tart narrower at the foot like a real custard tart
+def rounder(o, foot=1.0, n=72):
+    me = o.data; zs = sorted({round(v.co.z, 5) for v in me.vertices}); rad = max(math.hypot(v.co.x, v.co.y) for v in me.vertices); mats = list(me.materials)
+    ring = lambda r, z: [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), z) for i in range(n)]
+    new = bpy.data.meshes.new(me.name + '_round')
+    new.from_pydata(ring(rad * foot, zs[0]) + ring(rad, zs[-1]), [], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))])
+    for m in mats: new.materials.append(m)
+    for q in new.polygons: q.use_smooth = len(q.vertices) == 4
+    for e in new.edges: e.use_edge_sharp = abs(e.vertices[0] - e.vertices[1]) != n
+    o.data = new
+rounder(pl, .72); rounder(tart, .84); rounder(O['S25_plate_tart_top'])
+# two pairs of shelf brackets shared the same 30 cm, which rendered as black patches: the lower ones now end where the upper ones start
+for name in ('S2_shelf_bracket', 'S2_shelf_bracket.002'):
+    b = O[name]; inv = b.matrix_world.inverted()
+    for v in b.data.vertices:
+        w = b.matrix_world @ v.co
+        if w.z > 2.1: w.z = 2.1; v.co = inv @ w
+# three tarts: two burnt ones in front, the one good tart hidden at the back. After the cough he turns the plate half round and offers the monk the good one.
+# plate tipped toward the lens so the tops show (level again in the bow, seen from above)
+tip = track([(A, 20), (1931, 20), (1938, 0), (B, 0)]); turn = track([(A, 0), (1927, 0), (1928, 8), (1934, -186), (1936, -180), (B, -180)])
+pl.rotation_mode = 'ZYX'; pl.scale = [1.14 * x for x in pl.scale]                     # turn first, then tip
+bake(pl, 'rotation_euler', 0, lambda f: math.radians(tip(f))); bake(pl, 'rotation_euler', 2, lambda f: math.radians(turn(f)))
+col = lambda m, c: setattr(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'], 'default_value', (*c, 1))
+col(bpy.data.materials['j8_custard_burnt'], (.36, .15, .035))
+top, spots = O['S25_plate_tart_top'], O['tartspots_S25_plate_tart_top']; spots.scale = [1.35 * x if i < 2 else x for i, x in enumerate(spots.scale)]
+def tart_copy(tag, good):
+    out = []
+    for o, par in ((tart, None), (top, 0), (spots, 1)):
+        c = o.copy(); c.data = o.data.copy(); c.name = o.name + tag
+        if o.animation_data and o.animation_data.action: c.animation_data.action = o.animation_data.action.copy()
+        for k in o.users_collection: k.objects.link(c)
+        link_like(c, o)
+        if par is not None: c.parent = out[par]
+        for sl in c.material_slots:
+            if good and sl.material.name.startswith(('j8_custard_burnt', 'tart_burnt', 'j8_pastry')):
+                m = sl.material.copy(); m.name = 'good_' + m.name; c.data.materials[0] = m
+                col(m, (.95, .60, .10) if 'custard' in m.name else (.42, .17, .03) if 'burnt' in m.name else (.86, .56, .24))
+        out.append(c)
+    if good: out[2].scale = [.55 * x if i < 2 else x for i, x in enumerate(out[2].scale)]
+    return out[0]
+tarts = [(tart, 245, 0), (tart_copy('_b', False), 5, 1), (tart_copy('_good', True), 125, 2)]
 # the set's scale has two pans and a post but no beam or chains, so the pans hang in the air: taken out
 for o in O:
     if o.name.startswith('S2_scale_'): o.hide_render = o.hide_viewport = True
-z0 = tart.location.z; bake(tart, 'location', 2, lambda f: z0 + hop(f))
+z0 = tart.location.z
+for o, a, late in tarts:
+    o.location.x, o.location.y = .0515 * math.cos(math.radians(a)), .0515 * math.sin(math.radians(a)); bake(o, 'location', 2, lambda f, late=late: z0 + hop(f - .5 * late))
+# floating flour read as dirt on the poster title and the faces at full size; the poster end has none
+for o in O:
+    if o.name.startswith('S2_PAY_flourmotes'): o.hide_render = o.hide_viewport = True
+# the face drawings carry a pale plum stripe and a near-black patch across mouths, brows and outlines: back to one ink colour
+import numpy as np
+for im in bpy.data.images:
+    if not im.name.startswith(('monk_h_', 'shopman_h_')) or not im.has_data and not im.packed_file and not im.filepath: continue
+    px = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(px); q = px.reshape(-1, 4); R_, G_, B_ = q[:, 0], q[:, 1], q[:, 2]
+    bad = (q[:, 3] > .5) & (((R_ > .20) & (R_ < .40) & (R_ - G_ > .035) & (R_ - G_ < .12) & (B_ - G_ > .025)) | (q[:, :3].max(1) < .085))
+    if bad.any(): q[bad, :3] = (.176, .100, .150); im.pixels.foreach_set(px); im.update(); im.pack()
 json.dump([dict(shot='S25', char=SM, hand='h3-1', prop='S25_plate', grab=A, release=GONE - 1, kind='hold', present=True),
            dict(shot='S25', char=MK, hand='h31', prop='S25_spoon', grab=A, release=GONE - 1, kind='hold', present=True),
            dict(shot='S25', char=SM, kind='bow', f0=1931, f1=GONE - 1)], open(CJ, 'w'), indent=1)

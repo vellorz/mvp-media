@@ -16,3 +16,16 @@ Changes: coats and toes match the faces (row 53); push-in on the laugh; counter 
 PASS: facedir, limbchecks.sh (armlayer, armjump, movecheck, gripcheck, twohand), coplanar, attachcheck, limbcount, armpose, shouldergap, limbroot, hipjoin, propground, blcollide
 beatcheck: laugh fills 53 % of the height, face 20 % (Rick 40 / 15). FAIL 1 = shop man leaves the screen (.13 of the line): the planned pull to the poster
 FAIL as before: limbcheck 136, contactcheck 111, legjoin STUB 5 / WALKFEET 1 / FEET 2 (hop), screencheck 18 (HEADLAP f1943 off screen, LEGFUSE f1911-1912, LEGLEN 15)
+
+FINAL (S25_final.blend, f1876-1945; the poster end f1946-1974 was queued earlier from S25_v2.blend @aa22e986 and looks the same). All checks rerun on this file.
+Changes: rolled sleeves on the monk (sleeves.py --roll 1); three tarts, he turns the plate f1927-1936 and the good one comes round to the monk; face ink repaired; floating flour out; shelf brackets no longer overlap; plate and tarts round.
+PASS: sleeves --check, limbchecks.sh (all), coplanar, attachcheck, limbcount, armpose, shouldergap, limbroot, hipjoin, propground, blcollide. beatcheck laugh 53 % / face 20 %.
+FAIL lines, each looked at in the every-frame preview by the S25 builder (Claude), Dec 22:
+ contactcheck S25_monk SINK S2_PAY_sunbeam, f1876-1943: the sunbeam is a light volume, nothing solid
+ limbcheck 136: the far arms are hidden on purpose (owner, Dec 22)
+ legjoin FEET 2 and hop: both feet are in the air during the startled hop f1918-1922
+ legjoin WALKFEET f1881: the monk is outside the picture at f1881
+ legjoin STUB .009 HW: notches in the drawn torso edge, about 2 px at 1440
+ screencheck LEGFUSE f1911-1912: feet pass each other as he stops. HEADLAP f1943: both men are out of the picture
+ screencheck LEGLEN 15 (1.12-1.22, limit 1.12): f1934-1943 is the camera pull; f1890-1905 the shop man lifts his chin and swallows the laugh; f1920-1921 the hop. Legs look normal in the preview
+ beatcheck LOST .13: the planned pull to the poster

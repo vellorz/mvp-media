@@ -3,7 +3,7 @@ env V2 = comma list of shots built as version 2 (default: all known here)."""
 import os,glob,subprocess,numpy as np,librosa,soundfile as sf
 import plan3 as P3
 D,K=P3.D,P3.K; F=P3.F; STEP,CL,SW=P3.STEP,P3.CL,P3.SW
-RANGE=dict(S01=(0,108),S02=(108,261),S03=(261,348),S04=(348,401),S05=(401,467),J2=(0,0),S10=(749,888),S11=(888,931),S18=(1307,1357),S19=(1357,1399),S20=(1399,1509),S21=(1509,1585),S23=(1697,1799),S24=(1799,1876),S25=(1876,1975))
+RANGE=dict(S01=(0,108),S02=(108,261),S03=(261,348),S04=(348,401),S05=(401,467),J2=(0,0),S10=(749,888),S11=(888,931),S12=(931,1002),S13=(1002,1078),S14=(1078,1121),S15=(1121,1151),S16=(1151,1211),S17=(1211,1307),S18=(1307,1357),S19=(1357,1399),S20=(1399,1509),S21=(1509,1585),S22=(1585,1697),S23=(1697,1799),S24=(1799,1876),S25=(1876,1975))
 V2=[s for s in os.environ.get('V2',','.join(RANGE)).split(',') if s]
 def cut(f,name,t0,t1):   # a piece of a take as its own file
     o=f'sharp/{name}.wav'
@@ -60,14 +60,28 @@ def plan4(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
     if 'S19' in V2:
         steps((1359,1363),-17); d('grab_1',1366,-13); a('door_open_wood_1',1375,-15+det,max_s=.5,keep=1); H('big_oven_1',1382,-8,max_s=.5); H('big_fire_3',1383,-3,max_s=1.,fade=.5); C('lay_fire_1',1384,-14); steps((1391,),-17); d(SW,1395,-17)
     if 'S20' in V2:
-        a('paper_slide_3',1415,-13+det,max_s=.5,keep=1); H('big_door_2',1425,-4,max_s=.7,fade=.4); a('lay_boom_3',1424,-9+hero,max_s=.35,lp=700); C('lay_iron_1',1426,-13)
+        a('paper_slide_3',1415,-13+det,max_s=.5,keep=1); H('big_door_2',1425,-4,max_s=.7,fade=.4); a('lay_boom_3',1425.3,-11+hero,max_s=.25,lp=700); C('lay_iron_1',1426,-13)
         d('door_latch_2',1429,-11); d('det_rattle_0',1432,-14,max_s=.2); H('v2_padlock_3',1434,-6,max_s=.4); d('det_lock_3',1439,-11,max_s=.12); a('det_lock_2',1442,-9+det,max_s=.3,keep=1); a('det_rattle_2',1449,-13+det,max_s=.07,keep=1); a('det_rattle_0',1451,-12+det,max_s=.2,keep=1); d('det_coins_1',1459,-15,max_s=.3)
         steps((1455,1461,1467,1473),-16); steps((1470,1476,1482,1488),-18); steps((1483,1494),-20); 
         for i,f in enumerate((1471,1485,1497)): d('pop_expression_%d'%(1+i),f,-16,max_s=.2)
     if 'S21' in V2:
         d(CL,1511,-17); H('big_reveal_3',1518,-2,max_s=1.3,fade=.7); d(SW,1516,-15); d(CL,1524,-13,max_s=.15); d(SW,1529,-14); d(CL,1538,-13,max_s=.15); d('det_chime_3',1552,-17,max_s=.8); d(CL,1572,-18)
+    if 'S12' in V2:   # frames read from the version 2 previews; nobody walks before f955
+        steps((955,963,971,979,987,995),-16); steps((967,983,999),-18); d(SW,974,-17); d(CL,945,-18)
+    if 'S13' in V2:
+        steps((1010,1015,1020),-16); d(CL,1036,-18); d('lay_bite_0',1059,-15,max_s=.25); H('det_wobble_1',1068.6,-13,max_s=.5); d('big_burnt_0',1071,-19,max_s=.7); d('pop_expression_4',1074,-15,max_s=.2)
+    if 'S14' in V2:
+        steps((1090,1094,1098),-15); d(CL,1102,-14); H('big_bite_1',1117,-8,max_s=.7,hp=90); a('drop_cloth_cloth_2',1115.8,-9+hero,max_s=.3)
+    if 'S15' in V2:
+        d('lay_debris_0',1124,-17,max_s=.5); d('pop_bubbly_3',1135,-14); d('det_chime_1',1141,-21,max_s=.6)
+    if 'S16' in V2:
+        a('det_run_3',1157,-13+det,align='start',max_s=.9,keep=1); a('det_run_0',1181,-12+det,align='start',max_s=.95,keep=1); d(CL,1166,-16); d('pop_expression_1',1186,-16); d(SW,1196,-15); d('impact_wood_1',1207,-15,max_s=.2)
+    if 'S17' in V2:   # the queue stands: cloth, pointing and coins, no footsteps
+        d(SW,1227,-16); d(CL,1240,-16); d('pop_expression_2',1252,-17,max_s=.2); d(CL,1266,-17); d('det_coins_0',1283,-16,max_s=.6)
+    if 'S22' in V2:   # nobody walks: phone up, photo, phone down, tram comes in from the back
+        d(SW,1591,-16); d('put_down_plate_wood_1',1600,-17,max_s=.3); d('det_chime_0',1613,-20,max_s=.5); d(SW,1631,-17); a('det_tram_0',1640,-9+det,max_s=1.9,align='start',fade=.7,keep=1); d('det_chime_2',1652,-18,max_s=.6); d(CL,1626,-18)
     if 'S18' in V2:
-        a('big_whoosh_1',1309,-15+det,max_s=.3,keep=1); d(CL,1338,-13); H('big_cloth_2',1352,-7,max_s=.35); d('pop_expression_3',1346,-16)
+        a('big_whoosh_1',1309,-15+det,max_s=.3,keep=1); d(CL,1338,-13); H('big_cloth_2',1350,-9,max_s=.35); d('pop_expression_3',1346,-16)
     if 'S23' in V2:
         a('door_open_wood_1',1714,-14+det,max_s=.6,keep=1); steps((1710,1717,1723),-18); H('big_door_2',1729,-6,max_s=.7); C('lay_iron_1',1730,-15); d('det_rattle_2',1734,-15,max_s=.2)
         steps((1737,1746),-17); d('grab_1',1762,-15); d('det_lock_3',1768,-13,max_s=.2); a('det_lock_2',1776,-9+det,max_s=.4,keep=1); d('pop_bubbly_2',1787,-17,max_s=.2)

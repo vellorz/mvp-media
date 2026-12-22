@@ -219,7 +219,12 @@ def build():
     open_side(limew, lime, roof)
     for bx in (-4.4, 4.4, 9):
         S.box('gt_buttress', (bx, WY - 0.25, 2.6), (0.9, 0.7, 5.2), lime, 0.03)
-        S.box('gt_buttcap', (bx, WY - 0.35, 5.35), (0.9, 0.6, 0.5), lime, 0.03, rot=(math.radians(-30), 0, 0))
+        # square cap slab with an even 7 cm overhang and a sloped weathering on top (the tipped box read as a pale diamond stuck on the corner)
+        S.box('gt_buttcap', (bx, WY - 0.265, 5.27), (1.04, 0.81, 0.16), lime, 0.02)
+        me = bpy.data.meshes.new('gt_buttslope'); y0, y1, z0, z1 = WY - 0.61, WY + 0.08, 5.34, 5.74
+        me.from_pydata([(-0.46, y0, z0), (0.46, y0, z0), (0.46, y1, z0), (-0.46, y1, z0), (-0.46, y0, z0 + 0.05), (0.46, y0, z0 + 0.05), (0.46, y1, z1), (-0.46, y1, z1)], [],
+                       [(3, 2, 1, 0), (0, 1, 5, 4), (4, 5, 6, 7), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]); me.materials.append(lime)
+        o = bpy.data.objects.new('gt_buttslope', me); o.location = (bx, 0, 0); S.link(o)
     # arch surround: voussoirs, rope moulding (Manueline flavour), pinnacles, a blank shield + cross-less niche
     r = GW / 2; spring = GH - r
     # arch surround, Rick stone-arch read (owner Dec 21: the old tumbling cubes + bead rope looked off): true wedge
@@ -466,9 +471,10 @@ def build():
     fd = bpy.data.lights.new('GT_fill', 'AREA'); fd.energy = 480; fd.color = (0.62, 0.74, 1.0); fd.size = 30
     fo = bpy.data.objects.new('GT_fill', fd); fo.location = (6, -25, 14); fo.rotation_euler = (math.radians(65), 0, math.radians(10)); S.link(fo, S.coll('LIGHTS'))
     t = so.copy(); t.data = so.data.copy(); t.name = 'GT_sun_CHR'; S.link(t, S.coll('LIGHTS')); t.hide_render = True; so['chr_twin'] = t.name
-    # the low sun would leave the whole courtyard in the shade of parts that are never in frame with it: tower, roof, right house
+    # the low sun would leave the whole courtyard in the shade of parts that are never in frame with it: tower, roof
+    # (the right house and cypress keep theirs: without them the front lost its dark, L10 .30 -> .34)
     for o in SET.objects:
-        if o.name.startswith(('gt_tower', 'gt_spire', 'gt_belfry', 'gt_roof', 'gt_house')) or (o.name.startswith('gt_cypress') and o.location.x > 0): o.visible_shadow = False
+        if o.name.startswith(('gt_tower', 'gt_spire', 'gt_belfry', 'gt_roof')): o.visible_shadow = False
     # ---- FX
     # leaves and dust stay behind the actors (y > 0.9): one near the lens read as a kite in the sky, a white lump (Q62) and a leaf on
     # the monk's face (Q72)

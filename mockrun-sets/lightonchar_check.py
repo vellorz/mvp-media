@@ -26,6 +26,7 @@ RATIO_LO, RATIO_HI = 0.55, 0.80
 # owner Dec 21 03:25Z: in DAY shots faces stay near-white like Rick (face shade capped), so the face band is light-only
 DAY_FACE_LO, DAY_FACE_HI = 0.82, 0.98
 ANGLE_MAX = 45.0
+DEPTH_MAX = 0.90   # INFERRED: the shadow must darken the floor by 10 % or more; S19 'passed' on 3 % that nobody could see (Dec 22)
 SHADOW_MAX = 30.0
 TERM_LO, TERM_HI = 0.08, 0.15   # Q4 (Dec 20): Rick shade is a soft gradient in 86 % of stills, flat two-tone 0 %: term >= TERM_LO gates
 MIN_HEAD_PX = 40
@@ -55,6 +56,14 @@ def probe(shot, frames, out_json):
     out = {'shot': shot, 'W': W, 'H': H, 'frames': {}, 'day': 'DAY=1' in str(sc.get('lightonchar', ''))}
     for f in frames:
         sc.frame_set(f); ents = []
+        def hidden(p, r):
+            at = p + Vector((0, 0, 0.05)); eye = cam.matrix_world.translation; dg = bpy.context.evaluated_depsgraph_get()
+            for _ in range(40):
+                u = (eye - at).normalized(); ok, hit, _n, _i, ob, _m = sc.ray_cast(dg, at, u, distance=(eye - at).length - 0.05)
+                if not ok: return False
+                if not (ob.hide_render or not ob.visible_camera or any(k.name.startswith(('CHR_', 'SHC_')) for k in ob.users_collection)): return True
+                at = hit + u * 0.004
+            return False
         for r in roots:
             kids = r.children_recursive
             vis = [o for o in kids if o.type == 'MESH' and not o.hide_render and 'lc_c' in o]
@@ -77,7 +86,7 @@ def probe(shot, frames, out_json):
             foot = min(zs, key=lambda v: v.z); foot = Vector((hc.x, hc.y, foot.z))
             lr = Vector(h.get('lc_lp_real', h['lc_lp']))
             away = Vector((foot.x - lr.x, foot.y - lr.y, 0))
-            if away.length > 1e-6 and lr.z > foot.z:
+            if away.length > 1e-6 and lr.z > foot.z and not hidden(foot, r):   # feet behind a counter have no floor to judge (S10)
                 away.normalize(); fa = px(foot); fb = px(foot + away * 0.4)
                 s = (fb[0] - fa[0], fb[1] - fa[1]); sn = math.hypot(*s) or 1
                 ent['foot'] = [fa[0], fa[1]]; ent['shadow_dir'] = [s[0] / sn, s[1] / sn]; ent['shadow_len_px'] = sn
@@ -185,7 +194,7 @@ def shadow_from_diff(Yon, Yoff, ents, thr=6.0):
             continue
         sd = ents[i]['shadow_dir']
         ang = math.degrees(math.acos(max(-1, min(1, (v[0] * sd[0] + v[1] * sd[1]) / n))))
-        out[i] = {'area_px': int(k.sum()), 'angle': round(ang, 1), 'centroid_dist_px': round(n, 1)}
+        out[i] = {'area_px': int(k.sum()), 'angle': round(ang, 1), 'centroid_dist_px': round(n, 1), 'depth': round(float(np.median(Yon[ys[k], xs[k]] / np.maximum(Yoff[ys[k], xs[k]], 1.0))), 3)}
     return out
 
 def shadow_ray(Yon, Yoff, e, sdir, thr=6.0):
@@ -238,6 +247,8 @@ def measure_frame(png, ents, off_png=None, ref_png=None, day=False):
             ok = sh['area_px'] >= 30 and sh['angle'] is not None
             ray, back = sh.get('ray'), sh.get('ray_back')
             sh['pass'] = bool(ok and (sh['angle'] <= SHADOW_MAX or (ray is not None and ray >= 0.7 and (back is None or back <= ray - 0.3))))
+            sh['pass'] = sh['pass'] and sh.get('depth', 1.0) <= DEPTH_MAX
+            if 'ray' in sh and ray is None: r['shadow_skip'] = r.pop('shadow'); r['shadow_skip'].pop('pass')   # the floor where it should fall is out of frame
         res.append(r)
     return res
 

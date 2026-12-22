@@ -3,7 +3,7 @@
 # Rules built in: body turned = far arm hidden, layers change only on the turn frame; front view = both arms; elbows stay outside the body.
 import bpy, math, os, json, random
 from mathutils import Vector, Matrix
-KIT = '/home/user/j/kit'
+KIT = '/home/user/j/kit'; MARKED = '/home/user/j/kit_marks'
 O = None
 def bind(): global O; O = bpy.data.objects; return O
 def ease(u): return u * u * (3 - 2 * u)
@@ -63,16 +63,20 @@ def runs(seq, end):
         b = seq[i + 1][0] if i + 1 < len(seq) else end
         if b > f: R.setdefault(k, []).append((f, b))
     return R
-ARM = .358
+ARM = .358; AP0 = {1: Vector((.057, -.030, .296)), -1: Vector((-.057, -.030, .290))}
 class Actor:
-    def __init__(s, name, kind, F0, F1): s.n, s.kind, s.F0, s.F1 = name, kind, F0, F1; s.near = {}
+    def __init__(s, name, kind, F0, F1): s.n, s.kind, s.F0, s.F1 = name, kind, F0, F1; s.near = {}; s.marks = []   # marks [(first frame, 'flour' | 'soot' | 'crumb')], set before turns() and faces(); see wear.py
     def o(s, x): return O[s.n + '_' + x]
     def turns(s, seq):
         """[(frame, yaw)]: + faces picture right. yaw 0 = both arms, else the far arm is off"""
-        s.turn = seq; F0, F1 = s.F0, s.F1; bt = s.o('btop')
-        R = runs(seq, F1); cards = {0: bt}
+        s.turn = seq; F0, F1 = s.F0, s.F1; bt = s.o('btop'); swap_img(bt, '%s/bodycards/%s_btop.png' % (KIT, s.kind)); raw = runs(seq, F1); mk = [a for a, q in s.marks if q == 'flour']; R, seq2 = {}, sorted(seq)
+        if mk:   # a stained robe is its own card, named one degree further round so every check still reads its yaw
+            seq2 = [(a, y) for a, y in seq2 if a < mk[0]] + [(mk[0], [y for a, y in seq2 if a <= mk[0]][-1] + 1)] + [(a, y + 1) for a, y in seq2 if a > mk[0]]
+        R = runs(seq2, F1); cards = {0: bt}
         for y in R:
-            if y: cards[y] = dup_card(bt, '%s_btop_y%+04d' % (s.n, y), '%s/bodycards/%s_btop_y%+04d.png' % (KIT, s.kind, y))
+            if mk and y % 15 == 1:
+                import wear; b = '%s_btop%s' % (s.kind, '_y%+04d' % (y - 1) if y > 1 or y < 0 else ''); cards[y] = dup_card(bt, '%s_btop_y%+04d' % (s.n, y), wear.card(KIT, 'bodycards', b, ['flour'], MARKED, y - 1))
+            elif y: cards[y] = dup_card(bt, '%s_btop_y%+04d' % (s.n, y), '%s/bodycards/%s_btop_y%+04d.png' % (KIT, s.kind, y))
         for y, o in cards.items(): vis(o, R.get(y, []), F0, F1)
         for side in (1, -1):   # turned to the right: the arm on the picture's left (-1) is the near one
             on = []
@@ -107,14 +111,31 @@ class Actor:
             if os.path.exists('%s/face2cards/%s_h_%s.png' % (KIT, s.kind, bk)): q = [x for x in q if not b <= x[0] < b + 3] + [(b, bk), (b + 3, at(b + 3))]
             else: print('NO BLINK', bk)
         R = runs(q, F1); src = next(o for o in O if o.name.startswith(s.n + '_d_') and not o.name.endswith('_SHW'))
-        for k, rr in R.items(): vis(dup_card(src, '%s_d_%s' % (s.n, k), '%s/face2cards/%s_h_%s.png' % (KIT, s.kind, k)), rr, F0, F1)
+        fm = [(a, k) for a, k in s.marks if k != 'flour']; import wear; used = set()
+        for k, rr in R.items():
+            for a, b in rr:
+                cut = sorted({a, b} | {x for x, _ in fm if a < x < b})
+                for u, v in zip(cut, cut[1:]):
+                    on = [q for x, q in fm if x <= u]; base, _, vw = k.partition('@'); nm = base + ''.join('+' + q for q in on) + ('@' + vw if vw else ''); used.add(nm); s.__dict__.setdefault('fr', {}).setdefault(nm, [k, on, []])[2].append((u, v))
+        for nm, (k, on, rr) in s.fr.items():
+            pth = '%s/face2cards/%s_h_%s.png' % (KIT, s.kind, k)
+            if on: pth = wear.card(KIT, 'face2cards', '%s_h_%s' % (s.kind, k), on, MARKED)
+            c_ = dup_card(src, '%s_d_%s' % (s.n, nm), pth); swap_img(c_, pth); vis(c_, rr, F0, F1)
+        R = used
         for o in O:
             if o.name.startswith(s.n + '_d_') and not o.name.endswith('_SHW') and o.name[len(s.n) + 3:] not in R: vis(o, [], F0, F1)
+    def armpt(s, d, f, M, t, pose=None):
+        """body-space point on arm d at share t (0 shoulder, 1 hand), so one hand can work on the other arm"""
+        a = AP0[d] + (s.sh[d](f) if s.sh and d in s.sh else Vector()); tgt = (pose or [fn for q0, q1, fn in s.hands[d] if q0 <= f < q1][0])(f, M); v = tgt - a; L = min(.39, v.length); u = v.normalized(); v = u * L
+        side = Vector((d, 0, -.7)); n = (side - u * side.dot(u)).normalized(); bow = .62 * math.sqrt(max(0, ARM ** 2 - L ** 2)) + .008; P = [(0, a), (.3, a + v * .3 + n * bow), (.7, a + v * .7 + n * bow), (1, a + v)]
+        for (t0, p0), (t1, p1) in zip(P, P[1:]):
+            if t <= t1: return p0.lerp(p1, (t - t0) / (t1 - t0))
+        return P[-1][1]
     def play(s, root=None, whole=None, lean=None, tilt=None, head=None, htilt=None, sh=None, hands=None, elbow=None, seed=1):
         """hands {side: [(f0, f1, fn)]}: fn(f, M) -> body-space Vector; M = lean matrix. world point: M.inverted() @ P
         sh {side: Track of shoulder offsets}; elbow {side: Track of +1 (outside) .. -1}"""
         sc = bpy.context.scene; F0, F1 = s.F0, s.F1; r, w, l, hp = O[s.n], s.o('whole'), s.o('lean'), s.o('hp')
-        l0 = Vector((0, 0, .638)); hp0 = Vector((0, 0, .352)); ap0 = {1: Vector((.057, -.030, .296)), -1: Vector((-.057, -.030, .290))}
+        l0 = Vector((0, 0, .638)); hp0 = Vector((0, 0, .352)); ap0 = AP0; s.hands, s.sh, s.elbow = hands, sh, elbow
         for o in [r, w, l, hp] + [s.o(p % d) for d in (1, -1) for p in ('ap%d', 'b3%d', 'b3b%d', 'h3%d')]:
             own_action(o); clear(o, ('location', 'rotation_euler'))
         clear(w, ('scale',)); w.scale = (1, 1, 1); g = random.Random(seed); ph = [g.uniform(0, 6.28) for _ in range(4)]

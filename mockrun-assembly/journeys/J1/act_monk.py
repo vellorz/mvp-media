@@ -208,7 +208,7 @@ for w in (-1, 1):
         if (H - S).length > .343: LOG.append((f, w, round((H - S).length, 3)))
         yh = y - .034 if (q[1] > .2 or nr == w or nr == 0) and y < 0 else y
         yh += .003 * w                                                                                    # the two hand cards never at one depth: where they overlap, one would cut the other out
-        front = (w == -1 and 166 <= f <= 404) or 420 <= f <= 460                                            # the mitten round the spoon's handle or over the paper's edge: only the hand card comes forward, the cuff stays behind the prop
+        front = (w == -1 and (166 <= f <= 404 or 420 <= f <= 460)) or (w == 1 and 447 <= f <= 457)                                            # the mitten round the spoon's handle or over the paper's edge: only the hand card comes forward, the cuff stays behind the prop
         DY.append((0., .0005 + ((-.170 + .003 * w) - yh if front else 0.), HZ_))
         for o, v, yy in ((ap, S, -.022 if y < 0 else .02), (b1, E + (S - E) * .22, y), (b2, E + (H - E) * .22, y), (h3, H, yh)): K[o].append((v.x, yy, v.z))
     for o, v in K.items(): new_keys(o, 'location', FR_, v)

@@ -22,3 +22,12 @@ Checks (Dec 22): facedir OK, headseat PASS, coplanar PASS, linkfix PASS, propgro
 - `bubble_pops.json`: thought bubble frames for sound. Views change at f108, f153, f201, f261, f348, f401.
 - GATES.txt was run before those last two steps; the checks repeated afterwards are listed at its end.
 - Soldier head cards carry a drawn kepi (`kepi_cards.py`). Swapping in new soldier cards removes the hats unless that script runs on them first.
+
+## v8 (Dec 22, 22:05Z), after the verifier's round 1 (render/final/VERIFIER.md)
+The file on this branch replaces e454ad56 (withdrawn). Changed against v5:
+- Cut: the sleeve that slipped over the spoon hand, flour puffs at the taps, the thrown key (the soldier dangles it), the thumbprint on the recipe.
+- Held props sit at `Y_FRONT` (-.148), in front of both sleeves; only the hand CARD comes forward (`DY` in act_monk.py). Moving the hand empty instead pulls the cuff forward through the paper.
+- Recipe opens sideways, then downwards (f428-434) and shuts the other way round (f451-457).
+- Door ring falls f62-73 (in the picture), rocks on its edge, wobbles before it tips. Doors meet faster. Nail goes in a quarter per blow. Hammer head no longer flashes. Camera follows the key out of the lock (shift_x f94-108).
+- Far arm comes out from behind the body when he turns to us (f376 on). Chimney stands on the roof.
+Previews and crops: mp.sh / mc.sh idea = 3 processes, 34 % size, 2 samples; crops at 100 %.

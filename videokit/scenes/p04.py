@@ -26,7 +26,7 @@ def puffs(cam, a, b):
     for i in range(26):
         t = 6.283 * i / 26; x, z = .118 * math.copysign(abs(math.cos(t)) ** .7, math.cos(t)), .212 * math.copysign(abs(math.sin(t)) ** .7, math.sin(t)); C.append((x, z, .036 + .010 * math.sin(i * 2.3), i))
     for x, z, r, i in C:
-        o = lathe([(0, -r)] + [(r * math.cos(u), r * math.sin(u)) for u in (-1.5708 + 3.1416 * k / 9 for k in range(1, 9))] + [(0, r)], m, seg=22, name='puff', smooth=80); noshadow(o)
+        o = lathe([(0, -r)] + [(r * math.cos(u), r * math.sin(u)) for u in (-1.5708 + 3.1416 * k / 28 for k in range(1, 28))] + [(0, r)], m, seg=72, name='puff', smooth=80); noshadow(o)
         def M(f, x=x, z=z, i=i):
             P, A, lens = cam.at(f); q = (A - P).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); g = 1 + .07 * math.sin(f / 7. + i) + .9 * math.exp(-(f - a) / 3.5); s = 36 / lens * .5 / .5; return Matrix.Translation(P) @ q @ Matrix.Translation((x * 36 / lens * 1.0 * g ** .0 * (1 + .5 * math.exp(-(f - a) / 3.0)) * .5 * 1.02 * 1.7, z * 36 / lens * .5 * 1.02 * 1.72 * (1 + .5 * math.exp(-(f - a) / 3.0)), -.36)) @ Matrix.Scale(g * 36 / lens * .85, 4) @ Matrix.Scale(.25, 4, (0, 0, 1))
         hold(o, a, b, M)

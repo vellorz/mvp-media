@@ -102,6 +102,7 @@ def light(f, d, lit=(1.04, 1.0, .95), body=(.52, .53, .62), face=(.74, .76, .85)
 
 def cardmat(path, face=0.0, gain=1.0, round_=(0, 0, 1, 1)):
     if 'face2cards' in path: import facefix; path = facefix.clean(path)
+    if '_btop' in path: import facefix; path = facefix.hem(path)
     n = 'RKC_' + os.path.basename(path); m = bpy.data.materials.get(n)
     if m: return m
     m = bpy.data.materials.new(n); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear()
@@ -277,13 +278,13 @@ class Actor:
             fwd = 0 if yaw in (0, 180) else (1 if yaw > 0 else -1); X = (RM.to_3x3() @ Vector((1, 0, 0))).normalized(); Yb = (RM.to_3x3() @ Vector((0, 1, 0))).normalized(); up = Vector((0, 0, 1)); g0 = pos.z + .016
             lp = next((p for p in s.legpose if p[0] <= f < p[1]), None)
             for k in (1, -1):
-                hipP = W @ Vector((k * (.048 if fwd == 0 else .026) * s.girth, .012 + (0 if k != nr else -.004), HIPDY)); LG0 = LEG * s.size
+                hipP = W @ Vector((k * (.048 if fwd == 0 else .026) * s.girth, .040 + (0 if k != nr else -.006), HIPDY)); LG0 = LEG * s.size
                 if lp:      # hand-set legs in body-root space: {side: (knee, ankle, toe direction)}
                     kn, ank, td = lp[2][k]; kn, ank = RM @ Vector(kn), RM @ Vector(ank); t = ank + (RM.to_3x3() @ Vector(td)).normalized() * .085 * s.size
                 else:
                     if s.rel: fx = pos + X * (k * .055 * s.size); fx, fy, h, u = fx.x, fx.y, 0.0, None
                     else: fx, fy, h, u = s.foot(k, f)
-                    tx = fwd or k * .55; ank = Vector((fx, fy, g0 + h)) + Yb * (.014 if k != nr else .006); t = ank + X * tx * .085 * s.size + up * (-.03 * math.sin(math.pi * u) if u and u < .6 else .02 * math.sin(math.pi * u) if u else 0); t.z = max(t.z, g0)
+                    tx = fwd or k * .55; ank = Vector((fx, fy, g0 + h)) + Yb * (.040 if k != nr else .032); t = ank + X * tx * .085 * s.size + up * (-.03 * math.sin(math.pi * u) if u and u < .6 else .02 * math.sin(math.pi * u) if u else 0); t.z = max(t.z, g0)
                     d = ank - hipP; dl = d.length; LG = LG0 if fwd else min(LG0, dl * 1.012); bend = .5 * math.sqrt(max(0.0, LG * LG - dl * dl)) if dl < LG else 0.0; sd = X * (fwd or k * .8); dn = d.normalized(); kn = hipP.lerp(ank, .5) + (sd - dn * sd.dot(dn)).normalized() * min(bend, .34)
                     if dl > LG0 * 1.10: s.warn.append((f, 'leg', k, round(dl / LG0, 2)))
                 legs[k][f] = (hipP, hipP.lerp(kn, .72), kn, kn.lerp(ank, .28), ank, t)

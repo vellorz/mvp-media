@@ -58,18 +58,20 @@ def run(door):
     tx = text('S19_sign_text', 'BURNT\nON PURPOSE', .084, flat('v2_signink', (.10, .035, .02)), Matrix.Translation((2.40, 2.305, 1.352)) @ Matrix.Rotation(math.pi / 2, 4, 'X')); vis(tx, (A, B))
     # heat: soft puffs roll out of the opening past his face and thin out
     puff(A, B, [(1381 + i * 1.6, Vector((2.34 + .17 * math.sin(i * 2.3), 1.95, .90)), Vector((-.20 - .07 * math.sin(i * 1.7), .02, .42 + .12 * math.cos(i * 2.9))), .060 + .022 * math.sin(i * 1.3), 12) for i in range(8)], cam)
-def puff(a, b, jobs, cam):
-    O = bpy.data.objects; m = bpy.data.materials.get('v2_steam')
+    # one black burst jumps out at him: it covers his face on f1386-1388, and behind it he has turned sooty (f1387)
+    puff(A, B, [(1382.8 + .4 * i, Vector((2.26, 1.90 - .004 * i, .96 + .03 * math.sin(i * 2.1))), Vector((-.80 + .07 * math.sin(i * 1.9), 0, .20 + .09 * math.cos(i * 2.3))), .080 + .012 * math.sin(i * 1.3), 7) for i in range(5)], cam, 'sootpuff', (.055, .045, .048), .42, .55)
+def puff(a, b, jobs, cam, name='steam', col=(1, .90, .78), core=1.0, thin=1.2):
+    O = bpy.data.objects; m = bpy.data.materials.get('v2_' + name)
     if not m:
-        m = bpy.data.materials.new('v2_steam'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; [N.remove(n) for n in list(N)]
+        m = bpy.data.materials.new('v2_' + name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; [N.remove(n) for n in list(N)]
         tc, gr, ma, oi, mu, em, tr, mx, out = [N.new('ShaderNode' + t) for t in ('TexCoord', 'TexGradient', 'MapRange', 'ObjectInfo', 'Math', 'Emission', 'BsdfTransparent', 'MixShader', 'OutputMaterial')]
-        gr.gradient_type = 'SPHERICAL'; L.new(tc.outputs['Object'], gr.inputs[0]); L.new(gr.outputs['Fac'], ma.inputs[0]); ma.inputs['From Min'].default_value = 0; ma.inputs['From Max'].default_value = 1.0; mu.operation = 'MULTIPLY'
-        L.new(ma.outputs[0], mu.inputs[0]); L.new(oi.outputs['Alpha'], mu.inputs[1]); em.inputs[0].default_value = (1, .90, .78, 1); em.inputs[1].default_value = .95
+        gr.gradient_type = 'SPHERICAL'; L.new(tc.outputs['Object'], gr.inputs[0]); L.new(gr.outputs['Fac'], ma.inputs[0]); ma.inputs['From Min'].default_value = 0; ma.inputs['From Max'].default_value = core; mu.operation = 'MULTIPLY'
+        L.new(ma.outputs[0], mu.inputs[0]); L.new(oi.outputs['Alpha'], mu.inputs[1]); em.inputs[0].default_value = (*col, 1); em.inputs[1].default_value = .95
         L.new(mu.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
     for i, (t0, p, v, r, life) in enumerate(jobs):
-        me = bpy.data.meshes.new('steam'); me.from_pydata([(math.cos(q * math.tau / 24), math.sin(q * math.tau / 24), 0) for q in range(24)], [], [tuple(range(24))]); me.materials.append(m)
-        o = bpy.data.objects.new('S19_steam%d' % i, me); coll().objects.link(o); o.visible_shadow = False; o.visible_diffuse = False; f0 = int(t0); vis(o, (f0, min(b, f0 + life)))
+        me = bpy.data.meshes.new(name); me.from_pydata([(math.cos(q * math.tau / 24), math.sin(q * math.tau / 24), 0) for q in range(24)], [], [tuple(range(24))]); me.materials.append(m)
+        o = bpy.data.objects.new('S19_%s%d' % (name, i), me); coll().objects.link(o); o.visible_shadow = False; o.visible_diffuse = False; f0 = int(t0); vis(o, (f0, min(b, f0 + life)))
         q = o.constraints.new('COPY_ROTATION'); q.target = cam
         for f in range(f0, min(b, f0 + life) + 1):
-            u = (f - t0) / life; e = 1 - (1 - u) ** 2; o.location = p + v * e; o.scale = (r * (1 + 1.9 * e),) * 3; o.color = (1, 1, 1, .75 * min(1, u * 5) * (1 - u) ** 1.2)
+            u = (f - t0) / life; e = 1 - (1 - u) ** 2; o.location = p + v * e; o.scale = (r * (1 + 1.9 * e),) * 3; o.color = (1, 1, 1, .75 * min(1, u * 5) * (1 - u) ** thin)
             o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f); o.keyframe_insert('color', frame=f)

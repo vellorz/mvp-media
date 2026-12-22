@@ -12,3 +12,4 @@ Built from J5_draft.blend (9j1jvm a35aa549) by full.sh: build.py > gripfix --fro
 - build.py end: pans, lantern, sacks spaced, floating dust off, one ink colour in the faces, details named for planneeds.py. full.sh embeds the contacts and camera plan and writes J5_v2.blend.
 - Leg openings (owner, Dec 22 20:47Z): the hip joint sits behind the coat (perf.py, y .034), hem_clean.py cleans the body cards, hipsocket.py --check and legtop.py test it (legtop fails the build at fdf4bf7f, passes this one).
 - recipe_monk.png = the drawing on the monk's recipe in J1 (tart, border, lines), with thumbprint and custard stain; its colour is keyed because the lantern bleaches light paper in the own-eyes view.
+- A black burst (S19_sootpuff*, f1383-1390) leaves the oven and covers his face while it turns sooty.

@@ -3,7 +3,7 @@ movement"; "his body and head bob up and down"). Runs LAST, after limbfix, on on
   HEAD  a spring between body and head: the head lags the body by about HLAG frames, dips on landings, nods with speed changes
   HAT   lifted off the face cards into its own layer (hatlayers/<kind>/<view>_mask.png, _cut.png = mask grown 4 px, _under.png, kind = the head card's file name). It has
         weight: it flies when the head stops or drops under it, falls back, bounces once, lands a little crooked, leans against speed changes
-  POP   --pop CHAR:FRAME:SIZE,... a planned jolt (slam, "are you insane?"): small dip, body up SIZE head widths by FRAME, settle. Feet stay, the figure stretches
+  POP   --pop CHAR:FRAME:SIZE,... a planned jolt (slam, "are you insane?"): small dip, body up SIZE head widths by FRAME, settle. A hat leaves the head from about SIZE .35 (.5 = as high as it goes). Feet stay, the figure stretches
   --hats CHAR:KIND,... only if the card's file name does not match a hatlayers folder
   python bpyrun.py -- X.blend worn.py OUT.json [--contacts C.json] [--fix OUT.blend] [--pop ...] [--hats ...]
 Check: STIFFHEAD = head glued to a body that moves; HATSTILL = the hat never leaves its seat although the head jerks more than gravity; HATOFF = hat > MAXLIFT off

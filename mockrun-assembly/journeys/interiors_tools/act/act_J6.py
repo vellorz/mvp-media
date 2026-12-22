@@ -12,7 +12,7 @@ base = Vector((1.0, 2.78, 1.45)); d = mk - base; d.z = 0; dist = d.length; d.nor
 m = A.Actor('S21_monk', 'monk', F0, F1)
 A1, A2, B1, B2, UP = 1516, 1524, 1529, 1538, 1552   # throw, catch, throw back, catch, up in the light
 m.turns([(F0, 0), (1541, 15), (1543, 30)])
-m.faces([(F0, 'happy@F'), (1514, 'eager@F'), (1517, 'eager+lookR@F'), (1524, 'grin@F'), (1530, 'eager+lookL@F'), (1538, 'happy@F'), (1541, 'innocent@QR'), (1551, 'content@QR'), (1558, 'smile@QR'), (1572, 'smug@F')], blinks=(1512, 1526, 1546, 1566))
+m.faces([(F0, 'happy@F'), (1514, 'eager@F'), (1517, 'eager+lookR@F'), (1524, 'grin@F'), (1530, 'eager+lookL@F'), (1538, 'happy@F'), (1541, 'innocent@QR'), (1550, 'hope@QR'), (1560, 'smile@QR'), (1571, 'quiet_pride@F')], blinks=(1512, 1526, 1546, 1566))
 z = Track([(F0, 0.), (1518, 0.), (1521, .016), (1524, 0.), (1531, 0.), (1534, .018), (1537, 0.), (1541, 0.), (1544, .02), (1547, 0.), (F1, 0.)])
 x = Track([(F0, -.03), (1514, -.05), (1524, .06), (1529, .065), (1538, -.06), (1541, -.06), (1548, .02), (1560, -.015), (1571, .03), (F1, .015)])
 lean = T((F0, (0, 0, 0)), (1513, (-.012, 0, -.035)), (A1, (.0, 0, .016), 'L'), (1520, (.012, 0, .0)), (A2, (.02, 0, -.004)), (1526, (.024, 0, -.04)), (B1, (.0, 0, .018), 'L'), (1534, (-.012, 0, 0)), (B2, (-.02, 0, -.006)), (1540, (-.022, 0, -.036)),
@@ -22,8 +22,9 @@ head = T((F0, (0, 0, 0)), (A1, (-.01, 0, .01)), (1520, (.0, 0, .02)), (A2, (.015
 ht = Track([(F0, 3.), (A1, -6.), (A2, 7.), (B1, 6.), (B2, -7.), (1546, -2.), (UP, -8.), (1560, -5.), (1569, 3.), (1576, -6.), (F1, -5.)])
 LO, RO = (-.215, -.15, .075), (.215, -.15, .075)
 def off(p, dz, dx=0): return B(p[0] + dx, p[1], p[2] + dz)
-left = between((F0, off(LO, 0)), (1513, off(LO, -.05)), (A1, off(LO, .065, -.02), 'L'), (1520, off(LO, .03, .0)), (1534, off(LO, .06)), (B2, off(LO, .03)), (B2 + 2, off(LO, -.05)), (1546, B(.10, -.17, .02)), (UP, B(.325, -.13, .315)), (1560, B(.300, -.13, .35)), (1569, B(.320, -.13, .30)), (1576, B(.305, -.13, .325)), (F1, B(.310, -.13, .32)))
-right = between((F0, off(RO, -.03)), (1520, off(RO, .06)), (A2, off(RO, .03)), (1526, off(RO, -.05)), (B1, off(RO, .065, .02), 'L'), (1533, off(RO, .02)), (1540, B(.15, -.08, .0)), (F1, B(.15, -.08, .0)))
+left = between((F0, off(LO, 0)), (1513, off(LO, -.05)), (A1, off(LO, .065, -.02), 'L'), (1521, B(-.135, -.10, .035)), (1530, B(-.13, -.11, .03)), (1534, off(LO, .045, -.01)), (B2, off(LO, .03)), (B2 + 2, off(LO, -.05)), (1546, B(.10, -.17, .02)), (UP, B(.325, -.13, .315)),
+               (1558, B(.300, -.13, .345)), (1563, B(.27, -.14, .25)), (1569, B(.325, -.13, .325)), (1575, B(.30, -.135, .275)), (F1, B(.315, -.13, .315)))   # hand low while the tart is in the air, dips and lifts while he shows it
+right = between((F0, B(.12, -.10, .045)), (1514, B(.13, -.11, .04)), (1520, off(RO, .06, .02)), (A2, off(RO, .03)), (1526, off(RO, -.05)), (B1, off(RO, .065, .02), 'L'), (1534, B(.215, -.105, .075)), (1540, B(.15, -.08, .0)), (F1, B(.15, -.08, .0)))
 rl = O['S21_monk']; R0 = rl.location.copy()
 m.play(lambda f: R0, lambda f: Vector((x(f), 0, z(f))), lean, tilt, head, ht, hands={-1: [(F0, F1, left)], 1: [(F0, F1, right)]}, seed=5)
 # ---- the tart: in the mitten, or in the air on a real arc ----
@@ -38,7 +39,7 @@ for f in range(F0, F1):
     if A1 < f < A2: a, b, s0, s1, tn = A1, A2, -1, 1, 0
     elif B1 < f < B2: a, b, s0, s1, tn = B1, B2, 1, -1, 1
     else:
-        s = -1 if f <= A1 or f >= B2 else 1; loc[f] = tuple(H[f][s] + OFF); rot[f] = (tl, 0, 0 if f < UP else .28 * math.sin((f - UP) * .17)); continue
+        s = -1 if f <= A1 or f >= B2 else 1; loc[f] = tuple(H[f][s] + OFF); rot[f] = (tl, 0 if f < UP else .16 * math.sin((f - UP) * .28), 0 if f < UP else .32 * math.sin((f - UP) * .22)); continue
     u = (f - a) / float(b - a); hgt = .5 * 9.81 * ((b - a) / 30.0 / 2) ** 2 * (1.9 if tn == 0 else 1.6); p = H[a][s0].lerp(H[b][s1], u) + OFF; p.z += hgt * 4 * u * (1 - u); loc[f] = tuple(p); rot[f] = (tl + 2 * math.pi * u * tn, 0, 0)
 A.bake(c, 'location', loc); A.bake(c, 'rotation_euler', rot)
 m.twins(); O['S21_monk']['stance'] = json.dumps([[F0, 'toes', 'tart', 'belt']])

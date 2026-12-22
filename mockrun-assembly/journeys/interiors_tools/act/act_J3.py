@@ -63,9 +63,9 @@ else: print('FIRE no driver', lf.energy, lf.animation_data)
 # ---- body ----
 m.turns([(749, 0), (768, 15), (770, 30), (800, 15), (801, 0), (802, -15), (804, -30), (838, -15), (839, 0), (841, 15), (842, 30), (874, 15), (876, 0), (888, -45), (917, -30), (919, 0)])
 m.opens(1, [(921, F1)])
-m.faces([(749, 'smug@F'), (755, 'determined@F'), (766, 'grin@F'), (769, 'eager@QR'), (776, 'tongue@QR'), (787, 'surprise@QR'), (791, 'beam_open@QR'), (800, 'happy@F'), (803, 'tongue@QL'),
-         (827, 'content@QL'), (838, 'eager@F'), (841, 'determined@QR'), (849, 'tongue@QR'), (866, 'happy@QR'), (875, 'happy@F'), (878, 'proud@F'),
-         (888, 'innocent@QL'), (896, 'determined@QL'), (904, 'happy@QL'), (906, 'content@QL'), (911, 'surprise@QL'), (916, 'skeptical@QL'), (919, 'skeptical@F'), (922, 'smug_grin@F')], blinks=(814, 858, 883))
+m.faces([(749, 'sly@F'), (755, 'determined@F'), (766, 'grin@F'), (769, 'eager@QR'), (776, 'focus@QR'), (787, 'surprise@QR'), (791, 'beam_open@QR'), (800, 'happy@F'), (803, 'focus@QL'),
+         (827, 'content@QL'), (838, 'eager@F'), (841, 'determined@QR'), (849, 'focus@QR'), (866, 'happy@QR'), (875, 'happy@F'), (878, 'proud@F'),
+         (888, 'hope@QL'), (892, 'heat_blast@QL'), (897, 'determined@QL'), (904, 'happy@QL'), (906, 'content@QL'), (911, 'surprise@QL'), (916, 'skeptical@QL'), (919, 'skeptical@F'), (922, 'smug_grin@F')], blinks=(814, 858, 883))
 z = Track([(749, 0.), (767, 0.), (770, .025), (773, 0.), (800, 0.), (803, .025), (806, 0.), (838, 0.), (841, .025), (844, 0.), (874, 0.), (877, .022), (880, 0.),
            (895, 0.), (897, .02), (899, 0.), (901, .02), (903, 0.), (910, 0.), (912, .05), (915, 0.), (917, 0.), (919, .015), (921, 0.)])
 x = Track([(749, 0.), (766, -.012), (773, .10), (799, .10), (806, -.12), (811, -.12), (817, -.08), (825, -.04), (837, -.05), (844, .11), (873, .11), (880, .0), (F1, .0)])
@@ -88,7 +88,7 @@ head = T((749, (0, 0, 0)), (GR, (.02, 0, -.02)), (775, (0, 0, 0)), (T1, (.03, 0,
 ht = Track([(749, -3.), (758, -6.), (763, 6.), (768, 0.), (GR, 6.), (T2, 5.), (CR + 1, -4.), (SH, 5.), (802, 0.), (811, -6.), (820, -3.), (832, 7.), (838, 0.), (850, 5.), (862, -3.), (873, 6.), (882, -6.), (887.4, -5.), (887.6, -5.), (896, -6.), (900, 3.), (907, -6.), (913, 5., 'L'), (917, -8.), (921, 0.), (925, 11.), (F1, 10.)])
 # ---- hands ----
 eg = EGt + Vector((0, .035, .022)); tap = Vector((BW.x - .100, BW.y + .05, RIM + .050)); over = Vector((BW.x - .02, BW.y + .035, RIM + .100)); shell = EGt + Vector((0, .01, .015)); up = Vector((0, 0, .06))
-REL, RER = B(-.125, -.10, .02), B(.125, -.10, .02); HIP = B(.155, -.05, .015); PICK = W(sr.location + Vector((0, .022, 0)))
+REL, RER = B(-.105, -.115, .055), B(.150, -.09, .0); HIP = B(.155, -.05, .015); PICK = W(sr.location + Vector((0, .022, 0)))   # near hand on the rope belt, the other one hangs: never two mirrored arms
 def stirp(f, M):
     c, s = stir(f); t = Vector((BW.x + .012 + .036 * c, BW.y + .012 + .026 * s, CREAM + .010)); return M.inverted() @ (t + Vector((-.145 * math.sin(math.radians(14)), .022, .145 * math.cos(math.radians(14)))))
 left = between((749, REL), (753, B(-.015, -.17, .10)), (760, B(-.03, -.17, .12)), (762, B(.05, -.20, .12)), (767, B(.17, -.20, .20)), (770, W(eg + up)), (GR, W(eg)), (775, W(tap + up)), (T1, W(tap), 'L'), (780, W(tap + up)), (T2, W(tap), 'L'), (CR, W(over)), (794, W(over)),

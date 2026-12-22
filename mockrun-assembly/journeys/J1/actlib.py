@@ -94,7 +94,7 @@ def ground(x, y, z=.6):
 
 
 class Actor:
-    cuts = (108, 153, 201, 215, 261)
+    cuts = (215, 261)
     """P[f] = dict(pos world Vector, body (x, z, tilt), head (x, z, tilt), yaw, hand {-1: (x, z) | world Vector, 1: ...}, foot {-1: world Vector + lift, 1: ...}, face)"""
     def __init__(s, C, kind, cam, FR, KIT, faces, hats=None):
         s.C, s.kind, s.F, s.KIT, s.faces, s.hats = C, kind, FR, KIT, faces, hats; s.root = O[C]; s.lean, s.hp = O[C + '_lean'], O[C + '_hp']; s.btop = next(O[n] for n in (C + '_btop', C + '_btop_y+030', C + '_btop_y-030') if n in O)
@@ -162,7 +162,7 @@ class Actor:
             for f in F:
                 p = P[f]; nr = s.near(f); h = p['hand'][w]; S = Vector((w * .062 * math.cos(rad(p['yaw'])), 0, .285)); y = -.052 if nr in (w, 0) else .03
                 if len(h) == 3: q = s.to_body(s.local(f, p['pos'], Vector(h)), p['body']); yh = min(q.y, 9)
-                else: q = Vector((h[0], 0, h[1])); yh = y - .034 if nr in (w, 0) else y
+                else: q = Vector((h[0], 0, h[1])); yh = (y - .034 if nr in (w, 0) else y) + .003 * w      # hand cards never at one depth
                 H = Vector((q.x, 0, q.z)); e = (S + H) / 2 + perp(H - S) * EL[f]; s.hands[(f, w)] = Vector((H.x, yh, H.z))
                 if (H - S).length > 2 * p.get('arm', .18) + .01: print('REACH', C, f, w, round((H - S).length, 3))
                 ym = y if len(h) == 2 else (y + yh) / 2

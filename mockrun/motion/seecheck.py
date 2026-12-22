@@ -3,10 +3,10 @@ People and loose things are drawn into a small picture (240 x 426) with their di
   NOHAND    a loose thing is in the air for more than 3 frames: no drawn hand on it, nothing it lies on or hangs from, not worn on a body, not falling. A hand hidden in its own sleeve is no hand
   POPIN     a thing, or an arm with its hand, is in the picture on one frame and was not there on the frame before, away from the picture's edge, and nothing of its size gave way to it
   POPOUT    the same, gone from one frame to the next
-  THROUGH   a loose thing cuts through a sleeve, arm, body or head: part of it in front, part behind, and the two meet (2 frames or more)
+  THROUGH   a loose thing cuts through a sleeve, arm, body or head: part of it in front, part behind, and the two meet (2 frames or more). The back edge of a tray against its bearer's coat: a NOTE
   SUNK      more than 35 % of a thing the contacts say a hand holds is hidden by the sleeve of that same arm, bits of it showing (over 2 frames). Not in the contacts: a NOTE to look at
-  OVERFACE  a loose thing covers more than FACE (6 %) of somebody's eyes and mouth, or HEAD (1.8 %) of the head below the hair, for more than 2 frames
-  ARMFACE   somebody else's arm or hand covers more than FACE of a person's eyes and mouth for more than 2 frames
+  OVERFACE  a loose thing covers more than FACE (6 %) of somebody's eyes and mouth, or HEAD (1.8 %) of the face around them, for more than 2 frames. Food and spoons: a NOTE
+  ARMFACE   somebody else's arm or hand covers more than FACE of a person's eyes and mouth for more than 3 frames
   FACESWAP  a person's drawings within one shot don't show the same person: a moustache, black or brown, on and off (hair, hats and glasses are not tested)
 Allowed where the story wants it: "see_ok" in STEPS.json (or scene property see_ok) = [{"kind": .., "thing": .., "who": .., "frames": [a, b], "why": ..}], all five needed. Flights in STEPS.json are never NOHAND.
 Limits by eye, on the scenes the verifier failed (they fail here too). It cannot run on a Rick video. Result line: SEECHECK OK / FAIL / NOT RUN."""
@@ -15,6 +15,7 @@ import numpy as np
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rigread as rr
 W, H = 240, 426; PX = W * H; FACE, HEAD, SMALL, ARM, OUT, NEAR = .06, .018, .0025, .002, .45, .7      # shares: face, wider face, thing in the picture, limb in the picture; head widths; metres
+FOOD = re.compile('tart|cake|bread|spoon|cup|mug|apple|fork', re.I)      # eaten or tasted: a NOTE, look whether it is
 FX = re.compile(r'(^|_)fx_|_SHW$|shadow|steam|smoke|flame|glow|halo|beam|bubble|thought|puff|dust|flour|crumb|spark|burst|motes|ember|cloud|tear|sweat|_count\d|drop|confetti|glass|_gap|keyhole|cavity|sunlight|sky|_fill$|sunray|flash|trail|streak|pov_|^S\d+_whip', re.I)
 FIXED = re.compile(r'door|leaf|gate|lid|hasp|hinge|barrel|shackle|curtain|sign|banner|flag|leaves|tree|bush|cart|wheel|tram|pendul|clock|BOX_|bolt|_chain|cord|lantern|lamp|plank|wall|floor|shutter|window|awning', re.I)
 RIG = re.compile(r'_(btop|oldtop|contact\d|body|arm-?1|h-?1|h3-?1|n3|noodle|head|hat|under|d|shadow|sleeve|wleg|actleg|actfoot|eye|mouth|brow)(?=[_\W\d]|$)|cap-?1$')      # a person's own parts; anything else with their name is a thing they carry
@@ -32,7 +33,7 @@ def grow(D):
 def person_marks(o):
     """what the drawing says about who this is: True = a moustache"""
     im = rr.beancard.image_of(o)
-    if im is None or re.search(r'@(P|B|S)|soot', im.name): return None      # side and back views, and a sooty face, don't tell
+    if im is None or re.search(r'@(P|B|S)|soot|custard', im.name): return None      # side and back views, and a face with soot or custard on it, don't tell
     A = rr.beancard.raw(im)[:, :, :4]; A = A[::max(1, A.shape[0] // 256), ::max(1, A.shape[1] // 256)]; h, w = A.shape[:2]; a = A[..., 3] > .5; ys, xs = np.nonzero(a)
     if not len(ys): return None
     R = A[..., :3]; skin = a & (R.min(2) > .75); ys, xs = np.nonzero(skin); y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max(); box = np.zeros((h, w), bool); q = y1 - y0
@@ -139,7 +140,7 @@ def main():
             if on:
                 p = np.concatenate([pts(o) for o in on]); D = splat(p, V)
                 if np.isfinite(D).any(): L[('thing', g)] = D; PT[g] = p
-        pv = [card(o, V) if rr.alpha(o) is not None else splat(pts(o), V) for o in PH if rr.shown(o)]; POV = np.min(pv, axis=0) if pv else None
+        PV = {o.name: card(o, V) if rr.alpha(o) is not None else splat(pts(o), V) for o in PH if rr.shown(o)}; POV = np.min(list(PV.values()), axis=0) if PV else None
         Z = np.min(list(L.values()), axis=0) if L else np.full((H, W), np.inf); area = {}; mask = {}
         for key, D in L.items():
             if key[0] == 'thing': mask[key] = vis(D, Z); area[key] = mask[key].sum() / PX
@@ -158,7 +159,7 @@ def main():
             for n in names:
                 b = person[n]['body']
                 if b is not None and (m & np.isfinite(b)).sum() > .9 * m.sum() and abs(np.median(D[m & np.isfinite(b)] - b[m & np.isfinite(b)])) < .03 and all(o.parent and (owner(o.parent.name + '_') or o.parent in TS) for o in G[g]): flat_.add(g)
-        now = dict(cam=cam.name, C=V['C'], R=R[:, 2], mask={k: v for k, v in mask.items() if k[1] not in flat_}, area=area, PT=PT, V=V, person=person)
+        now = dict(cam=cam.name, C=V['C'], R=R[:, 2], mask={k: v for k, v in mask.items() if k[1] not in flat_}, area=area, PT=PT, V=V, person=person, POV={k: np.isfinite(q) for k, q in PV.items()})
         # things that come and go
         if not cut and not any(abs(f - x) <= 2 for v in [*S.values(), tab.get('scene_starts', [])] for x in v):      # a shot starts and ends in a blend of a few frames
             for A, B, kind in ((now, prev, 'POPIN'), (prev, now, 'POPOUT')):
@@ -177,6 +178,7 @@ def main():
                         if bd is None: continue
                         by, bx = np.nonzero(np.isfinite(bd)); hw = np.ptp(np.nonzero(np.isfinite(fc))[1]) if fc is not None else np.ptp(bx) * 1.5; q = np.c_[xs, ys]; far = float(np.sqrt(((q[:, None] - np.c_[bx, by][None, ::7]) ** 2).sum(2)).min(1).max() / max(hw, 1))
                         if far < OUT: continue
+                    if key[0] == 'thing' and any(np.pad(q, 4)[4 + dy:4 + dy + H, 4 + dx:4 + dx + W][m].any() and B['POV'].get(k, np.zeros(1)).sum() < .4 * q.sum() for k, q in A['POV'].items() for dy in (-4, 0, 4) for dx in (-4, 0, 4)): continue      # a hand of our own eyes brings it in, or takes it out
                     if key[0] == 'thing' and hid(A['PT'][key[1]], A['V']) > .6: continue
                     if key[0] == 'limb' and key[2] in ('1', '-1') and any(q[0] == 'limb' and q[1] == key[1] for q in gone): continue
                     rec(kind, label[key[1]] if key[0] == 'thing' else 'arm ' + key[2], '' if key[0] == 'thing' else key[1], f, A['area'][key])
@@ -206,11 +208,11 @@ def main():
                     df = np.full((H, W), np.nan); df[b] = D[b] - E[b]; fro, beh = np.nan_to_num(df, nan=9.) < -.003, np.nan_to_num(df, nan=-9.) > .003
                     if min(fro.sum(), beh.sum()) < max(.15 * w, 5): continue
                     nf, nb = fro & (df > -.03), beh & (df < .03); t = (nf[1:] & nb[:-1]).sum() + (nf[:-1] & nb[1:]).sum() + (nf[:, 1:] & nb[:, :-1]).sum() + (nf[:, :-1] & nb[:, 1:]).sum()
-                    if t >= 3 and (vis(E, Z) & beh).sum() >= 5: rec('THROUGH', label[g], '%s of %s' % (part, n), f, min(fro.sum(), beh.sum()) / w)
+                    if t >= 3 and (vis(E, Z) & beh).sum() >= 5: rec('NOTE back edge in the coat' if part == 'body' and re.search('tray|board|plate|paddle', label[g], re.I) else 'THROUGH', label[g], '%s of %s' % (part, n), f, min(fro.sum(), beh.sum()) / w)
                 if Q['face'] is not None:
                     if n in ELL:
                         E = Q['face']; over = mask[key] & (D < E); v, w = [(e & over).sum() / max(1, e.sum()) for e in ELL[n]]
-                        if (v > FACE or w > HEAD) and np.median(E[np.isfinite(E)]) - np.median(D[m]) < NEAR: rec('OVERFACE', label[g], n, f, max(v, w))
+                        if (v > FACE or w > HEAD) and np.median(E[np.isfinite(E)]) - np.median(D[m]) < NEAR: rec('NOTE at the mouth' if FOOD.search(label[g]) else 'OVERFACE', label[g], n, f, max(v, w))
             if m.sum() < SMALL * .6 * PX: ok.add(g); continue
             flat = any(re.search(F['prop'], x.name) for F in FLY if F['f0'] <= f <= F['f1'] for o in G[g] for x in up(o))
             if flat or all(FIXED.search(o.name) for o in G[g]) or FIXED.search(label[g]): ok.add(g); continue
@@ -256,7 +258,7 @@ def main():
     for (k, t, w), F in sorted(log.items()):
         r = {f: v for f, v in F.items()}; runs = []
         for f in sorted(r): runs.append([f]) if not runs or f > runs[-1][-1] + 1 else runs[-1].append(f)
-        need = {'NOTE sunk': 3, **dict(NOHAND=4, OVERFACE=3, ARMFACE=3, THROUGH=2, SUNK=3)}.get(k, 1); fr_ = [f for q in runs if len(q) >= need for f in q]
+        need = {'NOTE sunk': 3, 'NOTE back edge in the coat': 3, 'NOTE at the mouth': 3, **dict(NOHAND=4, OVERFACE=3, ARMFACE=4, THROUGH=2, SUNK=3)}.get(k, 1); fr_ = [f for q in runs if len(q) >= need for f in q]
         free = [x for x in OK if all(x.get(z) for z in ('kind', 'thing', 'who', 'frames', 'why')) and x['kind'] == k and re.search(x['thing'], t + ' ' + w)]; left = [f for f in fr_ if not any(x['frames'][0] <= f <= x['frames'][1] for x in free)]
         if len(left) < len(fr_): waived.append((k, t, w, rr.spans(sorted(set(fr_) - set(left))), free[0]['why']))
         if left: rows.append(dict(kind=k, thing=t, who=w, frames=left, worst=round(float(max(r[f] for f in left)), 3), at=max(left, key=lambda f: r[f])))

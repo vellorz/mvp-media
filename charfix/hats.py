@@ -74,6 +74,10 @@ def put(j):
     Image.fromarray(np.dstack([o / np.maximum(oa, 1e-4), oa * 255]).clip(0, 255).round().astype(np.uint8)).save(dst)
 
 
+def cuts(od):                                # worn.py punches the hat out of the face card with the mask grown 4 px
+    for p in glob.glob(od + '/*_mask.png'): cv2.imwrite(p.replace('_mask', '_cut'), cv2.dilate(cv2.imread(p, 0), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))))
+
+
 def view(name): v = name.split('@')[1] if '@' in name else 'B' if re.search(r'_h_back$', name) else 'F'; g = 'F' if v[1:] == '1' else 'Q' if v[0] in 'RL' else v[0]; return g, v[-1] == 'L' or v[0] == 'L'
 
 
@@ -93,7 +97,7 @@ def main():
             hat = np.dstack([rgb / np.maximum(a, 1e-4), a * 255]).clip(0, 255).round().astype(np.uint8); m = (a[..., 0] * 255).round().astype(np.uint8)
             for w, im in (('mask', m), ('hat', hat), ('under', u)):
                 for vv, x in ((v, im), (v[0] + 'L', im[:, ::-1])) if v[-1] == 'R' else ((v, im),): Image.fromarray(x).save(f'{od}/{vv}_{w}.png')
-        jobs = []
+        cuts(od); jobs = []
         for p in glob.glob(f'{d}/{src}_h_*.png'):
             n = os.path.basename(p)[:-4]; key = re.sub(r'^.*?_h_|[@+].*$', '', n)
             if kind != src and (key not in QUEUE + ['back', 'blink'] or '+t' in n): continue

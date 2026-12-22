@@ -60,8 +60,9 @@ def rootfix(sd, yaw, F, hw, xa, hx, cap):        # T010: roots sit at the should
     y = abs(yaw)                        # xa = root distance from the torso centre on its own side; returns the wanted one or None
     if 75 <= y <= 105: return None
     near = 22 <= y < 75 and sd == ('-1' if F > 0 else '1')
-    k = max(0.0, min(1.0, (hx / hw - .5) / .5)) if near else 1.0      # near arm: only a hand resting or working in FRONT of the body earns the chest root (a push or a grip starts at the edge, Q118);
+    k = max(0.0, min(1.0, (hx / hw - .5) / .5)) if near else 1.0      # near arm: only a hand resting or working in FRONT of the body earns the chest root; Rick #22 pushes a cart with the near arm rooted .12 HW in front of the body middle, #10 the shovel the same;
     k = k * k * (3 - 2 * k)                                          # a hand out on its own side starts at the shoulder edge (owner Dec 21 23:01Z, spoon arm)
+    if near and hx < -.5 * hw: return (0.0, False) if xa > .1 * hw else None      # reaching FORWARD: from the front of the chest, not across all of it
     lo, want = (-.1 + .4 * k, .1 + .4 * k) if near else (.3, .5) if y < 22 else (.35, .62)
     want = min(want * hw, cap); lo = min(lo * hw, cap - .15 * hw)    # cap: on the painted torso at the shoulder's own height
     return (want, xa < lo) if xa < want - 1e-4 else (cap, False) if xa > cap else None
@@ -156,7 +157,7 @@ for S, (f0, f1) in sorted(shots.items()):
                 sag_ = carr and not fixd and not pm_ and hx > .6 * halfw and -.33 < oy < .15 and math.hypot(ox, oy) > .42
                 cross = not 75 <= abs(yaw) <= 105 and not held and not pm_ and hx < .8 * halfw and -.95 * HW < (H - A).dot(U) < 0
                 crossf = not 75 <= abs(yaw) <= 105 and not held and not pm_ and hx < halfw + .08 * HW and -1.05 * HW < (H - A).dot(U) < 0    # fix zone is wider than the fault, so a hand near the limit does not flip in and out
-                xa = (A - tc).dot(RT) * sgn; near_ = not (22 <= abs(yaw) <= 105 and sd == ('1' if F > 0 else '-1')) and abs(yaw) <= 105; rfb = rootfix(sd, yaw, F, halfw, xa, 9 * halfw if fixd else hx, rowcap(tv[0], A, RT, sgn, HW, .08 if near_ else 0)); rf = rfb and rfb[0]; tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
+                xa = (A - tc).dot(RT) * sgn; near_ = not (22 <= abs(yaw) <= 105 and sd == ('1' if F > 0 else '-1')) and abs(yaw) <= 105; rfb = rootfix(sd, yaw, F, halfw, xa, hx, rowcap(tv[0], A, RT, sgn, HW, .08 if near_ else 0)); rf = rfb and rfb[0]; tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
                 eb = max((O['%s_%s%s' % (c.name, q_, sd)].matrix_world.translation for q_ in ('b3', 'b3b')), key=lambda p_: (p_ - A - nv * (p_ - A).dot(nv)).length)
                 PTS.append(dict(ch=c.name, side=sd, f=f, yaw=yaw, held=bool(held), hw=1.0, **{q_: [round((p_ - tc).dot(R) / HW, 3), round((p_ - tc).dot(U) / HW, 3)] for q_, p_ in (('shoulder', A), ('elbow', eb.copy()), ('hand', H), ('body', tc))}))
                 rows[f] = dict(RT=RT, mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, crossf=crossf, root=bool(rfb and rfb[1]), sag=bool(sag_), idle=False, up_=not held and not pm_ and not carr and ox > .3 and oy > -.45, carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
@@ -263,8 +264,9 @@ if FIX and work:
             # owner Dec 21 04:21Z (corrects 03:52Z), Rick #22 'drilled', #24 t=24 s: the arm on the camera side (the character's
             # right when he faces screen-right) is fully visible IN FRONT of the body; the far arm hides behind it, only its hand
             # showing past the outline. Applies on 3/4 and side views.
-            # T010: the far arm starts behind the torso edge on every 3/4 view; it stays in front only while its hand works on the body
-            far = x['mv'] < .5 and 22 <= abs(x['yaw']) <= 105 and (x['hx'] > .8 * x['halfw'] or x['cross']) and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
+            # T010: the far arm starts behind the torso edge on every 3/4 view; it stays in front only while its hand works on the body.
+            # A far arm that reaches FORWARD past the front outline (guards pushing the gate, Q118) also runs behind the body, never over the chest
+            far = x['mv'] < .5 and 22 <= abs(x['yaw']) <= 105 and (x['hx'] > .8 * x['halfw'] or x['hx'] < -.9 * x['halfw'] or x['cross']) and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
             if abs(x['yaw']) > 105: far = True          # seen from behind both arms work on his far side
             cp, tc, tn = x['cp'], x['tc'], x['tn']
             # clear the card by the noodle's full tube radius too: a tube only 1 cm behind pokes through as a thin sliver

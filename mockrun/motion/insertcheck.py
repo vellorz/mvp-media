@@ -4,13 +4,16 @@ Tests a prop that goes into something (key -> keyhole) on every frame it is near
   side   how far the prop's axis passes from the middle of the hole, in the plane of the hole, in half hole sizes (1 = the edge)
   angle  between the prop and the direction straight into the hole
   roll   turning about its own axis: only allowed while it is in
-Faults: NEVERIN (no run of >= RUN frames in the hole), TURNOUT (it turns while out of the hole), POKE (tip past the face but beside the hole).
+  size   the part that goes in (the first 45 % of the prop from its tip, with its bit) against the opening, measured across the way in, while it is at the hole
+Faults: TOOBIG (it does not fit the opening), TOOSMALL (it fills less than 45 % of the opening's long side), WRONGSHAPE (long and narrow in a square hole or the
+other way round: the two width-to-height ratios differ more than 2.2 times), MORPH (the prop's own size changes by > 3 % between frames), NEVERIN (no run of >= RUN frames in the hole), TURNOUT (it turns while out of the hole), POKE (tip past the face but beside the hole).
 The limits are set by geometry and by eye, NOT measured on Rick.
   python bpyrun.py -- X.blend insertcheck.py OUT.json [--pair KEY_big:GATE_keyhole[:f0-f1],...]
-Without --pair, every key* mesh is paired with the nearest *keyhole* mesh. No pair found = NOT TESTED, never OK.
+Without --pair, every key* mesh is paired with the nearest *keyhole* mesh. No pair found = NOT RUN, never OK.
 """
 import bpy, sys, re, json, math
 import numpy as np
+from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 DEPTH, SIDE, ANG, RUN, NEAR, ROLL = .12, 1.0, 20., 6, .6, 4.
@@ -32,6 +35,10 @@ def shape(o):
     t, b = mid.copy(), mid.copy(); t[ax], b[ax] = (hi, lo) if w[0] > w[1] else (lo, hi)
     s = np.zeros(3); s[(ax + 1) % 3] = 1
     return t, b, s
+def cross(o, tip, way):
+    """the outline of the part that goes in, looking along the way in: two half sizes (long, short), and its long direction"""
+    P = np.vstack([p for _, p in local(o)]); M = np.array(o.matrix_world); w = P @ M[:3, :3].T + M[:3, 3]; along = (tip - w) @ way; L = np.ptp(w @ way); q = w[along < .45 * L]; q = q - np.outer(q @ way, way); q = q - q.mean(0)
+    _, _, vt = np.linalg.svd(q, full_matrices=False); r = np.ptp(q @ vt[:2].T, axis=0) / 2; i = int(np.argmax(r)); return r[i], r[1 - i], vt[i]
 def hidden(o):
     return o.hide_render or max(abs(v) for v in o.matrix_world.to_scale()) < 1e-3
 def hole(o):
@@ -63,7 +70,7 @@ for f in range(sc.frame_start, sc.frame_end + 1):
         n = vt[2] * (1 if (c - b) @ vt[2] > 0 else -1); dn = float(d @ n)
         x = b + d * (((c - b) @ n) / dn) if abs(dn) > .2 else t; e = x - c
         side = math.hypot(e @ vt[0] / max(half[0], 1e-4), e @ vt[1] / max(half[1], 1e-4)); s = M[:3, :3] @ s; s = s / np.linalg.norm(s)
-        T[i].append(dict(f=f, depth=round(float((t - c) @ n) / L, 3), side=round(side, 2), ang=round(math.degrees(math.acos(max(-1, min(1, dn)))), 1), s=s, d=d))
+        T[i].append(dict(cr=cross(K, t, d), half=half, vt=vt, sc=float(np.linalg.norm(np.ptp(np.array([tuple(K.matrix_world.to_3x3() @ Vector(v)) for v in K.bound_box]) @ np.linalg.inv(np.array(K.matrix_world.to_quaternion().to_matrix())).T, axis=0))), f=f, depth=round(float((t - c) @ n) / L, 3), side=round(side, 2), ang=round(math.degrees(math.acos(max(-1, min(1, dn)))), 1), s=s, d=d))
 rep, bad = [], 0
 for i, (k, h, w) in enumerate(pairs):
     R = T[i]
@@ -78,11 +85,16 @@ for i, (k, h, w) in enumerate(pairs):
         u, v = (x['s'] - (x['s'] @ q['d']) * q['d'] for x in (p, q)); c = u @ v / (np.linalg.norm(u) * np.linalg.norm(v) + 1e-9)
         if math.degrees(math.acos(max(-1, min(1, c)))) > ROLL and not q['ok']: turn.append(q['f'])
     poke = [r['f'] for r in R if r['depth'] > .02 and r['side'] > SIDE]
-    F = dict(NEVERIN=best < RUN, TURNOUT=turn, POKE=poke); fail = best < RUN or bool(poke) or len(turn) > 0; bad += fail
+    F = dict(NEVERIN=best < RUN, TURNOUT=turn, POKE=poke)
+    z = max(R, key=lambda r: (r['ok'], r['depth'], -r['side'])); lg, sh, _ = z['cr']; hl, hs = z['half'][0], z['half'][1]
+    F['TOOBIG'] = bool(lg > 1.05 * hl or sh > 1.05 * hs); F['TOOSMALL'] = bool(lg < .45 * hl); q = (lg / max(sh, 1e-6)) / (hl / max(hs, 1e-6)); F['WRONGSHAPE'] = bool(q > 2.2 or q < 1 / 2.2)
+    F['MORPH'] = [y['f'] for x, y in zip(R, R[1:]) if y['f'] - x['f'] == 1 and abs(y['sc'] / x['sc'] - 1) > .03]; size = 'goes in %.0f x %.0f mm, opening %.0f x %.0f mm' % (2000 * lg, 2000 * sh, 2000 * hl, 2000 * hs)
+    fail = any(bool(v) for v in F.values()); bad += fail
     m = max(R, key=lambda r: (r['ok'], r['depth'], -r['side']))
-    rep.append(dict(prop=k, hole=h, result='FAIL' if fail else 'OK', frames=[R[0]['f'], R[-1]['f']], longest_run_in=best, faults=F, best={x: m[x] for x in ('f', 'depth', 'side', 'ang')}))
+    rep.append(dict(prop=k, hole=h, result='FAIL' if fail else 'OK', frames=[R[0]['f'], R[-1]['f']], longest_run_in=best, faults={k_: v_ for k_, v_ in F.items() if v_}, size=size, best={x: m[x] for x in ('f', 'depth', 'side', 'ang')}))
 for r in rep: print('INSERT', json.dumps(r)[:420])
 tested = [r for r in rep if r['result'] != 'NOT NEAR']
-state = 'FAIL' if bad or miss else 'OK' if tested else 'NOT TESTED'
+state = 'FAIL' if bad or miss else 'OK' if tested else 'NOT RUN'
 print('INSERTCHECK', state, len(tested), 'pairs tested', ('missing objects %s' % miss) if miss else '')
 json.dump(dict(state=state, pairs=rep, missing=miss), open(OUTJ, 'w'), indent=1)
+sys.stdout.flush()

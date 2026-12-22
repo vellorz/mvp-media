@@ -13,7 +13,12 @@ GRIPCHECK  HANDHID  more than half of the drawn hand is covered by the prop it h
 FOOTLEVEL  ONEDGE   the sole of a standing or planted foot is drawn on the upright side of a curb, step or wall, not on top of a surface
            LEVEL    the feet stand on two surfaces, but the lower foot is not drawn lower by at least the height of the step
            (sunk or floating feet: legjoin.py)
-Distances in head widths (HW). Limits without a Rick number are set by eye. A check that found nothing to test says NOT TESTED, never OK.
+WALKBOUNCE FLATWALK the body or head bobs less than .06 HW on a walk of >= 14 f with 2 steps; TOOHIGH more than .4 HW; OFFBEAT fewer than .7 or more than 4 dips per step
+           (Rick 35, tracked: two dips a step of .08-.10 HW, head up to 4 dips; brisk side walks in 07, 21, 24: one of .21-.33 HW)
+LOOSEPARTS a hat, cap or other loose part (its own object under the head or body) when the head shoots up >= .3 HW within 12 f and stops: STUCKHAT it never lifts off (< .04 HW);
+           LATEHAT it tops out before the head stops or > 6 f after; WOBBLE it hops more than once; LOSTHAT it is not back within .06 HW after 12 f (Rick 35: lifts .13 HW, tops 2-3 f after the head, lands in 3 f, stays crooked).
+           Lists people with a hard move and no loose part as NOTE: a painted cap cannot react
+Distances in head widths (HW). Limits without a Rick number are set by eye. A check that found nothing to test says NOT RUN, never OK.
   python bpyrun.py -- X.blend movecheck.py OUT.json [--contacts C.json] [--shots S01,..] [--only a,b] [--also REGEX]     env STILL .08 REACH .2 COAST 8
 """
 import bpy, sys, os, re, json, math
@@ -23,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rigread a
 a = sys.argv[sys.argv.index('--') + 1:]; OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 STILL, REACH, COAST = (float(os.environ.get(k, d)) for k, d in (('STILL', .08), ('REACH', .2), ('COAST', 8)))
-ALL = ['wholebody', 'armswing', 'selfmove', 'bracecheck', 'gripcheck', 'footlevel']; WANT = [k for k in ALL if k in (arg('--only') or ','.join(ALL))]
+ALL = ['wholebody', 'armswing', 'selfmove', 'bracecheck', 'gripcheck', 'footlevel', 'walkbounce', 'looseparts']; WANT = [k for k in ALL if k in (arg('--only') or ','.join(ALL))]
 ONLY = set(filter(None, (arg('--shots') or '').split(','))); O = bpy.data.objects; sc = bpy.context.scene; EV = R.events(arg('--contacts')); JOB = R.jobs(EV); SH = {k: v for k, v in R.shots().items() if not ONLY or k in ONLY}
 MOV = re.compile(r'door|lid(_|$|\.)|(^|_)key(_|$|\.)|padlock|shackle|_leaf[LR]?$|drawer|hatch' + ('|' + arg('--also') if arg('--also') else ''), re.I); NOT = re.compile(r'frame|mould|panel|rivet|strap|keyhole|plate|leak|cut$|^CAM|MARK|_SHW|^SHT|^SF_|light|glow', re.I)
 def job(c, s, f, pad=4): return any(g - pad <= f <= r + pad for g, r, _, _ in JOB.get((c, s), []))
@@ -40,15 +45,18 @@ PROPS = {n: O[m] for m, n in MOVER.items()}
 CH = {c.name for S in SH for c in R.chars(S)}; MINE = {k.name for n in CH for k in O[n].children_recursive}
 SKIP = re.compile(r'_SHW|^fx|^FX|shadow|_n3|_wleg|_noodle|armcap|^SHT|bubble|steam|smoke|dust', re.I)
 def ground(C, p, root, vd, hw):
-    """the surface the camera sees where the sole is drawn; people, effects and everything standing well in front of the person are looked past"""
-    dg = bpy.context.evaluated_depsgraph_get(); C = Vector(C); d = (p - C).normalized(); o = C + d * max(0., (Vector(root) - C).length - 1.2 * hw)
-    for _ in range(40):
+    """the surface the camera sees where the sole is drawn; people, effects and furniture standing in front of the person are looked past"""
+    dg = bpy.context.evaluated_depsgraph_get(); C = Vector(C); d = (p - C).normalized(); o = C.copy()
+    for _ in range(60):
         ok, h, nr, _, ob, _ = sc.ray_cast(dg, o, d)
         if not ok: return None
-        o = h + d * 1e-3; ob = ob.original if ob.original else ob
+        o = h + d * 1e-4; ob = ob.original if ob.original else ob
+        if abs(nr.z) > .5 and nr.z * d.z > 0: continue      # the underside of a slab
         if ob.hide_render or ob.name in MINE or SKIP.search(ob.name) or ob.name in PROPS: continue
+        if (np.array(h) - root) @ vd > 1.2 * hw and not (min(ob.dimensions[:2]) > 1.5 and h.z < root[2] + .5 * hw and abs(nr.z) > .5): continue
         return abs(nr.z), h.z, ob.name
 D, PR = {}, {}
+LOOSE = {n: [k for k in O[n].children_recursive if k.type == 'MESH' and re.search(r'(^|_)(hat|cap|shako|helmet|beret|feather|plume|glasses|scarf|bonnet)(_|\d|\.|$)', k.name[len(n):], re.I) and not k.name.endswith('_SHW')] for n in CH}
 def hand(c, s):
     h = O.get('%s_h3%s' % (c.name, s)); m = [x for x in (h.children_recursive if h else []) if x.type == 'MESH' and '_hand' in x.name and not x.name.endswith('_SHW')]; v = [x for x in m if R.shown(x)]
     return h, (v[0] if v else None)
@@ -68,6 +76,9 @@ for S, (f0, f1) in sorted(SH.items()):
                 P = mitt(hv) if hv else None; w = P.mean(0) if P is not None else np.array(h.matrix_world.translation); H.append((n, s, w, P, hv, n3 is not None and R.shown(n3)))
                 r['arm'][s] = dict(drawn=n3 is not None and R.shown(n3), w=w, rel=np.array(L.inverted() @ Vector(w)) , sh=np.array(ap.matrix_world.translation))
             r['feet'], r['legs'] = R.feet(c)
+            if hp and 'looseparts' in WANT:
+                HM = hp.matrix_world.inverted(); r['hz'] = np.array(hp.matrix_world.to_3x3().col[2].normalized())
+                r['loose'] = {k.name: np.array(HM @ (sum((k.matrix_world @ Vector(v) for v in k.bound_box), Vector()) / 8)) * hp.matrix_world.to_scale()[2] for k in LOOSE.get(n, []) if R.shown(k)}
             D.setdefault(n, {})[f] = r
         for n in PROPS if {'selfmove', 'gripcheck'} & set(WANT) else []:
             o = O[n]
@@ -153,6 +164,36 @@ for n, rows in D.items():
                 INFO.setdefault('swing', []).append((n, s, w[0], w[-1], round(amp, 2), round(r_, 2)))
                 if amp < .25: bad('armswing', 'FLOATARM', n + ' arm ' + s, q, 'swing %.2f HW' % amp)
                 elif r_ > .2: bad('armswing', 'INPHASE', n + ' arm ' + s, q, 'corr with own leg %.2f' % r_)
+    if 'walkbounce' in WANT:
+        for w in runs([f for f in vis if rows[f]['legs'] == 'walk']):
+            hw = rows[w[0]]['hw']; x = np.array(w, float); S2 = np.array([[np.array(t[2]) for t in rows[f]['feet']] for f in w]); go = np.linalg.norm(np.diff(S2, axis=0), axis=2) > .02 * hw
+            steps = sum(int(np.sum(~go[:-1, i] & go[1:, i])) for i in (0, 1)) + int(go[0].any())
+            if len(w) < 14 or steps < 2 or np.linalg.norm(rows[w[-1]]['root'] - rows[w[0]]['root']) < .8 * hw: continue
+            N['walkbounce'] += 1
+            for part in ('chest', 'head'):
+                v = np.array([rows[f][part][2] for f in w]) / hw; per = max(5, int(round(1.5 * len(w) / steps))) | 1; pad = np.pad(v, per // 2, mode='reflect', reflect_type='odd'); v = v - np.convolve(pad, np.ones(per) / per, 'valid')      # hills and stairs out, bobbing in
+                bob = float(np.percentile(v, 95) - np.percentile(v, 5)); dips = sum(1 for i in range(1, len(v) - 1) if v[i] <= v[i - 1] and v[i] < v[i + 1] and max(v[max(0, i - 6):i + 7]) - v[i] > .4 * bob) / steps
+                INFO.setdefault('bounce', []).append((n, part, w[0], w[-1], steps, round(bob, 3), round(dips, 1)))
+                if bob < .06: bad('walkbounce', 'FLATWALK', n + ' ' + part, w, 'bobs %.2f HW over %d steps' % (bob, steps))
+                elif bob > .4: bad('walkbounce', 'TOOHIGH', n + ' ' + part, w, 'bobs %.2f HW' % bob)
+                elif dips * steps < .7 * (steps - 1) or dips > 4: bad('walkbounce', 'OFFBEAT', n + ' ' + part, w, '%.1f dips a step' % dips)
+    if 'looseparts' in WANT:
+        last = -99
+        for run in runs(vis):
+            h = {f: rows[f]['head'][2] / rows[f]['hw'] for f in run}
+            for t in run[3:-1]:
+                if t - last < 12 or not (h[t] >= h[t - 1] and h[t] > h[t + 1] - .01) or rows[t]['legs'] == 'walk': continue
+                lo = min(h[k] for k in range(max(run[0], t - 12), t)); rise = h[t] - lo
+                if rise < .3 or h[t] - h[t - 1] > .2 and h.get(t + 1, 0) - h[t] > .02: continue
+                last = t; W = [f for f in range(t - 12, t + 13) if f in rows and rows[f].get('loose') is not None]; names = {k for f in W for k in rows[f]['loose']}
+                if not names: INFO.setdefault('noloose', []).append((n, t, round(rise, 2))); continue
+                for k in names:
+                    v = {f: rows[f]['loose'][k][2] / rows[f]['hw'] for f in W if k in rows[f]['loose']}; b = np.median([v[f] for f in v if f <= t - 6] or [v[min(v)]]); d = {f: v[f] - b for f in v}; top = max(d, key=d.get); N['looseparts'] += 1
+                    pk = sum(1 for f in d if f - 1 in d and f + 1 in d and d[f] > .03 and d[f] >= d[f - 1] and d[f] > d[f + 1]); INFO.setdefault('hats', []).append((k, t, round(rise, 2), round(d[top], 3), top - t))
+                    if d[top] < .04: bad('looseparts', 'STUCKHAT', k, [t], 'the head shoots up %.2f HW and stops, the part lifts %.2f HW' % (rise, d[top]))
+                    elif not 0 <= top - t <= 6: bad('looseparts', 'LATEHAT', k, [t, top], 'tops out %d f after the head' % (top - t))
+                    elif pk > 1: bad('looseparts', 'WOBBLE', k, [t], '%d hops' % pk)
+                    elif abs(d[max(d)]) > .06: bad('looseparts', 'LOSTHAT', k, [t], 'still %.2f HW off its seat after %d f' % (d[max(d)], max(d) - t))
     if 'gripcheck' in WANT:
         G = {}
         for f in vis:
@@ -206,8 +247,12 @@ if 'selfmove' in WANT:
             if e.get('prop') == n and e.get('kind') in ('pull', 'hold') and T[mv[0]].get('hd') is not None:
                 w = [f for f in mv if e['grab'] <= f <= e['release']][:4]
                 if len(w) > 2 and min(T[f]['hd'] for f in w) > REACH: bad('selfmove', 'NOHANDLE', n, w, 'hand %.2f HW from the handle' % min(T[f]['hd'] for f in w))
+state = {}
 for k in WANT:
-    X = [x for x in F if x['check'] == k]; print(k.upper(), 'NOT TESTED' if not N[k] else 'FAIL' if X else 'OK', '%d tested' % N[k])
+    X = [x for x in F if x['check'] == k]; state[k] = R.finish(k.upper(), X, N[k], '%d tested' % N[k])
     for x in sorted(X, key=lambda x: (x['who'], x['frames'][0])): print('  ', x['kind'], x['who'], '%d frames' % len(x['frames']), R.spans(x['frames'], 6), x['what'])
-json.dump(dict(faults=F, tested=N, info=INFO), open(OUTJ, 'w'), default=str)
+for n, t, r_ in INFO.get('noloose', []): print('   NOTE %s: hard move at f%d (%.2f HW), nothing loose on this person' % (n, t, r_))
+got = {v: [k for k in WANT if state[k] == v] for v in ('FAIL', 'NOT RUN', 'OK')}
+print('MOVECHECK', 'FAIL' if got['FAIL'] else 'OK' if got['OK'] and not R.people()[1] else 'NOT RUN', '| fail: %s | nothing to test: %s | ok: %s' % tuple(', '.join(got[v]) or '-' for v in ('FAIL', 'NOT RUN', 'OK')))
+json.dump(dict(state=state, faults=F, tested=N, info=INFO), open(OUTJ, 'w'), default=str)
 sys.stdout.flush(); os._exit(0)      # pip bpy crashes while shutting down after reading curve meshes; the results are written by now

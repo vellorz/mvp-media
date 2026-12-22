@@ -142,3 +142,17 @@ def reach(C, p, L):
             w = m.matrix_world @ h; t = (w - C).dot(d); q = C + d * t; best = min(best, (w - q).length * n / max(t, 1e-6))
         if t > 0 and solid(m).ray_cast(m.matrix_world.inverted() @ C, (m.matrix_world.inverted().to_3x3() @ d).normalized())[0] is not None: best = 0.
     return best
+def people(ev=None):
+    """(tested, skipped): every rigged person of the blend, and those no check can see (name or shot does not match, or arm parts missing)"""
+    S = shots(); ok, no = [], []
+    for o in O:
+        if o.type != 'EMPTY' or not (O.get(o.name + '_whole') or O.get(o.name + '_hp') or O.get(o.name + '_lean')) or o.name.endswith('_SHW'): continue
+        why = 'shot %s is not in this blend' % o.name.split('_')[0] if o.name.split('_')[0] not in S else 'no _whole/_lean' if not (O.get(o.name + '_whole') and O.get(o.name + '_lean')) else 'arm parts missing' if not all(O.get('%s_%s%s' % (o.name, k, s)) for k in ('n3', 'h3', 'ap') for s in ('1', '-1')) else ''
+        if why and all(x.hide_render for x in o.children_recursive if x.type == 'MESH'): continue
+        (no.append((o.name, why)) if why else ok.append(o.name))
+    return ok, no
+def finish(name, fail, tested, note=''):
+    """one result line for every check. Nothing measured, or a person skipped, is NOT RUN and never OK"""
+    ok, no = people(); st = 'FAIL' if fail else 'NOT RUN' if no or not tested else 'OK'; print(name, st, note, '' if tested else '(nothing of this kind in the blend)')
+    for c, w in no: print('   SKIPPED', c, w)
+    return st

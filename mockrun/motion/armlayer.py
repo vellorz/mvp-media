@@ -71,7 +71,7 @@ for c, rows in T.items():
             if st: prev[s] = (f, st, r['view'])
 F = {k: v for k, v in F.items() if len(v) >= (1 if k[0] == 'FLIP' else HOLD)}
 no = sorted({c for c, rows in T.items() for r in rows.values() if 'NOTUBE' in r.values()})
-print('ARMLAYER', 'NOT TESTED' if not seen else 'FAIL' if F or no else 'OK', '%d people, %d person-frames, %d faults' % (len(T), seen, len(F)), ('| arm tube not readable: %s' % no) if no else '')
+R.finish('ARMLAYER', F or no, seen, '%d people, %d person-frames, %d faults' % (len(T), seen, len(F)) + (' | arm tube not readable: %s' % no if no else ''))
 for (k, c, s), L in sorted(F.items(), key=lambda x: (x[0][1], x[1][0])): print('  ', k, c, 'arm', s, '%d frames' % len(L), R.spans(L))
 json.dump(dict(faults=[dict(kind=k, char=c, arm=s, frames=L) for (k, c, s), L in F.items()], rows=T), open(OUTJ, 'w'))
 sys.stdout.flush(); os._exit(0)      # pip bpy crashes while shutting down after reading curve meshes; the results are written by now

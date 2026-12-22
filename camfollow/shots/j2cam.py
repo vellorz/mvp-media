@@ -18,7 +18,7 @@ def apply():
     for f, (n, r) in L.items():
         c.lens = n * at(f); c.keyframe_insert("lens", frame=f)
         if f <= 584:       # "I can bake.": the shop man beside him whole, not cut in half at the edge
-            o.rotation_euler = (r[0], r[1], r[2] - PAN * (1 - at(f)) / .30 * 20.25 / c.lens); o.keyframe_insert("rotation_euler", frame=f)
+            o.rotation_euler = (r[0], r[1], r[2] - 1.5 * PAN * (1 - at(f)) / .30 * 20.25 / c.lens); o.keyframe_insert("rotation_euler", frame=f)
 
         if 700 <= f <= 729:       # end of "From a monk?": he was half out of the picture again
             u = min(1.0, (f - 700) / 9, (729 - f) / 9); u = u * u * (3 - 2 * u)

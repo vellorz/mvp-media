@@ -67,11 +67,13 @@ for sd in ('1', '-1'):
         if o.animation_data and o.animation_data.action:
             for c in [c for c in o.animation_data.action.fcurves if c.data_path == 'delta_location']: assert max(abs(k.co.y) for k in c.keyframe_points) < 1e-4, o.name; o.animation_data.action.fcurves.remove(c)
 hx = box(O['S2_tin_cup'])[0][0]
-pose(C, '1', press, W(1799, 0, 1876, 0), -.10); pose(C, '-1', lambda f: (hx - R - .003, 2.595, .962), W(1799, 0, 1876, 0), -.13)
+def pressarm(f):                                                                      # elbow out to his side and up: over the tins, never folded under his chin
+    s = O[C + '_ap1'].matrix_world.translation; h = Vector(press(f)); return h, s.lerp(h, .45) + Vector((.17, 0, .035))
+bend(C, '1', pressarm, W(1799, 0, 1876, 0)); pose(C, '-1', lambda f: (hx - R - .003, 2.595, .962), W(1799, 0, 1876, 0), -.13)
 DT = [O['S2_tin_dough_top' + ('.00%d' % i if i else '')] for i in range(8)]; HH = {}
 for f in range(1799, 1877): sc.frame_set(f); HH[f] = O[C + '_h31'].matrix_world.translation.copy()
 for i, d in enumerate(DT):
-    b0 = box(d)[2]; h0 = b0[1] - b0[0]; s0 = d.scale.z; z0 = d.location.z; k = 3.2       # a dome that never gets higher than the underside of his fist, and only half comes back
+    b0 = box(d)[2]; h0 = b0[1] - b0[0]; s0 = d.scale.z; z0 = d.location.z; k = 1.9       # a dome that never gets higher than the underside of his fist, and only half comes back
     for f in range(1799, 1877):
         near = math.hypot(HH[f].x - T_[i][0], HH[f].y - T_[i][1]) < .036 + R; room = (HH[f].z - R - .002 - b0[0]) / h0 if near else 9
         if room < k: k = max(1., room)
@@ -84,10 +86,11 @@ def pin(card, f, px, py):
 sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
 def patch(n, card, polys, rgb, px, py, size, rot=0.): at, sg = pin(card, 1812, px, py); return flat(n, polys, rgb, card, at, size, .02 * sg, rot=rot)
 Y = lambda v: (.38 * 1920 + v) / 1920
-patch('S24_print_hat', O['S24_baker1_hat_F'], HANDPRINT, (.62, .27, .04), 602 / 1080, Y(112), .046, -.25)
-FL = [disc2(0, 0, .50, .34, .3), disc2(.55, .22, .16), disc2(-.52, -.26, .13), disc2(.30, -.42, .10), disc2(-.30, .46, .09)]
+patch('S24_print_hat', O['S24_baker1_hat_F'], HANDPRINT, (.62, .27, .04), 598 / 1080, Y(119), .050, -.25)
+FL = [disc2(-.34, -.06, .10, .46, .35), disc2(0, .06, .11, .56, .35), disc2(.34, -.02, .10, .44, .35)]      # three floury finger strokes: he wiped his brow
 vis2 = [o for o in O if o.name.startswith('S24_baker2_d_sigh~QL') and 'SHW' not in o.name][0]; patch('S24_flour_hair', vis2, FL, (.86, .82, .74), 215 / 1080, Y(82), .050, .2)
-vis3 = [o for o in O if o.name == 'S24_baker3_d_open_smile'][0]; patch('S24_batter_cheek', vis3, [disc2(0, 0, .42, .5), disc2(.1, -.72, .16, .26), disc2(-.6, .35, .15), disc2(.52, .5, .11)], (.72, .38, .05), 1006 / 1080, Y(262), .024)
+for m in {m for o in O if o.type == 'MESH' and 'egg' in o.name.lower() for m in o.data.materials if m}:       # brown eggs: the pale ones and the dough looked the same
+    m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.50, .22, .09, 1); print('EGG', m.name)
 import json
-sc['details'] = json.dumps([{'shot': 'S24', 'what': 'flour on each baker; his own handprint on the hat', 'has': x, 'f0': 1799, 'f1': 1836} for x in ('S24_print_hat', 'S24_flour_hair', 'S24_batter_cheek')])
+sc['details'] = json.dumps([{'shot': 'S24', 'what': 'flour on each baker; his own handprint on the hat', 'has': x, 'f0': 1799, 'f1': 1836} for x in ('S24_print_hat', 'S24_flour_hair')])
 bpy.ops.wm.save_as_mainfile(filepath=a[0]); print('S24V3_OK')

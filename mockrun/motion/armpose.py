@@ -48,6 +48,7 @@ MOVE = {}          # planned mannerisms (narract act "move"): the hand is where 
 for w_ in grip.values():          # <= 12 f between two jobs of one hand is not rest: folding it there made the hand pop for a frame (J1 f45, G34)
     w_.sort(); w_ += [(p_[1], q_[0]) for p_, q_ in zip(w_, w_[1:]) if 0 < q_[0] - p_[1] <= 12]
 for ch_, sd_, a_, b_ in json.loads(sc.get('move_hold', '[]')): MOVE.setdefault((ch_, sd_), []).append((a_, b_))
+for ch_, sd_, a_, b_ in json.loads(sc.get('swing', '[]')): MOVE.setdefault((ch_, sd_), []).append((a_ + 6, b_ - 6))      # walk swing (walkbody.py)
 _ev = json.load(open(CJ)) if CJ and os.path.exists(CJ) else []; _ev = _ev.get('events', _ev) if isinstance(_ev, dict) else _ev
 for ch_, a_, b_ in {(e['char'], e['f0'], e['f1']) for e in _ev if e.get('kind') == 'bellylaugh'} | {tuple(x) for x in json.loads(sc.get('reactions', '[]'))}:
     for sd_ in ('1', '-1'): MOVE.setdefault((ch_, sd_), []).append((a_ + 6, b_ - 6))      # a laugh holds the belly: hands stay

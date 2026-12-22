@@ -24,6 +24,7 @@ E = os.environ.get; TOL, INSET, LOWB = float(E('TOL', .02)), float(E('INSET', .0
 O = bpy.data.objects; sc = bpy.context.scene
 shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {})
 chars = [o for o in O if o.type == 'EMPTY' and O.get(o.name + '_whole') and O.get(o.name + '_lean')]
+WLEG = re.compile(r'_wleg[+-]1(\.\d+)?$')
 TORSO = re.compile(r'_btop(_q\w+|_y[+-]?\d+)?$')
 def hw_of(c):
     face = next((o for o in c.children_recursive if '_d_' in o.name and o.type == 'MESH'), None)
@@ -76,7 +77,7 @@ for S, (f0, f1) in sorted(shots.items()):
         torsos = [o for o in kids if o.type == 'MESH' and TORSO.search(o.name)]
         # walkrig links the leg curves unparented: look them up by NAME (until Dec 21 21:30Z this searched the character's children,
         # found none, and passed every walk without testing it)
-        wlegs = [o for o in (O.get(c.name + '_wleg+1'), O.get(c.name + '_wleg-1')) if o]
+        wlegs = [o for o in O if WLEG.search(o.name) and o.name.startswith(c.name + '_wleg')]   # a second walk makes _wleg+1.001: exact names missed it (Q, Dec 22)
         clegs = [o for o in kids if o.type == 'MESH' and re.search(r'_body_blegs\w*$', o.name)]
         r = res['rows'].setdefault(c.name, dict(frames=0, legs=0, off=[], low=0))
         for f in range(f0, f1 + 1):
@@ -103,7 +104,7 @@ for S, (f0, f1) in sorted(shots.items()):
                 def covered(cc, rr):
                     dx = int(LEGR * pxhw); up = int(EDGE * pxhw)
                     return all(0 <= x_ < w and 0 <= rr + up < h and A[rr + up, x_] for x_ in (cc - dx, cc, cc + dx))
-                if inside and nm.endswith(('_wleg+1', '_wleg-1')) and not covered(ci, ri):
+                if inside and WLEG.search(nm) and not covered(ci, ri):
                     dy = next((k for k in range(1, int(.2 * pxhw)) if 0 <= ri + k < h and covered(ci, ri + k)), None)
                     r['off'].append((f, nm, round((dy or .2 * pxhw) / pxhw, 3)))
                     fixes.setdefault(nm, {})[f] = (t.name, float(ci), float(ri + (dy or int(.1 * pxhw))))
@@ -112,7 +113,7 @@ for S, (f0, f1) in sorted(shots.items()):
                     d = np.sqrt((xs - col) ** 2 + (ys - row) ** 2); k = int(d.argmin()); dist = float(d[k]) / pxhw
                     if dist > TOL:
                         r['off'].append((f, nm, round(dist, 3)))
-                        if nm.endswith(('_wleg+1', '_wleg-1')):
+                        if WLEG.search(nm):
                             # target: nearest painted pixel, pushed INSET HW toward the silhouette's interior column
                             tx, ty = float(xs[k]), float(ys[k]); cx = float(xs[ys == ys[k]].mean())
                             vx = cx - tx; vy = 1.0; nv = (vx * vx + vy * vy) ** .5; ins = INSET * pxhw

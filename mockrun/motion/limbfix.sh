@@ -1,0 +1,35 @@
+#!/bin/bash
+# limbfix.sh (track M, Dec 22): the last limb step for one finished blend, after legfix.sh and after the standing cards (C's bl_stance) are final.
+#   limbfix.sh IN.blend CONTACTS.json OUT.blend [--hand CHAR:h31:F0-F1,...] [--idleout CHAR:SIDE,...] [--arms-only]
+# --arms-only runs shouldergap, armpose twice, farhide (arm layers: far arm hidden, near arm in front) and the checks.
+# kneefix (no rubber legs) > legmatch (arms as thick as legs) > walkbody (braced push, arms swing on walks) > walkjoin (no snap walk/stand, leg tops behind the torso) > pushpose (the near hand reaches out onto what is pushed) > knockswing >
+# handpath (one smooth reach, only with --hand) > shouldergap > armpose twice > checks. IN.blend is never written. The contacts to use from
+# now on (a push gets its second hand) are OUT.blend.contacts.json. Exit 1 if a step broke; check results are printed, read them.
+set -u
+M="$(cd "$(dirname "$0")" && pwd)"; PY="${BPY:-/home/user/bpyenv/bin/python}"; R="$PY $M/bpyrun.py --"
+IN="$1"; C="$2"; OUT="$3"; shift 3; HAND=""; IDLE=(); ARMS=0
+while [ $# -gt 0 ]; do case "$1" in --hand) HAND="$2"; shift 2;; --arms-only) ARMS=1; shift;; --idleout) IDLE=(--idleout "$2"); shift 2;; *) echo "unknown $1"; exit 2;; esac; done
+[ "$(realpath "$IN")" = "$(realpath -m "$OUT")" ] && { echo "OUT must not be IN"; exit 2; }
+T="$(mktemp -d)"; cp "$IN" "$T/0.blend"; cp "$C" "$T/c.json"; n=0
+# bpy can crash on exit after a good save, so a step counts as done when its file is there
+step() { local nm="$1"; shift; local nx=$((n+1)); $R "$T/$n.blend" "$@" > "$T/$nm.log" 2>&1 || true; if [ -s "$T/$nx.blend" ]; then n=$nx; echo "done  $nm"; elif grep -qE "^[A-Z]+ (OK|NO)" "$T/$nm.log"; then echo "none  $nm (nothing to fix)"; else echo "BROKE $nm"; tail -5 "$T/$nm.log"; exit 1; fi; }
+nx() { echo "$T/$((n+1)).blend"; }
+if [ $ARMS = 0 ]; then
+step kneefix "$M/kneefix.py" "$T/k.json" --fix "$(nx)"
+step legmatch "$M/legmatch.py" "$T/lm.json" --fix "$(nx)"
+step walkbody "$M/walkbody.py" "$T/c.json" "$T/wb.json" --fix "$(nx)"
+step walkjoin "$M/walkjoin.py" "$T/w.json" --fix "$(nx)"
+if grep -Eq '"kind": *"push"' "$T/c.json"; then step pushpose "$M/pushpose.py" "$T/c.json" "$(nx)" "$T/c2.json"; mv "$T/c2.json" "$T/c.json"; fi
+if grep -Eq '"kind": *"knock"' "$T/c.json"; then step knockswing "$M/knockswing.py" "$T/c.json" "$T/kn.json" --fix "$(nx)"; fi
+[ -n "$HAND" ] && step handpath "$M/handpath.py" "$(nx)" --move "$HAND"
+fi
+step shouldergap "$M/shouldergap.py" "$T/sg.json" --fix "$(nx)"
+step armpose1 "$M/armpose.py" "$T/a.json" --contacts "$T/c.json" --fix "$(nx)" "${IDLE[@]}"
+step armpose2 "$M/armpose.py" "$T/a.json" --contacts "$T/c.json" --fix "$(nx)" "${IDLE[@]}"
+step farhide "$M/farhide.py" "$T/fh.json" --contacts "$T/c.json" --fix "$(nx)"
+cp "$T/$n.blend" "$OUT"; cp "$T/c.json" "$OUT.contacts.json"
+chk() { local nm="$1"; shift; $R "$OUT" "$@" > "$T/c_$nm.log" 2>&1; grep -E "^(ARMPOSE|KNEE|WALKJOIN|HIPJOIN|KNOCKSWING|INSERTCHECK|FARHIDE|WALKBODY|LEGMATCH|SHOULDERGAP|PASSTHROUGH|THROUGH)" "$T/c_$nm.log" | sed 's/^/CHECK /' || true; grep -q . "$T/c_$nm.log" && ! grep -qE "^(ARMPOSE|KNEE|WALKJOIN|HIPJOIN|KNOCKSWING|INSERTCHECK|FARHIDE|WALKBODY|LEGMATCH|SHOULDERGAP|PASSTHROUGH|THROUGH)" "$T/c_$nm.log" && echo "CHECK $nm gave NO RESULT"; }
+chk armpose "$M/armpose.py" "$T/q1.json" --contacts "$T/c.json" & chk knee "$M/kneefix.py" "$T/q2.json" & chk walkjoin "$M/walkjoin.py" "$T/q3.json" & wait
+chk farhide "$M/farhide.py" "$T/q8.json" --contacts "$T/c.json" & chk walkbody "$M/walkbody.py" "$T/c.json" "$T/q9.json" & chk legmatch "$M/legmatch.py" "$T/q10.json" & wait
+chk hipjoin "$M/hipjoin.py" "$T/q4.json" & chk knock "$M/knockswing.py" "$T/c.json" "$T/q5.json" & chk insert "$M/insertcheck.py" "$T/q6.json" & chk gap "$M/shouldergap.py" "$T/q7.json" & wait
+echo "logs in $T"

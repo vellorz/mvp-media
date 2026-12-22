@@ -32,7 +32,9 @@ res = {'faults': [], 'rows': {}}; plan = {}
 for S, (s0, s1) in sorted(shots.items()):
     if SHOTS and S not in SHOTS: continue
     for c in [o for o in O if o.type == 'EMPTY' and o.name.split('_')[0] == S and O.get(o.name + '_whole')]:
-        W = O.get(c.name + '_whole'); L_ = {q: O.get(c.name + '_wleg' + q) for q in ('+1', '-1')}; bt = O.get(c.name + '_btop')
+      # every walk of the character: the 2nd is _wleg+1.001, the 3rd .002 (exact names missed them)
+      for suf in sorted({m.group(1) or '' for m in (re.match(re.escape(c.name) + r'_wleg\+1(\.\d+)?$', o.name) for o in O) if m}):
+        W = O.get(c.name + '_whole'); L_ = {q: O.get(c.name + '_wleg' + q + suf) for q in ('+1', '-1')}; bt = O.get(c.name + '_btop')
         if not all(L_.values()) or not bt: continue
         HW = hw_of(c); B, _ = beancard.bean(bt, HW)
         if B is None: continue
@@ -62,16 +64,16 @@ for S, (s0, s1) in sorted(shots.items()):
             dz[f] = min(max(H, lo), hi) - H
         sm = {f: float(np.mean([dz[g] for g in range(f - 1, f + 2) if g in dz])) for f in F}
         zz = [T[f]['root'].z for f in F]
-        res['rows'][c.name] = dict(walk_f=len(F), leg_hw=round(L / HW, 2), stance_min=round(min(T[f]['ang'] for f in F)), bent=len(bent), low=len(low),
+        res['rows'][c.name + suf] = dict(walk_f=len(F), leg_hw=round(L / HW, 2), stance_min=round(min(T[f]['ang'] for f in F)), bent=len(bent), low=len(low),
                                    max_shift_hw=round(max(abs(v) for v in sm.values()) / HW, 3))
-        if bent: res['faults'].append(dict(kind='STANCE', ch=c.name, what='planted leg bent in %d of %d walk frames (f%d-f%d, worst %d deg; Rick 165-178)' % (len(bent), len(F), bent[0][0], bent[-1][0], min(x[1] for x in bent))))
-        if low: res['faults'].append(dict(kind='BOBLOW', ch=c.name, what='body sinks in %d walk frames (f%d-f%d)' % (len(low), low[0][0], low[-1][0])))
-        if bent or low: plan[c.name] = (T, sm, L, HW)
+        if bent: res['faults'].append(dict(kind='STANCE', ch=c.name + suf, what='planted leg bent in %d of %d walk frames (f%d-f%d, worst %d deg; Rick 165-178)' % (len(bent), len(F), bent[0][0], bent[-1][0], min(x[1] for x in bent))))
+        if low: res['faults'].append(dict(kind='BOBLOW', ch=c.name + suf, what='body sinks in %d walk frames (f%d-f%d)' % (len(low), low[0][0], low[-1][0])))
+        if bent or low: plan[(c.name, suf)] = (T, sm, L, HW)
 print('WALKSTANCE %s %d walkers | faults %d' % ('OK' if not res['faults'] else 'FAIL', len(res['rows']), len(res['faults'])))
 for x in res['faults']: print('  ', x['kind'], x['ch'], x['what'])
 json.dump(res, open(OUTJ, 'w'), indent=1)
 if FIX:
-    for cn, (T, sm, L, HW) in plan.items():
+    for (cn, suf), (T, sm, L, HW) in plan.items():
         W = O[cn + '_whole']; ws = W.parent.matrix_world.to_scale().z if W.parent else 1.0
         if not W.animation_data: W.animation_data_create()
         A = W.animation_data.action or bpy.data.actions.new(W.name + 'Action'); W.animation_data.action = A
@@ -82,7 +84,7 @@ if FIX:
         fc.update()
         for f in F:
             for q in ('+1', '-1'):
-                o = O[cn + '_wleg' + q]; h, k, an = T[f]['p'][q]; h = h + Vector((0, 0, sm[f])); td = T[f]['td']
+                o = O[cn + '_wleg' + q + suf]; h, k, an = T[f]['p'][q]; h = h + Vector((0, 0, sm[f])); td = T[f]['td']
                 v = an - h; d = v.length; mid = h + v * .5; vn = v.normalized(); fw = td - vn * td.dot(vn)
                 fw = fw.normalized() if fw.length > 1e-5 else td
                 Lq = min(L, d / .985) if q == T[f]['st'] else L      # the planted leg stays >= 160 deg (the noodle gives a few %)
@@ -91,5 +93,5 @@ if FIX:
                 iv = o.matrix_world.inverted()
                 for i, P in ((0, h), (1, kc)):
                     p = o.data.splines[0].points[i]; l = iv @ P; p.co = (l.x, l.y, l.z, 1); p.keyframe_insert('co', frame=f)
-        print('WALKSTANCE_FIX', cn, 'body height follows the straight stance leg, max shift %.3f HW on %d frames' % (max(abs(v) for v in sm.values()) / HW, len(F)))
+        print('WALKSTANCE_FIX', cn + suf, 'body height follows the straight stance leg, max shift %.3f HW on %d frames' % (max(abs(v) for v in sm.values()) / HW, len(F)))
     sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=FIX); print('WALKSTANCE_FIX_OK', FIX)

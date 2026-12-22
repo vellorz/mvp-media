@@ -4,7 +4,7 @@ Per planted span (card legs, no walk legs, visible), the sustained part (median)
 frame by frame, so the picture is unchanged and every check sees the feet where they are drawn.
   python bpyrun.py -- X.blend rootsync.py OUT.blend   env MINSTEP .05 (m): only sustained lifts onto a step move
 """
-import bpy, sys, os, json
+import bpy, sys, os, re, json
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene; MINSTEP = float(os.environ.get('MINSTEP', .05))
 shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {})
 chars = [o for o in O if o.type == 'EMPTY' and O.get(o.name + '_whole') and O.get(o.name + '_lean')]
@@ -14,7 +14,7 @@ def fc(o, path, i):
     A = o.animation_data.action; return A.fcurves.find(path, index=i) or A.fcurves.new(path, index=i)
 for S, (f0, f1) in sorted(shots.items()):
     for c in [c for c in chars if c.name.split('_')[0] == S]:
-        wh = O[c.name + '_whole']; wl = [o for o in (O.get(c.name + '_wleg+1'), O.get(c.name + '_wleg-1')) if o]
+        wh = O[c.name + '_whole']; wl = [o for o in O if o.name.startswith(c.name + '_wleg') and re.search(r'_wleg[+-]1(\.\d+)?$', o.name)]
         spans = []; cur = None
         for f in range(f0, f1 + 1):
             sc.frame_set(f)

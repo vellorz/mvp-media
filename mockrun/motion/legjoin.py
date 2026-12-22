@@ -153,7 +153,7 @@ for S, (f0, f1) in sorted(shots.items()):
 # WALKFEET: every walk-leg foot bar, each foot on its own surface
 for S, (f0, f1) in sorted(shots.items()):
     if SHOTS and S not in SHOTS: continue
-    for fo in [o for o in O if re.match(S + r'_[^_]+_wleg[+-]1F$', o.name)]:
+    for fo in [o for o in O if re.match(S + r'_[^_]+_wleg[+-]1F(\.\d+)?$', o.name)]:
         cn = fo.name.rsplit('_wleg', 1)[0]; c = O.get(cn)
         face = next((o for o in c.children_recursive if '_d_' in o.name and o.type == 'MESH'), None) if c else None
         HW = face.dimensions.x * 810 / 1024 if face else .43; rad = fo.data.bevel_depth * fo.matrix_world.to_scale().x

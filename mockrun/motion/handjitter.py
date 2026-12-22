@@ -37,11 +37,11 @@ for S, (f0, f1) in sorted(shots.items()):
         for sd in ('1', '-1'):
             ap, h3, n3 = O.get('%s_ap%s' % (c.name, sd)), O.get('%s_h3%s' % (c.name, sd)), O.get('%s_n3%s' % (c.name, sd))
             if not (ap and h3 and n3): continue
-            P = {}
+            P = {}; WL = [o for o in O if o.name.startswith(c.name + '_wleg') and re.search(r'_wleg[+-]1(\.\d+)?$', o.name)]      # every walk, not only the first
             for f in range(f0, f1):
                 sc.frame_set(f)
                 if c.hide_render or n3.hide_render: continue
-                walking = any(not w.hide_render for w in (O.get(c.name + '_wleg+1'), O.get(c.name + '_wleg-1')) if w)
+                walking = any(not w.hide_render for w in WL)
                 if walking: continue                                   # walk swing is Rick's (opposite the legs), not jitter
                 held = any(g - 4 <= f <= r + 4 for g, r in grip.get((c.name, sd), []) + grip.get((c.name, '*'), [])) or any(x <= f <= y for x, y in CUES) or any(c_ == c.name and s_ == sd and x - 7 <= f <= y + 7 for c_, s_, x, y in MOVE)
                 if held: continue

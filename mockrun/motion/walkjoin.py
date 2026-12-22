@@ -48,6 +48,14 @@ def cardlegs(o):
     L, (W, H) = _CL[im.name]; vs = [v.co for v in o.data.vertices]; x0, x1 = min(v.x for v in vs), max(v.x for v in vs); z0, z1 = min(v.z for v in vs), max(v.z for v in vs)
     return [[o.matrix_world @ Vector((x0 + (x1 - x0) * x / W, 0, z0 + (z1 - z0) * y / H)) for x, y in l] for l in L]
 def legpts(o, fo): return [o.matrix_world @ p.co.xyz for p in o.data.splines[0].points] + [fo.matrix_world @ fo.data.splines[0].points[1].co.xyz], o.data.splines[0].points[1].co.w
+def tuck(ch, hip, an, kn, r=.012):
+    """leg top behind the torso card, slid along the camera ray so it stays where it is on screen (a leg swung toward the camera drew over the apron)"""
+    tv = next((x for x in O if x.type == 'MESH' and x.name.startswith(ch + '_') and re.search(r'_btop(_y[+-]\d+)?$', x.name) and not x.hide_render), None)
+    if not tv: return hip
+    n = (tv.matrix_world.to_3x3() @ tv.data.polygons[0].normal).normalized(); c = sum((tv.matrix_world @ Vector(v) for v in tv.bound_box), Vector()) / 8; cp = sc.camera.matrix_world.translation
+    if (cp - c).dot(n) < 0: n = -n
+    front = lambda p: (p - c).dot(n); want = -(r + .2 * max(0., front(an)) + .5 * max(0., front(kn))); ray = (hip - cp).normalized(); den = ray.dot(n)
+    return hip + ray * ((want - front(hip)) / den) if front(hip) > want and abs(den) > .1 else hip
 walks = {}
 for o in O:
     m = re.match(r'(.*)_wleg([+-]1)(\.\d+)?$', o.name)
@@ -88,17 +96,29 @@ if FIX:
         fr = list(range(e['f'], e['f'] + N)) if e['end'] else list(range(e['f'] - N, e['f'])); far = fr[-1] + 1 if e['end'] else fr[0] - 1
         sc.frame_set(far); T = cardlegs(e['card']); d = {s: (e['P'][s][2] - T[e['k'][s]][1]).length for s in e['P']}; first = max(d, key=d.get); st, lag = N * STEP / N0, N * LAG / N0
         for f in fr:
-            sc.frame_set(f); C = cardlegs(e['card']); u = f - fr[0] + 1 if e['end'] else fr[-1] - f + 1        # u counts away from the walk
+            sc.frame_set(f); C = cardlegs(e['card']); Rc = sc.camera.matrix_world.to_3x3().col[0].normalized(); u = f - fr[0] + 1 if e['end'] else fr[-1] - f + 1        # u counts away from the walk
             for s, (o, fo) in e['legs'].items():
                 q = ease((u - (0 if s == first else lag)) / st); kk = e['k'][s]; p = e['P'][s]; t = T[kk]
-                hip = C[kk][0] + e['off'][s] * (1 - ease(u / N)); up = Vector((0, 0, LIFT * e['HW'] * 4 * q * (1 - q) if d[s] > .1 * e['HW'] else 0))
-                an = p[2].lerp(t[1], q) + up; toe = p[3].lerp(t[2], q) + up; kn = (hip + an) / 2 + (p[1] - (p[0] + p[2]) / 2) * (1 - q)
+                of = e['off'][s]; hip = C[kk][0] + of - Rc * of.dot(Rc) * ease(u / N);      # only sideways: height and depth stay the walk's, or the leg top shows on the belly
+                up = Vector((0, 0, LIFT * e['HW'] * 4 * q * (1 - q) if d[s] > .1 * e['HW'] else 0))
+                an = p[2].lerp(t[1], q) + up; hip = tuck(e['ch'], hip, an, (hip + an) / 2 + (p[1] - (p[0] + p[2]) / 2) * (1 - q)); toe = p[3].lerp(t[2], q) + up; kn = (hip + an) / 2 + (p[1] - (p[0] + p[2]) / 2) * (1 - q)
                 L0 = (p[1] - p[0]).length + (p[2] - p[1]).length; w = e['W'][s] + (1 - e['W'][s]) * q; iv, ivf = o.matrix_world.inverted(), fo.matrix_world.inverted()
                 for ob, inv, ii, pt, ww in ((o, iv, 0, hip, 1.), (o, iv, 1, kn, w), (o, iv, 2, an, 1.), (fo, ivf, 0, an, 1.), (fo, ivf, 1, toe, 1.)):
                     l = inv @ pt; r_ = ob.data.splines[0].points[ii]; w0 = r_.co.w if ob is fo or ii != 1 else ww; r_.co = (l.x, l.y, l.z, w0); r_.keyframe_insert('co', frame=f)
         for s, (o, fo) in e['legs'].items():
             sethide(o, {f: False for f in fr}); sethide(fo, {f: False for f in fr})
         sethide(e['card'], {f: True for f in fr}); print('  WALKJOIN_FIX', e['ch'] + e['suf'], 'f%d-%d' % (fr[0], fr[-1]))
+    nt = 0                                                  # the same on every walk frame
+    for (ch, suf), legs in walks.items():
+        c = hidec(legs['+1'][0]) if len(legs) == 2 else None
+        if not c or not len(c.keyframe_points): continue
+        for f in range(int(c.keyframe_points[0].co[0]), int(c.keyframe_points[-1].co[0])):
+            if not shown(legs['+1'][0], f): continue
+            sc.frame_set(f)
+            for o, fo in legs.values():
+                p = o.data.splines[0].points; h0 = o.matrix_world @ p[0].co.xyz; h1 = tuck(ch, h0, o.matrix_world @ p[2].co.xyz, o.matrix_world @ p[1].co.xyz)
+                if (h1 - h0).length > 1e-4: l = o.matrix_world.inverted() @ h1; p[0].co = (l.x, l.y, l.z, p[0].co.w); p[0].keyframe_insert('co', frame=f); nt += 1
+    print('  WALKJOIN_FIX leg tops put behind the torso on', nt, 'leg frames')
     for o in {x for e in ends for l in e['legs'].values() for x in l}:
         for c in (o.data.animation_data.action.fcurves if o.data.animation_data and o.data.animation_data.action else []): c.update()
     sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=FIX)

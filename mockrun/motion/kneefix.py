@@ -46,7 +46,7 @@ for o in [o for o in O if o.type == 'CURVE' and re.search(r'_wleg[+-]1(\.\d+)?$'
             if run: runs.append(run)
             run = [] if still[f] else [f]
     if run: runs.append(run)
-    row = dict(frames=len(fr), knee_min=180.0, lift_max=0.0, weight=round(P[fr[0]][1][1], 2)); new = {}
+    row = dict(frames=len(fr), knee_min=180.0, lift_max=0.0, weight=round(sorted(P[f][1][1] for f in fr)[len(fr) // 2], 2)); new = {}
     seg = [(P[f][0][0] - kn[f]).length * 2 for r in runs for f in r]; L = sorted(seg)[len(seg) // 2] if seg else 0
     for r in runs:
         z0, z1 = P[max(fr[0], r[0] - 1) if r[0] - 1 in P else r[0]][2][0].z, P[r[-1] + 1 if r[-1] + 1 in P else r[-1]][2][0].z

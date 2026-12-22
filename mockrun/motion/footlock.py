@@ -30,7 +30,7 @@ for S, (f0, f1) in sorted(shots.items()):
     cam = O.get('cam_' + S) or sc.camera
     for c in [c for c in chars if c.name.split('_')[0] == S]:
         HW = hw_of(c); wh = O[c.name + '_whole']
-        wl = [o for o in (O.get(c.name + '_wleg+1'), O.get(c.name + '_wleg-1')) if o]
+        wl = [o for o in O if o.name.startswith(c.name + '_wleg') and re.search(r'_wleg[+-]1(\.\d+)?$', o.name)]
         spans = []; cur = None
         for f in range(f0, f1):
             sc.frame_set(f)

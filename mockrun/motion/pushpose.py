@@ -4,12 +4,12 @@ spot on the pushed object's surface ahead of the body: just past the front outli
 The spot is held in the object's OWN space, so the hands ride on it; it may glide between the first and the last frame, because the body walks.
 Hands ease in over 6 f before the grab and out over 8 f after the release. Run BEFORE armpose, which roots and straightens the arms.
 Writes the contacts with the second hand added, for armpose and gripfix. AHEAD is by eye from Rick 22's cart, not a measured band.
-  python bpyrun.py -- X.blend pushpose.py CONTACTS.json OUT.blend OUT_CONTACTS.json [--ahead .4]
+  python bpyrun.py -- X.blend pushpose.py CONTACTS.json OUT.blend OUT_CONTACTS.json [--ahead .4] [--both]
 """
 import bpy, sys, re, json, os
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-a = sys.argv[sys.argv.index('--') + 1:]; CJ, OUT, OUTC = a[:3]; AHEAD = float(a[a.index('--ahead') + 1]) if '--ahead' in a else .4
+a = sys.argv[sys.argv.index('--') + 1:]; CJ, OUT, OUTC = a[:3]; BOTH = '--both' in a; AHEAD = float(a[a.index('--ahead') + 1]) if '--ahead' in a else .4
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beancard, numpy as np
 O = bpy.data.objects; sc = bpy.context.scene; TORSO = re.compile(r'_btop(_y([+-]\d+))?$')
@@ -52,6 +52,7 @@ for e in list(L):
             if best: hits.setdefault(sd, {})[f] = tgt.matrix_world.inverted() @ (best + (cp - best).normalized() * .03)
     if any(len(hits.get(sd, {})) < 4 for sd in ('1', '-1')): print('PUSHPOSE SKIP', c.name, 'the object is not in reach ahead', {k: len(v_) for k, v_ in hits.items()}); continue
     for sd in ('1', '-1'):
+        if not BOTH and sd == ('1' if F > 0 else '-1'): continue          # the far arm stays hidden behind the body (owner Dec 22)
         fs = sorted(hits[sd]); A = sum((hits[sd][f] for f in fs[:4]), Vector()) / 4; B = sum((hits[sd][f] for f in fs[-4:]), Vector()) / 4
         h3 = O['%s_h3%s' % (c.name, sd)]; hm = [m for m in h3.children_recursive if m.type == 'MESH' and '_SHW' not in m.name]
         for f in range(g - 6, r + 9):
@@ -63,7 +64,8 @@ for e in list(L):
             pm = (h3.parent.matrix_world @ h3.matrix_parent_inverse) if h3.parent else None; l = (pm.inverted() @ P if pm else P) - h3.location
             for i in range(3): D.setdefault((h3.name, i), {})[f] = l[i] * w
         if 'h3' + sd != e['hand']: new.append(dict(e, hand='h3' + sd))
-    n += 1; print('PUSHPOSE', c.name, 'on', tgt.name, 'f%d-%d' % (g, r), 'both hands')
+    if not BOTH and e['hand'] == 'h3' + ('1' if F > 0 else '-1'): L.remove(e)
+    n += 1; print('PUSHPOSE', c.name, 'on', tgt.name, 'f%d-%d' % (g, r), 'both hands' if BOTH else 'near hand')
 for (nm, i), d in D.items():
     o = O[nm]; ad = o.animation_data or o.animation_data_create(); A_ = ad.action
     if not A_: A_ = ad.action = bpy.data.actions.new(nm + 'Action')

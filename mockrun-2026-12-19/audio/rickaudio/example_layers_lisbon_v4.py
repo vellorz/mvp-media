@@ -3,7 +3,7 @@ env V2 = comma list of shots built as version 2 (default: all known here)."""
 import os,glob,subprocess,numpy as np,librosa,soundfile as sf
 import plan3 as P3
 D,K=P3.D,P3.K; F=P3.F; STEP,CL,SW=P3.STEP,P3.CL,P3.SW
-RANGE=dict(S01=(0,108),S02=(108,261),S03=(261,348),S04=(348,401),S05=(401,467),J2=(0,0),S10=(749,888),S11=(888,931),S19=(1357,1399),S20=(1399,1509),S21=(1509,1585),S25=(1876,1975))
+RANGE=dict(S01=(0,108),S02=(108,261),S03=(261,348),S04=(348,401),S05=(401,467),J2=(0,0),S10=(749,888),S11=(888,931),S18=(1307,1357),S19=(1357,1399),S20=(1399,1509),S21=(1509,1585),S23=(1697,1799),S24=(1799,1876),S25=(1876,1975))
 V2=[s for s in os.environ.get('V2',','.join(RANGE)).split(',') if s]
 def cut(f,name,t0,t1):   # a piece of a take as its own file
     o=f'sharp/{name}.wav'
@@ -52,11 +52,11 @@ def plan4(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         a(SW,563,-14+det,max_s=.3,keep=1); H('thud_deep_1',653,-9,max_s=.3); C('lay_whip_1',652.3,-16); H('thud_deep_2',660,-6,max_s=.35); C('lay_whip_2',659.3,-13)
         a(CL,677,-15+det,max_s=.3,keep=1); a('det_swipe_1',744,-15+det,max_s=.25,keep=1)
     if 'S10' in V2:
-        d(CL,753,-16); d(CL,762,-17); d('put_down_wood_7',778,-13); d('put_down_wood_3',783,-11); H('big_egg_2',787,-9,max_s=.6); d('det_bubble_2',793,-13)
+        d(CL,753,-16); d(CL,762,-17); d('put_down_wood_7',778,-13); d('put_down_wood_3',783,-11); H('big_egg_2',787,-9,max_s=.6); d('det_bubble_2',795,-13); d('put_down_plate_wood_0',798,-16); steps((770,803,841,877),-18)
         H('big_dough_1',809,-8,max_s=.4); H('big_dough_0',817,-9,max_s=.4); H('big_dough_2',825,-9,max_s=.4)
-        d('press_whisk_metal_3',847,-13); d('lay_clatter_1',853,-15,max_s=.4); d('det_bubble_3',861,-14); d('det_bubble_0',869,-14); d(SW,876,-15)
+        d('press_whisk_metal_3',849,-13); d('lay_clatter_1',858,-16,max_s=.3); d('det_bubble_3',867,-14); d(SW,881,-15)
     if 'S11' in V2:
-        d('lay_fire_1',892,-15,max_s=.6); d('paper_slide_3',899,-15,max_s=.5); H('put_down_tray_metal_2',904,-9,max_s=.5); d('pop_boing_1',911,-14,max_s=.3); d(CL,919,-17)
+        d('lay_fire_1',891,-15,max_s=.6); d('paper_slide_3',899,-15,max_s=.5); d('pop_expression_2',907.5,-19,max_s=.15); steps((915,),-15); H('put_down_tray_metal_2',904,-9,max_s=.5); d('pop_boing_1',911,-14,max_s=.3); d(CL,925,-17)
     if 'S19' in V2:
         steps((1359,1363),-17); d('grab_1',1366,-13); a('door_open_wood_1',1375,-15+det,max_s=.5,keep=1); H('big_oven_1',1382,-8,max_s=.5); H('big_fire_3',1383,-3,max_s=1.,fade=.5); C('lay_fire_1',1384,-14); steps((1391,),-17); d(SW,1395,-17)
     if 'S20' in V2:
@@ -65,7 +65,15 @@ def plan4(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         steps((1455,1461,1467,1473),-16); steps((1470,1476,1482,1488),-18); steps((1483,1494),-20); 
         for i,f in enumerate((1471,1485,1497)): d('pop_expression_%d'%(1+i),f,-16,max_s=.2)
     if 'S21' in V2:
-        d(CL,1511,-17); H('big_reveal_3',1518,-2,max_s=1.3,fade=.7); d(SW,1516,-15); d('put_down_wood_7',1523,-15); d(SW,1529,-14); d('put_down_wood_3',1537,-14); d('det_chime_3',1552,-17,max_s=.8); d(CL,1572,-18)
+        d(CL,1511,-17); H('big_reveal_3',1518,-2,max_s=1.3,fade=.7); d(SW,1516,-15); d(CL,1524,-13,max_s=.15); d(SW,1529,-14); d(CL,1538,-13,max_s=.15); d('det_chime_3',1552,-17,max_s=.8); d(CL,1572,-18)
+    if 'S18' in V2:
+        a('big_whoosh_1',1309,-15+det,max_s=.3,keep=1); d(CL,1338,-13); H('big_cloth_2',1352,-7,max_s=.35); d('pop_expression_3',1346,-16)
+    if 'S23' in V2:
+        a('door_open_wood_1',1714,-14+det,max_s=.6,keep=1); steps((1710,1717,1723),-18); H('big_door_2',1729,-6,max_s=.7); C('lay_iron_1',1730,-15); d('det_rattle_2',1734,-15,max_s=.2)
+        steps((1737,1746),-17); d('grab_1',1762,-15); d('det_lock_3',1768,-13,max_s=.2); a('det_lock_2',1776,-9+det,max_s=.4,keep=1); d('pop_bubbly_2',1787,-17,max_s=.2)
+    if 'S24' in V2:
+        for i,f in enumerate((1803,1810,1817,1824,1831,1838)): a('big_dough_%d'%(i%3),f,(-9,-11,-10,-12,-11,-12)[i]+(hero if i==0 else det),max_s=.22,**({} if i==0 else dict(det=1,keep=1)))
+        d('press_whisk_metal_3',1828,-17,max_s=.4); a('paper_slide_3',1843,-15+det,max_s=.3,keep=1); H('put_down_tray_metal_1',1847,-9,max_s=.5); d('lay_clatter_2',1849,-14,max_s=.4); d('big_burnt_1',1850,-20,max_s=.6); d('det_chime_1',1854,-19,max_s=.6)
     if 'S25' in V2:
         steps((1882,1890,1898,1906),-17); d('det_wobble_1',1909,-14,max_s=.4); d(CL,1918,-14); d('thud_book_1',1922,-10,max_s=.3); d(SW,1920,-15)
         d('det_chime_2',1938,-19,max_s=.8); d(CL,1933,-17); d('big_whoosh_2',1933,-15,max_s=.25)

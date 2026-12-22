@@ -146,7 +146,7 @@ class Actor:
     def __init__(s, name, head, body=None, size=1.0, girth=1.0, seed=None):
         s.n, s.hk, s.bk, s.size, s.girth = name, head, body or head, size, girth; s.c = coll('CAST'); s.rnd = random.Random(zlib.crc32((name + str(seed or '')).encode()))
         s.T = dict(x=[(0, 0.0)], y=[(0, 0.0)], z=[(0, 0.0)], lean=[(0, 0.0)], hip=[(0, 0.0)], hx=[(0, 0.0)], head=[(0, (0.0, 0.0, 0.0))], yaw=[(0, 0)], face=[(0, 'neutral')], turn=[(0, 0.0)])
-        s.arm = {1: [(0, ('hang',))], -1: [(0, ('hang',))]}; s.feet = {}; s.walks = []; s.far = []; s.span = None; s.breath = 1.0; s.warn = []; s.worn = []; s.blinks = True; s.rel = None; s.legpose = []; s.hand = {1: 'hand', -1: 'hand'}; s.nolegs = []; s.hats = []
+        s.arm = {1: [(0, ('hang',))], -1: [(0, ('hang',))]}; s.feet = {}; s.walks = []; s.far = []; s.span = None; s.breath = 1.0; s.warn = []; s.worn = []; s.blinks = True; s.rel = None; s.legpose = []; s.hand = {1: 'hand', -1: 'hand'}; s.nolegs = []; s.hats = []; s.plant = []
         e = lambda n, p=None: s._empty(n, p); s.root = e('root'); s.lean = e('lean', s.root); s.hp = e('hp', s.lean); s.h = {k: e(f'h{k:+d}', s.lean) for k in (1, -1)}
 
     def _empty(s, n, p):
@@ -189,6 +189,8 @@ class Actor:
                 t = w0 + n * per; k = lead if n % 2 == 0 else -lead; at = min(w1, t + per * 1.35); last = t + per >= w1; X = w1 if last else at; x, y = track(s.T['x'], X), track(s.T['y'], X)
                 if last: x += end.get(k, k * .05)
                 P[k].append((t, min(t + per, w1 + 3), x, y))
+        for t in s.plant:
+            for k in P: P[k].append((t - 1, t, track(s.T['x'], t) + k * .055 * s.size, track(s.T['y'], t)))
         for k in P: P[k].sort()
         s.P = P
 

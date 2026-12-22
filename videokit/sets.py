@@ -37,7 +37,7 @@ def lathe(prof, mat, loc=(0, 0, 0), rot=(0, 0, 0), par=None, seg=32, name='lathe
         for i in range(seg):
             j = (i + 1) % seg; q = [a[i % len(a)], a[j % len(a)], b[j % len(b)], b[i % len(b)]]; q = [v for k, v in enumerate(q) if v not in q[:k]]
             if len(q) > 2: bm.faces.new(q)
-    for r in (rings[0], rings[-1]):
+    for r in (rings[0], rings[-1]) if tuple(prof[0]) != tuple(prof[-1]) else ():
         if len(r) > 1: bm.faces.new(r if r is rings[-1] else r[::-1])
     return obj(name, bm, mat, loc, rot, par, smooth)
 
@@ -182,7 +182,7 @@ def sky(zen, hor, strength=1.0, glow=None, fill=None, fill_strength=.5):
 def cloud(loc, size=40, seed=1, lit=(1, 1, 1), shade=(.55, .62, .75), emit=.25, n=16, flat=.5): return rickset.stylised_cloud(loc, size, n, seed, flat, rickset.puff_mat(f'puff{lit}{shade}{emit}', lit, shade, emit))
 
 
-def arcade(x0, x1, y, wall, trim, z1=5.5, bays=5, glow=(1, .55, .2), lit=1.2, door=None):
+def arcade(x0, x1, y, wall, trim, z1=5.5, bays=5, glow=(1, .50, .17), lit=.55, door=None):
     """long wall with arched windows set back in it, base course, cornice; faces -y"""
     w = (x1 - x0) / bays; aw = w * .52; hh = z1 * .50; sill = 1.0; n = 14; gl = mats.emit('vk_winglow', glow, lit); fr = mats.flat('vk_winframe', (.05, .10, .08), .5)
     for b in range(bays):

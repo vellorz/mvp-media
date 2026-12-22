@@ -78,6 +78,7 @@ def build():
     S.box('co_parapet', (-3.1, -1.8, 0.13), (0.34, 9.0, 0.28), white); S.box('co_parapetcap', (-3.1, -1.8, 0.315), (0.46, 9.1, 0.09), lime, .012)
     rd = random.Random(4)
     for k in range(5): rick_tree.bush('co_bush', (-3.75 - rd.uniform(0, .5), -3.2 + k * 1.5, -0.06), rd.uniform(.4, .6), rd.uniform(.25, .38), seed=k + 2, coll=SET)
+    rick_tree.grass('co_tufts', [(-6.2, -7.5, -3.35, 5.5)], -0.06, per_m2=60, seed=6, coll=SET)
     sea = S.box('co_sea', (-300, 300, -12), (1700, 1500, 0.1), M.water('co_water', deep=(0.02, 0.13, 0.30), shallow=(0.05, 0.32, 0.44)))
     # headland across the bay with a pale village
     vs, fs = [], []; nx, ny = 60, 18
@@ -128,6 +129,7 @@ def install(path, at=(0, -400, 0), frames=None):
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if x != '--']; sc = build()
     import setcheck; setcheck.all_sets('SET_COAST')
+    import foliage_pass; print('FOLIAGE', foliage_pass.apply())   # Rick-like bushes, trees and grass (owner Dec 22), after the gates: they judge the props
     try: bpy.ops.file.pack_all()
     except Exception as e: print('PACK_WARN', e)
     bpy.ops.wm.save_as_mainfile(filepath=a[0], compress=True); print('COAST_OK', a[0]); sys.stdout.flush()

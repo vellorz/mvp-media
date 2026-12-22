@@ -517,6 +517,7 @@ if __name__ == '__main__':
     dress_lawns()
     import rick_props; rick_props.install_gate()   # lock, keyhole and key as one matched part (set-look thread, owner note 26)
     import setcheck; setcheck.all_sets('SET_GATE')   # coplanar, floating props, black slabs, light sources (owner Dec 20)
+    import foliage_pass; print('FOLIAGE', foliage_pass.apply())   # Rick-like bushes, trees and grass (owner Dec 22), after the gates: they judge the props
     try: bpy.ops.file.pack_all()
     except Exception as e: print('PACK_WARN', e)
     bpy.ops.wm.save_as_mainfile(filepath=outb, compress=True)

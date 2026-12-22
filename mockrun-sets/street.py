@@ -876,6 +876,7 @@ if __name__ == '__main__':
     build(variant)
     import rickify; rickify.P['SAT'] = 1.3; rickify.P['CREVICE'] = 0.7; rickify.apply()   # Rick surface look + dark AO contacts (setmatch set_ink/chroma)
     import setcheck; setcheck.all_sets('SET_STREET')   # coplanar, floating props, black slabs, light sources (owner Dec 20)
+    import foliage_pass; print('FOLIAGE', foliage_pass.apply())   # Rick-like bushes, trees and grass (owner Dec 22), after the gates: they judge the props
     try: bpy.ops.file.pack_all()   # textures travel inside the blend (PC / cloud / assembly)
     except Exception as e: print('PACK_WARN', e)
     bpy.ops.wm.save_as_mainfile(filepath=outb, compress=True)

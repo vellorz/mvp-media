@@ -69,3 +69,24 @@ Owner note 5: plan how each scene plays out in detail BEFORE animating, here and
 2. Set and props: S/S2 build the padlock + hasp box, the matching key and keyhole, oven handle, spoon in glass, oven sign, curb heights and shadows.
 3. Journeys, in this order of the owner's worst notes: J1 (S01-S05), J7+J8 (S22-S25), J5 (S19-S20), J4 (S12-S18), then J2, J3, J6.
 4. Each builder shows a rough, moving preview of the acting (low quality, no render queue needed) against this plan to Q BEFORE the PC renders it. Q watches it for the owner's notes one by one.
+
+## E. Added 02:46Z from the owner's STYLE REFERENCE NOTES (02:41Z): Rick's newest video (the spike effect)
+Research: thread "Learn Rick's bounce, hats and pacing". Its measured numbers replace the ones marked (guess) here as soon as they arrive. Never copy his actual gag; do our own.
+1. **Walk bounce** (every walk: S02 soldiers, S05-S06 monk, S12 walkers, S14, S16 family, S20 bakers, S23). Body and head bob once per step; the head follows the body about 2 f later (guess). Heavier people bob slower and deeper.
+2. **HIGH PRIORITY: loose things react.** Anything worn or carried moves a little later than the body, overshoots, settles in 6-10 f (guess).
+   | who | what reacts, and when |
+   |---|---|
+   | soldiers | caps lift off on the slam (f60) and drop back crooked; cross belts swing; cap hops on the key's click |
+   | monk | rope ends swing; spoon in the belt wobbles; bubble bursts push his head back |
+   | shop man | apron flaps on the laugh and on "Nobody"; moustache ends bounce; chin jolt when the oven door comes free |
+   | boy, family | braces, plaits, grandmother's bun, father's hat held on with one hand while running |
+   | tray, tarts | tarts hop when the tray stops; plate tilts and is caught in S25 |
+   | bakers | hats lean back when walking in, tip forward when they stop |
+   | queue | the hats pass a small wave down the line when the shop man counts |
+3. **A 3D thing that gets loose, once or twice, never more:**
+   - S01 -> S02: the slam shakes a stone ball off the gate; it drops with the dust, rolls past the monk's feet in S02 as he says goodbye to everything, and he watches it leave too.
+   - S16: the running family clips the barrel; it rolls out of the picture behind them, the other way.
+4. **2D people inside tight 3D things:** S22: passengers sit in the tram behind the windows, one biting into a tart. Nothing may poke through the tram. Needs the research result; leave out rather than hold S22.
+5. **Through someone's eyes:** S24 f1804-1830 "made by hand": we look down at our own two hands pressing dough into a tin, no body in view; then out to the three bakers. If it isn't clean, keep the plan in section C. One point-of-view moment is enough for this video.
+6. **Scene length and joins:** K sets every join and length from the research on this video plus the other 7. No view shorter or longer than Rick's range.
+Order: 1 and 2 go into M's shared script (all scenes). 3 is done by the gate and queue builders. 4 and 5 are extras that must not hold a scene. 6 mostly needs no new render.

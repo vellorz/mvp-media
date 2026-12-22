@@ -76,6 +76,12 @@ A note is closed only when Q has watched the new clip in motion against the owne
 | 40 | S23 0:56 | door closing poor, left arm fixed for the whole shot, 0:59 near arm partly covered; key turn is good, KEEP | J7/J8 builder, M | armlayer, wholebody, selfmove; key turn frames unchanged | OPEN |
 | 41 | S25 1:03 | plate arm clips in some frames; monk shows both arms; same stance | J7/J8 builder, M, C | armlayer, stancevary | OPEN |
 | 42 | all | the open faults we listed ourselves (DRAFT_FAULTS_FOR_OWNER.md 1-15 + oven door + boy's legs + plain cuts) | see WORKBOARD, CURRENT GOAL | their own rows | OPEN |
+| 43 | style 1, all walks | body and head bob with each step | M | walkbounce: one bob per step, size inside Rick's range (checks thread) | OPEN |
+| 44 | style 2, all, HIGH | hats, props and clothes react to movement | M (shared step), S for loose parts | looseparts: every hat or loose item moves after its body on each hard move, then settles (checks thread) | OPEN |
+| 45 | style 3 | funny loose 3D details that fit the moment | lead (ideas), builders | ideacheck: at least one per video in the plan, none copied from Rick (Q) | planned, S01-S02 and S16 |
+| 46 | style 4 | 2D characters inside tight 3D things without poking through | research thread, J7/J8 builder | passthrough row 15, also for interiors of vehicles | method being studied; S22 tram if it doesn't hold the scene |
+| 47 | style 5 | first-person shots | K + J7/J8 builder | plan names each one; Q looks | S24, optional |
+| 48 | style 6 | scene length and joins exactly like Rick | K, research thread | cut rate, view length, join kind against Rick (K, Q142) | OPEN |
 
 ## Who decides when two tracks touch the same thing
 Arms, legs, hands in motion: M. Card shapes, thickness, faces, outfits, standing poses: C. Props, locks, curbs, light, shadows: S (S2 for interiors). Camera and joins: K. The journey's builder puts it together and answers for the scene. Release for rendering: Q (moving preview) then R.

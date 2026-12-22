@@ -14,6 +14,7 @@ T="$(mktemp -d)"; cp "$IN" "$T/0.blend"; cp "$C" "$T/c.json"; n=0
 # bpy can crash on exit after a good save, so a step counts as done when its file is there
 step() { local nm="$1"; shift; local nx=$((n+1)); $R "$T/$n.blend" "$@" > "$T/$nm.log" 2>&1 || true; if [ -s "$T/$nx.blend" ]; then n=$nx; echo "done  $nm"; elif grep -qE "^[A-Z]+ (OK|NO)" "$T/$nm.log"; then echo "none  $nm (nothing to fix)"; else echo "BROKE $nm"; tail -5 "$T/$nm.log"; exit 1; fi; }
 nx() { echo "$T/$((n+1)).blend"; }
+$R "$T/0.blend" "$M/contactprep.py" "$T/c.json" "$T/c0.json" 2>&1 | grep CONTACTPREP; [ -s "$T/c0.json" ] && mv "$T/c0.json" "$T/c.json"
 if [ $ARMS = 0 ]; then
 step kneefix "$M/kneefix.py" "$T/k.json" --fix "$(nx)"
 step legmatch "$M/legmatch.py" "$T/lm.json" --fix "$(nx)"

@@ -1,0 +1,42 @@
+# run on the blend before lastframe.py (which only changes frame 1001); limb count repeated on the final file: PASS
+limbcheck: LIMBCHECK PASS characters 6 bad character-frames 0 (step 1)
+coplanar: COPLANAR PASS pairs 0
+limbcheck_mw: LIMBCHECK PASS characters 6 bad character-frames 0 (step 1)
+attach: ATTACHCHECK PASS 0
+legjoin: LEGJOIN OK 12 characters | faults {}
+propground: PROPGROUND OK 17 props | faults {}
+contact_notray: CONTACTCHECK FAIL character-frames 32
+legmatch: LEGMATCH OK 0 faults
+blcollide: CONTACTS_OK 148 frames
+camprobe: CAMPROBE flags 2
+hipjoin: HIPJOIN OK 6 characters | faults 0
+screencheck: SCREENCHECK FAIL faults 99 frames 931 1077 characters measured 6
+limbcount_1: LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 214
+beatcheck: BEATCHECK PASS 0 faults, 4 beats
+shoulder_1: SHOULDERGAP FAIL 5/6 arm tracks attached in every frame | faults {'GAP': 1}
+limbroot_1: LIMBROOT OK 3 characters | faults {}
+footlock_1: FOOTLOCK OK 5 planted spans | faults {}
+armpose_1: ARMPOSE OK 6 arms | faults {}
+walkstance_1: WALKSTANCE OK 2 walkers | faults 0
+turnsync_1: TURNSYNC PASS frames 214 fail 0
+facealive_1: FACEALIVE PASS MAXRUN 139
+handjitter_1: HANDJITTER OK 6 arms | faults 0
+lipflap_1: LIPFLAP PASS
+talkcheck_1: TALKCHECK FAIL 1 quotes in range | faults 1
+walkphase_1: WALKPHASE OK 2/2 walks pass
+headgap_1: headgap PASS 213 char-frames, worst {'extra1': (1001, np.float64(-0.099)), 'extra2': (1001, np.float64(-0.192)), 'monk': (931, np.float64(-0.137))} fails 0
+limbcount_2: LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 223
+shoulder_2: SHOULDERGAP OK 6/6 arm tracks attached in every frame | faults {}
+limbroot_2: LIMBROOT FAIL 3 characters | faults {'ARMLEN': 1}
+footlock_2: FOOTLOCK OK 4 planted spans | faults {}
+armpose_2: ARMPOSE FAIL 6 arms | faults {'HANDCROSS': 25}
+walkstance_2: WALKSTANCE OK 1 walkers | faults 0
+turnsync_2: TURNSYNC PASS frames 223 fail 0
+handjitter_2: HANDJITTER FAIL 6 arms | faults 1
+facealive_2: FACEALIVE PASS MAXRUN 139
+lipflap_2: LIPFLAP FAIL
+talkcheck_2: TALKCHECK FAIL 1 quotes in range | faults 1
+walkphase_2: WALKPHASE OK 1/1 walks pass
+headgap_2: headgap PASS 223 char-frames, worst {'extra3': (1001, np.float64(-0.226)), 'monk': (1007, np.float64(-0.125)), 'shopman': (1006, np.float64(-0.107))} fails 0
+handprop: HANDPROP FAIL {'THROUGH': 13, 'SLIP': 4, 'SLIDE': 1}
+GATES_DONE

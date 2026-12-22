@@ -12,5 +12,7 @@ $RUN $F $MF/shouldergap.py $D/fin_sg.json --fix $F
 for k in 1 2; do $RUN $F $MF/armpose.py $D/fin_ap$k.json --contacts $CT --fix $F; done
 $RUN $F $MF/kneefix.py $D/fin_knee.json --fix $F   # real knees, last leg step
 $RUN $F $J/lightpass.py ${LPASS:?} $F
+[ $p = a ] && $RUN $F $J/lastframe.py $F 1001 S12_extra   # the walkers are still walking at the cut
+if [ -n "${SHADOW:-}" ]; then $RUN $F $SHADOW $F $D/final_sh.blend; cp $D/final_sh.blend $F; fi   # opt-in: track S shadowfix.py @83848f5cd draws a hard vertical line on the kerb in S13 (f1050)
 $RUN $F ${EMBED:?} $CT $J/camplan_j4$p.json   # contacts + camera plan travel inside the blend (mvp-bridge mockrun-r-queue checks/embed_inputs.py)
 echo FINISH_DONE

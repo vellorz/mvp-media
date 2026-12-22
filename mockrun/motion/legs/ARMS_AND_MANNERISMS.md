@@ -38,8 +38,8 @@ the exact frames, the path of the hand, and which part moves when. Rick's videos
 Counts are small (17 moments), so these are targets, not hard limits.
 
 ## 3. Code: armact.py
-Ten arm moves (show, fist, sweep, ears, hands_up, wave, hip, mouth, stiff, reach) and eight whole mannerisms (show_off, shake_fist, argue, cover_ears,
-startled, you_do_it, furious, wave_off) that start arm, body, head, legs and face on the frames above. Plan and options: header of the file; `example_arm_plan.json`.
+Ten arm moves (show, fist, sweep, ears, hands_up, wave, hip, mouth, stiff, reach) and nine whole mannerisms (show_off, shake_fist, argue, cover_ears,
+startled, oh_really, furious, wave_off, take_cover) that start arm, body, head, legs and face on the frames above. Plan and options: header of the file; `example_arm_plan.json`.
 
     bpyrun.py -- X.blend armact.py PLAN.json A.blend --legs L.json --faces F.json      arm, body, head
     bpyrun.py -- A.blend legact.py L.json B.blend --contacts CONTACTS.json             legs, their shadows, hands pinned to fixed things
@@ -58,3 +58,12 @@ Rick's sizes for things we changed: arm height and width come from Q22 and the f
   Lisbon kit folder (facekey says MISSING), give it the kit he was built from.
 - Not tested: "reach" on an object, "mouth" with a real cup, side views, seated people, a person who walks during the move, the full check chain (limbchecks.sh) on a finished scene.
 - On a 3/4 view the far arm is hidden (owner's rule), so two-armed moves show one arm there; armact prints HIDDENARM.
+
+## 5. Changed after a viewer judged the first sample without its labels (Dec 22 22:12Z)
+Where these differ from section 1, the viewer's eye won, not the measurement:
+- The hand no longer folds in over the chest on the near side: on our people the elbow then bends inward over the coat and the arm looks broken. It swings out low, then up.
+- When the elbow has to change sides, the lower arm turns first (a soft S for a frame) so the arm is never a straight stick.
+- wave: three small swings (Rick swings once, while walking off). cover_ears: the head leans AWAY from the hand and the face scrunches. you_do_it reads as "oh really?", so it has that name.
+- A bare duck means nothing without a face and a hand: take_cover = duck + hand to the head + scrunched face, then a worried look up.
+- The hop crouches over 5 frames (Rick 3). Holds sink by a hair instead of standing frozen; breathing comes from the scene.
+- furious uses the snarl card; the rage card's teeth look like a grid on the chin.

@@ -3,10 +3,10 @@ as well as mannerisms ... ready to implement for future renders"). Numbers and e
 What it does that a plain hand key does not: the hand travels on a path (close to the body first, then out), the arm keeps its length on every frame, the
 elbow stays on one side, the hand stands dead still in the hold, and the parts of a mannerism (arm, body, head, legs, face) start and land on measured frames.
 ARM MOVES (frames in / hold / out)
-  show 5/13/4 a thing held up and out at shoulder height   fist 3/16/4   sweep 5/20/4 open hand to the other person ("you do it")
-  ears 5/15/4 hand to the side of the head   hands_up 3/17/5 both   wave 4/4/3   hip 5/13/4   mouth 4/5/5 sip, whisper, think
+  show 5/13/4 a thing held up and out at shoulder height   fist 3/16/4   sweep 5/20/4 open hand to the side (oh really? / you do it)
+  ears 5/15/4 hand to the side of the head   hands_up 3/17/5 both   wave 4/18/4, three swings (Rick waves once, 4/4/3, while he walks off: "hold": 4)   hip 5/13/4   mouth 4/5/5 sip, whisper, think
   stiff 3/21/4 both arms pressed down and out, furious   reach 5/6/3 to an object: "to": "OBJECT" (arrives on its centre), or "at_world": [x, y, z]
-MANNERISMS (arm + body + head + legs + face): show_off, shake_fist, argue, cover_ears, startled, you_do_it, furious, wave_off
+MANNERISMS (arm + body + head + legs + face): show_off, shake_fist, argue, cover_ears, startled, oh_really, furious, wave_off, take_cover
 PLAN.json: [{"char": "S13_shopman", "move": "ears", "side": 1, "at": 1050}, {"char": "S13_shopman", "manner": "argue", "side": 1, "at": 1100}]
   "at" = the frame on which the pose is REACHED (put it on the word); side = +1 / -1 = the rig's arm (_h31 / _h3-1); options: hold, size
   python bpyrun.py -- X.blend armact.py PLAN.json OUT.blend [--legs LEGPLAN.json] [--faces CUES.json]
@@ -18,9 +18,9 @@ from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; PLAN = json.load(open(a[0])); OUT = a[1]; O = bpy.data.objects; sc = bpy.context.scene
 arg = lambda k: a[a.index(k) + 1] if k in a else None
 # hand goal and way point in head widths from the shoulder: x outward, z up; "head" = measured from the head pivot; pole = where the elbow points
-ARM = dict(show=dict(t=(5, 13, 4), to=(.76, .14), via=(-.10, -.42), pole=(.2, -1)), fist=dict(t=(3, 16, 4), to=(.52, .46), via=(.45, -.35), pole=(.8, -.6)),
-           sweep=dict(t=(5, 20, 4), to=(.60, -.14), via=(-.16, -.36), pole=(.1, -1)), ears=dict(t=(5, 15, 4), head=(.50, .36), via=(.42, -.38), pole=(1, -.4)),
-           hands_up=dict(t=(3, 17, 5), to=(.54, .42), via=(.45, -.35), pole=(.8, -.6), both=1), wave=dict(t=(4, 4, 3), to=(.70, .42), via=(.55, -.25), pole=(.6, -.8)),
+ARM = dict(show=dict(t=(5, 13, 4), to=(.76, .14), via=(.38, -.50), pole=(.2, -1)), fist=dict(t=(3, 16, 4), to=(.52, .46), via=(.45, -.35), pole=(.8, -.6)),
+           sweep=dict(t=(5, 20, 4), to=(.60, -.14), via=(.36, -.55), pole=(.1, -1)), ears=dict(t=(5, 15, 4), head=(.50, .36), via=(.42, -.38), pole=(1, -.4)),
+           hands_up=dict(t=(3, 17, 5), to=(.54, .42), via=(.45, -.35), pole=(.8, -.6), both=1), wave=dict(t=(4, 18, 4), swing=(.15, 6), to=(.55, .47), via=(.55, -.25), pole=(.6, -.8)),
            hip=dict(t=(5, 13, 4), to=(.12, -.62), via=(.35, -.55), pole=(1, .1)), mouth=dict(t=(4, 5, 5), head=(.10, .13), via=(.30, -.45), pole=(.8, -.6)),
            stiff=dict(t=(3, 21, 4), to=(.28, -.70), via=(.25, -.70), pole=(1, .2), both=1), reach=dict(t=(5, 6, 3), via=None, pole=(.2, -1)))
 # parts of a mannerism, frames counted from "at". body / head = [(frame, degrees away from the acting arm (+ = away), lift in HW), ...]; face = [(from, to, cards)]
@@ -28,11 +28,12 @@ MAN = dict(
     show_off=dict(arm=[('show', 0, 1, {})], body=[(-5, 0, 0), (0, 4, .02), (13, 4, .02), (17, 0, 0)], head=[(-4, 0, 0), (1, 5, 0), (13, 5, 0), (17, 0, 0)], face=[(-5, -2, 'blink'), (-1, 17, 'smug_laugh')]),
     shake_fist=dict(arm=[('fist', 0, 1, dict(beat=[8]))], body=[(-3, 0, 0), (0, -3, 0), (16, -3, 0), (20, 0, 0)], head=[(-3, 0, 0), (1, -4, 0), (16, -4, 0), (20, 0, 0)], face=[(-3, -1, 'blink'), (0, 20, 'angry')]),
     argue=dict(arm=[('fist', 0, 1, dict(hold=22, beat=[8]))], legs=[('knee_pop', -1, dict(hold=6))], body=[(-4, 0, 0), (-1, -5, 0), (6, -5, 0), (14, 3, .03), (22, 3, .03), (26, 0, 0)], head=[(8, 0, 0), (15, 9, 0), (22, 9, 0), (26, 0, 0)], face=[(-4, 11, 'angry'), (12, 24, 'shout')]),
-    cover_ears=dict(arm=[('ears', 0, 1, {})], body=[(-5, 0, 0), (0, 4, -.05), (15, 4, -.05), (19, 0, 0)], head=[(-4, 0, 0), (0, -8, -.02), (15, -8, -.02), (19, 0, 0)], face=[(-3, 12, 'closed_annoyed'), (13, 19, 'wink')]),
+    cover_ears=dict(arm=[('ears', 0, 1, {})], body=[(-5, 0, 0), (0, 7, -.05), (15, 7, -.05), (19, 0, 0)], head=[(-4, 0, 0), (0, 9, -.03), (15, 9, -.03), (19, 0, 0)], face=[(-3, 12, 'squeeze'), (13, 19, 'wink')]),
+    take_cover=dict(arm=[('ears', 1, 1, dict(hold=12))], legs=[('duck', 0, {})], body=[(-4, 0, 0), (0, 6, 0), (12, 6, 0), (17, 0, 0)], head=[(-4, 0, 0), (0, 6, -.04), (12, 6, -.04), (17, 0, 0)], face=[(-5, -4, 'shock'), (-3, 9, 'squeeze'), (10, 18, 'panic')]),
     startled=dict(arm=[('hands_up', 0, 1, {})], legs=[('knee_pop', 1, dict(hold=4))], body=[(-3, 0, 0), (0, 5, .04), (4, 3, 0), (17, 3, 0), (22, 0, 0)], head=[(-2, 0, 0), (0, 5, .03), (5, 2, 0), (17, 2, 0), (22, 0, 0)], face=[(-2, -1, 'blink'), (0, 17, 'shock')]),
-    you_do_it=dict(arm=[('sweep', 0, 1, {})], legs=[('knee_pop', -5, dict(hold=2))], body=[(-9, 0, 0), (-6, -5, 0), (0, 3, 0), (20, 3, 0), (24, 0, 0)], head=[(-3, 0, 0), (2, 5, 0), (20, 5, 0), (24, 0, 0)], face=[(-3, -1, 'blink'), (0, 24, 'skeptical')]),
-    furious=dict(arm=[('stiff', 0, 1, {})], legs=[('stance', 0, {})], body=[], head=[(0, 0, 0), (2, 3, 0), (4, -3, 0), (6, 2, 0), (8, 0, 0)], face=[(-3, 24, 'rage')]),
-    wave_off=dict(arm=[('wave', 0, 1, {})], body=[(-4, 0, 0), (0, -3, .02), (4, -3, .02), (7, 0, 0)], head=[(-3, 0, 0), (1, 5, 0), (4, 5, 0), (7, 0, 0)], face=[(-3, 7, 'smug_laugh')]))
+    oh_really=dict(arm=[('sweep', 0, 1, {})], legs=[('knee_pop', -5, dict(hold=2))], body=[(-9, 0, 0), (-6, -5, 0), (0, 3, 0), (20, 3, 0), (24, 0, 0)], head=[(-3, 0, 0), (2, 5, 0), (20, 5, 0), (24, 0, 0)], face=[(-3, -1, 'blink'), (0, 24, 'skeptical')]),
+    furious=dict(arm=[('stiff', 0, 1, {})], legs=[('stance', 0, {})], body=[], head=[(0, 0, 0), (2, 3, 0), (4, -3, 0), (6, 2, 0), (8, 0, 0)], face=[(-3, 24, 'snarl')]),
+    wave_off=dict(arm=[('wave', 0, 1, {})], body=[(-4, 0, 0), (0, -3, .02), (18, -3, .02), (22, 0, 0)], head=[(-3, 0, 0), (1, 6, 0), (6, 3, 0), (12, 7, 0), (18, 4, 0), (22, 0, 0)], face=[(-3, 22, 'laugh')]))
 sm = lambda u: (lambda v: v * v * (3 - 2 * v))(max(0., min(1., u)))
 def track(K, f, i):
     if f <= K[0][0]: return K[0][i]
@@ -111,14 +112,17 @@ for ch, mv, side, at, p in sorted(JOBS, key=lambda j: j[3]):
             for b in p.get('beat', []):      # a re-accent in the hold: the forearm drops and comes back, 3 frames up
                 k = f - at - b
                 if -3 < k < 4: H = H + Vector((s * .03, 0, -.16)) * HW * (sm((k + 3) / 3) if k <= 0 else 1 - sm(k / 3.)) * size
+            if A.get('swing') and at < f < at + hold: amp, per = A['swing']; k = math.sin(2 * math.pi * (f - at) / per) * min(1., (at + hold - f) / 3); H = H + Vector((s * k * amp, 0, -abs(k) * amp * .25)) * HW
+            elif at < f <= at + hold: k = (f - at) / 30.; H = H + Vector((s * .012, 0, -.022)) * HW * k      # the hold sinks a hair: alive, not a slide
             D = H - S; r = D.length
             if r > .985 * LEN:
                 if f == at: bad.append((f, round(r / LEN, 2)))
                 H = S + D * (.985 * LEN / r); D = H - S; r = D.length
-            d0 = side_of(S, R, old[f]['b3'].lerp(old[f]['b3b'], .5)); sg = d0 + (d1 - d0) * min(1., u * 1.6); pr = Vector((-D.z, 0, D.x)) / max(1e-5, math.hypot(D.x, D.z)); lo, hi = 0., LEN
+            d0 = side_of(S, R, old[f]['b3'].lerp(old[f]['b3b'], .5)); sg = d0 + (d1 - d0) * sm(u * 1.15 - .15); sg2 = d0 + (d1 - d0) * sm(u * 2.2);      # when the elbow has to change sides the lower arm turns first: a soft S for a frame, never a stick
+            pr = Vector((-D.z, 0, D.x)) / max(1e-5, math.hypot(D.x, D.z)); lo, hi = 0., LEN
             pts = lambda e: (S + D * .33 + pr * e, S + D * .70 + pr * e * .85); full = lambda e: (lambda x, y: (x - S).length + (y - x).length + (H - y).length)(*pts(e))
             for _ in range(24): m = (lo + hi) / 2; lo, hi = (m, hi) if full(m) < LEN else (lo, m)
-            b1, b2 = pts(lo * sg); w = min(1., u * 4)      # the first frame or two ease out of the old elbow
+            b1, b2 = pts(lo * sg)[0], pts(lo * sg2)[1]; w = min(1., u * 4)      # the first frame or two ease out of the old elbow
             V['b3'][f], V['b3b'][f], V['h3'][f] = old[f]['b3'].lerp(b1, w), old[f]['b3b'].lerp(b2, w), H
         for k, D in V.items():
             o = n[k]; B = o.matrix_parent_inverse.to_3x3().inverted(); put(o, 'location', {f: tuple(old[f]['loc'][k] + B @ (v - old[f][k])) for f, v in D.items()})

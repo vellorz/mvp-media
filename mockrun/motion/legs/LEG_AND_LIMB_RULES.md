@@ -26,7 +26,7 @@ Drop and knee are shares of the leg length. in / hold / out in frames.
 | land | #24 f873-903 climbs out, "furious" | 3/21/3 | 12 % | arrives, plants himself, anger, showdown |
 | duck | #34 f357-372 the shot | 6/10+/5 (out: INFERRED, he never comes back up in the shot) | 40 %, legs get short and stay straight | bang, something flies past, fright |
 | bend | #24 f6-25 "plant" | 5/8/10 | 16 %, knees forward, coat tips forward too | puts down or picks up something low |
-| hop | #10 f1342-1353 leaps out of the grave | crouch 3, air 3, landing 3-4 | crouch 25 %, feet 20 % up in the air, landing 13 % | one-off gag only; 'at' = take-off frame |
+| hop | #10 f1342-1353 leaps out of the grave | crouch 3 (tool: 5), air 3, landing 3-4 | crouch 25 %, feet 20 % up in the air, landing 13 % | one-off gag only; 'at' = take-off frame |
 | shift | #04 f699-712 "couldn't be happier" | 5/14/5 (hold and out INFERRED, the camera leaves) | 0, one foot .22 out, body half of it | cheering, getting comfortable, taking room |
 Also seen, no tool yet: bow with one leg folded (#12 f376-390: 5 in, 5 hold, 4 out, coat about 30 degrees), sitting down (#24 f584-598: about 12 f, hips first,
 then the knees), throwing stance (#34 f0-36: wide, the knee on the side he leans to bends), sideways kick step (#12 f1714-1734).

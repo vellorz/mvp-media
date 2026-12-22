@@ -11,7 +11,7 @@ Moves (Rick, LEG_AND_LIMB_RULES.md; frames in / hold / out; drop and knee as a s
   duck      6 / 10 / 5   knees forward, drop 25 %, feet stay  bang, something flies past (#34 f357-372; there the legs go short and straight by 40 %, which
                          on our people reads as a man who shrinks: second reader, Dec 22. So ours bend)
   bend      5 / 8 / 10   both knees forward, drop 16 %       plants or picks up something low (#24 f6-25)
-  hop       crouch 3, air 3, landing 3-4 frames; 'at' = the take-off frame: knees 25 % before, feet 20 % of the leg up, knees 13 % after (#10 f1342-1353)
+  hop       crouch 5 (Rick 3; on our people that looked like one jump down), air 3, landing 3-4 frames; 'at' = the take-off frame: knees 25 % before, feet 20 % of the leg up, knees 13 % after (#10 f1342-1353)
             going somewhere = key the travel on the root (delta_location) from at to at+3 only; one-off gag, Rick never moves a queue by hopping
   shift     5 / 14 / 5   one foot steps out .22 leg lengths, body goes half way  cheers, gets comfortable (#04 f699-712)
 The plan is a list, "at" = the frame on which the pose must be reached (the word, the bang, the landing):
@@ -32,14 +32,14 @@ a = sys.argv[sys.argv.index('--') + 1:]; PLAN = json.load(open(a[0])); OUT = a[1
 CH = set(filter(None, (a[a.index('--chars') + 1] if '--chars' in a else '').split(','))) | {p['char'] for p in PLAN}
 O = bpy.data.objects; sc = bpy.context.scene; BACK, INSET = .036, .035; TORSO = re.compile(r'_btop(_q\w+|_y[+-]?\d+)?$')
 MOVES = dict(knee_pop=dict(t=(2, 10, 3), drop=.05, knee=.55), land=dict(t=(3, 4, 5), drop=.10, knee=.85), stance=dict(t=(3, 21, 3), drop=.08, knee=.85), duck=dict(t=(6, 10, 5), drop=.25, knee=1.), bend=dict(t=(5, 8, 10), drop=.16), shift=dict(t=(5, 14, 5), drop=0., step=.22), hop=dict(t=(4, 3, 4), drop=.25))
-HOP = {-4: 0., -3: -.25, -2: -.25, -1: -.09, 0: .10, 1: .20, 2: .17, 3: 0., 4: -.13, 5: -.07, 6: -.025, 7: -.005, 8: 0.}      # body height per frame from take-off, share of the leg length (#10 f1342-1353)
+HOP = {-7: 0., -6: -.05, -5: -.13, -4: -.21, -3: -.25, -2: -.24, -1: -.09, 0: .10, 1: .20, 2: .17, 3: 0., 4: -.13, 5: -.07, 6: -.025, 7: -.005, 8: 0.}      # body height per frame from take-off, share of the leg length (#10 f1342-1353)
 TUCK = {0: .02, 1: .07, 2: .07}      # knees give a little in the air (second reader, Dec 22)
 EV = json.load(open(a[a.index('--contacts') + 1])) if '--contacts' in a else []; EV = EV.get('events', EV) if isinstance(EV, dict) else EV
 CAMS = sorted([k for k in sc.timeline_markers if k.camera], key=lambda k: -k.frame)
 def camof(f): return next((k.camera for k in CAMS if k.frame <= f), sc.camera)
 def sm(u): u = max(0., min(1., u)); return u * u * (3 - 2 * u)
 def env(p, f):
-    if p['move'] == 'hop': return float(-4 < f - p['at'] < 8)
+    if p['move'] == 'hop': return float(-7 < f - p['at'] < 8)
     t0, h, t1 = MOVES[p['move']]['t']; h = p.get('hold', h); return sm((f - p['at'] + t0) / t0) if f <= p['at'] else 1 - sm((f - p['at'] - h) / t1)
 def fcv(ob, path, n):
     ad = ob.animation_data or ob.animation_data_create()
@@ -115,7 +115,7 @@ for ch in sorted(CH):
             if d > full * 1.06: stretch.append(f)
             K = H.lerp(A, .5) + side; far = lambda v: cp + (v - cp) * (1 + .6 * BACK / (v - cp).length); PT[k][f] = [H, far(H.lerp(K, .62) + side * .10), far(K), A.lerp(K, .62) + side * .10, A]; FT[k][f] = [A, Q]      # far: a bent leg also stays clearly behind the coat
     if any(abs(v) > 1e-6 or dx[f].length > 1e-6 for f, v in dz.items()):
-        span = lambda p: (p['at'] - 4, p['at'] + 8) if p['move'] == 'hop' else (p['at'] - MOVES[p['move']]['t'][0], p['at'] + p.get('hold', MOVES[p['move']]['t'][1]) + MOVES[p['move']]['t'][2])
+        span = lambda p: (p['at'] - 7, p['at'] + 8) if p['move'] == 'hop' else (p['at'] - MOVES[p['move']]['t'][0], p['at'] + p.get('hold', MOVES[p['move']]['t'][1]) + MOVES[p['move']]['t'][2])
         pin = {}; EASE = 5      # side -> {frame: weight}: how far that hand stays where it is in the world; full while it is at work, eased off over 5 frames
         for p in J:
             u, v = span(p)

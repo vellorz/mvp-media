@@ -7,7 +7,7 @@ d(SW, 66, -14); d('det_wobble_1', 76, -14); d('drop_cloth_cloth_2', 88, -13); d(
 k('A/crowd.mp3', 134, -13, max_s=.8); d('det_coins_0', 150, -17, max_s=.35); d('pop_expression_2', 162, -14); steps(163, 186, 7, -17); d('page_1', 176, -14)
 H('big_door_1', 197, -8, max_s=.45); d(CL, 206, -15); d('pop_expression_1', 218, -15); d('put_down_wood_3', 234, -12); d('det_chime_3', 246, -18, max_s=.4)
 # p03 coat
-d('drop_cloth_cloth_0', 262, -13); d('det_coins_0', 278, -15, max_s=.3); d('det_wobble_3', 288, -15); d(SW, 303, -14); steps(305, 324, 7, -17); d('pop_expression_4', 314, -15)
+d('drop_cloth_cloth_0', 262, -13); H('pop_bubbly_2', 275, -8, max_s=.25); d('det_coins_0', 292, -9, max_s=.35); d('det_coins_0', 301, -15, max_s=.25); d('det_wobble_3', 288, -15); d(SW, 303, -14); steps(305, 324, 7, -17); d('pop_expression_4', 314, -15)
 # p04 tune, canal
 d('det_chime_2', 333, -13, max_s=.5); d('det_chime_0', 345, -14, max_s=.5); d('lay_whip_2', 352, -13); H('pop_bubbly_2', 362, -8, max_s=.3); d('det_chime_1', 372, -15, max_s=.5)
 steps(381, 474, 9, -16); k('B/ducks.mp3', 398, -13, align='start', max_s=.8); d('det_chime_3', 418, -16, max_s=.5); k('B/ducks.mp3', 440, -15, align='start', max_s=.6); d('det_chime_2', 460, -17, max_s=.5)
@@ -49,10 +49,10 @@ H('B/applause.mp3', 1698, -5, align='start', max_s=2.2, fade=.8, hp=120); d('lay
 for i, f in enumerate((1789, 1796, 1803)): d('B/chalk1.mp3', f, -8 - i % 2, keep=1, max_s=.25)
 d('pop_expression_4', 1816, -15)
 for i, f in enumerate((1832, 1837, 1843, 1848, 1853)): d('B/chalk1.mp3', f, -8 - i % 2, keep=1, max_s=.18)
-d('pop_expression_1', 1862, -14); steps(1868, 1880, 6, -14); d('put_down_wood_7', 1889, -11); k('big_reveal_3', 1897, -15, max_s=.4); H('big_bonk_2', 1927, -6, max_s=.5)
+d('pop_expression_1', 1862, -14); steps(1868, 1880, 6, -14); d('put_down_wood_7', 1889, -11); k('big_reveal_3', 1897, -15, max_s=.4); H('big_bonk_2', 1925, -6, max_s=.5); d('drop_cloth_cloth_0', 1929, -13)
 # p19 statue
 H('big_scroll_3', 1945, -10, max_s=.5); steps(1955, 1982, 7, -17); k('A/pigeon.mp3', 1962, -13, max_s=.7); d('put_down_wood_3', 1996, -14); d('pop_expression_2', 2006, -13)
 # p20 band, sign
-d('det_chime_2', 2022, -14, max_s=.7); k('B/ducks.mp3', 2030, -14, align='start', max_s=.6); H('det_rattle_2', 2043, -10, max_s=.35); d('A/creak.mp3', 2050, -13, max_s=.4); H('impact_wood_1', 2078, -7, max_s=.4); d('B/ducks.mp3', 2084, -13, max_s=.5)
+d('det_chime_2', 2022, -14, max_s=.7); k('B/ducks.mp3', 2030, -14, align='start', max_s=.6); H('det_rattle_2', 2043, -10, max_s=.35); d('A/creak.mp3', 2050, -13, max_s=.4); H('impact_wood_1', 2079, -7, max_s=.4); d('put_down_wood_3', 2087, -15, max_s=.2); d('B/ducks.mp3', 2084, -13, max_s=.5)
 if __name__ == '__main__':
-    go(W + 'B/mix/v8', '/home/user/voB/vo.wav', 2095 / 30, W + 'B/mus3.mp3', L, bed_eq=BX[:9] + [[4000, 7], [8000, 6], [12000, 5], [16000, 2]], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=3.5))
+    go(W + 'B/mix/v9', '/home/user/voB/vo.wav', 2095 / 30, W + 'B/mus3.mp3', L, bed_eq=BX[:9] + [[4000, 7], [8000, 6], [12000, 5], [16000, 2]], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=3.5))

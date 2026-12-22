@@ -21,9 +21,9 @@ for f in (869, 889, 910): d('lay_clatter_%d' % (f % 3), f + 2, -17)
 d(SW, 929, -14); d(CL, 937, -14); d('pop_bubbly_2', 952, -7)
 # p08 ocean, crash
 H('A/wind.mp3', 966, -11, max_s=.9, fade=.4); d('A/creak.mp3', 980, -14); d(SW, 1006, -12); d('paper_slide_3', 1012, -15); d('A/wind.mp3', 1018, -14, max_s=.6)
-H('big_gate_3', 1043, -3, max_s=.9, fade=.6); C('lay_debris_0', 1043, -12); d(SW, 1052, -13); H('A/hay1.mp3', 1063, -4, max_s=1.0, fade=.6); d('drop_cloth_cloth_0', 1074, -11)
+H('big_gate_3', 1043, -3, max_s=.9, fade=.6); C('lay_debris_0', 1043, -12); d(SW, 1045, -13); H('A/hay1.mp3', 1051, -4, max_s=1.0, fade=.6); d('drop_cloth_cloth_0', 1065, -11)
 # p09 farmers, chicken
-k('det_run_0', 1080, -12, align='start', max_s=1.05); d('A/hay2.mp3', 1100, -18, max_s=.4); d('det_rattle_1', 1113, -13); d('pop_expression_2', 1127, -14); H('put_down_tray_metal_2', 1139, -8, max_s=.5); d('A/hay2.mp3', 1141, -14, max_s=.4); d('det_chime_1', 1156, -15, max_s=.7); d(SW, 1153, -14); d('lay_fire_1', 1166, -18, max_s=.4); d(CL, 1172, -13)
+k('det_run_0', 1080, -12, align='start', max_s=1.05); d('A/hay2.mp3', 1100, -18, max_s=.4); d('det_rattle_1', 1113, -13); d('pop_expression_2', 1127, -14); steps(1132, 1150, 6, -16); H('put_down_tray_metal_2', 1152, -8, max_s=.5); d('det_chime_1', 1156, -15, max_s=.7); d(SW, 1153, -14); d('lay_fire_1', 1166, -18, max_s=.4); d(CL, 1172, -13)
 # p10 train, ship, hill
 k('A/train.mp3', 1190, -9, max_s=.7); H('big_bite_1', 1196, -9, max_s=.4); k('A/ship.mp3', 1212, -8, max_s=.7); d('A/drag.mp3', 1220, -13, max_s=.4); d('put_down_wood_7', 1229, -12)
 for i, f in enumerate((1241, 1264, 1287)): k('A/drag.mp3', f, -13 - i, align='start', max_s=.5)
@@ -44,4 +44,4 @@ H('thud_book_1', 1896, -4, max_s=.45); C('impact_wood_1', 1896, -14); L.a('lay_b
 # p15 poster and cloud
 d(SW, 2016, -15); d('det_chime_2', 2026, -14, max_s=.8); d('pop_bubbly_2', 2046, -10); k('A/rain.mp3', 2055, -10, align='start', max_s=1.0, fade=.4); d('pop_expression_3', 2064, -14); d('det_bubble_2', 2076, -13)
 if __name__ == '__main__':
-    go(W + 'A/mix/v2', '/home/user/vo/vo.wav', 2094 / 30, W + 'A/mus1.mp3', L, bed_eq=[[40, 2]] + BX[1:], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=3.5))
+    go(W + 'A/mix/v3', '/home/user/vo/vo.wav', 2094 / 30, W + 'A/mus1.mp3', L, bed_eq=[[40, 2]] + BX[1:], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=3.5))

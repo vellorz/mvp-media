@@ -628,8 +628,8 @@ BH = Vector((-bh0.x, bh0.y, bh0.z)); kloc(bh, a14, BH); kloc(bh, f_reach - 4, BH
 kloc(bh, f_mouth, MOUTH); kloc(bh, b14 + 1, MOUTH)
 key_hide(T_take, [(a12, b12), (a14, f_grab)])
 for o in T_take.children_recursive: key_hide(o, [(a12, b12), (a14, f_grab)])
-tb = tart('J4_tart_boy', col12); hold(tb, bh, (0.0, -0.012, 0.018 / BOYS))
-tbb = tart('J4_tart_boy_bitten', col12, bitten=True); hold(tbb, bh, (0.0, -0.012, 0.018 / BOYS))
+tb = tart('J4_tart_boy', col12); hold(tb, bh, (0.05, -0.012, 0.018 / BOYS))
+tbb = tart('J4_tart_boy_bitten', col12, bitten=True); hold(tbb, bh, (0.05, -0.012, 0.018 / BOYS))
 f_bt = f_mouth + 3
 for o in [tb] + list(tb.children_recursive): key_hide(o, [(f_grab, f_bt)])
 for o in [tbb] + [c for c in tbb.children_recursive if not c.name.endswith('_bitecut')]: key_hide(o, [(f_bt, b14)])
@@ -655,8 +655,8 @@ for k, f in enumerate(range(a15 + 2, f_eyes - 1, 4)): chew.append((f, 'squeeze' 
 chew += [(f_eyes - 1, 'surprise'), (f_eyes, 'starstruck')]
 face_seq(boy15, chew, b15)
 bh15 = boy15['objs']['S13_boy_h31']; b150 = bh15.location.copy(); up = b150 + Vector((-0.02, -0.11, 0.42))
-for f_, d_ in ((0, (0, 0, 0)), (4, (0, 0, .005)), (10, (.07, 0, -.20)), (16, (.08, 0, -.19)), (20, (.09, 0, -.12)), (25, (.08, 0, -.15)), (29, (.08, 0, -.15))): kloc(bh15, a15 + f_, up + Vector(d_))      # the tart comes down after the bite: chewing mouth and big eyes stay uncovered (Q)
-t15 = tart('J4_tart_S15', col13, bitten=True); hold(t15, bh15, (0.0, -0.012, 0.018 / BOYS))
+for f_, d_ in ((0, (.22, 0, -.08)), (5, (.24, 0, -.15)), (10, (.27, 0, -.20)), (16, (.28, 0, -.18)), (20, (.29, 0, -.08)), (25, (.28, 0, -.13)), (29, (.28, 0, -.13))): kloc(bh15, a15 + f_, up + Vector(d_))      # the tart comes down after the bite: chewing mouth and big eyes stay uncovered (Q)
+t15 = tart('J4_tart_S15', col13, bitten=True); hold(t15, bh15, (0.05, -0.012, 0.018 / BOYS))
 for o in [t15] + [c for c in t15.children_recursive if not c.name.endswith('_bitecut')]: key_hide(o, [(a15, b15)])
 CONTACTS.append({'shot': 'S15', 'char': 'S13_boy', 'hand': 'h31', 'prop': t15.name, 'grab': a15, 'release': b15 - 1, 'kind': 'hold'})
 wb15 = boy15['objs']['S13_boy_lean']; w150 = wb15.location.copy()

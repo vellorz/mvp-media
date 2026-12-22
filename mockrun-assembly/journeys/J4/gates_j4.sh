@@ -22,6 +22,7 @@ q blcollide $RUN $B $MO/blcollide.py --contacts --out $O/blcollide.json
 q facedir $RUN $B /home/user/w/8no9kp_m3/mockrun/motion/facedir.py $O/facedir.json --contacts $CT      # row 53 (Q)
 q foliage $RUN $B /home/user/w/foliage/foliagecheck.py --frames ${FOLF:-931,1000,1077}
 q headseat $RUN $B $CF/bl_headseat.py x --check
+q handjoin $RUN $B $J/palm.py x --check      # hand on the end of its arm
 q camprobe $RUN $B $H/camprobe.py $PL
 q beatcheck $PY w/nomqq7/camfollow/beatcheck.py $B $PL $O
 q screencheck $RUN $B $H/screencheck.py $PL $CT $O/screencheck.json

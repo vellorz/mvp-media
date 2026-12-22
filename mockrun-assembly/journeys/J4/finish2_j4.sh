@@ -7,6 +7,7 @@ export BODYDIRS=${BODYDIRS:-$C/kit_cast2/bodycards:$C/kit_draft/bodycards:/home/
 CT=$OUT/j4$p.contacts.json; s(){ n=$1; shift; { "$@"; } > $T/$n.log 2>&1; echo "$n $(date +%T) $(grep -aE '^[A-Z_]+ ?(OK|PASS|FAIL)|_OK|Error|broke' $T/$n.log | tail -1 | cut -c1-170)"; }
 export FACEDIRS=$C/kit_cast2/face2cards:$C/kit_lisbon/face2cards:$C/kit_draft/face2cards:/home/user/kit_j4/face2cards
 if [ -z "${TAIL:-}" ]; then      # TAIL=1: only the steps after K's reframe again (start = fin/r.blend or fin/pre.blend)
+if [ -z "${FROM2:-}" ]; then      # FROM2=1: start at the limb step with fin/2.blend as it is (only hands or props changed)
 s facedir $RUN $D/out.blend $C/bl_facedir.py $T/fd.blend; [ -s $T/fd.blend ] || cp $D/out.blend $T/fd.blend      # face, coat front and toes point the same way (C)
 s sideface $RUN $T/fd.blend $C/bl_sideface.py $T/0.blend all; [ -s $T/0.blend ] || cp $T/fd.blend $T/0.blend
 [ $p = b ] && { export KITS=$C/kit_lisbon:$C/kit_cast2:$C/kit_draft; s bite $RUN $T/0.blend $C/bl_act.py $T/0b.blend $C/plans/boy_bite.json; [ -s $T/0b.blend ] && cp $T/0b.blend $T/0.blend; s family $RUN $T/0.blend $C/bl_act.py $T/0f.blend $C/plans/family_run.json; [ -s $T/0f.blend ] && cp $T/0f.blend $T/0.blend; }      # chew, surprise, best ever with crumbs (C)
@@ -14,6 +15,7 @@ s headseat $RUN $T/0.blend $C/bl_headseat.py $T/0h.blend; [ -s $T/0h.blend ] && 
 s stance $RUN $T/0.blend $C/bl_stance.py $T/1.blend ${STANCEPLAN:-}; [ -s $T/1.blend ] || cp $T/0.blend $T/1.blend
 cp $T/1.blend $T/2.blend      # M's legfix.sh steps; its re-checks run in gates_j4.sh, side by side, on the final file
 for g in walkstance legjoin hipjoin armcap legmatch kneefix; do SWMIN=122 s $g $RUN $T/2.blend $M/$g.py $T/$g.json --fix $T/2.blend; done
+fi
 i=0; LST=; for g in ${GROUPS_:?}; do i=$((i+1)); LST=$LST,$T/L$i.blend      # GROUPS_ = "CHAR,CHAR,.. CHAR,.." people who touch each other stay in one group
 { $RUN $T/2.blend $J/limbshard.py cut $T/c$i.blend $g; bash $M/limbfix.sh $T/c$i.blend $CT $T/L$i.blend ${HANDS:+--hand $HANDS}; SWMIN=116 $RUN $T/L$i.blend $M/kneefix.py $T/kn$i.json --fix $T/L$i.blend; $RUN $T/L$i.blend $J/limbshard.py note $T/L$i.blend.scene.json; } > $T/limb$i.log 2>&1 & done; wait
 grep -haE "BROKE|^CHECK .*FAIL" $T/limb*.log | cut -c1-170
@@ -28,6 +30,8 @@ json.dump(ev, open(out, 'w'), indent=1); print('contacts', len(ev))
 P
 CT=$T/3.blend.contacts.json
 F=$D/final.blend; cp $T/3.blend $F
+[ $p = b ] && { s palm $RUN $F $J/palm.py $T/pm.blend J4_tart_boy=S12_boy:h3-1 J4_tart_boy_bitten=S12_boy:h3-1 J4_tart_S15=S13_boy:h31; [ -s $T/pm.blend ] && cp $T/pm.blend $F; }      # the tart lies in the painted hand
+[ $p = a ] && { s palm $RUN $F $J/palm.py $T/pm.blend J4_tart_shopman=S13_shopman:h31; [ -s $T/pm.blend ] && cp $T/pm.blend $F; }
 FO=${FOL:-/home/user/w/foliage}; s foliage $RUN $F $FO/foliage_pass.py $T/fol.blend; [ -s $T/fol.blend ] && cp $T/fol.blend $F      # real leaves instead of green balls (owner, row 54)
 s lightpass $RUN $F $J/lightpass.py ${LPASS:?} $F
 [ $p = a ] && s lastframe $RUN $F $J/lastframe.py $F 1001 S12_extra

@@ -62,7 +62,7 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
     if 'S10' in V2:
         a('v3_sleeve_0',754,-11+det,max_s=.4,pan=-.15,keep=1); a('v3_sleeve_3',763,-12+det,max_s=.4,pan=.15,keep=1); d('put_down_wood_7',778,-13); d('put_down_wood_3',783,-11); H('big_egg_2',787,-9,max_s=.6); d('det_bubble_2',795,-13); d('put_down_plate_wood_0',798,-16); steps((770,803,841,877),-18)
         H('big_dough_1',809,-8,max_s=.4); H('big_dough_0',817,-9,max_s=.4); H('big_dough_2',825,-9,max_s=.4)
-        d('press_whisk_metal_3',849,-13); d('lay_clatter_1',858,-16,max_s=.3); d('det_bubble_3',867,-14); d(SW,881,-15)
+        d('press_whisk_metal_3',849,-13); d('lay_clatter_1',858,-16,max_s=.3); a('det_bubble_3',864,-13+det,max_s=.15,keep=1); a('det_bubble_1',868,-15+det,max_s=.12,keep=1); a('det_bubble_2',872,-14+det,max_s=.15,keep=1); d(SW,881,-15)
     if 'S11' in V2:
         d('lay_fire_1',891,-15,max_s=.6); d('paper_slide_3',899,-15,max_s=.5); d('pop_expression_2',907.5,-19,max_s=.15); steps((915,),-15); H('put_down_tray_metal_2',904,-9,max_s=.5); d('pop_boing_1',911,-14,max_s=.3); d(CL,925,-17)
     if 'S19' in V2:
@@ -76,11 +76,11 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         d(CL,1511,-17); H('big_reveal_3',1518,-2,max_s=1.3,fade=.7); d(SW,1516,-15); d(CL,1524,-13,max_s=.15); d(SW,1529,-14); d(CL,1538,-13,max_s=.15); d('det_chime_3',1552,-17,max_s=.8); d(CL,1572,-18)
         a('v3_blow_a',1541,-9+det,max_s=.2,keep=1); a('v3_blow_b',1545,-10+det,max_s=.25,keep=1)
     if 'S12' in V2:   # frames read from the version 2 previews; nobody walks before f955
-        steps((955,963,971,979,987,995),-16); steps((967,983,999),-18); d(SW,974,-17); d(CL,945,-18)
+        a(os.path.abspath('sharp/sugar_trickle.wav'),931,-27+det,align='start',max_s=.9,fade=.2,pan=.1,keep=1); steps((937,945,953,961,969,977,985,993),-17); steps((967,983,999),-18); d(SW,974,-17); d(CL,945,-18)
     if 'S13' in V2:
-        steps((1010,1015,1020),-16); d(CL,1036,-18); d('lay_bite_0',1059,-15,max_s=.25); H('det_wobble_1',1068.6,-13,max_s=.5); d('big_burnt_0',1071,-19,max_s=.7); d('pop_expression_4',1074,-15,max_s=.2)
+        steps((1009,1015,1021),-16); d(CL,1041,-18); d('lay_bite_0',1059,-15,max_s=.25); H('det_wobble_1',1068.6,-13,max_s=.5); d('big_burnt_0',1071,-19,max_s=.7); d('pop_expression_4',1074,-15,max_s=.2); a('put_down_wood_3',1071.5,-18+det,max_s=.1,keep=1); a('grab_1',1047,-17+det,max_s=.12,keep=1)
     if 'S14' in V2:
-        steps((1090,1094,1098),-15); d(CL,1102,-14); a('grab_1',1110,-15+det,max_s=.15,keep=1); H('big_bite_1',1117,-8,max_s=.7,hp=90); a('drop_cloth_cloth_2',1115.8,-9+hero,max_s=.3)
+        steps((1093,1098,1103),-15); d(CL,1106,-15); a('grab_1',1110,-15+det,max_s=.15,keep=1); H('big_bite_1',1117,-8,max_s=.7,hp=90); a('drop_cloth_cloth_2',1115.8,-9+hero,max_s=.3)
     if 'S15' in V2:
         d('lay_debris_0',1124,-17,max_s=.5); d('pop_bubbly_3',1135,-14); d('det_chime_1',1141,-21,max_s=.6)
     if 'S16' in V2:

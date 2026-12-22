@@ -101,6 +101,7 @@ def light(f, d, lit=(1.04, 1.0, .95), body=(.52, .53, .62), face=(.74, .76, .85)
 
 
 def cardmat(path, face=0.0, gain=1.0, round_=(0, 0, 1, 1)):
+    if 'face2cards' in path: import facefix; path = facefix.clean(path)
     n = 'RKC_' + os.path.basename(path); m = bpy.data.materials.get(n)
     if m: return m
     m = bpy.data.materials.new(n); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear()
@@ -140,6 +141,15 @@ def find(sub, name):
 
 
 ACT = []      # every baked person, for check.py
+
+
+class Hand(dict):
+    """hand positions per frame. Asking for a hand whose arm is hidden behind the body is a FLOATING PROP: reported when the blend is saved (HIDDEN)"""
+    LOG = {}
+
+    def __getitem__(s, f):
+        if f not in s.on: Hand.LOG.setdefault(s.tag, set()).add(f)
+        return dict.__getitem__(s, f)
 
 
 class Actor:
@@ -247,7 +257,8 @@ class Actor:
     def bake(s, a, b, cam):
         """cam(f) -> world position of the lens on frame f"""
         T = s.T; fr = range(a, b); s.a, s.b = a, b; s.plan_feet(a); R = s.rnd; p1, p2, w1, w2 = R.uniform(0, 6.28), R.uniform(0, 6.28), R.uniform(24, 31), R.uniform(37, 49); on = {f for f in fr if s.span is None or any(x <= f < y for x, y in s.span)}
-        rt, rr, ll, lr, hl, hr = {}, {}, {}, {}, {}, {}; H = {1: {}, -1: {}}; HA = {1: {}, -1: {}}; arms = {1: {}, -1: {}}; legs = {1: {}, -1: {}}; armon = {1: set(), -1: set()}; s.M = {}; s.HM = {}; s.HW = {1: {}, -1: {}}; prev = None
+        rt, rr, ll, lr, hl, hr = {}, {}, {}, {}, {}, {}; H = {1: {}, -1: {}}; HA = {1: {}, -1: {}}; arms = {1: {}, -1: {}}; legs = {1: {}, -1: {}}; armon = {1: set(), -1: set()}; s.M = {}; s.HM = {}; s.HW = {1: Hand(), -1: Hand()}; prev = None
+        for k in (1, -1): s.HW[k].on, s.HW[k].tag = armon[k], (s.n if hasattr(s, 'n') else '?', k)
         for f in fr:
             C = Vector(cam(f)); x, y, z = track(T['x'], f), track(T['y'], f), track(T['z'], f); pos = Vector((x, y, z))
             if s.rel: M0 = s.rel(f); pos = M0 @ pos

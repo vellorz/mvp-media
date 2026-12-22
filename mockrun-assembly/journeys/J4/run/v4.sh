@@ -1,0 +1,3 @@
+cd /home/user; R="bpyenv/bin/python w/8no9kp/mockrun/motion/bpyrun.py --"
+bpyenv/bin/python mvp-media/mockrun-assembly/journeys/J4/j4_build.py mm/mockrun-assembly/rig/rig_bookseller.blend w/occupu/mockrun-sets/blends/street_QUEUE_DAY.blend w/occupu/mockrun-sets/blends/street_QUEUE_DUSK.blend /home/user/kit_j4 w/rnzi6r/mockrun-2026-12-19/lead/plan/shotplan.json w/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json /home/user/mt/v4/j4_build.blend > /home/user/mt/v4/build.log 2>&1
+for p in a b c; do $R /home/user/mt/v4/j4_build.blend mvp-media/mockrun-assembly/journeys/J4/j4_split.py /home/user/mt/v4/j4$p $p > /home/user/mt/v4/split_$p.log 2>&1 & done; wait; echo BUILT >> /home/user/mt/v4/build.log

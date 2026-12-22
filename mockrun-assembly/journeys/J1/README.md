@@ -2,7 +2,7 @@
 All acting is posed by hand on the finished v3 blend. `run_v4.sh BASE OUT` builds it in about 2 minutes: camera (j1cam, travel_k, K's k_j1cam), act_soldiers.py (doors, key, iron ring, second monastery f215-260), act_monk.py (f97-467), bubbles, shadowfix, foliage last. `FOL=""` leaves the trees out: same acting, previews much faster.
 Inputs: v4_inputs/base.blend (BASE), v4_inputs/fc (FC), v4_inputs/sf (SF); KIT = merged cast kit from 8lsacm.
 Don't run limbfix/armpose on it. Names: legs `_actleg/_actfoot`, spoon `spoon_act`, key `KEY2`, paper `recipe_act`, ring `J1_gate_ring`. Contacts: J1.contacts.json. Sound frames: sounds_v4.json.
-Checks (Dec 22): facedir OK, headseat PASS, coplanar PASS, linkfix PASS, propground OK, wholebody OK; armlayer 6 single frames in quick turns; armjump lists quick swings M judged fine; attachcheck gave no result line. Not run yet: seamcheck, setmatch, lightonchar, viewcheck.
+Checks (Dec 22): facedir OK, headseat PASS, coplanar PASS, linkfix PASS, propground OK, wholebody OK; armlayer 6 single frames in quick turns; armjump lists quick swings M judged fine; attachcheck gave no result line. seamcheck PASS f30, f230, f390. lightonchar (one frame each, 360 px, tree-free blend): PASS f60, f130, f385; faces pass everywhere; FAIL body shade too weak f195 (monk .78, left soldier 1.0, his floor shadow angle off), f310 (.86), f435 (1.0). propbirth (B): only the letter at the collar, meant. Not run: setmatch, viewcheck.
 
 # J1: gate shots S01-S05 (f0-466), one camera journey on cam_S01
 - `J1_out.blend` packed, ready to render. cam_S02..S05 and CHR_/SHC_S02..S05 are aliases of the S01 ones for the per-shot PC driver.

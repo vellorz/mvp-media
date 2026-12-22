@@ -23,8 +23,8 @@ LIMITS = {
     'BOX lid':   'lid pivot rotation X: 0 shut, down to -1.92 open',
     'BOX hasp':  'BOX_hasp_pv rotation X: 0 down over the staple, -1.5 lifted',
     'BOX lock':  'BOX_lock_swing rotation X: 0 hanging, -0.9 tipped up so the underside faces us. BOX_lock_body location Z: 0 shut, -0.018 '
-                 'open; only when open may it turn on Z (0 to 1.2). BOX_key location Z: 0 seated, -0.05 out; slide at roll 0, turn (rotation Z) 0 to 1.57 while seated. '
-                 'Over a table: tip to -0.85 to slide the key, settle to -0.5 to turn it (the key then shows side-on).',
+                 'open; only when open may it turn on Z (0 to 1.2). BOX_key location Z: 0 seated, +0.05 out (its +Z points down, out of the lock); slide at roll 0, turn (rotation Z) 0 to 1.57 while seated. '
+                 'Over a table: tip to -0.92 to slide the key, settle to -0.62 to turn it (the key then shows side-on).',
     'OVEN door': 'pivot rotation X: 0 shut, 1.3 open',
 }
 

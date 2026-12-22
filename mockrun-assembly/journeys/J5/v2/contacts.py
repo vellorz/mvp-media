@@ -9,6 +9,6 @@ c('S20', 'S20_shopman', -1, 'recipe_S20', 1399, 1407); c('S20', 'S20_shopman', 1
 c('S20', 'S20_shopman', 1, 'S20_key_pocket', 1452, 1459)
 c('S20', 'S20_baker1', -1, 'S20_rollpin', 1455, 1508); c('S20', 'S20_baker3', -1, 'S20_tray', 1481, 1508)
 OWN = [dict(hand='S20_pov_handL', prop='recipe_S20', grab=1408, release=1419), dict(hand='S20_pov_handR', prop='S2_ironbox_lid', grab=1408, release=1425), dict(hand='S20_pov_handR', prop='BOX_hasp', grab=1427, release=1429),
-       dict(hand='S20_pov_handL', prop='BOX_lock_body', grab=1426, release=1451), dict(hand='S20_pov_handR', prop='BOX_lock_body', grab=1432, release=1435), dict(hand='S20_pov_handR', prop='BOX_key', grab=1437, release=1451)]
-SOUND = dict(oven_grip=1366, oven_door=[1370, 1382], heat_whoosh=1382, lid_shut=1425, hasp=1429, lock_hooked=1432, lock_snap=1434, key_in=[1438, 1441], key_turn=[1441, 1446], key_out=[1446, 1448], lock_tug=1449, key_pocket=1459, baker_steps=dict(A=[1455, 1475], B=[1468, 1489], C=[1481, 1501]))
+       dict(hand='S20_pov_handL', prop='BOX_lock_body', grab=1426, release=1451), dict(hand='S20_pov_handR', prop='BOX_lock_body', grab=1432, release=1434), dict(hand='S20_pov_handR', prop='BOX_key', grab=1436, release=1448)]
+SOUND = dict(oven_grip=1366, oven_door=[1370, 1382], heat_whoosh=1382, lid_shut=1425, hasp=1429, lock_hooked=1432, lock_snap=1434, key_in=[1438, 1440], key_turn=[1440, 1444], key_out=[1444, 1447], lock_tug=[1449, 1451], key_pocket=1459, baker_steps=dict(A=[1455, 1475], B=[1468, 1489], C=[1481, 1501]))
 json.dump(E, open(sys.argv[1], 'w'), indent=1); json.dump(dict(own_view=OWN, sound=SOUND), open(sys.argv[1].replace('.json', '.extra.json'), 'w'), indent=1)

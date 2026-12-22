@@ -38,16 +38,16 @@ def run(door):
     lg = mesh('S19_logs', [wood, end], logs); vis(lg, (A, B)); follow(lg, A, B, lambda f: O['S19_baker1_lean'].matrix_world @ Matrix.Translation((.17, -.062, .135)))
     # helper 2: leans on the peel, hops back from the heat, then swings it down towards the oven
     c = Perf('S19_baker2', 'baker2', A, B, cam, 1.05, .95)
-    c.set(x=[(A, 2.88), (1383, 2.88), (1387, 2.97), (B, 2.94)], y=[(A, 2.22), (B, 2.22)], yaw=[(A, -45)], lean=[(A, 3), (1368, 6), (1380, 4), (1386, 14), (1392, 3), (1398, -7)], hx=[(A, .03), (1368, -.02), (1381, .03), (1390, 0)],
+    c.set(x=[(A, 2.88), (1383, 2.88), (1387, 2.97), (B, 2.94)], y=[(A, 2.10), (B, 2.10)], yaw=[(A, -45)], lean=[(A, 3), (1368, 6), (1380, 4), (1386, 14), (1392, 3), (1398, -7)], hx=[(A, .03), (1368, -.02), (1381, .03), (1390, 0)],
           hip=[(A, -.01), (1370, -.03), (1382, -.045), (1385, .06), (1388, -.05), (1392, 0)], head=[(A, (0, 0, -3)), (1370, (0, 0, 5)), (1383, (0, 0, 0)), (1386, (.02, .01, 9)), (1396, (-.02, 0, -5))],
           face=[(A, 'neutral'), (1366, 'hmm_curly'), (1383, 'shock'), (1391, 'happy')])
-    c.feet = {1: [(1300, 1301, 2.97, 2.22), (1383, 1387, 3.06, 2.22)], -1: [(1300, 1301, 2.83, 2.22), (1383, 1387, 2.91, 2.22)]}
+    c.feet = {1: [(1300, 1301, 2.97, 2.10), (1383, 1387, 3.06, 2.10)], -1: [(1300, 1301, 2.83, 2.10), (1383, 1387, 2.91, 2.10)]}
     c.arm[1] = [(A, ('at', -.15, .16)), (1386, ('at', -.10, .24), 3), (1396, ('at', -.20, .17), 7)]; c.bake()
     def peel(bm):
         cyl(bm, .013, 1.15, Matrix.Translation((0, 0, .0)) @ Matrix.Rotation(math.pi / 2, 4, 'Y')); box(bm, .21, .016, .30, Matrix.Translation((0, 0, .70)), 0, .006)
-    pl = mesh('S19_peel', [flat('v2_peelwood', (.60, .37, .17))], peel); vis(pl, (A, B)); tilt = [(A, 4), (1383, 4), (1386, 14), (1391, 4), (1398, -20)]
+    pl = mesh('S19_peel', [flat('v2_peelwood', (.60, .37, .17))], peel); vis(pl, (A, B)); tilt = [(A, 4), (1383, 4), (1386, 14), (1391, 4), (1398, -12)]
     def pm(f):
-        h = O['S19_baker2_h31'].matrix_world.translation; R = O['S19_baker2'].matrix_world.to_3x3().to_4x4(); return Matrix.Translation(h) @ R @ Matrix.Translation((0, .018, 0)) @ Matrix.Rotation(math.radians(track(tilt, f)), 4, 'Y') @ Matrix.Translation((0, 0, .10))
+        h = O['S19_baker2_h31'].matrix_world.translation; R = O['S19_baker2'].matrix_world.to_3x3().to_4x4(); return Matrix.Translation(h) @ R @ Matrix.Translation((0, -.02, 0)) @ Matrix.Rotation(math.radians(track(tilt, f)), 4, 'Y') @ Matrix.Translation((0, 0, .10))
     follow(pl, A, B, pm)
     # sign on the oven
     ov = O['S2_bigoven2'].matrix_world.translation

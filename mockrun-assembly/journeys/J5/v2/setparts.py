@@ -10,6 +10,8 @@ def oven():
     p1 = P.install_oven(1, 1384); O = bpy.data.objects; vis_like(p1, O['S2_bigoven1_body']); p1['pivot'].rotation_euler = (0, 0, 0); L1 = O['S2_bigoven1_firebox_light']; L1.animation_data_clear(); L1.hide_render = True; L1.data.energy = 0
     p = P.install_oven(2, 1384); O = bpy.data.objects; pv = p['pivot']; g = p['grip']; g.location.x = -.13; vis_like(p, O['S2_bigoven2_body'])
     OPEN = 1.22
+    for q in O['S2_bigoven2_door'].material_slots:      # a lighter door, so his dark hand shows on it
+        m = q.material.copy(); m.name = 'v2_door_iron'; nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); l = b.inputs['Base Color'].links[0]; h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Value'].default_value = 3.0; nt.links.new(l.from_socket, h.inputs['Color']); nt.links.new(h.outputs[0], b.inputs['Base Color']); q.link = 'OBJECT'; q.material = m
     for f in range(A, B): pv.rotation_euler.x = OPEN * door_u(f); pv.keyframe_insert('rotation_euler', index=0, frame=f)
     for c in pv.animation_data.action.fcurves:
         for k in c.keyframe_points: k.interpolation = 'LINEAR'

@@ -32,3 +32,9 @@ Story in one sentence. Why now (dated links). What people type (phrases). How bi
 
 ## Proof that the gate works (Dec 22 2026)
 "King's guards burn houses at the Christmas coronation" looked excellent on demand and news and was rejected: more than 20 Shorts already tell it.
+
+## Update, Dec 22 2026: TikTok and Instagram need a signed-in search
+Tried on the PC with an empty browser profile and no login: all 8 story searches were blocked on both apps (login wall or error). Two Instagram topic pages opened and showed nothing on our stories, which proves little. So:
+- Don't spend another run on logged-out searches. Do the web searches limited to tiktok.com and instagram.com, write both apps as NOT RUN, and ask the owner once per video: go ahead without it, or search in the app on their phone (give the 2 phrases).
+- Ask as soon as the idea passes the other rows, so the answer is there before the voice take.
+- Never use the owner's signed-in browser without their yes, and never get past a login wall or CAPTCHA.

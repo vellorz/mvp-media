@@ -17,7 +17,7 @@ N=dict(S01=[(60,'impact','gate','impact_gate_wood','wood',dict(hero=True)),(88,'
  S15=[], S17=[],
  S16=[(1159,'step','run','step_stone','stone',{}),(1191,'step','family','step_stone','stone',{})],
  S22=[(1612,'press','photo','click_switch','metal',{})],
- S18=[(1350,'drop','cloth','drop_cloth_cloth','cloth',dict(hero=True))],
+ S18=[(1354,'drop','cloth','drop_cloth_cloth','cloth',dict(hero=True))],
  S19=[(1366,'grab','oven bar','grab','',{}),(1382,'door','oven door','door_door_metal','metal',{})],
  S20=[(1425,'door','box lid','thud_crate','wood',dict(hero=True)),(1434,'press','lock snaps','press_key_metal','metal',dict(gain_db=2.)),(1444,'press','key turns','press_key_metal','metal',{})],
  S21=[(1516,'grab','tart','grab','',{})],

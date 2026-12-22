@@ -57,7 +57,7 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         a(CL,677,-15+det,max_s=.3,keep=1); a('det_swipe_1',744,-15+det,max_s=.25,keep=1)
         for i,f in enumerate((601,606,610)): a('lay_cloth_%d'%i,f,-21+i+det,max_s=.08,keep=1)   # thread strains
         a('v3_pop',612,-6+det,max_s=.13,keep=1); a('pop_bubbly_1',612,-10+det,max_s=.12,keep=1); a('det_swipe_1',614,-17+det,max_s=.1,keep=1); a('v3_ping',615,-7+det,max_s=.85,fade=.45,pan=.2,keep=1)
-        a('det_coins_2',629,-18+det,max_s=.08,keep=1); a('det_coins_3',638,-21+det,max_s=.07,keep=1); a(cut('v3_coin_0','coinend',.95,1.36),652,-20+det,max_s=.4,keep=1)
+        a('det_coins_2',628,-18+det,max_s=.08,keep=1); a('det_coins_3',636,-21+det,max_s=.07,keep=1); a(cut('v3_coin_0','coinend',.95,1.36),646,-20+det,max_s=.4,keep=1)
         a('v3_sleeve_1',562,-19+det,max_s=.3,keep=1); a('lay_cloth_1',747,-16+det,max_s=.2,keep=1)
     if 'S10' in V2:
         a('v3_sleeve_0',754,-11+det,max_s=.4,pan=-.15,keep=1); a('v3_sleeve_3',763,-12+det,max_s=.4,pan=.15,keep=1); d('put_down_wood_7',778,-13); d('put_down_wood_3',783,-11); H('big_egg_2',787,-9,max_s=.6); d('det_bubble_2',795,-13); d('put_down_plate_wood_0',798,-16); steps((770,803,841,877),-18)
@@ -86,11 +86,11 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
     if 'S16' in V2:
         a('det_run_3',1157,-13+det,align='start',max_s=.9,keep=1); a('det_run_0',1181,-12+det,align='start',max_s=.95,keep=1); d(CL,1166,-16); d('pop_expression_1',1186,-16); d(SW,1196,-15)
     if 'S17' in V2:   # the queue stands: cloth, pointing and coins, no footsteps
-        d(SW,1227,-16); d(CL,1240,-16); d('pop_expression_2',1252,-17,max_s=.2); d(CL,1266,-17); d('det_coins_0',1283,-16,max_s=.6)
+        a('pop_bubbly_2',1229,-19+det,max_s=.12,keep=1); d(CL,1239,-16); steps((1256,1262,1268,1274,1280),-22); d('pop_expression_2',1252,-17,max_s=.2); d(CL,1266,-17); d('det_coins_0',1283,-16,max_s=.6)
     if 'S22' in V2:   # nobody walks: phone up, photo, phone down, tram comes in from the back
         d(SW,1591,-16); d('put_down_plate_wood_1',1600,-17,max_s=.3); d('det_chime_0',1613,-20,max_s=.5); d(SW,1631,-17); a('det_tram_0',1640,-9+det,max_s=1.9,align='start',fade=.7,keep=1); d('det_chime_2',1652,-18,max_s=.6); d(CL,1626,-18)
     if 'S18' in V2:
-        a('big_whoosh_1',1306,-15+det,max_s=.3,keep=1); d(CL,1338,-13); H('big_cloth_2',1350,-9,max_s=.35); d('pop_expression_3',1346,-16)
+        a('big_whoosh_1',1306,-15+det,max_s=.3,keep=1); a('lay_cloth_0',1317,-17+det,max_s=.25,keep=1); a('lay_cloth_1',1323,-18+det,max_s=.25,keep=1); d(CL,1344,-15); H('big_cloth_2',1354,-9,max_s=.35); d('pop_expression_3',1346,-16)
     if 'S23' in V2:
         a('door_open_wood_1',1714,-14+det,max_s=.6,keep=1); steps((1710,1717,1723),-18); H('big_door_2',1729,-6,max_s=.7); C('lay_iron_1',1730,-15); d('det_rattle_2',1734,-15,max_s=.2)
         steps((1737,1746),-17); d('grab_1',1762,-15); a('det_lock_2',1766,-12+det,max_s=.15,keep=1); H('v2_padlock_3',1772,-8,max_s=.4); a('det_lock_1',1779,-15+det,max_s=.12,keep=1); a('det_rattle_1',1782,-15+det,max_s=.12,keep=1); a('det_lock_3',1788,-14+det,max_s=.12,keep=1); a('det_coins_1',1791,-17+det,max_s=.3,keep=1)

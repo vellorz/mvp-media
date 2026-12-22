@@ -613,5 +613,53 @@
    "ends": "rest",
    "soft": true
   }
+ ],
+ "scene_starts": [
+  0,
+  113,
+  272,
+  347,
+  401,
+  467,
+  1211,
+  1357,
+  1399,
+  1509,
+  1585,
+  1697,
+  1799,
+  1876
+ ],
+ "see_ok": [
+  {
+   "kind": "OVERFACE",
+   "thing": "spoon_act S01_monk",
+   "who": "checks thread",
+   "frames": [
+    334,
+    357
+   ],
+   "why": "he tastes the soup he dreams of; the independent verifier watched S03 and did not name it"
+  },
+  {
+   "kind": "OVERFACE",
+   "thing": "tart_S21 S21_monk",
+   "who": "checks thread",
+   "frames": [
+    1513,
+    1545
+   ],
+   "why": "the hot tart is tossed up past his face, a moment each way; the independent verifier watched every frame of this scene and did not name it"
+  },
+  {
+   "kind": "OVERFACE",
+   "thing": "S20_rollpin S20_baker1",
+   "who": "checks thread",
+   "frames": [
+    1473,
+    1508
+   ],
+   "why": "rolling pin on his shoulder, beside eyes and mouth; the independent verifier watched every frame of this scene and did not name it"
+  }
  ]
 }

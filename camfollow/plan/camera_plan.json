@@ -1894,5 +1894,10 @@
    "hold_zoom": 0.045
   }
  ],
- "beats_doc": "Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90."
+ "beats_doc": "Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.",
+ "subjects_by_shot": {
+  "S22": {
+   "tart": "S2_counter_tray"
+  }
+ }
 }

@@ -109,6 +109,7 @@ if __name__ == "__main__":
     next(b for b in out if "spoon" in b["words"])["target"] = {"prop_fill": 0.14}   # held up beside his face, both in frame
     j["beats"] = out
     j["subjects"].update(passer1="extra1", poster="S2_POSTER", tart="tart_custard", spoon="spoon_S01", gate_leaf="GATE_leafR", bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
+    j["subjects_by_shot"] = {"S22": {"tart": "S2_counter_tray"}}
     j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "
                       "new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.")
     json.dump(j, open(p, "w"), indent=1)

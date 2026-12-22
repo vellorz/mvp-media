@@ -174,3 +174,6 @@ on one, 9.75 s anywhere. Rough cut 1 (S01-S09): 4 views, 11.75 s on the gate = F
 
 `reactpush.py plan.json` (owner check 8) runs on the plan before a build: reaction words need a reaction beat with the actor at 40 % of frame height
 or a face at 15 %, spoken lines need the speaker's face. Rick's camera pushes 0-11 % on reactions, so the push itself only warns.
+
+`seencheck.py BLEND plan OUT --shots S16 --clips DIR` (owner-issue row 18): renders two small stills per beat, with and without the named subject; the
+pixels that differ are the subject as the camera sees it. Then compares the rendered clip on those pixels. About 20 s per beat on 4 cloud cores.

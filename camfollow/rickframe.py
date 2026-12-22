@@ -301,7 +301,7 @@ def resolve(plan, shot, role):
     """Object for a plan role in one shot: the shot's own rig (S05_monk) first, then the plan's subjects map, then the
     role name itself, then the only other rig of that role in the blend (nearest shot number)."""
     if not role: return None
-    name = plan.get("subjects", {}).get(role, role); tail = name.split("_", 1)[-1] if re.match(r"S\d+_", name) else name
+    name = plan.get("subjects_by_shot", {}).get(shot, {}).get(role) or plan.get("subjects", {}).get(role, role); tail = name.split("_", 1)[-1] if re.match(r"S\d+_", name) else name
     for n in (shot + "_" + tail, shot + "_" + role, name, role):
         if n in bpy.data.objects: return bpy.data.objects[n]
     c = _rigs(tail, role); cam = next((s["cam"] for s in plan["shots"] if s["shot"] == shot), None)

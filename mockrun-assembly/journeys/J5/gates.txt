@@ -1,12 +1,12 @@
 coplanar_pc: COPLANAR PASS pairs 0
 limbcheck: LIMBCHECK PASS characters 7 bad character-frames 0 (step 1)
-contact: CONTACTCHECK FAIL character-frames 351
+contact: CONTACTCHECK FAIL character-frames 350
 attach: ATTACHCHECK PASS 0
 limbcount: LIMBCOUNT OK 7/7 characters clean | 0 bad character-frames of 348
 legjoin: LEGJOIN FAIL 15 characters | faults {'WALKFEET': 1}
 shoulder: SHOULDERGAP OK 14/14 arm tracks attached in every frame | faults {}
-armpose: ARMPOSE FAIL 14 arms | faults {'REVELBOW': 1, 'BACKREACH': 1}
-limbroot: LIMBROOT FAIL 7 characters | faults {'ARMLEN': 4, 'LIMBW': 5}
+limbroot: LIMBROOT FAIL 7 characters | faults {'ARMLEN': 8, 'LIMBW': 5}
+armpose: ARMPOSE FAIL 14 arms | faults {'ROOTMERGE': 3, 'HANDCROSS': 3}
 propground: PROPGROUND FAIL 28 props | faults {'SINK': 2, 'POINTBASE': 2}
 blcollide: CONTACTS_OK 152 frames
-hipjoin: HIPJOIN OK 7 characters | faults 0
+hipjoin: HIPJOIN FAIL 7 characters | faults 1

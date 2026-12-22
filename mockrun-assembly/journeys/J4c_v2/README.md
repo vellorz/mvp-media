@@ -18,6 +18,6 @@
 - `run_j4c.sh OUTDIR` now runs everything in one go, about 8 min (build, act, limbs, lastfix.sh, worn.py for the hat, details_v3.py, reviewfix.py). Needs also the worktree 8no9kp_new (branch 8no9kp @9b5a28e6 or newer).
 - Curb: the line stands 18 cm further out on the street; the cards face the camera, so a foot reaches up to .2 m towards the kerb. curbfeet.py (kbeb2u) passes on every frame.
 - S18: the shop man turns at f1331 to the SOLD OUT board, the picture widens to it (lens and shift). Monk and boy are off stage in both shots, he stood in front of the board.
-- Details: straw hat jumps at f1229 when the lanterns come on; 4 hops out of the line at f1259, 5 takes his place at f1279-1293; chalk on the shop man's fingers and forehead, dust from the board.
-- contactcheck FLOAT on crowd4 (f1260-1277) and crowd5 (f1280-1293) is those hops: they are in the air on purpose.
+- Details: straw hat jumps at f1229 when the lanterns come on; 4 walks out of the line f1258-1281, 5 walks up into his place f1272-1303 (steps.py: jointed legs, one foot planted; the owner disliked hops with stiff legs, Dec 22 21:31Z); chalk on the shop man's fingers and forehead, dust from the board.
+- crowd3 bends his knees when the lanterns come on and straightens up; feet stay down. Leg objects are named _actleg.
 - Then `last_j4c.sh`: K's finalcam (fast zooms 4 -> 2), calmer start, floating dust hidden, Q's hem_clean (leg openings), cloth clear of the kerb, faceink, contacts and plan embedded.

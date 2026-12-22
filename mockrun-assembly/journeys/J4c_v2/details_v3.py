@@ -2,7 +2,7 @@
   props     the monk's tray and the boy's tart are hidden with their owners (offstage.py hides only the people)
   line      the story teller (4) hops out of the line onto the street to see how long it is, hops once more on the spot; the one behind (5) hops into his place
   chalk     the shop man has just chalked SOLD OUT: chalk on his fingers, a smear on the forehead once he has wiped it, dust that trickles off the board while he stares at it
-Whole-figure hops use delta keys on the root, legs and body move as one piece. Run last, before reviewfix.py (camera)."""
+Run after steps.py and worn.py, before reviewfix.py (camera)."""
 import bpy, sys, math, random, json
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; sc = bpy.context.scene; O = bpy.data.objects; F0, F1 = 1211, 1356; rnd = random.Random(17)
@@ -24,31 +24,28 @@ if im:
     p[side, 3] = 0; X = (np.arange(w)[None, :] / w - .507) / .3714; Y = (1 - np.arange(h)[:, None] / h - .5286) / .3829; p[(X * X + Y * Y > 1.03) & (abs(Y) < .48), 3] = 0      # and the outline of that side hair
     p[skin, :3] = (.329, .251, .282); im.pixels.foreach_set(p.ravel()); im.update(); im.pack(); print('HAIR', int(skin.sum()), int(side.sum()))
 
-def hops(ch, H):
-    """H = [(first frame, last frame, dx, dy, height)]"""
-    r = O[ch]; at = Vector((0, 0, 0))
-    def key(f, v): r.delta_location = v; r.keyframe_insert('delta_location', frame=f)
-    key(F0, at)
-    for f0, f1, dx, dy, h in H:
-        to = at + Vector((dx, dy, 0))
-        for f in range(f0, f1 + 1):
-            t = (f - f0) / (f1 - f0); key(f, at.lerp(to, t) + Vector((0, 0, 4 * h * t * (1 - t))))
-        at = to
-    for fc in r.animation_data.action.fcurves:
-        if fc.data_path == 'delta_location':
-            for p in fc.keyframe_points: p.interpolation = 'LINEAR'
-hops('S12_crowd4', [(1259, 1265, -.05, -.36, .07), (1271, 1277, 0, 0, .10)])
-hops('S12_crowd5', [(1279, 1285, -.40, .11, .06), (1287, 1293, -.38, .11, .06)])
-
 # one clean arc for the hat: up from f1228, top at f1233, down on the head at f1239 (worn.py held it flat in the air for five frames)
 q = O['S12_crowd3_hat']
 for fc in q.animation_data.action.fcurves:
     if fc.data_path == 'location' and fc.array_index == 2:
-        z0 = fc.evaluate(1227); up = fc.evaluate(1234) - z0
+        z0 = fc.evaluate(1215); up = .105
         for p in fc.keyframe_points:
             f = p.co.x
+            if 1216 <= f <= 1245: p.co.y = z0
             if 1228 <= f <= 1239: p.co.y = z0 + up * (1 - ((1233 - f) / (5 if f < 1233 else 6)) ** 2); p.interpolation = 'LINEAR'
         fc.update()
+
+# swaps that a viewer noticed (verifier, Dec 22 21:40Z): his eyes changed sides for one frame at the turn (f1329); the hand never opened when the cloth fell
+def show(o, on):                              # on = {frame: visible} on top of what is there
+    fc = o.animation_data.action.fcurves.find('hide_render') if o.animation_data and o.animation_data.action else None; was = {f: (fc.evaluate(f) > .5) if fc else o.hide_render for f in range(F0, F1 + 1)}
+    for f in on: was[f] = not on[f]
+    for f in range(F0, F1 + 1): o.hide_render = was[f]; o.keyframe_insert('hide_render', frame=f)
+    for k in o.animation_data.action.fcurves.find('hide_render').keyframe_points: k.interpolation = 'CONSTANT'
+for o in O:
+    if o.name.startswith('S12_shopman_d_stuck_grin~QL'): show(o, {1329: False})
+    if o.name.startswith('S12_shopman_d_oh~QL'): show(o, {1329: True})
+OPEN = range(1337, 1350)
+show(O['S12_shopman_h31_hand'], {f: False for f in OPEN}); show(O['S12_shopman_h31_hand_open'], {f: True for f in OPEN})
 
 def chalk(name, col, e):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = 1
@@ -100,6 +97,6 @@ for n, (x, y) in {'sack.002': (-2.52, 2.20), 'sack.003': (-1.38, 2.25), 'sack.00
 sc['clip_ok'] = json.dumps([dict(a=a_, b=b_, who='builder of S17-S18', frames='1211-1356', why='plants: flowers and leaves grow out of their pot or box and touch each other; looked at in the preview, nothing cuts through a hard edge')
     for a_, b_ in (('balflower.*', 'balpot.*'), ('flower[.0-9]*', 'flowerbox.*'), ('flower[.0-9]*', 'flower[.0-9]*'))])
 sc['details'] = json.dumps([
-    dict(shot='S17', what='his straw hat jumps when the lanterns come on; one man steps out of the line, the next takes his place', has='crowd3_hat_F|crowd4_btop', f0=1229, f1=1293),
+    dict(shot='S17', what='his straw hat jumps when the lanterns come on; one man walks out of the line to look, the next walks up into his place', has='crowd3_hat_F|crowd4_btop', f0=1229, f1=1301),
     dict(shot='S18', what='chalk dust falls from the board, chalk on his fingers and forehead', has='V3_dust|V3_smear', f0=1317, f1=1356)])
 sc.frame_set(F0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('DETAILS_OK')

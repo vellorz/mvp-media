@@ -40,7 +40,8 @@ CARDPY=$PY s coat $RUN $D/sh.blend $N/reoutfit.py $D/co.blend $CF $KIT/bodycards
 s offstage $RUN $D/co.blend $J/offstage.py $D/of.blend S12_crowd8:1211:1357 S12_monk:1211:1357 S12_boy:1211:1357      # 8 stands exactly behind 7; monk and boy have no part here and stood before the board
 s pass $RUN $D/of.blend $J/passlimit.py $D/pa.blend
 W8=$W/8no9kp_new PY=$PY s lastfix bash $N/lastfix.sh $D/pa.blend $D/act.contacts.json $D/lf      # weight shifts, far arm, elbow jumps, mittens, cloth
-HL=$W/8no9kp_new/mockrun/motion; s hat $PY $HL/bpyrun.py -- $D/lf/h7.blend $HL/worn.py $D/worn.json --contacts $D/act.contacts.json --fix $D/hat.blend --pop S12_crowd3:1229:.5      # his hat jumps when the lanterns come on
+HL=$W/8no9kp_new/mockrun/motion; s steps $RUN $D/lf/h7.blend $N/steps.py $D/steps.blend      # jointed legs: real steps, bent knees
+s hat $PY $HL/bpyrun.py -- $D/steps.blend $HL/worn.py $D/worn.json --contacts $D/act.contacts.json --fix $D/hat.blend
 s details $RUN $D/hat.blend $N/details_v3.py $D/det.blend      # stepping out of the line, chalk
 s review $RUN $D/det.blend $N/reviewfix.py $D/final.blend      # door light, dusk pool, push-in on the count, S18 widens to the board
 $RUN $D/final.blend $CF/bl_facedir.py x --check 2>&1 | grep -aE 'FACEDIR' | tail -1

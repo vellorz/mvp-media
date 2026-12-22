@@ -256,7 +256,7 @@ def farland(z=-60, sea_x=None):
         for j in range(0, 13):
             x, y = i * 24 + R.uniform(-2, 2), 10 + j * 26
             if sea_x is not None and x > sea_x - 6: continue
-            box((24.8, 27, 1), C[R.randrange(5)], (x, y, z - 1), (0, 0, R.uniform(-.05, .05)), bev=0)
+            box((28, 30, 1), C[R.randrange(5)], (x, y, z - 1 - R.uniform(0, .25)), (0, 0, R.uniform(-.05, .05)), bev=0)
             for k in range(4): lathe([(0, 0), (1.5, .4), (1.7, 1.4), (1.0, 2.6), (0, 3.0)], mats.flat('fl_tree', (.08, .17, .04), .9), (x - 10 + 6 * k, y - 12.3, z), seg=8, name='ftree', smooth=80)
             if R.random() < .16: box((3.4, 2.2, 2), mats.flat('fl_h', (.66, .56, .42)), (x, y, z), name='farm'); box((3.6, 2.4, 1.2), mats.flat('fl_r', (.36, .12, .06)), (x, y, z + 2), bev=.4)
     ground((900, 900), C[0], (0, 300, z - 1.2))

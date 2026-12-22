@@ -139,6 +139,9 @@ def find(sub, name):
     raise FileNotFoundError(name)
 
 
+ACT = []      # every baked person, for check.py
+
+
 class Actor:
     """a = Actor('scientist', head='baker3', body='extra3'); a.set(x=[...], ...); a.arm[1] = [...]; a.walk(...); a.bake(f0, f1, cam)
     tracks: x y z lean(deg, + to screen right) hip(+-height) hx head(dx, dz, deg) yaw face size; arms per side 1 = screen right, -1 = screen left (front view)
@@ -275,6 +278,7 @@ class Actor:
                 legs[k][f] = (hipP, hipP.lerp(kn, .72), kn, kn.lerp(ank, .28), ank, t)
         keyxyz(s.root, 'location', rt); keyxyz(s.root, 'rotation_euler', rr); s.root.scale = (s.size,) * 3; keyxyz(s.lean, 'location', ll); keyxyz(s.lean, 'rotation_euler', lr); keyxyz(s.hp, 'location', hl); keyxyz(s.hp, 'rotation_euler', hr)
         if len(T['turn']) > 1 or T['turn'][0][1]: keyxyz(s.root, 'rotation_euler', {f: (0, 0, rr[f][2]) for f in fr}); s.root.rotation_mode = 'YXZ'; put(fcs(s.root, 'rotation_euler', 3)[1], {f: math.radians(track(T['turn'], f)) for f in fr})
+        s.AP, s.LP, s.AON, s.on = arms, legs, armon, on; ACT.append(s)
         s.cards(a, b, on, armon, H, HA); ink = flatmat('RK_ink', INK); lon = on - {f for x, y in s.nolegs for f in range(x, y)}
         for k in (1, -1):
             s.tube(f'arm{k:+d}', {f: arms[k][f] for f in fr}, TUBE, ink, armon[k] & on, a, b); s.tube(f'leg{k:+d}', {f: legs[k][f][:5] for f in fr}, TUBE, ink, lon, a, b); s.tube(f'foot{k:+d}', {f: legs[k][f][4:] for f in fr}, TUBE * 1.12, ink, lon, a, b, poly=True)

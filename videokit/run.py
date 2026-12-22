@@ -5,7 +5,7 @@ import places, rig
 from rig import *
 for p in sorted(glob.glob(H + '/scenes/p*.py')): s = importlib.util.spec_from_file_location(os.path.basename(p)[:-3], p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
 def build(n, res=(1080, 1920), spp=4):
-    a, b, fn = places.PARTS[n]; sc = rig.scene(a, b, res, spp); c = sc.cycles; c.denoising_prefilter = 'FAST'; fn(a, b); return sc
+    places.HILL[0] = None; a, b, fn = places.PARTS[n]; sc = rig.scene(a, b, res, spp); c = sc.cycles; c.denoising_prefilter = 'FAST'; fn(a, b); return sc
 if __name__ == '__main__':
     n, mode, *r = sys.argv[1:]; a, b, _ = places.PARTS[n]; low = mode in ('still', 'sheet'); t = time.time(); sc = build(n, (1080, 1920), 4)
     if low: sc.render.resolution_percentage = int(os.environ.get('PCT', 40))

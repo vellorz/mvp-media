@@ -24,7 +24,7 @@ def p03a(a, b):
     for k in range(26): t = 2.4 * k; r = 25 + 1.3 * k; x, y = r * math.cos(t), r * math.sin(t) + 6; (y > -4) and rick_tree.bush(f'cb{k}', (x, y, 0), 2.2, 2.0, 5, 14, .10, seed=k, green=(.10, .19, .04))
     ir = mats.flat('vk_iron', (.045, .055, .055), .5, .3); wd = mats.flat('vk_pole', (.30, .16, .06), .7); gun = []
     for i in range(30):      # the ring of guns, all pointing in
-        t = 6.283 * (i + .5) / 30; r = 17.6 + .5 * (i % 2); e = empty('gun', (r * math.cos(t), r * math.sin(t), 0)); e.rotation_euler = (0, 0, t - math.pi / 2); lathe([(0, 0), (.20, .02), (.22, .2), (.15, 1.5), (.18, 1.55), (.10, 1.55), (0, 1.4)], ir, (0, -.35, .62), (math.radians(-68), 0, 0), e, 14, 'barrel')
+        t = 6.283 * (i + .5) / 30; r = 17.6 + .5 * (i % 2); e = empty('gun', (r * math.cos(t), r * math.sin(t), 0)); e.rotation_euler = (0, 0, t + math.pi / 2); lathe([(0, 0), (.20, .02), (.22, .2), (.15, 1.5), (.18, 1.55), (.10, 1.55), (0, 1.4)], ir, (0, -.35, .62), (math.radians(-68), 0, 0), e, 14, 'barrel')
         for sx in (-1, 1): lathe([(.42, -.05), (.42, .05), (.34, .05), (.34, -.05), (.42, -.05)], wd, (sx * .34, 0, .42), (0, math.pi / 2, 0), e, 18, 'wheel'); box((.04, .74, .05), wd, (sx * .34, 0, .40), par=e); box((.04, .05, .74), wd, (sx * .34, 0, .05), par=e)
         if i % 3 == 0 and not -2.2 < t - 6.283 < -1.1: tent((21.5 * math.cos(t), 21.5 * math.sin(t), 0), 1.5, t + 1.57 * 3)
         if i % 5 == 1: campfire((19.8 * math.cos(t), 19.8 * math.sin(t), 0), 1.6, 60)

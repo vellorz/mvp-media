@@ -152,9 +152,12 @@ def best_ever(p):    # the bite of his life
     for a in B: p.ring(a, 58, 40, 0, 0, True); p.oval(p.e[a], 12, -14, 13, 13, WHITE); p.oval(p.e[a], -14, 14, 7, 7, WHITE); p.brow(a, -104, 6, 18); p.blush(a, 34 * a, 78)
     p.open([(-70, -22), (0, -10), (70, -26), (58, 26), (26, 52), (-10, 54), (-48, 32)], .26, .42)
     for x, y in ((-88, 20), (84, 24), (66, 58), (-62, 62)): p.oval(p.m, x, y, 6, 5, (196, 134, 60), 4)
-def chew(p):         # cheek full, thinking it over
+def chew(p):         # thinking it over; swap with chew2 every 3 frames. No cheek line: beside the mouth it read as a nose (owner: no noses)
     p.lidded(-1, .55, 8); p.dot(1, 20, 32, 8); p.brow(-1, -64, 0, 8); p.brow(1, -92, 0, 16)
-    p.line(p.m, [(28, -40), (62, -34), (76, -4), (60, 28), (30, 34)], 9); p.mouth([(-30, 4), (-14, -6), (0, 6), (14, -4), (26, 4)], 12)
+    p.mouth([(-34, 4), (-17, -7), (0, 7), (17, -5), (34, 5)], 12); p.oval(p.m, 58, 16, 6, 5, (196, 134, 60), 4)
+def chew2(p):        # jaw to the other side
+    p.lidded(-1, .55, 8); p.dot(1, 20, 32, 8); p.brow(-1, -60, 0, 8); p.brow(1, -96, 0, 16)
+    p.mouth([(-10, 12), (6, 22), (24, 20), (40, 8)], 13); p.oval(p.m, 58, 16, 6, 5, (196, 134, 60), 4)
 def stuck_grin(p):   # the laugh stops, the grin has not heard yet
     p.ring(-1, 44, 12); p.ring(1, 38, 10, 0, 0, False, .3, .16); p.brow(-1, -88, 4, 14); p.brow(1, -66, -8, 4)
     p.grit(82, 24, -16, 5); p.line(p.e[1], [(54, 20), (68, 26)], 6); p.line(p.e[1], [(52, 34), (62, 46)], 6)
@@ -193,7 +196,7 @@ FACES = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, 
 USE = {                                                    # who needs which (plans_v2 section C); 'python3 newfaces.py --kits' redraws them all
     'kit_lisbon': {'monk': 'wistful homesick yawn exhausted lick hungry phew focus sly quiet_pride hope lost_smile heat_blast eyes_both_ways',
                    'shopman': 'stuck_grin laugh_gone inspect not_for_me eyes_both_ways sly quiet_pride phew'},
-    'kit_cast2': {'soldier': 'effort strain_red phew sly not_for_me', 'boyL': 'best_ever chew hope lick'},
+    'kit_cast2': {'soldier': 'effort strain_red phew sly not_for_me', 'boyL': 'best_ever chew chew2 hope lick'},
     'kit_draft': {**{k: 'best_ever lick hope' for k in ('mum', 'dad', 'kid1', 'kid2')}, **{k: 'focus heat_blast quiet_pride eyes_both_ways' for k in ('baker1', 'baker2')},
                   **{k: 'not_for_me inspect lick' for k in ('extra2', 'extra3')}}}
 SHUT = {'yawn', 'phew', 'quiet_pride', 'heat_blast'}

@@ -1,4 +1,4 @@
-"""hipover.py (track M, owner Dec 22 19:13Z, 0:32 and 0:34: "his body is far to the left while his legs are off to the side", "his back leg is barely
+"""hipfix.py (track M; the check alone lives in the checks thread's hipover.py, this one also repairs, owner Dec 22 19:13Z, 0:32 and 0:34: "his body is far to the left while his legs are off to the side", "his back leg is barely
 connected"). Standing legs are one painted card that stays where it is while the bean leans over it. hipjoin only asks if a leg top still touches the bean.
 Every frame, every person on a standing card, seen from the shot camera, in head widths:
   SIDEHIP  the middle of the two leg tops is more than SIDE away from the middle of the bean's bottom
@@ -6,8 +6,8 @@ Every frame, every person on a standing card, seen from the shot camera, in head
   OFFFEET  the middle of the bean's bottom is not over the feet: more than OVER outside the outer foot
 --fix leans the leg card along with the hips: the feet stay where they are, the leg tops go under the middle of the bean (a shape key, keyed per frame;
 the shadow twin gets the same). Then the lean reads as one body from the feet to the head. OFFFEET cannot be fixed here: less lean, or a step.
-  python bpyrun.py -- X.blend hipover.py OUT.json [--chars A,B] [--fix OUT.blend]        env SIDE .09 RIM .03 OVER .05
-Walking legs (_wleg curves) are tested for SIDEHIP and EDGELEG only.
+  python bpyrun.py -- X.blend hipfix.py OUT.json [--chars A,B] [--fix OUT.blend]        env SIDE .09 RIM .03 OVER .05
+Walking legs (_wleg curves) are tested for SIDEHIP and EDGELEG only; --fix moves their two hip points under the bean.
 """
 import bpy, sys, os, re, json
 import numpy as np
@@ -41,7 +41,7 @@ def onto(o, cp, P):
     """world point P seen from cp, on the plane of card o, in o's own x"""
     M = o.matrix_world; n = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); d = P - cp; q = d.dot(n)
     return M.inverted() @ (cp + d * ((M.translation - cp).dot(n) / q)) if abs(q) > 1e-6 else None
-chars = [o for o in O if o.type == 'EMPTY' and not o.name.endswith('_SHW') and O.get(o.name + '_whole') and O.get(o.name + '_lean') and (not ONLY or o.name in ONLY)]; bad, rows, keys = [], {}, {}
+chars = [o for o in O if o.type == 'EMPTY' and not o.name.endswith('_SHW') and O.get(o.name + '_whole') and O.get(o.name + '_lean') and (not ONLY or o.name in ONLY)]; bad, rows, keys, wkeys = [], {}, {}, {}
 for c in chars:
     S = c.name.split('_')[0]; kids = [o for o in c.children_recursive if '_SHW' not in o.name and o.type == 'MESH']; fc = next((o for o in kids if '_d_' in o.name), None)
     if not fc: continue
@@ -62,6 +62,7 @@ for c in chars:
             keys.setdefault(c.name, {}).setdefault(L.name, {})[f] = q.x - (tops[0][0] + tops[1][0]) / 2
         elif len(W) >= 2:
             X = R.normalized(); w = [(o.matrix_world @ o.data.splines[0].points[0].co.xyz - P).dot(X) for o in W[:2]]; off = sum(w) / 2 / HW; e = [abs(x) - half for x in w]; over = 0.; n += 1
+            if abs(off) > .7 * SIDE: wkeys.setdefault((W[0].name, W[1].name), {})[f] = -off * HW * X
         else: continue
         if abs(off) > SIDE: hit['SIDEHIP'].append((f, round(off * sg, 2)))
         if max(e) / HW > -RIM: hit['EDGELEG'].append((f, round(max(e) / HW, 2)))
@@ -83,4 +84,14 @@ if FIX:
                 fr = sorted(D)
                 for f in fr: k.value = D[f]; k.keyframe_insert('value', frame=f)
             print('HIPOVER_FIX', ln, len(D), 'frames, tops move %.3f to %.3f m' % (min(D.values()), max(D.values())))
+    for pair, D in wkeys.items():
+        done = set()
+        for o in [O[n] for n in pair] + [x for x in (O.get(n + '_SHW') for n in pair) if x and x.type == 'CURVE']:
+            if o.data.name in done: continue
+            done.add(o.data.name); pts = o.data.splines[0].points; fr = sorted(D); allf = range(fr[0] - 1, fr[-1] + 2); base = {}
+            for f in allf: sc.frame_set(f); base[f] = [tuple(pts[i].co) for i in (0, 1)]
+            for f in allf:
+                d = o.matrix_world.to_3x3().inverted() @ D.get(f, Vector())
+                for i in (0, 1): k = 1 - .3 * i; b = base[f][i]; pts[i].co = (b[0] + d.x * k, b[1] + d.y * k, b[2] + d.z * k, b[3]); pts[i].keyframe_insert('co', frame=f)
+        print('HIPOVER_FIX', pair, 'walking hips moved in', len(D), 'frames, up to %.3f m' % max(v.length for v in D.values()))
     sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=FIX)

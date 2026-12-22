@@ -5,7 +5,7 @@ and settles, then that hand rests on his hip while the other lies flat on the lo
 import bpy, sys, json, math
 from mathutils import Vector, Matrix
 CI, CO_, OUT = sys.argv[sys.argv.index('--') + 1:][:3]; C = 'S23_baker'
-O = bpy.data.objects; sc = bpy.context.scene; F0, F1 = 1697, 1798; T0, PULL, CLIP, HIP = 1777, 1781, 1788, 1794; GLOW = .55
+O = bpy.data.objects; sc = bpy.context.scene; F0, F1 = 1697, 1798; T0, PULL, CLIP, HIP = 1777, 1780, 1785, 1790; GLOW = .55
 def e(u): u = max(0., min(1., u)); return u * u * (3 - 2 * u)
 def ln(f, a, b): return e((f - a) / (b - a))
 PV = O['S23_key_pv']; BOW = O['S23_key_bow']; LEAN = O[C + '_lean']
@@ -59,7 +59,7 @@ for f in range(F0, F1 + 1):
     E1 = s.lerp(H, .36) + Vector((0, 0, -.045)); E2 = s.lerp(H, .70) + Vector((0, 0, -.04)); g = max(h, .55 * v)
     E1 = E1.lerp(s + Vector((.098, -.01, -.062)), g); E2 = E2.lerp(s + Vector((.135, -.01, -.155)), g); w = ln(f, T0, T0 + 2) if f < T0 + 2 else 1
     rec += [(o, f, t, w) for o, t in zip(arm['1'][1:], (E1, E2, H))]
-    s = arm['-1'][0].matrix_world.translation.copy(); pat = sum(max(0, 1 - abs(f - k) / 1.6) for k in (1791.5, 1795.5)); H = Vector((101.285, 1.262, .775)) + Vector((.012, -.05, .012)) * pat; w = ln(f, 1779, 1785)
+    s = arm['-1'][0].matrix_world.translation.copy(); pat = sum(max(0, 1 - abs(f - k) / 1.6) for k in (1791.5, 1795.5)); H = Vector((101.285, 1.262, .775)) + Vector((.012, -.05, .012)) * pat; w = ln(f, 1779, 1784)
     rec += [(o, f, t, w) for o, t in zip(arm['-1'][1:], (s.lerp(H, .36) + Vector((0, 0, -.045)), s.lerp(H, .70) + Vector((0, 0, -.04)), H))]
 out = []
 for o, f, t, w in rec: sc.frame_set(f); I = o.parent.matrix_world.inverted(); out.append((o, f, (I @ t - I @ o.matrix_world.translation) * w))

@@ -59,7 +59,7 @@
   "hand": "h31",
   "prop": "S23_key_bow",
   "grab": 1762,
-  "release": 1788,
+  "release": 1785,
   "kind": "hold",
   "world": true
  },
@@ -90,7 +90,7 @@
   "world": true,
   "hand": "h31",
   "prop": "S23_baker_lean",
-  "grab": 1794,
+  "grab": 1790,
   "release": 1798,
   "kind": "hold",
   "present": true

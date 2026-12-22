@@ -1,0 +1,477 @@
+{
+ "video": "lisbon monk final",
+ "note": "read by mockrun/motion/planneeds.py. A builder writes his built detail into the blend: scene[\"details\"]=json [{\"shot\",\"what\",\"has\": regex of object or picture names,\"f0\",\"f1\"}]",
+ "rows": [
+  {
+   "shot": "S02",
+   "f0": 113,
+   "f1": 271,
+   "kind": "wear",
+   "what": "monk: long loose sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S03",
+   "f0": 272,
+   "f1": 346,
+   "kind": "wear",
+   "what": "monk: long loose sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S04",
+   "f0": 347,
+   "f1": 400,
+   "kind": "wear",
+   "what": "monk: long loose sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S05",
+   "f0": 401,
+   "f1": 466,
+   "kind": "wear",
+   "what": "monk: long loose sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S06",
+   "f0": 467,
+   "f1": 526,
+   "kind": "wear",
+   "what": "monk: long loose sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S07",
+   "f0": 527,
+   "f1": 582,
+   "kind": "wear",
+   "what": "monk: long loose sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S08",
+   "f0": 583,
+   "f1": 670,
+   "kind": "wear",
+   "what": "monk: long loose sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S09",
+   "f0": 671,
+   "f1": 748,
+   "kind": "wear",
+   "what": "monk: long loose sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S10",
+   "f0": 749,
+   "f1": 887,
+   "kind": "need",
+   "what": "monk: sleeves he can roll up",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S11",
+   "f0": 888,
+   "f1": 930,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S12",
+   "f0": 931,
+   "f1": 1001,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S13",
+   "f0": 1002,
+   "f1": 1077,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S14",
+   "f0": 1078,
+   "f1": 1120,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S15",
+   "f0": 1121,
+   "f1": 1150,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S16",
+   "f0": 1151,
+   "f1": 1210,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S17",
+   "f0": 1211,
+   "f1": 1306,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S18",
+   "f0": 1307,
+   "f1": 1356,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S21",
+   "f0": 1509,
+   "f1": 1584,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S25",
+   "f0": 1876,
+   "f1": 1945,
+   "kind": "wear",
+   "what": "monk: rolled sleeves",
+   "has": "_sleeve",
+   "who": "monk"
+  },
+  {
+   "shot": "S01",
+   "f0": 0,
+   "f1": 112,
+   "kind": "wear",
+   "what": "nobody else has sleeves",
+   "not": "_sleeve"
+  },
+  {
+   "shot": "S19",
+   "f0": 1357,
+   "f1": 1398,
+   "kind": "wear",
+   "what": "nobody else has sleeves",
+   "not": "_sleeve"
+  },
+  {
+   "shot": "S20",
+   "f0": 1399,
+   "f1": 1508,
+   "kind": "wear",
+   "what": "nobody else has sleeves",
+   "not": "_sleeve"
+  },
+  {
+   "shot": "S22",
+   "f0": 1585,
+   "f1": 1696,
+   "kind": "wear",
+   "what": "nobody else has sleeves",
+   "not": "_sleeve"
+  },
+  {
+   "shot": "S23",
+   "f0": 1697,
+   "f1": 1798,
+   "kind": "wear",
+   "what": "nobody else has sleeves",
+   "not": "_sleeve"
+  },
+  {
+   "shot": "S24",
+   "f0": 1799,
+   "f1": 1875,
+   "kind": "wear",
+   "what": "nobody else has sleeves",
+   "not": "_sleeve"
+  },
+  {
+   "shot": "S12",
+   "f0": 931,
+   "f1": 1001,
+   "kind": "need",
+   "what": "woman: basket with a handle",
+   "has": "basket.*handle"
+  },
+  {
+   "shot": "S18",
+   "f0": 1307,
+   "f1": 1356,
+   "kind": "need",
+   "what": "SOLD OUT board is in the picture",
+   "has": "sign_day3|sold.?out",
+   "share": 0.3
+  },
+  {
+   "shot": "S23",
+   "f0": 1697,
+   "f1": 1798,
+   "kind": "need",
+   "what": "door with a lock to turn the key in",
+   "has": "keyhole"
+  },
+  {
+   "shot": "S23",
+   "f0": 1786,
+   "f1": 1798,
+   "kind": "wear",
+   "what": "key is out of the lock at the end",
+   "not": "S23_key(?!.*(chain|belt))"
+  },
+  {
+   "shot": "S11",
+   "f0": 910,
+   "f1": 930,
+   "kind": "wear",
+   "what": "soot on the cheek after the oven",
+   "has": "soot|smudge",
+   "who": "monk"
+  },
+  {
+   "shot": "S12",
+   "f0": 931,
+   "f1": 1001,
+   "kind": "wear",
+   "what": "soot stays",
+   "has": "soot|smudge",
+   "who": "monk"
+  },
+  {
+   "shot": "S13",
+   "f0": 1002,
+   "f1": 1077,
+   "kind": "wear",
+   "what": "soot stays",
+   "has": "soot|smudge",
+   "who": "monk"
+  },
+  {
+   "shot": "S15",
+   "f0": 1136,
+   "f1": 1150,
+   "kind": "wear",
+   "what": "custard on the cheeks",
+   "has": "custard|smear|crumb"
+  },
+  {
+   "shot": "S16",
+   "f0": 1151,
+   "f1": 1210,
+   "kind": "wear",
+   "what": "custard stays",
+   "has": "custard|smear|crumb",
+   "who": "boy"
+  },
+  {
+   "shot": "S01",
+   "f0": 0,
+   "f1": 112,
+   "kind": "detail",
+   "what": "dust falls from the arch at the slam, a soldier blinks it off"
+  },
+  {
+   "shot": "S02",
+   "f0": 113,
+   "f1": 271,
+   "kind": "detail",
+   "what": "loose sleeve slips over the spoon hand, he shakes it back"
+  },
+  {
+   "shot": "S03",
+   "f0": 272,
+   "f1": 346,
+   "kind": "detail",
+   "what": "patch on the elbow; he hugs his sleeves at the bed"
+  },
+  {
+   "shot": "S04",
+   "f0": 347,
+   "f1": 400,
+   "kind": "detail",
+   "what": "puff of flour off his hair"
+  },
+  {
+   "shot": "S05",
+   "f0": 401,
+   "f1": 466,
+   "kind": "detail",
+   "what": "flour thumbprint and custard stain on the paper"
+  },
+  {
+   "shot": "S06",
+   "f0": 467,
+   "f1": 526,
+   "kind": "detail",
+   "what": "sleeves swing half a beat behind; recipe corner sticks out of the collar"
+  },
+  {
+   "shot": "S07",
+   "f0": 527,
+   "f1": 582,
+   "kind": "detail",
+   "what": "sleeve slides down as he raises the spoon"
+  },
+  {
+   "shot": "S08",
+   "f0": 583,
+   "f1": 670,
+   "kind": "detail",
+   "what": "apron button pops off, rings on the door; missing on him until the end of S09"
+  },
+  {
+   "shot": "S09",
+   "f0": 671,
+   "f1": 748,
+   "kind": "detail",
+   "what": "monk pulls the spoon into his sleeve"
+  },
+  {
+   "shot": "S10",
+   "f0": 749,
+   "f1": 887,
+   "kind": "detail",
+   "what": "flour handprint on the robe"
+  },
+  {
+   "shot": "S11",
+   "f0": 888,
+   "f1": 930,
+   "kind": "detail",
+   "what": "soot smudge on the cheek, stays through S13"
+  },
+  {
+   "shot": "S12",
+   "f0": 931,
+   "f1": 1001,
+   "kind": "detail",
+   "what": "sugar trail from a hole in the third one's sack"
+  },
+  {
+   "shot": "S13",
+   "f0": 1002,
+   "f1": 1077,
+   "kind": "detail",
+   "what": "he taps the tart, black crumbs fall on his apron, he brushes them off"
+  },
+  {
+   "shot": "S14",
+   "f0": 1078,
+   "f1": 1120,
+   "kind": "detail",
+   "what": "boy's coin turns on the tray"
+  },
+  {
+   "shot": "S15",
+   "f0": 1121,
+   "f1": 1150,
+   "kind": "detail",
+   "what": "custard on both cheeks, stays in S16"
+  },
+  {
+   "shot": "S16",
+   "f0": 1151,
+   "f1": 1210,
+   "kind": "detail",
+   "what": "father has a napkin in the collar, mother a ladle"
+  },
+  {
+   "shot": "S17",
+   "f0": 1211,
+   "f1": 1306,
+   "kind": "detail",
+   "what": "one man steps out of the line, the next takes his place"
+  },
+  {
+   "shot": "S18",
+   "f0": 1307,
+   "f1": 1356,
+   "kind": "detail",
+   "what": "chalk dust, chalk on fingers and forehead"
+  },
+  {
+   "shot": "S19",
+   "f0": 1357,
+   "f1": 1398,
+   "kind": "detail",
+   "what": "sooty face with two clean rings round the eyes"
+  },
+  {
+   "shot": "S20",
+   "f0": 1399,
+   "f1": 1508,
+   "kind": "detail",
+   "what": "key on a cord round his neck, back under the apron"
+  },
+  {
+   "shot": "S21",
+   "f0": 1509,
+   "f1": 1584,
+   "kind": "detail",
+   "what": "he blows on his fingers; flake at the corner of his mouth"
+  },
+  {
+   "shot": "S22",
+   "f0": 1585,
+   "f1": 1696,
+   "kind": "detail",
+   "what": "a passenger's face follows the tarts"
+  },
+  {
+   "shot": "S23",
+   "f0": 1697,
+   "f1": 1798,
+   "kind": "detail",
+   "what": "key on a chain at the belt, swings and settles"
+  },
+  {
+   "shot": "S24",
+   "f0": 1799,
+   "f1": 1875,
+   "kind": "detail",
+   "what": "flour on each baker; own handprint on the hat"
+  },
+  {
+   "shot": "S25",
+   "f0": 1876,
+   "f1": 1974,
+   "kind": "detail",
+   "what": "he turns the plate and offers the best tart"
+  }
+ ]
+}

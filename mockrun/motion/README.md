@@ -19,6 +19,10 @@ Thresholds marked INFERRED are replaced by track Q's Rick bands (Q3, Q5, Q9a/b) 
 - `facedir.py` face, coat front and toes of a turned body point the same way as the camera sees them (mirrored coat or leg cards). A look over the shoulder: contacts `{kind: lookback, char, f0, f1}`.
 - `headjoin.py` every head touches its coat, every frame, as the camera sees it. The fix for a loose head is charfix/bl_headseat.py (8lsacm).
 - `insertcheck.py` key in keyhole: position, turn, size, shape; `twohandcheck.py` one hand per job.
+- Owner's second round, Dec 22 19:13Z (issue rows 56-65): `hipover.py` legs and body one piece; `propclip.py` props and hands go through nothing (scene `clip_ok` waives one clip: a, b, who, frames, why); `curbfeet.py` shoes on the ground, not in the kerb;
+  `handrules.py` things held where a person holds them (scene `grip` names the spot), no arm resting on the chest or sticking out without a job, no key left in the lock (contact `"left": "why"` allows it);
+  `planneeds.py` the clothes, props and marks every action needs, the same from shot to shot, and one new detail per shot. Each new video writes its own table like `needs_lisbon.json`; a builder names his detail in scene `details`.
+  `waivercheck.py` (mvp-bridge checks/) no gate line is waived without a name, frames and a reason.
 - They read the evaluated scene through the camera (`rigread.py`). They cannot run on a Rick video: limits come from his measured numbers where the header says so, the rest are set by eye.
 - Contacts they need: every hand that holds, pushes or pulls something is an event {shot, char, hand, prop, grab, release, kind}. Extras: `"far": true` (a far arm that must show in a push),
   `"light": true` (a push without body weight), `"into": name` (a hand working inside something), kind `"pull"` (the hand must be on the handle).

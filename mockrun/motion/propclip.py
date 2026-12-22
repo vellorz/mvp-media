@@ -128,7 +128,7 @@ def main():
                     if f in HID.get(y, ()) or not touch((lo, hi), b) or waived(h.name, y): continue
                     My = world(y, f); I = np.linalg.inv(My); s = np.linalg.norm(My[:3, 0]); d = max([inside(rr.solid(O[y]), Vector(I[:3, :3] @ w + I[:3, 3])) * s for w in P[(P > b[0]).all(1) & (P < b[1]).all(1)]] or [0.]); tested += 1
                     k = re.sub(r'_hand.*', '', h.name)
-                    if d > (.015 if held(n, k, y, f) else FINGER): rec('HANDIN', k, y, f, d)
+                    if d > (.015 if held(n, k, y, f) or y in mv and not ev else FINGER): rec('HANDIN', k, y, f, d)
     G = {}
     for (k, x, y), F in bad.items():
         if k == 'PROPCLIP' and x in mv or k in ('HANDIN', 'ARMIN'):

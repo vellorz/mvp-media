@@ -503,7 +503,7 @@ bk = basket('J4_basket_S12', col12); hold(bk, e1['objs']['S12_extra1_h31'], (0.0
 for o in [bk] + list(bk.children): key_hide(o, [(a12, b12)])
 CONTACTS.append({'shot': 'S12', 'char': 'S12_extra1', 'hand': 'h31', 'prop': 'J4_basket_S12_handle', 'grab': a12, 'release': b12 - 1, 'kind': 'hold'})
 # 2 hands behind his back, strolls on without slowing, one glance at the tray on the way
-e2 = passer(2, 'extra2', 0.46, [(2.75, -1.15, a12, E_)], [(a12, -90), (a12 + 36, -90), (a12 + 39, -60), (a12 + 54, -60), (a12 + 57, -90), (E_, -90)],
+e2 = passer(2, 'extra2', 0.46, [(3.35, -0.45, a12, E_)], [(a12, -90), (a12 + 36, -90), (a12 + 39, -60), (a12 + 54, -60), (a12 + 57, -90), (E_, -90)],
     [(a12, 'content'), (a12 + 38, 'side_eye'), (a12 + 48, 'queasy'), (a12 + 57, 'content')], [(a12, 0, 0)])
 # 3 bent under a sack, a step slower; peers up, sniffs, the weight pulls him on
 e3 = passer(3, 'extra3', 0.92, [(3.55, 0.75, a12, E_)], [(a12, -90), (a12 + 44, -90), (a12 + 47, -60), (a12 + 62, -60), (a12 + 65, -90), (E_, -90)],
@@ -560,12 +560,12 @@ while f < f_stop - 2:
 kloc(ws, f_stop, s0 + 0.7 * Vector((0, 0, 0.03))); kloc(ws, f_stop + 6, s0)   # jolt upright on the face drop
 
 # ---- S13 insert (cam_S13), owner 0:35: he steps out on the pavement, bends to the tray, NEAR hand takes a tart in one arc, eye level, "Burnt." at arm's length ----
-shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.36, 0, 0)), FS, walker=True)
+shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.32, 0, 0)), FS, walker=True)
 monk13 = add_char('S13_monk', 'monk', 'S13', P_MONK, FM)
 sw13 = (a13 - 5, a13 + 13)      # already mid-step on the first frame
 show_char(shop13, [(a13, b13)], legs_ranges=legs_off([(a13, b13)], [sw13])); show_char(monk13, [(a13, b13)]); walk_cards(shop13, [sw13])
 r13 = shop13['root']; PS13 = r13.location.copy(); walk(shop13, [G(PS13.x + 0.80, PS13.y), G(PS13.x, PS13.y)], *sw13); kloc(r13, b13, PS13)
-turn_keys(shop13, [(a13, -45), (a13 + 13, -45), (a13 + 16, -35), (f_burnt - 1, -35), (f_burnt + 2, -10), (b13, -10)], 'B')
+turn_keys(shop13, [(a13, -45), (a13 + 13, -45), (a13 + 16, -35), (b13, -35)], 'B')
 turn_keys(monk13, [(a13, 0), (a13 + 6, 0), (a13 + 9, 30), (b13, 30)], 'A')
 f_g13 = f_look + 11
 ho13 = shop13['objs']['S13_shopman_h3-1']; kloc(ho13, a13, Vector((-0.10, -0.06, 0.0))); kloc(ho13, b13, Vector((-0.10, -0.06, 0.0)))      # the idle hand hangs (the rig rests with it raised)
@@ -576,13 +576,13 @@ mh13 = both_hands(monk13, a13, b13)
 for h_, base in ((mh13, TRAY_R), (monk13['objs']['S13_monk_h3-1'], TRAY_L)):       # he pushes the tray towards him, then pulls it back
     for f_, d_ in ((a13, (0, 0, 0)), (f_look - 14, (0, 0, -.012)), (f_look - 5, (.11, -.02, .03)), (f_g13 + 2, (.11, -.02, .03)), (f_burnt + 1, (.05, 0, .015)), (f_burnt + 9, (-.02, 0, -.03)), (b13, (-.02, 0, -.03))): kloc(h_, f_, base + Vector(d_))
 wm13 = monk13['objs']['S13_monk_lean']; m13 = wm13.location.copy()
-for f_, dx, dz in ((a13, 0, 0), (f_look - 14, -.012, -.010), (f_look - 5, .012, .010), (f_g13 + 2, .010, .004), (f_burnt + 1, .008, .012), (f_burnt + 8, -.030, -.026), (b13, -.026, -.030)): kloc(wm13, f_, m13 + Vector((dx, 0, dz)))
+for f_, dx, dz in ((a13, 0, 0), (f_look - 14, -.012, -.010), (f_look - 5, .012, .010), (f_g13 + 2, .010, .004), (f_g13 + 7, -.020, .016), (f_g13 + 12, -.034, -.012), (f_burnt - 5, -.012, .014), (f_burnt + 1, .008, .012), (f_burnt + 6, -.034, .010), (f_burnt + 11, -.022, -.030), (b13, -.028, -.022)): kloc(wm13, f_, m13 + Vector((dx, 0, dz)))
 tr13, T13 = tray('J4_tray_S13', col13); hold(tr13, mh13, TRAY_OFF)
 for o in [tr13] + list(tr13.children_recursive): key_hide(o, [(a13, b13)])
 CONTACTS.append({'shot': 'S13', 'char': 'S13_monk', 'hand': 'h31', 'prop': tr13.name, 'grab': a13, 'release': b13 - 1, 'kind': 'hold'})
 CONTACTS.append(dict(CONTACTS[-1], hand='h3-1'))
 wl13 = shop13['objs']['S13_shopman_lean']; w13 = wl13.location.copy()      # up a little first, then the bend from the hips with the reach, back up with the tart, chest back on the word
-for f_, dx, dz in ((a13, 0, 0), (a13 + 14, 0, 0), (a13 + 18, .018, .012), (f_look - 4, -.035, -.016), (f_g13 + 1, -.055, -.030), (f_g13 + 11, .004, .012), (f_burnt - 4, -.012, .004), (f_burnt + 2, .034, .018), (f_burnt + 9, .026, 0), (b13, .030, -.004)): kloc(wl13, f_, w13 + Vector((dx, 0, dz)))
+for f_, dx, dz in ((a13, 0, 0), (a13 + 14, 0, 0), (a13 + 18, .018, .012), (a13 + 25, -.032, -.020), (a13 + 29, -.034, -.016), (f_look - 4, .010, .014), (f_g13 + 1, -.022, -.014), (f_g13 + 11, .004, .012), (f_burnt - 4, .026, .012), (f_burnt + 3, -.040, -.004), (f_burnt + 9, -.030, .004), (b13, -.034, -.002)): kloc(wl13, f_, w13 + Vector((dx, 0, dz)))
 CAM13_A = dict(target=(P_MONK + P_SHOP) * 0.5 + Vector((0, 0, 1.05)), dist=2.2, yaw=-15)
 
 # ---- boy (J4 main): S14 walks up, tiptoe, takes a tart, bites; S16 runs off left, runs back with the family ----
@@ -608,40 +608,41 @@ hs13 = shop13['objs']['S13_shopman_h31']; hs0 = hs13.location.copy(); T13t = T13
 sc.frame_set(f_g13); bpy.context.view_layer.update()
 PS = (hs13.parent.matrix_world @ hs13.matrix_parent_inverse).inverted(); g13 = PS @ (T13t.matrix_world.translation + Vector((0, -0.02, 0.03))); up13 = Vector((-0.06, -0.16, 0.40))
 print('S13_REACH', [round(v, 3) for v in g13])
-kloc(hs13, a13, hs0); kloc(hs13, f_look - 6, hs0); kloc(hs13, f_look - 1, hs0 + Vector((.03, 0, -.02))); kloc(hs13, f_g13, g13); kloc(hs13, f_g13 + 2, g13); kloc(hs13, f_g13 + 11, up13); kloc(hs13, f_burnt - 3, up13)
-kloc(hs13, f_burnt + 4, Vector((0.34, -0.16, 0.34))); kloc(hs13, f_burnt + 9, Vector((0.33, -0.16, 0.30))); kloc(hs13, b13, Vector((0.34, -0.16, 0.31)))    # pushes it away on the word
+[kloc(hs13, f_, hs0 + Vector(d_)) for f_, d_ in ((a13 - 5, (.10, 0, .02)), (a13, (-.11, 0, .03)), (a13 + 5, (.11, 0, .03)), (a13 + 10, (-.09, 0, .02)), (a13 + 15, (.03, 0, 0)))]; kloc(hs13, a13 + 19, hs0); kloc(hs13, f_look - 6, hs0); kloc(hs13, f_look - 1, hs0 + Vector((.03, 0, -.02))); kloc(hs13, f_g13, g13); kloc(hs13, f_g13 + 2, g13); kloc(hs13, f_g13 + 11, up13); kloc(hs13, f_burnt - 3, up13)
+kloc(hs13, f_burnt + 4, Vector((-0.31, -0.04, 0.33))); kloc(hs13, f_burnt + 9, Vector((-0.28, -0.04, 0.30))); kloc(hs13, b13, Vector((-0.30, -0.04, 0.31)))    # pushes it back at the monk on the word (away from the monk the arm step pulled it in)
 for o in [T13t] + list(T13t.children_recursive): key_hide(o, [(a13, f_g13)])
-ts13 = tart('J4_tart_shopman', col13); hold(ts13, hs13, (0.0, -0.02, 0.03))
+ts13 = tart('J4_tart_shopman', col13); hold(ts13, hs13, (0.0, -0.02, 0.016))
 for o in [ts13] + list(ts13.children_recursive): key_hide(o, [(f_g13, b13)])
 CONTACTS += [{'shot': 'S13', 'char': 'S13_shopman', 'hand': 'h31', 'prop': T13t.name, 'grab': f_g13, 'release': f_g13, 'kind': 'grab'},
              {'shot': 'S13', 'char': 'S13_shopman', 'hand': 'h31', 'prop': ts13.name, 'grab': f_g13, 'release': b13 - 1, 'kind': 'hold'}]
-bh = boy['objs']['S12_boy_h31']; bh0 = bh.location.copy(); MOUTH = bh0 + Vector((-0.02, -0.11, 0.42))   # was .34: the first bite sat at his collar
+bfar = boy['objs']['S12_boy_h31']; bh0 = bfar.location.copy(); kloc(bfar, a14, bh0); kloc(bfar, b18, bh0)
+bh = boy['objs']['S12_boy_h3-1']; BREST = bh.location.copy()      # facing right the NEAR hand is h3-1: it takes the tart, the far arm stays behind him (owner)
+MOUTH = bh0 + Vector((-0.02, -0.11, 0.42))   # was .34: the first bite sat at his collar
 f_reach, f_grab, f_mouth = bw1[1] + 4, bw1[1] + 9, b14 - 8
 T_take = T12[0]                                         # front-left tart on the tray (nearest the boy)
 sc.frame_set(f_grab); bpy.context.view_layer.update()
 tw = T_take.matrix_world.translation.copy()
 PM = (bh.parent.matrix_world @ bh.matrix_parent_inverse).inverted() if bh.parent else Matrix.Identity(4)
 reach_loc = PM @ (tw + Vector((0, -0.03, 0.03)))
-kloc(bh, a14, bh0); kloc(bh, f_reach - 4, bh0); kloc(bh, f_grab, reach_loc); kloc(bh, f_grab + 2, reach_loc)
+BH = Vector((-bh0.x, bh0.y, bh0.z)); kloc(bh, a14, BH); kloc(bh, f_reach - 4, BH); kloc(bh, f_grab, reach_loc); kloc(bh, f_grab + 2, reach_loc)
 kloc(bh, f_mouth, MOUTH); kloc(bh, b14 + 1, MOUTH)
-kloc(bh, a16, bh0 + Vector((0.0, 0, 0.10))); kloc(bh, b18, bh0)
 key_hide(T_take, [(a12, b12), (a14, f_grab)])
 for o in T_take.children_recursive: key_hide(o, [(a12, b12), (a14, f_grab)])
-tb = tart('J4_tart_boy', col12); hold(tb, bh, (0.0, -0.012, 0.035 / BOYS))
-tbb = tart('J4_tart_boy_bitten', col12, bitten=True); hold(tbb, bh, (0.0, -0.012, 0.035 / BOYS))
+tb = tart('J4_tart_boy', col12); hold(tb, bh, (0.0, -0.012, 0.018 / BOYS))
+tbb = tart('J4_tart_boy_bitten', col12, bitten=True); hold(tbb, bh, (0.0, -0.012, 0.018 / BOYS))
 f_bt = f_mouth + 3
 for o in [tb] + list(tb.children_recursive): key_hide(o, [(f_grab, f_bt)])
-for o in [tbb] + [c for c in tbb.children_recursive if not c.name.endswith('_bitecut')]: key_hide(o, [(f_bt, b14), (a16, a16 + 2)])
-CONTACTS += [{'shot': 'S14', 'char': 'S12_boy', 'hand': 'h31', 'prop': T_take.name, 'grab': f_grab, 'release': f_grab, 'kind': 'grab'},
-             {'shot': 'S14', 'char': 'S12_boy', 'hand': 'h31', 'prop': tb.name, 'grab': f_grab, 'release': f_bt - 1, 'kind': 'hold'},
+for o in [tbb] + [c for c in tbb.children_recursive if not c.name.endswith('_bitecut')]: key_hide(o, [(f_bt, b14)])
+CONTACTS += [{'shot': 'S14', 'char': 'S12_boy', 'hand': 'h3-1', 'prop': T_take.name, 'grab': f_grab, 'release': f_grab, 'kind': 'grab'},
+             {'shot': 'S14', 'char': 'S12_boy', 'hand': 'h3-1', 'prop': tb.name, 'grab': f_grab, 'release': f_bt - 1, 'kind': 'hold'},
              {'shot': 'S14', 'char': 'S12_boy', 'prop': tbb.name, 'kind': 'bite', 'f0': f_bt, 'surface': 'pastry'},
-             {'shot': 'S14', 'char': 'S12_boy', 'hand': 'h31', 'prop': tbb.name, 'grab': f_bt, 'release': b14 - 1, 'kind': 'hold'}]
+             {'shot': 'S14', 'char': 'S12_boy', 'hand': 'h3-1', 'prop': tbb.name, 'grab': f_bt, 'release': b14 - 1, 'kind': 'hold'}]
 # tiptoe on 'second ... boy' is a narract cue (lead); the boy's whole body dips toward the tray on the grab
 wb = boy['objs']['S12_boy_lean']; b0 = wb.location.copy()
 for f_, dx, dz in ((a14, 0, 0), (bw1[1] - 3, -.012, 0), (bw1[1] + 1, .045, -.012), (bw1[1] + 5, -.010, -.030), (f_grab - 1, .040, .034), (f_grab + 2, .044, .036), (f_grab + 7, -.012, -.022), (f_mouth, .010, .012), (b14, .016, -.004)):
     kloc(wb, f_, b0 + Vector((dx, 0, dz)))       # skid, dip, up on his toes over the tray, back down with the loot, head goes to the tart
 # the monk bends down to the child with the tray, comes up proud
-for f_, dx, dz in ((a14 + 1, 0, 0), (bw1[1] - 4, .012, .012), (f_grab - 3, -.060, -.045), (f_grab + 3, -.062, -.045), (f_mouth, -.020, -.004), (b14, -.026, .012)): kloc(wl, f_, w0 + Vector((dx, 0, dz)))
+for f_, dx, dz in ((a14 + 1, 0, 0), (bw1[1] - 4, .012, .012), (f_grab - 3, -.036, -.034), (f_grab + 3, -.038, -.034), (f_mouth, -.020, -.004), (b14, -.026, .012)): kloc(wl, f_, w0 + Vector((dx, 0, dz)))
 for h_, base in ((mh, TRAY_R), (monk['objs']['S12_monk_h3-1'], TRAY_L)):
     for f_, d_ in ((a14 + 1, (0, 0, 0)), (bw1[1] - 4, (0, 0, .015)), (f_grab - 4, (-.05, -.02, -.055)), (f_grab + 3, (-.05, -.02, -.055)), (f_mouth, (0, 0, 0)), (a16, (0, 0, 0))): kloc(h_, f_, base + Vector(d_))
 
@@ -655,7 +656,7 @@ chew += [(f_eyes - 1, 'surprise'), (f_eyes, 'starstruck')]
 face_seq(boy15, chew, b15)
 bh15 = boy15['objs']['S13_boy_h31']; b150 = bh15.location.copy(); up = b150 + Vector((-0.02, -0.11, 0.42))
 kloc(bh15, a15, up); kloc(bh15, f_eyes - 2, up); kloc(bh15, f_eyes + 3, up + Vector((0, 0, 0.05))); kloc(bh15, b15, up + Vector((0, 0, 0.03)))
-t15 = tart('J4_tart_S15', col13, bitten=True); hold(t15, bh15, (0.0, -0.012, 0.035 / BOYS))
+t15 = tart('J4_tart_S15', col13, bitten=True); hold(t15, bh15, (0.0, -0.012, 0.018 / BOYS))
 for o in [t15] + [c for c in t15.children_recursive if not c.name.endswith('_bitecut')]: key_hide(o, [(a15, b15)])
 CONTACTS.append({'shot': 'S15', 'char': 'S13_boy', 'hand': 'h31', 'prop': t15.name, 'grab': a15, 'release': b15 - 1, 'kind': 'hold'})
 wb15 = boy15['objs']['S13_boy_lean']; w150 = wb15.location.copy()
@@ -678,7 +679,7 @@ BP = [P_BACK0, P_STOP + Vector((0.12, 0, 0)), P_STOP]
 famplan = [   # name, kind, scale, path, frames, faces while running / on arrival / settled, delay of the settle
     ('family1', 'mum', 1.0, [V2(-4.30, 0.94), V2(-3.0, 0.94), V2(-2.65, 1.10)], (run2[0] + 3, b16 - 2), ('surprise', 'eager', 'happy')),
     ('family2', 'dad', 1.0, [(p + DAD).to_2d() for p in BP], run2, ('surprise', 'blink', 'open_smile')),
-    ('family3', 'gran', 1.0, [V2(-3.45, 0.50), V2(-1.75, 0.56), V2(-1.22, 0.98)], (run2[0] - 5, b16 - 8), ('determined', 'manic_grin', 'eager')),
+    ('family3', 'gran', 1.0, [V2(-3.45, 0.50), V2(-1.75, 0.56), V2(-1.08, 0.98)], (run2[0] - 5, b16 - 8), ('determined', 'manic_grin', 'eager')),
     ('family4', 'kid1', 0.72, [V2(-3.55, 0.66), V2(-1.98, 0.70)], (run2[0] + 5, b16 - 1), ('open_smile', 'starstruck', 'happy')),
     ('family5', 'kid2', 0.72, [V2(-4.15, 0.62), V2(-2.60, 0.72)], (run2[0] + 7, b16 - 1), ('eager', 'look_up', 'open_smile'))]
 for i, (nm, kind, s, path, rw, fc3) in enumerate(famplan):
@@ -690,20 +691,20 @@ for i, (nm, kind, s, path, rw, fc3) in enumerate(famplan):
     face_seq(ch, [(a16, ('neutral', 'content', 'content', 'happy', 'neutral')[i]), (rw[0] - 6 - i, 'surprise'), (rw[0] + 2, fc3[0]), (rw[1] - 4, fc3[1]), (rw[1] + 8, fc3[2]), (a17 + 6 * i, 'content'), (a18 + 3 * i, 'surprise')], F1)
     FAM.append(ch)
 # father's hand in the boy's hand while they run: one world point, both hands on it (both roots move in step, both cards face the camera)
-fh, bb_ = FAM[1]['objs']['S12_family2_h3-1'], boy['objs']['S12_boy_h3-1']; fh0, bb0 = fh.location.copy(), bb_.location.copy(); f_mid = (run2[0] + run2[1]) // 2
+fh, bb_ = FAM[1]['objs']['S12_family2_h3-1'], boy['objs']['S12_boy_h3-1']; fh0, bb0 = fh.location.copy(), BH.copy(); f_mid = (run2[0] + run2[1]) // 2
 grip = bb0 + Vector((-0.10, -0.10, 0.10))
 for f_, v in ((a16, bb0), (run2[0] - 5, bb0), (run2[0], grip), (run2[1] - 2, grip), (run2[1] + 6, bb0)): kloc(bb_, f_, v)
 sc.frame_set(f_mid); bpy.context.view_layer.update()
 fg = (fh.parent.matrix_world @ fh.matrix_parent_inverse).inverted() @ (bb_.matrix_world.translation + Vector((0, -0.01, 0)))
 print('DAD_GRIP', [round(v, 3) for v in fg])
-for f_, v in ((a16, fh0), (run2[0] - 5, fh0), (run2[0], fg), (run2[1] - 2, fg), (run2[1] + 6, fh0)): kloc(fh, f_, v)
+for f_, v in ((a16, fh0), (run2[0] - 5, fh0), (run2[0], fg), (run2[1] - 2, fg), (run2[1] + 5, Vector((-.03, -.13, .21))), (run2[1] + 9, Vector((-.04, -.13, .18))), (b16, Vector((-.03, -.13, .21))), (b18, Vector((-.03, -.13, .20)))): kloc(fh, f_, v)      # out of breath: near hand on his chest, far arm behind him (owner 0:40)
 CONTACTS += [{'shot': 'S16', 'char': 'S12_family2', 'hand': 'h3-1', 'prop': 'S12_boy_h3-1_hand', 'grab': run2[0], 'release': run2[1] - 2, 'kind': 'hold'}]
 # grandmother: stick up like a flag while she runs, then planted beside her
 gh = FAM[2]['objs']['S12_family3_h3-1']; gh0 = gh.location.copy(); gw = famplan[2][4]; stk = stick('J4_stick_gran', col12)
 hold(stk, gh, (0.0, -0.02, -0.20)); key_hide(stk, [(a16, b18)]); key_hide(stk.children[0], [(a16, b18)])
 for f_, v in ((a16, gh0), (gw[0] - 4, gh0), (gw[0] + 2, gh0 + Vector((-.10, -.08, .36)))): kloc(gh, f_, v)
 for k, f_ in enumerate(range(gw[0] + 6, gw[1] - 3, 4)): kloc(gh, f_, gh0 + Vector((-.10 + (.03 if k % 2 else -.03), -.08, .36 + (.05 if k % 2 else -.01))))
-kloc(gh, gw[1] + 3, gh0); kloc(gh, b18, gh0)
+gset = Vector((-.13, -.10, .03)); kloc(gh, gw[1] + 3, gset); kloc(gh, b18, gset)      # carried in front of her, not across the boy's face
 CONTACTS.append({'shot': 'S16', 'char': 'S12_family3', 'hand': 'h3-1', 'prop': 'J4_stick_gran', 'grab': a16, 'release': b18 - 1, 'kind': 'hold'})
 # the girl runs with both arms up
 k1 = FAM[3]['objs']; kw = famplan[3][4]
@@ -711,7 +712,7 @@ for hn, sx in (('h31', 1), ('h3-1', -1)):
     h_ = k1[f'S12_family4_{hn}']; z0 = h_.location.copy()
     for f_, v in ((a16, z0), (kw[0], z0), (kw[0] + 5, z0 + Vector((sx * .08, 0, .44))), (kw[1] - 2, z0 + Vector((sx * .10, 0, .42))), (kw[1] + 7, z0)): kloc(h_, f_, v)
 # arrivals land with the whole body: forward, back, settle; each a different size
-for i, (dx, dz) in enumerate(((.035, -.012), (.055, .010), (.045, -.030), (.030, .030), (.050, .012))):
+for i, (dx, dz) in enumerate(((.035, -.012), (.060, -.030), (.045, -.030), (.030, .030), (.050, .012))):
     le = FAM[i]['objs'][f'S12_family{i + 1}_lean']; l0 = le.location.copy(); rw = famplan[i][4]
     for f_, a_, b_ in ((a16, 0, 0), (rw[0] - 4, -.4, .5), (rw[0] + 3, .9, 0), (rw[1], 1, 1), (rw[1] + 5, -.5, -.4), (rw[1] + 11, 0, 0)): kloc(le, f_, l0 + Vector((dx * a_, 0, dz * b_)))
 

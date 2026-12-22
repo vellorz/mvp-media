@@ -35,12 +35,15 @@ for s in d['shots']:
         for b in out:
             if b['shot'] == 'S18': b['f0'] = s['f0']
 for b in out:      # 'burnt.' is a punch-in, not a pull-back after the slow push (Q94)
-    if b['shot'] == 'S13' and b['words'].startswith('burnt'): pass      # K's own framing (owner notes Dec 22)
+    if b['shot'] == 'S13' and b['words'].startswith('burnt'): b['target'] = {'char_h': 0.50}      # a small punch-in that keeps both men: he pushes the tart back at the monk
     elif b['shot'] == 'S13': b.update(subject='S13_monk')      # K's size; opens on the monk with his tray, the shop man steps into the picture (owner 0:35)
 for b in out:      # S14 'on the second day' was too far away (D21)
     if b['shot'] == 'S14' and b['named'] == 'crowd': b['target'] = {'char_h': 0.33}
 for b in out:      # S18: his face is the point, and nobody from the queue in front of him
     if b['shot'] == 'S18': b.update(target={'char_h': 0.68, 'face_h': 0.21}, hold_zoom=0.08)
+for b in [b for b in out if b['shot'] == 'S15']:      # beat cameras ignore 'crash' lists, so the snap zoom on his eyes is a beat of its own
+    out.append(dict(b, f0=1138, words='(eyes go huge)', target={'char_h': 0.95, 'face_h': 0.34}, hold_zoom=0.05)); b['f1'] = 1138; b['target'] = {'char_h': 0.5, 'face_h': 0.15}
+out.sort(key=lambda b: (b['f0'], b['shot']))
 last = max(x['f1'] for x in d['shots'])
 for b in out: b['f0'], b['f1'] = max(b['f0'], next(x['f0'] for x in d['shots'] if x['shot'] == b['shot'])), min(b['f1'], last)   # beats end inside the blend
 s13 = sorted([b for b in out if b['shot'] == 'S13'], key=lambda b: b['f0'])

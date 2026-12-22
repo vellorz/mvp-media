@@ -230,8 +230,7 @@
    "subject": "S13_shopman",
    "shot": "S13",
    "target": {
-    "char_h": 0.6,
-    "face_h": 0.22
+    "char_h": 0.5
    },
    "hold_zoom": 0.009,
    "kind": "quote",

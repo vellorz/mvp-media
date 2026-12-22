@@ -6,10 +6,13 @@ M=${MO2:-/home/user/w/8no9kp_m3/mockrun/motion}; C=${CF2:-/home/user/w/8lsacm_c2
 export BODYDIRS=${BODYDIRS:-$C/kit_cast2/bodycards:$C/kit_draft/bodycards:/home/user/kit_j4/bodycards}
 CT=$OUT/j4$p.contacts.json; s(){ n=$1; shift; { "$@"; } > $T/$n.log 2>&1; echo "$n $(date +%T) $(grep -aE '^[A-Z_]+ ?(OK|PASS|FAIL)|_OK|Error|broke' $T/$n.log | tail -1 | cut -c1-170)"; }
 export FACEDIRS=$C/kit_cast2/face2cards:$C/kit_lisbon/face2cards:$C/kit_draft/face2cards:/home/user/kit_j4/face2cards
-s sideface $RUN $D/out.blend $C/bl_sideface.py $T/0.blend all; [ -s $T/0.blend ] || cp $D/out.blend $T/0.blend
+s facedir $RUN $D/out.blend $C/bl_facedir.py $T/fd.blend; [ -s $T/fd.blend ] || cp $D/out.blend $T/fd.blend      # face, coat front and toes point the same way (C)
+s sideface $RUN $T/fd.blend $C/bl_sideface.py $T/0.blend all; [ -s $T/0.blend ] || cp $T/fd.blend $T/0.blend
+[ $p = b ] && { export KITS=$C/kit_lisbon:$C/kit_cast2:$C/kit_draft; s bite $RUN $T/0.blend $C/bl_act.py $T/0b.blend $C/plans/boy_bite.json; [ -s $T/0b.blend ] && cp $T/0b.blend $T/0.blend; }      # chew, surprise, best ever with crumbs (C)
+s headseat $RUN $T/0.blend $C/bl_headseat.py $T/0h.blend; [ -s $T/0h.blend ] && cp $T/0h.blend $T/0.blend
 s stance $RUN $T/0.blend $C/bl_stance.py $T/1.blend ${STANCEPLAN:-}; [ -s $T/1.blend ] || cp $T/0.blend $T/1.blend
 cp $T/1.blend $T/2.blend      # M's legfix.sh steps; its re-checks run in gates_j4.sh, side by side, on the final file
-for g in walkstance legjoin hipjoin armcap legmatch kneefix; do s $g $RUN $T/2.blend $M/$g.py $T/$g.json --fix $T/2.blend; done
+for g in walkstance legjoin hipjoin armcap legmatch kneefix; do SWMIN=122 s $g $RUN $T/2.blend $M/$g.py $T/$g.json --fix $T/2.blend; done
 i=0; LST=; for g in ${GROUPS_:?}; do i=$((i+1)); LST=$LST,$T/L$i.blend      # GROUPS_ = "CHAR,CHAR,.. CHAR,.." people who touch each other stay in one group
 { $RUN $T/2.blend $J/limbshard.py cut $T/c$i.blend $g; bash $M/limbfix.sh $T/c$i.blend $CT $T/L$i.blend ${HANDS:+--hand $HANDS}; $RUN $T/L$i.blend $J/limbshard.py note $T/L$i.blend.scene.json; } > $T/limb$i.log 2>&1 & done; wait
 grep -haE "BROKE|^CHECK .*FAIL" $T/limb*.log | cut -c1-170
@@ -24,12 +27,15 @@ json.dump(ev, open(out, 'w'), indent=1); print('contacts', len(ev))
 P
 CT=$T/3.blend.contacts.json
 F=$D/final.blend; cp $T/3.blend $F
+FO=${FOL:-/home/user/w/foliage}; s foliage $RUN $F $FO/foliage_pass.py $T/fol.blend; [ -s $T/fol.blend ] && cp $T/fol.blend $F      # real leaves instead of green balls (owner, row 54)
 s lightpass $RUN $F $J/lightpass.py ${LPASS:?} $F
 [ $p = a ] && s lastframe $RUN $F $J/lastframe.py $F 1001 S12_extra
 [ $p = b ] && s lastframe $RUN $F $J/lastframe.py $F 1210 S12_family
 [ $p = a ] && s reframe $PY -I ${KF:-/tmp/cam/camfollow}/reframe.py $F ${KF:-/tmp/cam/camfollow}/plan/camera_plan.json $T/r.blend --shots S12 && [ -s $T/r.blend ] && cp $T/r.blend $F
 SH=${SHADOW:-/home/user/w/shadow/shadowfix.py}; s shadow $RUN $F $SH $F $T/sh.blend; [ -s $T/sh.blend ] && cp $T/sh.blend $F      # track S @40c203107: the floor shadow has the same feet and leg gap as the person
 s shadowcheck $RUN $F $SH $F check
+s worn $RUN $F $M/worn.py $T/worn.json --contacts $CT --fix $T/w.blend ${POPS:+--pop $POPS}; [ -s $T/w.blend ] && cp $T/w.blend $F      # heads bounce on steps, hats and hanging things spring back (M)
+s fxclean $RUN $F $J/fxclean.py $F
 s passlimit $RUN $F $J/passlimit.py $F
 s embed $RUN $F ${EMBED:?} $CT $J/camplan_j4$p.json
 echo FINISH2_DONE

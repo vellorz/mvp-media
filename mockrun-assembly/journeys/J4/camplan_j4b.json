@@ -259,16 +259,31 @@
    "t0": 36.9,
    "t1": 38.3,
    "f0": 1121,
-   "f1": 1149,
+   "f1": 1138,
    "words": "a little boy took one bite",
    "named": "char_action",
    "subject": "S13_boy",
    "shot": "S15",
    "target": {
-    "char_h": 0.4,
-    "face_h": 0.1
+    "char_h": 0.5,
+    "face_h": 0.15
    },
    "hold_zoom": 0.027
+  },
+  {
+   "t0": 36.9,
+   "t1": 38.3,
+   "f0": 1138,
+   "f1": 1149,
+   "words": "(eyes go huge)",
+   "named": "char_action",
+   "subject": "S13_boy",
+   "shot": "S15",
+   "target": {
+    "char_h": 0.95,
+    "face_h": 0.34
+   },
+   "hold_zoom": 0.05
   },
   {
    "t0": 38.3,

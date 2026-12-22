@@ -6,7 +6,7 @@ JC = T.at(10, 'jail') + 13; S11 = S[11]; YL = [T.at(10, 'yelled'), T.at(10, 'lou
 
 def key(par=None):
     """big jail key on a ring, bit at the origin, shaft along -y"""
-    e = empty('KEY', par=par); m = gold(); tube([(0, .05, 0), (0, -.13, 0)], .011, m, e, order=2); box((.012, .035, .05), m, (0, .035, -.045), par=e, bev=0); tube([(.040 * math.cos(t), -.17, .040 * math.sin(t)) for t in (6.283 * k / 14 for k in range(14))], .009, m, e, closed=True); return e
+    e = empty('KEY', par=par); m = gold(); tube([(0, .05, 0), (0, -.13, 0)], .011, m, e, order=2); box((.012, .035, .05), m, (0, .035, -.045), par=e, bev=0); tube([(0, -.165 + .036 * math.cos(t), .062 * math.sin(t)) for t in (6.283 * k / 14 for k in range(14))], .013, m, e, closed=True); return e      # flat grip in line with the shaft: upright going in, sideways after the turn, so the turn can be SEEN from the front
 
 
 @seg('p10a', S[10], JC)
@@ -18,7 +18,8 @@ def p10a(a, b):
     g = Actor('gd', 'soldier', 'soldier', size=1.02); g.set(x=[(a, .86)], y=[(a, -.34)], yaw=[(a, -45)], face=[(a, 'angry_teeth'), (sl + 1, 'smug'), (ki, 'determined'), (ko, 'proud')], lean=[(a, -14), (sl, -12), (sl + 4, -2, 'over'), (ki, -7), (kt + 5, -9), (ko, 2, 'over')], head=[(a, (0, 0, 0)), (ki, (-.01, -.02, -6)), (kt + 5, (-.01, -.02, -12)), (ko, (0, 0, 3))])
     gh = lambda f: Vector((-.60 + 1.0 * math.cos(math.radians(-gt(f))), -.03 - 1.0 * math.sin(math.radians(-gt(f))) * -1, .95)); kh = lambda f: LK + Vector((0, -.17 - .10 * u(f), 0)) if f < ko else LK.lerp(Vector((.70, -.42, 1.02)), SM(f, ko, 6)) + Vector((0, -.27, 0))
     g.arm = {-1: [(a, ('at', -.34, .30)), (sl, ('w', lambda f: (.40, -.04, 1.05)), 5), (ki - 3, ('w', kh), 5)], 1: [(a, ('at', .20, .30)), (sl + 3, ('hip',), 6)]}; g.far = [(-1, a, b), (1, a, b)]; g.bake(a, b, cam.pos)
-    hold(K, a, b, lambda f: Matrix.Translation(kh(f) + Vector((0, .17, 0))) @ Matrix.Rotation(math.radians(95 * SM(f, kt, 6)), 4, 'Y')); show_all(K, set(range(ki - 5, b)), a, b); cam.bake()
+    # the keys are in his hand while he slams the gate, then the key goes to the lock
+    hold(K, a, b, lambda f: Matrix.Translation((g.HW[-1][f] + Vector((0, -.03, -.05))).lerp(kh(f) + Vector((0, .17, 0)), SM(f, ki - 6, 4))) @ Matrix.Rotation(math.radians(95 * SM(f, kt, 6)), 4, 'Y')); show_all(K, set(range(a, b)), a, b); cam.bake()
 
 
 @seg('p10b', JC, S11)

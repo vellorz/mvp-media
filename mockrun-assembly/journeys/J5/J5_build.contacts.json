@@ -50,7 +50,8 @@
   "hand": "h31",
   "prop": "key_S20",
   "grab": 1432,
-  "release": 1438,
-  "kind": "hold"
+  "release": 1508,
+  "kind": "hold",
+  "into": "S2_ironbox_body"
  }
 ]

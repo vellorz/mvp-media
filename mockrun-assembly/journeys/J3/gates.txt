@@ -5,8 +5,8 @@ attach: ATTACHCHECK PASS 0
 limbcount: LIMBCOUNT OK 1/1 characters clean | 0 bad character-frames of 139
 legjoin: LEGJOIN OK 1 characters | faults {}
 shoulder: SHOULDERGAP OK 2/2 arm tracks attached in every frame | faults {}
+limbroot: LIMBROOT FAIL 1 characters | faults {'STATIC': 1}
 armpose: ARMPOSE OK 2 arms | faults {}
-limbroot: LIMBROOT OK 1 characters | faults {}
 propground: PROPGROUND OK 9 props | faults {}
 blcollide: CONTACTS_OK 139 frames
 hipjoin: HIPJOIN OK 1 characters | faults 0

@@ -1,7 +1,7 @@
 """bl_stance.py: gives every standing character his own resting legs (see stancecards.py) and never the same stance twice in a shot.
 Run on a chained blend, after turnsync (it reads the view per frame) and before the leg gates. Walks are untouched.
   python bpyrun.py -- X.blend bl_stance.py OUT.blend [PLAN.json]        env BODYDIRS=dir1:dir2 (kits first, then the source library)
-PLAN.json (optional): {"S01_monk": [[0, "tired"], [272, "proud"]]}: from that frame on, a mood of stances.json or a leg stance name.
+PLAN.json (optional): {"S01_monk": [[0, "tired"], [272, "proud"]]}: from that frame on, a mood of stances.json, a leg stance name or [legs, left arm, right arm].
 Without a plan a character keeps his kind's "rest"; if someone in the same shot already stands that way he takes the first free spare.
 A change of stance is moved to the nearest cut, body turn or walk, so nobody's legs swap in the middle of a hold.
 Writes root['stance'] = [[from frame, legs, left arm, right arm], ...] for checks/stancevary.py and scene['arm_rest'] =
@@ -73,7 +73,7 @@ for r in sorted(chars, key=lambda r: (r.name not in PLAN, r.name)):
     if not frames: continue
     look = base(kind); shots = {shot(f) for f in frames}
     if ch in PLAN:
-        segs = [[f, *(look.get(m) or [m, 'down', 'down'])] for f, m in PLAN[ch]]
+        segs = [[f, *(m if isinstance(m, list) else look.get(m) or [m, 'down', 'down'])] for f, m in PLAN[ch]]
     else:
         taken = [s for t in shots for s in used.get(t, [])]
         want = [look['rest']] if look else []

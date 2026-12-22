@@ -7,11 +7,12 @@ s() { echo "== $1 $(date +%T)"; shift; "$@" 2>&1 | grep -aE "^[A-Z0-9]+(_[A-Z0-9
 s camera $R $IN $J/j1cam.py $T/1.blend
 s travel $PY -I $J/travel_k.py $T/1.blend $J/camera_plan_v2.json $T/2.blend
 s framing $PY -I $J/k_j1cam.py $T/2.blend $T/2k.blend
-s soldiers $R $T/2k.blend $J/act_soldiers.py $KIT $SF $T/3.blend ${COAST-$S/blends/coast_COAST.blend}
+s finalcam $PY -I $J/v4_inputs/camfollow/finalcam.py $T/2k.blend $T/2f.blend S04 S05      # K's last camera step, once, before anything is drawn towards the lens
+s soldiers $R $T/2f.blend $J/act_soldiers.py $KIT $SF $T/3.blend ${COAST-$S/blends/coast_COAST.blend}
 s monk $R $T/3.blend $J/act_monk.py $KIT $FC $T/4.blend
 s bubbles $R $T/4.blend $J/bubbles.py $W $T/5.blend $J/bubble_pops.json
 cp $T/3.sounds.json $J/sounds_v4.json; cp $T/5.blend $OUT
-s sleeves env SLV=${SLV:-$H/sleeves/sleeves.py} $R $OUT $J/sleeves_j1.py $T/s.blend; [ -s $T/s.blend ] && mv $T/s.blend $OUT
+s sleeves env SLV=${SLV:-$J/v4_inputs/sleeves.py} $R $OUT $J/sleeves_j1.py $T/s.blend; [ -s $T/s.blend ] && mv $T/s.blend $OUT
 s finish $R $OUT $J/finish_j1.py
 s leafhide $R $OUT $J/leafhide.py
 s shadowfix $PY $S/shadowfix.py $OUT $T/6.blend; [ -s $T/6.blend ] && mv $T/6.blend $OUT

@@ -1,3 +1,8 @@
+# J1 v5 = FINAL version (Dec 22, owner notes of 19:13Z)
+Same recipe as v4 below, `run_v4.sh BASE OUT` (about 6 minutes, trees included), with four new steps: K's finalcam (v4_inputs/camfollow, S04 + S05, once, before the acting), sleeves_j1.py (shared sleeves.py, copy in v4_inputs, plus the slip over the spoon hand), leafhide, bodyshade.py LAST before the trees (coat shade side; sleeves follow the coat's lamp point, else they go dark in the sun).
+As built: S01 door ring lies flat on the leaf at every angle; grit trickles from the arch onto the right soldier's cap f61-71, he shuts his eyes and shakes it off f71-76. S02 loose sleeve slips over the spoon hand f173-183, shaken back f184-190; hammer handle no longer runs into the coat. S03 patch on the sleeve elbow; the sleeve slides down in the yawn and is his pillow on "bed" (instead of hugging: the far arm is hidden in that view). S04 spoon hand stays inside the picture; flour jumps out of his hair at the taps f392, f398. S05 flour thumbprint and custard stain on the recipe.
+S20: the recipe that goes into the box is this one, with thumbprint (top left) and stain (bottom right).
+
 # J1 v4 (Dec 22, owner notes of 02:31Z)
 All acting is posed by hand on the finished v3 blend. `run_v4.sh BASE OUT` builds it in about 2 minutes: camera (j1cam, travel_k, K's k_j1cam), act_soldiers.py (doors, key, iron ring, second monastery f215-260), act_monk.py (f97-467), bubbles, shadowfix, foliage last. `FOL=""` leaves the trees out: same acting, previews much faster.
 Inputs: v4_inputs/base.blend (BASE), v4_inputs/fc (FC), v4_inputs/sf (SF); KIT = merged cast kit from 8lsacm.

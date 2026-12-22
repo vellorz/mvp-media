@@ -110,7 +110,7 @@ class Actor:
         d = q - Vector((b[0], 0, s.LZ + b[1])); return Matrix.Rotation(-rad(b[2]), 3, 'Y') @ d
     def from_body(s, q, b): return Matrix.Rotation(rad(b[2]), 3, 'Y') @ Vector(q) + Vector((b[0], 0, s.LZ + b[1]))
     def world(s, f, p, q): X, Y = s.axes(f, p); return p + X * q.x + Y * q.y + Vector((0, 0, q.z))
-    def near(s, f): y = s.P[f]['yaw']; return -1 if y > 16 else 1 if y < -16 else 0
+    def near(s, f): y = int(round(s.P[f]['yaw'] / 15.) * 15); return -1 if y > 16 else 1 if y < -16 else 0
     def torso(s, y, sfx):
         nm = s.C + '_btop' + ('' if y == 0 else '_y%+04d' % y) + sfx
         if nm in O: return O[nm]

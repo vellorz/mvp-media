@@ -1,7 +1,7 @@
-"""S20 f1463-1508: closer view of the three bakers. usage: python -I s20cam.py IN.blend OUT.blend [--step]  (--step: preview of the shop man's step, 0.2 m)"""
+"""S20 f1469-1508: closer view of the three bakers. usage: python -I s20cam.py IN.blend OUT.blend [--step]  (--step: preview of the shop man's step, 0.2 m)"""
 import bpy,sys
-KEYS=[(1470,1.562,.325,33.0),(1478,1.606,.402,29.5),(1487,1.600,.398,29.5),(1497,1.675,.474,25.0),(1509,1.668,.455,25.4)]   # frame, rotation x, z, lens
-START=1463
+KEYS=[(1478,1.562,.325,33.0),(1484,1.606,.402,29.5),(1490,1.600,.398,29.5),(1499,1.675,.474,25.0),(1509,1.668,.455,25.4)]   # frame, rotation x, z, lens
+START=1467
 def apply():
     sc=bpy.context.scene; c=bpy.data.objects['cam_S19']; sc.frame_set(START); K=[(START,c.rotation_euler[0],c.rotation_euler[2],c.data.lens)]+KEYS
     def at(f,i):

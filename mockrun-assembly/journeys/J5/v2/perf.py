@@ -85,7 +85,7 @@ class Perf:
         s.T = dict(x=[(a, s.root.location.x)], y=[(a, s.root.location.y)], z=[(a, 0.0)], lean=[(a, 0.0)], hip=[(a, 0.0)], hx=[(a, 0.0)],
                    head=[(a, (0.0, 0.0, 0.0))], yaw=[(a, 0)], face=[(a, 'neutral')], legyaw=None)
         s.arm = {1: [(a, ('hang',))], -1: [(a, ('hang',))]}
-        s.feet = None; s.walks = []; s.far = []; s.show = [(a, b)]; s.breath = 1.0; s.warn = []
+        s.skin = None; s.feet = None; s.walks = []; s.far = []; s.show = [(a, b)]; s.breath = 1.0; s.warn = []
 
     def set(s, **k): s.T.update(k); return s
 
@@ -235,7 +235,7 @@ class Perf:
             n = f'{ch}_d_{key}~{v}'; o = O.get(n)       # worn.py reads the view from this name
             if o is not None and not o.get('v2'): o.name = f'{ch}_d_old{key}~{v}'; o = None
             if o is None:
-                o = src.copy(); o.data = src.data.copy(); o.name = n; o['v2'] = 1; link_like(o, src); setimg(o, card(kind, 'face2cards', f'{kind}_h_{key}@{v}.png'))
+                o = src.copy(); o.data = src.data.copy(); o.name = n; o['v2'] = 1; link_like(o, src); p = card(kind, 'face2cards', f'{kind}_h_{key}@{v}.png'); setimg(o, s.skin(p, key) if s.skin else p)
                 o.animation_data_clear(); o.hide_render = True; o.keyframe_insert('hide_render', frame=1300)
             hide(o, fs & on, s.a, s.b)
         bs = O[ch + '_btop']

@@ -22,7 +22,7 @@
    "hand": "S20_pov_handL",
    "prop": "BOX_lock_body",
    "grab": 1426,
-   "release": 1451
+   "release": 1461
   },
   {
    "hand": "S20_pov_handR",
@@ -34,7 +34,7 @@
    "hand": "S20_pov_handR",
    "prop": "BOX_key",
    "grab": 1436,
-   "release": 1448
+   "release": 1450
   }
  ],
  "sound": {
@@ -60,19 +60,29 @@
    1444,
    1447
   ],
-  "lock_tug": [
-   1449,
-   1451
+  "soot_puff": 1387,
+  "cord_rub": [
+   1462,
+   1467
   ],
-  "key_pocket": 1459,
+  "lock_drop": 1451,
+  "lock_tug": [
+   1453,
+   1456
+  ],
+  "lid_pat": [
+   1457,
+   1460
+  ],
+  "key_under_apron": 1468,
   "baker_steps": {
    "A": [
-    1455,
-    1475
+    1458,
+    1480
    ],
    "B": [
     1468,
-    1489
+    1492
    ],
    "C": [
     1481,

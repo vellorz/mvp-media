@@ -1,6 +1,6 @@
 # act_s19.py: "He built big hot ovens" f1357-1399. The shop man steps up to oven 2, takes the handle, braces and pulls the door down; heat hits
 # him; he fans himself and grins. Helper 1 brings an armful of logs, helper 2 waits with the baker's peel and hops back from the heat.
-import bpy, math
+import bpy, math, soot
 from mathutils import Vector, Matrix
 from perf import *
 from props2 import *
@@ -15,6 +15,8 @@ def run(door):
     O = bpy.data.objects; cam = O['cam_S19']
     camkeys(cam, [(A, (1.80, -.35, 1.04), (1.95, 2.2, .95), 20.5), (1364, (1.81, -.34, 1.04), (2.02, 2.2, .95), 21.0), (1376, (1.86, -.31, 1.03), (2.08, 2.2, .97), 23.0), (1386, (1.86, -.31, 1.03), (2.06, 2.2, .98), 22.6), (B, (1.88, -.29, 1.03), (2.06, 2.2, .98), 23.4)], A, B, put, curves)
     H = door['handle']
+    for n in ('', '_flour', '_neck'):      # baker 2 stood in this sack
+        k = O['S2_sack%s.003' % n]; k.location.x = 3.19; k.location.y = 1.83
     s = Perf('S19_shopman', 'shopman', A, B, cam)
     s.set(x=[(A, 1.58), (1364, 1.86), (1369, 1.88), (1373, 1.87), (1381, 1.88), (1384, 1.80), (1389, 1.79), (1398, 1.83)], y=[(A, 1.90), (1364, 1.94), (B, 1.94)],
           yaw=[(A, 45), (1390, 45)], lean=[(A, 7), (1363, 0), (1369, 3), (1373, -9), (1381, -13), (1383, -10), (1386, -20), (1391, -6), (1398, -1)],
@@ -25,6 +27,7 @@ def run(door):
     s.feet = {-1: [(1369, 1374, 1.68, 1.94), (1384, 1388, 1.70, 1.94)], 1: [(1383, 1387, 1.87, 1.94)]}
     grab = ('w', H); fan = lambda f, i: ('at', .17 + (.05 if i % 2 else -.02), .37 + (.02 if i % 2 else -.02))
     s.arm[-1] = [(A, ('hang',)), (1366, grab, 6), (1383, grab), (1387, ('at', .13, .40), 4)] + [(1390 + 2 * i, fan(0, i), 2) for i in range(5)]
+    s.skin = lambda p, key: soot.skin(p, 'full') if key in ('wince_o', 'open_smile', 'proud') else p      # the heat leaves him sooty, with two clean rings round the eyes
     s.bake()
     # helper 1: logs in both arms, walks up behind them, stretches to see
     b = Perf('S19_baker1', 'baker1', A, B, cam, 1.0, 1.18)

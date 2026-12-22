@@ -28,7 +28,8 @@ sc.frame_set(F0); hang = {k: near[k].location.copy() for k in ('b3', 'b3b', 'h3'
 for f in range(F0, F1 + 1):
     sc.frame_set(f); cx = cam.matrix_world.translation; S = far['ap'].matrix_world.translation.copy(); body = near['ap'].matrix_world.translation.copy(); M3 = cam.matrix_world.to_3x3(); R, U, B = M3 @ Vector((1, 0, 0)), M3 @ Vector((0, 1, 0)), M3 @ Vector((0, 0, 1))      # B points to the lens
     tart = sum((T1.matrix_world @ v.co for v in T1.data.vertices), Vector()) / len(T1.data.vertices); rest = S.lerp(body, .45) - U * .20 - B * .05; touch = tart + U * .012 - R * .022 + B * .03
-    LP = far['h3'].parent.matrix_world @ far['h3'].matrix_parent_inverse; mo = LP @ mouth; via = S + R * .15 - U * .02 + B * .10
+    LP = far['h3'].parent.matrix_world @ far['h3'].matrix_parent_inverse; mo = LP @ mouth + R * .034 - U * .034;      # on the open mouth: higher up it read as a yellow nose (verifier)
+    via = S + R * .15 - U * .02 + B * .10
     if f <= TOUCH: t = sm((f - F0) / (TOUCH - F0)); H = rest.lerp(touch, t) - U * (.06 * 4 * t * (1 - t))
     elif f <= OFF: H = touch + U * (.02 if f == OFF else 0)
     elif f <= MOUTH: t = sm((f - OFF) / (MOUTH - OFF)); a = touch + U * .02; H = a * (1 - t) ** 2 + via * 2 * t * (1 - t) + mo * t * t

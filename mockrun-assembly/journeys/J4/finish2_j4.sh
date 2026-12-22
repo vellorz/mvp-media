@@ -62,6 +62,7 @@ s worn $RUN $F $M/worn.py $T/worn.json --contacts $CT --fix $T/w.blend ${POPS:+-
 s orphan $RUN $F $J/orphancheck.py --fix $T/or.blend; [ -s $T/or.blend ] && cp $T/or.blend $F      # rims of a hidden tray stayed in the picture (M)
 s laststep $RUN $F $J/laststep.py $T/ls.blend; [ -s $T/ls.blend ] && cp $T/ls.blend $F      # knee snapped straight in one frame at the end of a walk
 [ $p = b ] && s taketart $RUN $F $J/taketart.py $T/tt.blend $CT && { $RUN $T/tt.blend $J/palm.py $T/tt2.blend J4_tart_boy=S12_boy:h31 J4_tart_boy_bitten=S12_boy:h31; $RUN $T/tt2.blend $J/tiltin.py $F J4_tart_boy:J4_tray_S12_tart1:1110; } > $T/palm2.log 2>&1      # the boy really takes the tart off the tray
+[ $p = b ] && { s verifierfix $RUN $F $J/verifierfix_b.py $T/vf.blend; [ -s $T/vf.blend ] && cp $T/vf.blend $F; s hipsocket2 $RUN $F $J/hipsocket.py $T/hs2.blend; [ -s $T/hs2.blend ] && cp $T/hs2.blend $F; }      # push-off before the run; coin, ladle, cut-off arm out (verifier)
 [ $p = b ] && s overfeet $RUN $F $J/overfeet.py $T/of.blend 1203 1209 S12_boy,S12_family2 && [ -s $T/of.blend ] && cp $T/of.blend $F      # boy and father come to rest over their own feet
 s standsocket $RUN $F $J/standsocket.py $T/ss.blend; [ -s $T/ss.blend ] && cp $T/ss.blend $F      # tops of STANDING legs behind the coat (black dots in the shirt that came and went)
 s fxclean $RUN $F $J/fxclean.py $F

@@ -5,10 +5,13 @@ A = sys.argv[sys.argv.index('--') + 1:]; O = bpy.data.objects; sc = bpy.context.
 for q in A[1:]:
     t, y, *F = q.split(':'); T, Y = O[t], O[y]; F = list(map(int, F)); out = {}
     fr = [(f, sm((f - F[0] + 1) / (N + 1))) for f in range(F[0], F[0] + N)] + ([(f, sm((F[1] - f + 1) / (N + 1))) for f in range(F[1] - N + 1, F[1] + 1)] if len(F) > 1 else [])
+    O_ = []
+    for f in F: sc.frame_set(f); O_.append(Y.matrix_world.translation - T.matrix_world.translation)
     for f, w in fr:
         sc.frame_set(f); a, b = Y.matrix_world.copy(), T.matrix_world.copy(); pa, qa, sa = a.decompose(); pb, qb, sb = b.decompose(); B0 = T.matrix_basis.copy()
         # world = K @ basis  (CHILD_OF): K from the current pair
-        K = b @ B0.inverted(); M = __import__('mathutils').Matrix.LocRotScale(pa.lerp(pb, w), qa.slerp(qb, w), sb); out[f] = K.inverted() @ M
+        off = O_[0] if f < F[0] + N else O_[1]      # the small pick-up offset fades out; the tart itself travels WITH the hand from the first frame
+        K = b @ B0.inverted(); M = __import__('mathutils').Matrix.LocRotScale(pb + off * (1 - w), qa.slerp(qb, w), sb); out[f] = K.inverted() @ M
     ac = T.animation_data.action
     for f, m in out.items():
         l, r = m.to_translation(), m.to_euler(T.rotation_mode if T.rotation_mode != 'QUATERNION' else 'XYZ')

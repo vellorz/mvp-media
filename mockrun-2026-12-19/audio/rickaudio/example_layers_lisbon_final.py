@@ -19,7 +19,7 @@ def sharp(f,rise=.022,floor=-16):
         t=(np.arange(y.shape[1])-k)/48000; g=np.interp(t,[-rise-.012,-.012],[floor,0]); sf.write(o,(y*10**(g/20)).T,48000)
     return os.path.abspath(o)
 def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
-    p=P3.plan3(music,hero=hero,det=det,space=0,crack=crack,**kw); inside=lambda t:any(RANGE[s][0]<=t*30+.5<RANGE[s][1] for s in V2)
+    p=P3.plan3(music,hero=hero,det=det,space=0,crack=crack,**kw); p['vo']=os.environ.get('VO',p['vo']); inside=lambda t:any(RANGE[s][0]<=t*30+.5<RANGE[s][1] for s in V2)
     L=[l for l in p['layers'] if not inside(l['t'])]; c={}
     def a(n,f,db,**k):
         if isinstance(n,list): c[id(n)]=c.get(id(n),-1)+1;n=n[c[id(n)]%len(n)]

@@ -105,3 +105,17 @@ Release is PER SHOT: as soon as a shot passes, it goes to a render, in the cloud
 
 | 55 | found by Q, Dec 22 07:41Z | a person stands inside a prop on the ground (S16, father in the lying barrel) | builders | standcheck (Q, verify_v2/standcheck.py): fails the old S16, passes the repaired one; one false alarm on the leaning S01 soldiers | EXISTS, still to be added to the standard run (B/R) |
 - Dec 22 08:15Z: version 2 is with the owner. Result per note: assembly/V2_NOTES_RESULT.md. Rows count as closed only when the owner doesn't raise them again.
+
+## Final version, from the owner's notes of Dec 22 19:13Z (plan: plans_v3/FINAL_PLAN.md)
+| Row | From | Issue | Fix by | Check | State |
+|---|---|---|---|---|---|
+| 56 | owner, Dec 22 19:13Z | 0:32 and 0:34 legs and body apart, back leg barely connected | queue builder, M | hipover | TO BUILD |
+| 57 | owner, Dec 22 19:13Z | 1:02 tray through the table, egg, left tray and roller, wall spoon collide | present-day builder, set look | propprop | TO BUILD |
+| 58 | owner, Dec 22 19:13Z | 1:02 middle baker's hands go into the tins | present-day builder, M | handinprop | TO BUILD |
+| 59 | owner, Dec 22 19:13Z | 0:41 legs in the curb | end of queue builder | curbfeet | TO BUILD |
+| 60 | owner, Dec 22 19:13Z | 0:32 basket held by the fruit, not the handle | queue builder | gripzone | TO BUILD |
+| 61 | owner, Dec 22 19:13Z | 0:59 awkward arms once he stands by the door | present-day builder | restarms, and Q's side-by-side with a Rick rest pose | TO BUILD |
+| 62 | owner, Dec 22 19:13Z | 0:25 rolls up sleeves he doesn't have; every action needs its clothes, props, reactions; one new detail per scene | C, all builders, lead | action-needs list in the plan | TO BUILD |
+| 63 | ours | (ours) key still in the lock after he pockets it | present-day builder | prop state | TO BUILD |
+| 64 | ours | (ours) contact warnings waived without anybody looking | R | waiver needs name, frames, reason | TO BUILD |
+| 65 | ours | (ours) clothes and marks the same from shot to shot | all builders | wear continuity | TO BUILD |

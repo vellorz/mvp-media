@@ -21,6 +21,18 @@ q hipjoin $RUN $B $MO/hipjoin.py $O/hipjoin.json
 q blcollide $RUN $B $MO/blcollide.py --contacts --out $O/blcollide.json
 q facedir $RUN $B /home/user/w/8no9kp_m3/mockrun/motion/facedir.py $O/facedir.json --contacts $CT      # row 53 (Q)
 q foliage /home/user/bpyenv/bin/python /home/user/w/foliage/foliagecheck.py $B --frames ${FOLF:-931,1000,1077}
+q hipover $RUN $B $J/hipover.py --check      # row 56
+KB=${KB:-/home/user/w/kb}      # checks thread kbeb2u: rows 56, 57, 59 (final version)
+q hemclean $PY $J/hem_clean.py --check $B
+q hipsocket $RUN $B $J/hipsocket.py x --check      # owner Dec 22 20:47Z
+q standsocket $RUN $B $J/standsocket.py x --check
+q stiffhop $RUN $B $J/stiffhop.py $O/stiffhop.json      # owner Dec 22 21:31Z
+q hipover56 $PY $KB/bpyrun.py -- $B $KB/hipover.py $O/hipover56.json
+q curbfeet59 $PY $KB/bpyrun.py -- $B $KB/curbfeet.py $O/curbfeet59.json
+q handrules60 $PY $KB/bpyrun.py -- $B $KB/handrules.py $O/handrules60.json
+q planneeds62 $PY $KB/bpyrun.py -- $B $KB/planneeds.py $O/planneeds62.json ${NEEDS:-/mnt/project-files/mock-run-2026-12-19/plans_v3/needs_table.json}
+q propclip57 $PY $KB/bpyrun.py -- $B $KB/propclip.py $O/propclip57.json
+q sleeves65 $RUN $B $CF/sleeves.py x --check --roll 1
 q orphan $RUN $B $J/orphancheck.py
 q headseat $RUN $B $CF/bl_headseat.py x --check
 q handjoin $RUN $B $J/palm.py x --check      # hand on the end of its arm

@@ -1,0 +1,22 @@
+{
+ "reframes": [
+  {
+   "shot": "S13",
+   "f0": 1050,
+   "f1": 1078,
+   "objects": [
+    "S13_shopman*"
+   ],
+   "keep_x": [
+    "S13_monk_d_*",
+    "S13_shopman_d_*"
+   ],
+   "top": 0.6,
+   "bottom": 0.2,
+   "zoom": 1.0,
+   "soft_in": 8,
+   "soft_out": 0,
+   "margin": 0.05
+  }
+ ]
+}

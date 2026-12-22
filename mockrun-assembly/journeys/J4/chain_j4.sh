@@ -10,6 +10,7 @@ if [ -n "${RESUME:-}" ]; then cp $WD/b.blend1 $WD/b.blend; else rm -rf $WD; mkdi
 [ -n "${RESUME:-}" ] || bash /tmp/j4_front.sh $O/j4$p.blend $WD $O/j4$p.turnplan.json $CT $J/camplan_j4$p.json $S > $O/chain_$p.out 2>&1
 s(){ echo "== $1 $(date +%T)"; shift; "$@" 2>&1; }
 s whipfix0 $RUN $WD/b.blend $J/whipfix.py $WD/b.blend > $WD/whipfix0.log 2>&1   # before regrab: a wrong camera angle gives a wrong reach
+s hipover0 $RUN $WD/b.blend $J/hipover.py $WD/b.blend > $WD/hipover0.log 2>&1   # hips over the feet before the hands are aimed
 s regrab $RUN $WD/b.blend $J/regrab.py $CT > $WD/regrab.log 2>&1   # hands meet the props under the final camera
 HJ="$5,$(cat $WD/mann_cues.json.spans)"; HJ=${HJ%,}; HJ=${HJ#,}
 shard(){ i=$1; B=$WD/s$i.blend; { s cut $RUN $WD/b.blend $J/charshard.py cut $B $2

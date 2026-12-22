@@ -37,12 +37,12 @@ def reframe(r):
         want = [math.atan((y - 0.5) * H / d) for y in (r["bottom"], r["top"])]
         z = max(r.get("min_zoom", 0.75), min(r.get("max_zoom", 1.35), math.tan((want[1] - want[0]) / 2) / math.tan((th[1] - th[0]) / 2)))
         top = math.atan((r["top"] - 0.5) * H / d / z)                                 # the head line wins when both ends do not fit
-        pan = 0.0; x = _span(cam, r["keep_x"], "x") if r.get("keep_x") else None
+        z = r.get('zoom', 1.0); pan = 0.0; x = _span(cam, r["keep_x"], "x") if r.get("keep_x") else None
         if x:                                                                         # smallest pan that brings a cut head back inside the sides
             W = (max(v.x for v in vf) - min(v.x for v in vf)); m = r.get("margin", 0.04)
             ax = [math.atan((v - 0.5) * W / d) for v in x]; lim = math.atan((0.5 - m) * W / d / z)
             pan = ax[1] - lim if ax[1] > lim else ax[0] + lim if ax[0] < -lim else 0.0
-        fix[t] = (0.0, 1.0, pan)      # J4: pan only
+        fix[t] = (0.0, z, pan)      # J4: pan, plus a fixed zoom when the plan names one
     if not fix: return None
     K = sorted(fix); w = lambda t, k: math.exp(-((t - k) / 9.0) ** 2)
     def at(t):

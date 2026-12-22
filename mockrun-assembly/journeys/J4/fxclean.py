@@ -2,7 +2,7 @@
 1. A step puff (fx_step_*) belongs on the ground: one that starts above GMAX (a raised walk foot was read as a landing) is switched off. Seen in S16 f1206: a grey blotch on the boy's face.
 2. Floating dust (fx_dust) closer to the camera than NEAR metres is dropped: up there it is a white blob over a face, not dust."""
 import bpy, sys, os
-OUT = sys.argv[sys.argv.index('--') + 1]; NEAR = float(os.environ.get('NEAR', 1.3)); GMAX = float(os.environ.get('GMAX', .35)); sc = bpy.context.scene; off = []; n = 0
+OUT = sys.argv[sys.argv.index('--') + 1]; NEAR = float(os.environ.get('NEAR', 2.6)); GMAX = float(os.environ.get('GMAX', .35)); sc = bpy.context.scene; off = []; n = 0
 import re
 P = {o.name: int(o.name.rsplit('_', 1)[1]) for o in bpy.data.objects if o.name.startswith('fx_step_') and re.search(r'_\d+$', o.name) and not o.name.endswith('_src')}
 for f in sorted(set(P.values())):

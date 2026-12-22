@@ -6,7 +6,7 @@ import bpy, sys, os, numpy as np
 import math
 from mathutils import Vector, Quaternion
 sys.path[:0] = [os.environ.get('MOTION', '/home/user/w/8no9kp_m3/mockrun/motion')]; import beancard
-a = sys.argv[sys.argv.index('--') + 1:]; O = bpy.data.objects; sc = bpy.context.scene; PB = {}; TILT = float(os.environ.get('TILT', 38))      # the top of the tart leans to the camera: custard and burnt spots show, not only the pale side
+a = sys.argv[sys.argv.index('--') + 1:]; O = bpy.data.objects; sc = bpy.context.scene; PB = {}; SW = {}; TILT = float(os.environ.get('TILT', 38))      # the top of the tart leans to the camera: custard and burnt spots show, not only the pale side
 CRUST = (0.58, 0.29, 0.08, 1)      # baked brown; the pale crust vanished in front of the cream door frame
 for m in bpy.data.materials:
     if m.name.startswith('J4_pastry') and m.use_nodes:
@@ -43,13 +43,22 @@ for n, P in FIXD.items():
 print('HANDJOIN fixed', {k: (len(v), max(x[1] for x in v)) for k, v in OFF.items()})
 # 2. small props on the palm
 for q in [x for x in a[1:] if '=' in x]:
-    pn, ch = q.split('='); c, h = ch.split(':'); p = O.get(pn); H = O.get(f'{c}_{h}')
+    pn, ch = q.split('=', 1); c, h, *mode = ch.split(':'); p = O.get(pn); H = O.get(f'{c}_{h}'); mode = mode[0] if mode else 'palm'      # hang=.2: hangs under the fist from its local z .2 and swings; grip: a stick goes through the fist
     if not p or not H: print('PALM skip', q); continue
     ms = [m for m in H.children_recursive if m.type == 'MESH' and not m.name.endswith('_SHW')]; P = {}; R = {}
     for f in range(sc.frame_start, sc.frame_end + 1):
         sc.frame_set(f); m = next((x for x in ms if not x.hide_render), None)
         if p.hide_render or not m: continue
         C, r = pbox(m); w = m.matrix_world @ C; cam = camof(f)
+        if mode != 'palm':
+            CM = cam.matrix_world.to_3x3(); to = (cam.matrix_world.translation - w).normalized(); fwd = CM @ Vector((0, 0, 1)); yaw = Quaternion((0, 0, 1), math.atan2(fwd.x, -fwd.y))
+            if mode.startswith('hang'):
+                top = float(mode.split('=')[1]) if '=' in mode else .2; root = O[c]
+                if f == sc.frame_start or 'px' not in SW: SW.update(px=root.matrix_world.translation.copy(), a=0.0, v=0.0)
+                x_ = root.matrix_world.translation.copy(); sp = min(1, (x_ - SW['px']).length / .02); SW['px'] = x_; goal = .16 * sp * math.sin(2 * math.pi * f / 20)
+                SW['v'] = .72 * SW['v'] + .22 * (goal - SW['a']); SW['a'] += SW['v']; Q = Quaternion(fwd, SW['a']) @ yaw; P[f] = H.matrix_world.inverted() @ (w + to * .11 - Q @ Vector((0, 0, top)))
+            else: Q = Quaternion(fwd, math.radians(-14)) @ yaw; P[f] = H.matrix_world.inverted() @ (w - to * .010 - Q @ Vector((0, 0, .03)))
+            R[f] = (H.matrix_world.to_quaternion().inverted() @ Q).to_euler('XYZ', R[max(R)]) if R else (H.matrix_world.to_quaternion().inverted() @ Q).to_euler(); continue
         rt = cam.matrix_world.to_3x3() @ Vector((1, 0, 0)); R[f] = (H.matrix_world.to_quaternion().inverted() @ Quaternion(rt, math.radians(TILT))).to_euler()
         up = cam.matrix_world.to_3x3() @ Vector((0, 1, 0)); to = (cam.matrix_world.translation - w).normalized(); P[f] = H.matrix_world.inverted() @ (w + up * r * .75 + to * .012)
     fr = sorted(P)

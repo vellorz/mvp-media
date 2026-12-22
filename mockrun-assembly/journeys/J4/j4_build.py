@@ -371,15 +371,15 @@ def tray(name, col):
     tr.scale = (0.40, 0.26, 0.018); bpy.ops.object.transform_apply(scale=True)
     tr.data.materials.append(mat('J4_tray_wood', (0.36, 0.20, 0.09), 0.55))
     for i, (sx, sy) in enumerate(((0.21, 0), (-0.21, 0), (0, 0.14), (0, -0.14))):   # raised rim (1 cm proud, never flush)
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(sx, sy, 0.016)); r = bpy.context.object; r.name = f'{name}_rim{i}'
-        r.scale = (0.018 if sx else 0.44, 0.30 if sx else 0.018, 0.014); bpy.ops.object.transform_apply(scale=True)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(sx, sy, 0.009)); r = bpy.context.object; r.name = f'{name}_rim{i}'
+        r.scale = (0.018 if sx else 0.44, 0.30 if sx else 0.018, 0.010); bpy.ops.object.transform_apply(scale=True)
         r.data.materials.append(mat('J4_tray_rim', (0.28, 0.15, 0.06), 0.55)); r.parent = tr
     for o in [tr] + list(tr.children):
         for c in list(o.users_collection): c.objects.unlink(o)
         col.objects.link(o)
     T = []
     for i, (x, y) in enumerate(((-0.12, -0.06), (0.0, -0.06), (0.12, -0.06), (-0.12, 0.06), (0.0, 0.06), (0.12, 0.06))):
-        t = tart(f'{name}_tart{i}', col); t.parent = tr; t.location = (x, y, 0.009 + 0.011); T.append(t)
+        t = tart(f'{name}_tart{i}', col); t.parent = tr; t.location = (x, y, 0.009 + 0.012); T.append(t)      # 1 mm clear of the tray
     return tr, T
 def hold(prop, hand, off, rot=(0, 0, 0)):
     c = prop.constraints.new('CHILD_OF'); c.target = hand; c.inverse_matrix = Matrix.Identity(4)
@@ -395,7 +395,7 @@ J4R = [(a12, b12), (a14, b14), (a16, b18)]           # main-camera frames (inser
 # positions (pavement in front of the shop; road below y ~0.4; door leaf at y 2.25)
 P_MONK = G(door.x - 0.95, 1.86)              # left of the door, holding the tray out
 P_SHOP = G(door.x + 0.15, 1.85)              # shop man on the threshold apron
-P_BOY = G(P_MONK.x - 0.50, 1.44)           # boy stops at the tray
+P_BOY = G(P_MONK.x - 0.50, 1.28)           # boy stops at the tray
 
 FM = ['neutral', 'eager', 'innocent', 'deadpan_tick', 'side_eye', 'smug', 'happy', 'proud', 'grin', 'blink', 'surprise', 'shock', 'cheesy_grin', 'worried', 'sad_tilt', 'startle', 'nervous']
 FS = ['neutral', 'skeptical', 'hmm_curly', 'deadpan', 'deadpan_tick', 'smug_laugh', 'laugh', 'laugh_squeeze', 'shock', 'stunned', 'blink', 'surprise', 'wink', 'squint', 'closed_annoyed', 'side_eye']
@@ -460,7 +460,7 @@ CONTACTS.append(dict(CONTACTS[-1], hand='h3-1'))
 # small weight shifts so the monk never freezes (body joins: lean on the offer, settle)
 wl = monk['objs']['S12_monk_lean']; w0 = wl.location.copy(); g = random.Random(1201); f = a14
 # S12 acting: rises on his toes when she comes, holds the tray out to her with his whole body, follows her past, sinks
-for f_, dx, dz in ((a12, 0, 0), (a12 + 8, 0, -.018), (a12 + 13, .01, .022), (a12 + 17, 0, 0), (a12 + 21, -.015, -.012), (a12 + 29, .062, -.006), (a12 + 40, .070, -.010), (a12 + 47, .055, -.004),
+for f_, dx, dz in ((a12, 0, 0), (a12 + 8, 0, -.018), (a12 + 13, .01, .022), (a12 + 17, 0, 0), (a12 + 21, -.015, -.012), (a12 + 29, .040, -.006), (a12 + 40, .046, -.010), (a12 + 47, .036, -.004),
                    (a12 + 53, -.005, .006), (a12 + 60, -.040, 0), (a12 + 66, -.030, -.028), (b12 - 1, -.026, -.034)): kloc(wl, f_, w0 + Vector((dx, 0, dz)))
 for h_, base in ((mh, TRAY_R), (monk['objs']['S12_monk_h3-1'], TRAY_L)):      # the tray goes out with him
     for f_, d_ in ((a12, (0, 0, 0)), (a12 + 21, (0, 0, -.01)), (a12 + 29, (.06, -.02, .035)), (a12 + 44, (.06, -.02, .03)), (a12 + 53, (0, 0, .01)), (a12 + 66, (0, 0, -.035)), (b12 - 1, (0, 0, -.035)), (a14, (0, 0, 0))): kloc(h_, f_, base + Vector(d_))
@@ -469,11 +469,17 @@ while f < F1 - 2:
     f += g.randint(5, 8)
 
 # ---- S12 (owner 0:32): three passers-by, each with a story of his own. All of them look at the TART, then at the road ahead; nobody stares at the wall ----
+HANDLE_H = 0.165
 def basket(name, col):
     bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=0.075, radius2=0.105, depth=0.11, location=(0, 0, 0)); b = bpy.context.object; b.name = name
     b.data.materials.append(mat('J4_wicker', (0.55, 0.33, 0.13), 0.8))
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.085, minor_radius=0.009, major_segments=24, minor_segments=8, location=(0, 0, 0.055), rotation=(math.radians(90), 0, 0)); h = bpy.context.object
-    h.name = name + '_handle'; h.data.materials.append(mat('J4_wicker_d', (0.36, 0.20, 0.08), 0.8)); h.parent = b
+    cu = bpy.data.curves.new(name + '_handle', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0085; cu.bevel_resolution = 3      # tall bow, open at the top where her fist closes round it (owner 0:32: she held it by the fruit)
+    for sx in (-1, 1):
+        sp = cu.splines.new('POLY'); A_ = [math.radians(q) for q in range(0, 85, 6)]; sp.points.add(len(A_) - 1)
+        for q, an in zip(sp.points, A_): q.co = (sx * .092 * math.cos(an), 0, .045 + HANDLE_H * math.sin(an), 1)
+    h = bpy.data.objects.new(name + '_handle_c', cu); col.objects.link(h); bpy.context.view_layer.update()
+    me_ = bpy.data.meshes.new_from_object(h.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(h)
+    h = bpy.data.objects.new(name + '_handle', me_); bpy.context.scene.collection.objects.link(h); h.data.materials.clear(); h.data.materials.append(mat('J4_wicker_d', (0.36, 0.20, 0.08), 0.8)); h.parent = b
     for k, (dx, dy, r) in enumerate(((-.03, .01, .032), (.035, -.015, .030), (.0, .035, .028))):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=r, location=(dx, dy, .058)); q = bpy.context.object
         q.name = f'{name}_apple{k}'; q.data.materials.append(mat('J4_apple', (0.70, 0.10, 0.07), 0.4)); q.parent = b
@@ -499,15 +505,16 @@ e1 = passer(1, 'extra1', 0.72, [(1.30, 0.02, a12, a12 + 26), (0.02, -1.75, a12 +
     [(a12, -90), (a12 + 24, -90), (a12 + 27, -60), (a12 + 41, -60), (a12 + 44, -30), (a12 + 47, -90), (E_, -90)],
     [(a12, 'neutral'), (a12 + 20, 'surprise'), (a12 + 30, 'skeptical'), (a12 + 38, 'hmm_curly'), (a12 + 42, 'closed_annoyed'), (a12 + 54, 'closed_annoyed')],
     [(a12 + 25, 0, 0), (a12 + 28, .012, .006), (a12 + 34, -.060, -.016), (a12 + 39, -.056, -.014), (a12 + 43, .022, .014), (a12 + 47, 0, 0)])
-bk = basket('J4_basket_S12', col12); hold(bk, e1['objs']['S12_extra1_h31'], (0.0, -0.02, -0.115))
+bk = basket('J4_basket_S12', col12); hold(bk, e1['objs']['S12_extra1_h31'], (0.0, -0.10, -0.045 - HANDLE_H))      # the bow ends in her fist; palm.py swings it
 for o in [bk] + list(bk.children): key_hide(o, [(a12, b12)])
 CONTACTS.append({'shot': 'S12', 'char': 'S12_extra1', 'hand': 'h31', 'prop': 'J4_basket_S12_handle', 'grab': a12, 'release': b12 - 1, 'kind': 'hold'})
 # 2 hands behind his back, strolls on without slowing, one glance at the tray on the way
 e2 = passer(2, 'extra2', 0.46, [(2.80, -0.88, a12, E_)], [(a12, -90), (a12 + 40, -90), (a12 + 43, -60), (a12 + 58, -60), (a12 + 61, -90), (E_, -90)],
     [(a12, 'content'), (a12 + 42, 'side_eye'), (a12 + 51, 'queasy'), (a12 + 61, 'content')], [(a12, 0, 0)])
 # 3 bent under a sack, a step slower; peers up, sniffs, the weight pulls him on
-e3 = passer(3, 'extra3', 0.92, [(3.40, 0.35, a12, E_)], [(a12, -90), (a12 + 44, -90), (a12 + 47, -60), (a12 + 62, -60), (a12 + 65, -90), (E_, -90)],
-    [(a12, 'sigh'), (a12 + 46, 'look_up'), (a12 + 54, 'surprise'), (a12 + 62, 'sigh')], [(a12, -.045, -.030)] + [(a12 + k, -.045 - .010 * (k // 7 % 2), -.030 + .012 * (k // 7 % 2)) for k in range(7, 70, 7)])
+X3 = (-1.05, -3.60)      # he has just gone past the tray when the shot opens and leaves to the left (he was a slice at the right edge before)
+e3 = passer(3, 'extra3', 0.92, [(*X3, a12, E_)], [(a12, -60), (E_, -60)],
+    [(a12, 'side_eye'), (a12 + 10, 'sigh')], [(a12, -.045, -.030)] + [(a12 + k, -.045 - .010 * (k // 7 % 2), -.030 + .012 * (k // 7 % 2)) for k in range(7, 70, 7)])
 src_ = O.get('sack.001') or O.get('sack')
 sk = src_.copy(); sk.data = src_.data.copy(); sk.name = 'J4_sack_S12'; sk.animation_data_clear(); sk.parent = None; sk.constraints.clear(); col12.objects.link(sk)
 bb = [Vector(c) for c in src_.bound_box]; mid = sum(bb, Vector()) / 8; hgt = max(c.z for c in bb) - min(c.z for c in bb)
@@ -515,6 +522,19 @@ sk.data.transform(Matrix.Scale(0.40 / hgt, 4) @ Matrix.Translation(-mid)); sk.sc
 hold(sk, e3['objs']['S12_extra3_h31'], (0.13, 0.10, -0.10), (0, math.radians(-28), 0)); key_hide(sk, [(a12, b12)])       # neck of the sack in his fist, the weight on his back
 h_ = e3['objs']['S12_extra3_h31']; kloc(h_, a12, Vector((0.12, -0.10, 0.30))); kloc(h_, b12, Vector((0.12, -0.10, 0.30)))
 CONTACTS.append({'shot': 'S12', 'char': 'S12_extra3', 'hand': 'h31', 'prop': 'J4_sack_S12', 'grab': a12, 'release': b12 - 1, 'kind': 'hold'})
+# detail: a hole in the sack leaves a trail of sugar along the whole street, right past the monk
+gs = random.Random(1212); xs_ = 3.2; k = 0
+while xs_ > X3[1] + .1:
+    ln = gs.uniform(.10, .17); vs, fs = [], []; n_ = 12; yc = 1.02 + .03 * math.sin(xs_ * 5) + gs.uniform(-.01, .01); w_ = gs.uniform(.020, .038)
+    for q in range(n_):
+        an = 2 * math.pi * q / n_; rr = gs.uniform(.8, 1.15); vs.append((xs_ + rr * ln * .62 * math.cos(an), yc + rr * w_ * math.sin(an), 0))
+    zg = G(xs_, yc).z; vs = [(x, y, zg + .002) for x, y, _ in vs] + [(xs_, yc, zg + .012)]; fs = [(q, (q + 1) % n_, n_) for q in range(n_)]
+    for _ in range(5):      # loose grains beside it
+        gx, gy, gr = xs_ + gs.uniform(-.09, .09), yc + gs.choice((-1, 1)) * gs.uniform(.045, .085), gs.uniform(.004, .008); b_ = len(vs)
+        vs += [(gx - gr, gy - gr, zg + .002), (gx + gr, gy - gr, zg + .002), (gx, gy + gr, zg + .002), (gx, gy, zg + .002 + gr)]; fs += [(b_, b_ + 1, b_ + 3), (b_ + 1, b_ + 2, b_ + 3), (b_ + 2, b_, b_ + 3)]
+    me_ = bpy.data.meshes.new(f'J4_sugar{k}'); me_.from_pydata(vs, [], fs); o = bpy.data.objects.new(f'J4_sugar{k}', me_); me_.materials.append(mat('J4_sugar', (.93, .91, .86), .9)); col12.objects.link(o)
+    f_ = a12 + int(max(0, (X3[0] + .12 - xs_) / (X3[0] - X3[1]) * (E_ - a12)) + .99); key_hide(o, [(min(f_, b12 - 1), b12)]); xs_ -= ln * 1.05; k += 1
+print('SUGAR', k)
 
 # ---- shop man (J4 main): appears S17 at the door laughing, S18 face drops, cloth falls ----
 shop = add_char('S12_shopman', 'shopman', 'S12', P_SHOP + Vector((0, 0, 0.018)), FS)   # soles were 0.05 HW in the doorstep (D30)
@@ -560,7 +580,7 @@ while f < f_stop - 2:
 kloc(ws, f_stop, s0 + 0.7 * Vector((0, 0, 0.03))); kloc(ws, f_stop + 6, s0)   # jolt upright on the face drop
 
 # ---- S13 insert (cam_S13), owner 0:35: he steps out on the pavement, bends to the tray, NEAR hand takes a tart in one arc, eye level, "Burnt." at arm's length ----
-shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.32, 0, 0)), FS, walker=True)
+shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.40, 0, 0)), FS, walker=True)
 monk13 = add_char('S13_monk', 'monk', 'S13', P_MONK, FM)
 sw13 = (a13 - 5, a13 + 13)      # already mid-step on the first frame
 show_char(shop13, [(a13, b13)], legs_ranges=legs_off([(a13, b13)], [sw13])); show_char(monk13, [(a13, b13)]); walk_cards(shop13, [sw13])
@@ -568,13 +588,13 @@ r13 = shop13['root']; PS13 = r13.location.copy(); walk(shop13, [G(PS13.x + 0.80,
 turn_keys(shop13, [(a13, -45), (a13 + 13, -45), (a13 + 16, -35), (b13, -35)], 'B')
 turn_keys(monk13, [(a13, 0), (a13 + 6, 0), (a13 + 9, 30), (b13, 30)], 'A')
 f_g13 = f_look + 11
-ho13 = shop13['objs']['S13_shopman_h3-1']; kloc(ho13, a13, Vector((-0.10, -0.06, 0.0))); kloc(ho13, b13, Vector((-0.10, -0.06, 0.0)))      # the idle hand hangs (the rig rests with it raised)
+ho13 = shop13['objs']['S13_shopman_h3-1']; kloc(ho13, a13, Vector((-0.10, -0.06, 0.0)))      # the idle hand hangs (the rig rests with it raised)
 face_seq(shop13, [(a13, 'skeptical'), (f_look - 8, 'hmm_curly'), (f_g13 + 4, 'squint'), (f_g13 + 8, 'wink'), (f_burnt - 3, 'closed_annoyed'), (f_burnt, 'deadpan_tick'), (f_burnt + 10, 'deadpan')], b13)
 face_seq(monk13, [(a13, 'eager'), (a13 + 12, 'cheesy_grin'), (f_g13 + 6, 'nervous'), (f_burnt + 2, 'startle'), (f_burnt + 10, 'worried')], b13)
 col13 = bpy.data.collections['CHR_S13']
 mh13 = both_hands(monk13, a13, b13)
-for h_, base in ((mh13, TRAY_R), (monk13['objs']['S13_monk_h3-1'], TRAY_L)):       # he pushes the tray towards him, then pulls it back
-    for f_, d_ in ((a13, (0, 0, 0)), (f_look - 14, (0, 0, -.012)), (f_look - 5, (.11, -.02, .03)), (f_g13 + 2, (.11, -.02, .03)), (f_burnt + 1, (.05, 0, .015)), (f_burnt + 9, (-.02, 0, -.03)), (b13, (-.02, 0, -.03))): kloc(h_, f_, base + Vector(d_))
+for h_, base in ((mh13, TRAY_R), (monk13['objs']['S13_monk_h3-1'], TRAY_L)):       # he pushes the tray towards him
+    for f_, d_ in ((a13, (0, 0, 0)), (f_look - 14, (0, 0, -.012)), (f_look - 5, (.07, -.02, .03)), (b13, (.07, -.02, .03))): kloc(h_, f_, base + Vector(d_))      # held out to the end: the tart goes back on it
 wm13 = monk13['objs']['S13_monk_lean']; m13 = wm13.location.copy()
 for f_, dx, dz in ((a13, 0, 0), (f_look - 14, -.012, -.010), (f_look - 5, .012, .010), (f_g13 + 2, .010, .004), (f_g13 + 7, -.020, .016), (f_g13 + 12, -.034, -.012), (f_burnt - 5, -.012, .014), (f_burnt + 1, .008, .012), (f_burnt + 6, -.034, .010), (f_burnt + 11, -.022, -.030), (b13, -.028, -.022)): kloc(wm13, f_, m13 + Vector((dx, 0, dz)))
 tr13, T13 = tray('J4_tray_S13', col13); hold(tr13, mh13, TRAY_OFF)
@@ -582,7 +602,8 @@ for o in [tr13] + list(tr13.children_recursive): key_hide(o, [(a13, b13)])
 CONTACTS.append({'shot': 'S13', 'char': 'S13_monk', 'hand': 'h31', 'prop': tr13.name, 'grab': a13, 'release': b13 - 1, 'kind': 'hold'})
 CONTACTS.append(dict(CONTACTS[-1], hand='h3-1'))
 wl13 = shop13['objs']['S13_shopman_lean']; w13 = wl13.location.copy()      # up a little first, then the bend from the hips with the reach, back up with the tart, chest back on the word
-for f_, dx, dz in ((a13, 0, 0), (a13 + 14, 0, 0), (a13 + 18, .018, .012), (a13 + 25, -.032, -.020), (a13 + 29, -.034, -.016), (f_look - 4, .010, .014), (f_g13 + 1, -.022, -.014), (f_g13 + 11, .004, .012), (f_burnt - 4, .026, .012), (f_burnt + 3, -.040, -.004), (f_burnt + 9, -.030, .004), (b13, -.034, -.002)): kloc(wl13, f_, w13 + Vector((dx, 0, dz)))
+f_put = f_burnt + 13      # the tart lies on the tray again, 4 frames before the cut
+for f_, dx, dz in ((a13, 0, 0), (a13 + 14, 0, 0), (a13 + 18, .010, .010), (a13 + 25, -.012, -.016), (f_look - 4, .008, .012), (f_g13 + 1, -.026, -.014), (f_g13 + 11, .006, .012), (f_burnt - 4, .016, .012), (f_burnt + 3, .004, -.006), (f_put, -.026, -.014), (b13, -.020, -.010)): kloc(wl13, f_, w13 + Vector((dx, 0, dz)))      # planted: a small bend from the hips (hipover.py keeps the hips over the feet), the arm does the work (owner 0:34)
 CAM13_A = dict(target=(P_MONK + P_SHOP) * 0.5 + Vector((0, 0, 1.05)), dist=2.2, yaw=-15)
 
 # ---- boy (J4 main): S14 walks up, tiptoe, takes a tart, bites; S16 runs off left, runs back with the family ----
@@ -594,8 +615,8 @@ show_char(boy, vis_boy, legs_ranges=legs_off(vis_boy, [bw1, run1, run2]))
 walk_cards(boy, [bw1, run1, run2], step=3)   # ONE call: a second call re-keys the same cards and drops the first walk
 rb = boy['root']
 walk(boy, [G(P_BOY.x - 1.5, P_BOY.y), P_BOY + Vector((0.07, 0, 0)), P_BOY], *bw1, ease=False)
-P_RUN_OFF = G(P_BOY.x - 1.35, P_BOY.y - 0.15); P_BACK0 = P_RUN_OFF.copy()   # skids to a stop by the family, turns, runs back
-P_STOP = G(-1.62, 0.90)
+P_RUN_OFF = G(P_BOY.x - 1.35, 1.20); P_BACK0 = P_RUN_OFF.copy()   # skids to a stop by the family, turns, runs back
+P_STOP = G(-1.54, 0.90)
 kloc(rb, a15, P_BOY, 'CONSTANT'); kloc(rb, a16, P_BOY, 'LINEAR')
 walk(boy, [P_BOY, P_RUN_OFF], *run1); kloc(rb, run2[0] - 1, P_BACK0, 'CONSTANT')
 walk(boy, [P_BACK0, P_STOP + Vector((0.12, 0, 0)), P_STOP], *run2, ease=False)   # skid: overshoot 12 cm, settle
@@ -609,12 +630,20 @@ sc.frame_set(f_g13); bpy.context.view_layer.update()
 PS = (hs13.parent.matrix_world @ hs13.matrix_parent_inverse).inverted(); g13 = PS @ (T13t.matrix_world.translation + Vector((0, -0.02, 0.03))); up13 = Vector((-0.06, -0.16, 0.40))
 print('S13_REACH', [round(v, 3) for v in g13])
 [kloc(hs13, f_, hs0 + Vector(d_)) for f_, d_ in ((a13 - 5, (.10, 0, .02)), (a13, (-.11, 0, .03)), (a13 + 5, (.11, 0, .03)), (a13 + 10, (-.09, 0, .02)), (a13 + 15, (.03, 0, 0)))]; kloc(hs13, a13 + 19, hs0); kloc(hs13, f_look - 6, hs0); kloc(hs13, f_look - 1, hs0 + Vector((.03, 0, -.02))); kloc(hs13, f_g13, g13); kloc(hs13, f_g13 + 2, g13); kloc(hs13, f_g13 + 11, up13); kloc(hs13, f_burnt - 3, up13)
-kloc(hs13, f_burnt + 4, Vector((-0.31, -0.04, 0.33))); kloc(hs13, f_burnt + 9, Vector((-0.28, -0.04, 0.30))); kloc(hs13, b13, Vector((-0.30, -0.04, 0.31)))    # pushes it back at the monk on the word (away from the monk the arm step pulled it in)
-for o in [T13t] + list(T13t.children_recursive): key_hide(o, [(a13, f_g13)])
+kloc(hs13, f_burnt + 4, up13)
+kloc(hs13, f_put - 1, g13); kloc(hs13, b13, g13)      # straight arm back to the tray, planted
+# the other hand comes from behind his back, knocks twice on the hard tart (black crumbs fall) and goes back behind him; brushing the apron with it as well tangled the two arms
+f_tap = f_burnt - 6; H0 = Vector((0.03, 0.05, 0.16)); kn_, kb_ = Vector((-0.155, -0.17, 0.375)), Vector((-0.190, -0.17, 0.335))
+kloc(ho13, a13 + 20, Vector((-0.10, -0.06, 0.0))); kloc(ho13, f_g13 - 3, H0)
+for f_, v in ((f_tap - 5, H0), (f_tap - 2, kb_), (f_tap, kn_), (f_tap + 1, kb_), (f_tap + 3, kn_), (f_tap + 5, kb_), (f_tap + 9, H0), (b13, H0)): kloc(ho13, f_, v)
+CONTACTS += [{'shot': 'S13', 'char': 'S13_shopman', 'hand': 'h3-1', 'prop': 'J4_tart_shopman', 'grab': f_tap, 'release': f_tap + 3, 'kind': 'tap', 'far': True}]
+print('S13_TAP', f_tap, f_tap + 3, 'PUT', f_put)
+for o in [T13t] + list(T13t.children_recursive): key_hide(o, [(a13, f_g13), (f_put, b13)])
 ts13 = tart('J4_tart_shopman', col13); hold(ts13, hs13, (0.0, -0.02, 0.016))
-for o in [ts13] + list(ts13.children_recursive): key_hide(o, [(f_g13, b13)])
+for o in [ts13] + list(ts13.children_recursive): key_hide(o, [(f_g13, f_put)])
 CONTACTS += [{'shot': 'S13', 'char': 'S13_shopman', 'hand': 'h31', 'prop': T13t.name, 'grab': f_g13, 'release': f_g13, 'kind': 'grab'},
-             {'shot': 'S13', 'char': 'S13_shopman', 'hand': 'h31', 'prop': ts13.name, 'grab': f_g13, 'release': b13 - 1, 'kind': 'hold'}]
+             {'shot': 'S13', 'char': 'S13_shopman', 'hand': 'h31', 'prop': ts13.name, 'grab': f_g13, 'release': f_put - 1, 'kind': 'hold'},
+             {'shot': 'S13', 'char': 'S13_shopman', 'hand': 'h31', 'prop': T13t.name, 'grab': f_put, 'release': f_put, 'kind': 'grab'}]
 bfar = boy['objs']['S12_boy_h31']; bh0 = bfar.location.copy(); kloc(bfar, a14, bh0); kloc(bfar, b18, bh0)
 bh = boy['objs']['S12_boy_h3-1']; BREST = bh.location.copy()      # facing right the NEAR hand is h3-1: it takes the tart, the far arm stays behind him (owner)
 MOUTH = bh0 + Vector((-0.02, -0.11, 0.42))   # was .34: the first bite sat at his collar
@@ -637,6 +666,16 @@ CONTACTS += [{'shot': 'S14', 'char': 'S12_boy', 'hand': 'h3-1', 'prop': T_take.n
              {'shot': 'S14', 'char': 'S12_boy', 'hand': 'h3-1', 'prop': tb.name, 'grab': f_grab, 'release': f_bt - 1, 'kind': 'hold'},
              {'shot': 'S14', 'char': 'S12_boy', 'prop': tbb.name, 'kind': 'bite', 'f0': f_bt, 'surface': 'pastry'},
              {'shot': 'S14', 'char': 'S12_boy', 'hand': 'h3-1', 'prop': tbb.name, 'grab': f_bt, 'release': b14 - 1, 'kind': 'hold'}]
+# detail: he pays. A coin flips up from his far side, lands on edge where the tart was, spins and falls flat
+bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.026, depth=0.005, location=(0, 0, 0)); coin = bpy.context.object; coin.name = 'J4_coin'; coin.data.materials.append(mat('J4_coin', (0.85, 0.56, 0.12), 0.35))
+for c in list(coin.users_collection): c.objects.unlink(coin)
+col12.objects.link(coin); coin.parent = tr12; coin.rotation_mode = 'XYZ'; f_c = f_grab + 3; slot = Vector((-0.12, -0.075, 0)); st_ = Vector((-0.30, -0.10, -0.06))
+for q in range(b14 - f_c + 1):
+    if q <= 5: t = q / 5; lo_ = st_.lerp(slot + Vector((0, 0, .037)), t) + Vector((0, 0, .30 * 4 * t * (1 - t))); ro = (math.radians(90 + 150 * q), 0, .6)
+    else:
+        t = min(1, max(0, (q - 11) / 5)); a_ = math.radians(90) * (1 - t * t); lo_ = slot + Vector((0, 0, .010 + .0035 + .025 * math.sin(a_))); ro = (a_, 0, .6 + (q - 5) * 1.15)
+    coin.location = lo_; coin.rotation_euler = ro; coin.keyframe_insert('location', frame=f_c + q); coin.keyframe_insert('rotation_euler', frame=f_c + q)
+key_hide(coin, [(f_c, b14), (a16, b16)])
 # tiptoe on 'second ... boy' is a narract cue (lead); the boy's whole body dips toward the tray on the grab
 wb = boy['objs']['S12_boy_lean']; b0 = wb.location.copy()
 for f_, dx, dz in ((a14, 0, 0), (bw1[1] - 3, -.012, 0), (bw1[1] + 1, .045, -.012), (bw1[1] + 5, -.010, -.030), (f_grab - 1, .040, .034), (f_grab + 2, .044, .036), (f_grab + 7, -.012, -.022), (f_mouth, .010, .012), (b14, .016, -.004)):
@@ -674,14 +713,14 @@ def stick(name, col):
     return st
 FAM = []; FF = ['neutral', 'eager', 'happy', 'surprise', 'open_smile', 'blink', 'content', 'determined', 'manic_grin', 'laugh', 'starstruck', 'beam_open', 'look_up', 'fired_up']
 V2 = lambda x, y: Vector((x, y))
-DAD = Vector((-0.42, 0.0, 0))
+DAD = Vector((-0.50, 0.0, 0))
 BP = [P_BACK0, P_STOP + Vector((0.12, 0, 0)), P_STOP]
 famplan = [   # name, kind, scale, path, frames, faces while running / on arrival / settled, delay of the settle
-    ('family1', 'mum', 1.0, [V2(-4.30, 0.94), V2(-3.0, 0.94), V2(-2.65, 1.10)], (run2[0] + 3, b16 - 2), ('surprise', 'eager', 'happy')),
+    ('family1', 'mum', 1.0, [V2(-4.30, 0.94), V2(-3.0, 0.94), V2(-2.86, 0.98)], (run2[0] + 3, b16 - 2), ('surprise', 'eager', 'happy')),
     ('family2', 'dad', 1.0, [(p + DAD).to_2d() for p in BP], run2, ('surprise', 'blink', 'open_smile')),
-    ('family3', 'gran', 1.0, [V2(-3.45, 0.50), V2(-1.75, 0.56), V2(-1.08, 0.98)], (run2[0] - 5, b16 - 8), ('determined', 'manic_grin', 'eager')),
-    ('family4', 'kid1', 0.72, [V2(-3.55, 0.66), V2(-1.98, 0.70)], (run2[0] + 5, b16 - 1), ('open_smile', 'starstruck', 'happy')),
-    ('family5', 'kid2', 0.72, [V2(-4.15, 0.62), V2(-2.60, 0.72)], (run2[0] + 7, b16 - 1), ('eager', 'look_up', 'open_smile'))]
+    ('family3', 'gran', 1.0, [V2(-3.45, 0.50), V2(-1.75, 0.56), V2(-1.02, 0.98)], (run2[0] - 5, b16 - 8), ('determined', 'manic_grin', 'eager')),
+    ('family4', 'kid1', 0.72, [V2(-3.55, 0.66), V2(-2.10, 0.70)], (run2[0] + 5, b16 - 1), ('open_smile', 'starstruck', 'happy')),
+    ('family5', 'kid2', 0.72, [V2(-4.15, 0.62), V2(-2.96, 0.71)], (run2[0] + 7, b16 - 1), ('eager', 'look_up', 'open_smile'))]
 for i, (nm, kind, s, path, rw, fc3) in enumerate(famplan):
     pts = [G(p.x, p.y) for p in path]; ps, pe = pts[0], pts[-1]
     ch = add_char(f'S12_{nm}', kind, 'S12', ps, FF, walker=True, scale=s)
@@ -706,6 +745,19 @@ for f_, v in ((a16, gh0), (gw[0] - 4, gh0), (gw[0] + 2, gh0 + Vector((-.10, -.08
 for k, f_ in enumerate(range(gw[0] + 6, gw[1] - 3, 4)): kloc(gh, f_, gh0 + Vector((-.10 + (.03 if k % 2 else -.03), -.08, .36 + (.05 if k % 2 else -.01))))
 gset = Vector((-.13, -.10, .03)); kloc(gh, gw[1] + 3, gset); kloc(gh, b18, gset)      # carried in front of her, not across the boy's face
 CONTACTS.append({'shot': 'S16', 'char': 'S12_family3', 'hand': 'h3-1', 'prop': 'J4_stick_gran', 'grab': a16, 'release': b18 - 1, 'kind': 'hold'})
+# detail: they were in the middle of dinner: mother still has the ladle in her hand, father the napkin in his collar
+def ladle(name, col):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.009, depth=0.34, location=(0, 0, 0.13)); l = bpy.context.object; l.name = name; l.data.materials.append(mat('J4_ladle', (0.42, 0.42, 0.45), 0.35)); l.data.transform(Matrix.Translation((0, 0, .13))); l.location = (0, 0, 0)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.052, location=(0, -0.012, 0.335)); b_ = bpy.context.object; b_.name = name + '_bowl'; b_.scale = (1, 1, .72); b_.data.materials.append(mat('J4_ladle', (0.42, 0.42, 0.45), 0.35)); b_.parent = l
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.040, depth=0.004, location=(0, -0.050, 0.342), rotation=(math.radians(70), 0, 0)); t = bpy.context.object; t.name = name + '_soup'; t.data.materials.append(mat('J4_soup', (0.72, 0.22, 0.06), 0.4)); t.parent = l
+    for o in (l, b_, t):
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o)
+    return l
+mw_ = FAM[0]['objs']['S12_family1_h3-1']; ldl = ladle('J4_ladle_mum', col12); hold(ldl, mw_, (0, -.03, 0), (0, math.radians(-12), 0)); kw0 = famplan[0][4]; mz = mw_.location.copy()
+for o in [ldl] + list(ldl.children): key_hide(o, [(a16, b16)])
+kloc(mw_, a16, Vector((-.22, -.10, .34))); [kloc(mw_, f_, Vector((-.26, -.10, .38 + (.05 if q % 2 else 0)))) for q, f_ in enumerate(range(kw0[0], kw0[1], 5))]; kloc(mw_, kw0[1] + 3, Vector((-.27, -.10, .42))); kloc(mw_, b18, Vector((-.27, -.10, .42)))      # up in the air, over the children's heads
+CONTACTS.append({'shot': 'S16', 'char': 'S12_family1', 'hand': 'h3-1', 'prop': 'J4_ladle_mum', 'grab': a16, 'release': b16 - 1, 'kind': 'hold'})
 # the girl runs with both arms up
 k1 = FAM[3]['objs']; kw = famplan[3][4]
 for hn, sx in (('h31', 1), ('h3-1', -1)):
@@ -725,7 +777,7 @@ brl = bpy.data.objects.new('J4_barrel_roll', None); setcol = sb.users_collection
 for o in grp:
     d = o.copy(); d.data = o.data; d.name = 'J4_barrelroll_' + o.name; d.parent = None; d.animation_data_clear(); setcol.objects.link(d)
     d.matrix_world = Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Scale(BSC, 4) @ Matrix.Translation(-ctr) @ o.matrix_world      # axis along y, centre on the empty
-    mb = d.matrix_basis.copy(); d.parent = brl; d.matrix_parent_inverse = Matrix.Identity(4); d.matrix_basis = mb; key_hide(d, [(a16, b16)])
+    mb = d.matrix_basis.copy(); d.parent = brl; d.matrix_parent_inverse = Matrix.Identity(4); d.matrix_basis = mb; d.hide_render = d.hide_viewport = True      # final version: gone. Father started inside it and his feet showed through (0:39)
 mr_ = FAM[0]['root']; xc_ = next(c for c in mr_.animation_data.action.fcurves if c.data_path == 'location' and c.array_index == 0)
 f_hit = next(f for f in range(a16, b16) if xc_.evaluate(f) > x0b - 0.14)      # the frame her hip reaches it, read from her real path
 brl.location = (x0b, yb, RAD + ground(x0b, yb)); brl.rotation_euler = (0, 0, 0)
@@ -733,7 +785,6 @@ for f in range(a16, b16 + 1):
     t = max(0, f - f_hit); dx = -(0.115 * t - 0.0010 * t * t); hop = 0.05 * math.sin(math.pi * t / 7) if 0 < t < 7 else (0.02 * math.sin(math.pi * (t - 7) / 5) if 7 < t < 12 else 0)
     brl.location = (x0b + dx, yb, RAD + ground(x0b, yb) + hop); brl.rotation_euler = (0, dx / RAD, math.radians(5 * math.sin(t * .6)) if t else 0)
     brl.keyframe_insert('location', frame=f); brl.keyframe_insert('rotation_euler', frame=f)
-CONTACTS.append({'shot': 'S16', 'char': 'S12_family1', 'prop': 'J4_barrelroll_' + sb.name, 'kind': 'bump', 'f0': f_hit, 'surface': 'wood'})
 print('BARREL', len(grp), 'r', round(RAD, 3), 'hit', f_hit, 'height', round((hi.z - lo.z) * BSC, 2))
 
 # ---- S17 crowd copies x10 in the queue (one teal cardigan body, 6 heads cycled; rule 713) ----

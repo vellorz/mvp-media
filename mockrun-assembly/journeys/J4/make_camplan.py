@@ -38,7 +38,7 @@ for b in out:      # 'burnt.' is a punch-in, not a pull-back after the slow push
     if b['shot'] == 'S13' and b['words'].startswith('burnt'): b['target'] = {'char_h': 0.50}      # a small punch-in that keeps both men: he pushes the tart back at the monk
     elif b['shot'] == 'S13': b.update(subject='S13_monk')      # K's size; opens on the monk with his tray, the shop man steps into the picture (owner 0:35)
 for b in out:      # S14 'on the second day' was too far away (D21)
-    if b['shot'] == 'S14' and b['named'] == 'crowd': b['target'] = {'char_h': 0.33}
+    if b['shot'] == 'S14' and b['named'] == 'crowd': b['target'] = {'char_h': 0.44}      # opens closer (Q, final)
 for b in out:      # S18: his face is the point, and nobody from the queue in front of him
     if b['shot'] == 'S18': b.update(target={'char_h': 0.68, 'face_h': 0.21}, hold_zoom=0.08)
 for b in [b for b in out if b['shot'] == 'S15']:      # beat cameras ignore 'crash' lists, so the snap zoom on his eyes is a beat of its own

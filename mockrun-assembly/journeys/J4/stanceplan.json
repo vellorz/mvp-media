@@ -1,0 +1,42 @@
+{
+ "S12_monk": [
+  [
+   0,
+   [
+    "plain",
+    "hold",
+    "down"
+   ]
+  ]
+ ],
+ "S13_monk": [
+  [
+   0,
+   [
+    "plain",
+    "hold",
+    "down"
+   ]
+  ]
+ ],
+ "S13_shopman": [
+  [
+   0,
+   [
+    "plain",
+    "down",
+    "down"
+   ]
+  ]
+ ],
+ "S12_family4": [
+  [
+   0,
+   [
+    "close",
+    "chin",
+    "chin"
+   ]
+  ]
+ ]
+}

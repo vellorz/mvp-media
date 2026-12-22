@@ -12,10 +12,12 @@ s facedir $RUN $D/out.blend $C/bl_facedir.py $T/fd.blend; [ -s $T/fd.blend ] || 
 s sideface $RUN $T/fd.blend $C/bl_sideface.py $T/0.blend all; [ -s $T/0.blend ] || cp $T/fd.blend $T/0.blend
 [ $p = b ] && { export KITS=$C/kit_lisbon:$C/kit_cast2:$C/kit_draft; s bite $RUN $T/0.blend $C/bl_act.py $T/0b.blend $C/plans/boy_bite.json; [ -s $T/0b.blend ] && cp $T/0b.blend $T/0.blend; s family $RUN $T/0.blend $C/bl_act.py $T/0f.blend $C/plans/family_run.json; [ -s $T/0f.blend ] && cp $T/0f.blend $T/0.blend; }      # chew, surprise, best ever with crumbs (C)
 s headseat $RUN $T/0.blend $C/bl_headseat.py $T/0h.blend; [ -s $T/0h.blend ] && cp $T/0h.blend $T/0.blend
-s stance $RUN $T/0.blend $C/bl_stance.py $T/1.blend ${STANCEPLAN:-}; [ -s $T/1.blend ] || cp $T/0.blend $T/1.blend
+s stance $RUN $T/0.blend $C/bl_stance.py $T/1.blend ${STANCEPLAN:-$J/stanceplan.json}; [ -s $T/1.blend ] || cp $T/0.blend $T/1.blend
 cp $T/1.blend $T/2.blend      # M's legfix.sh steps; its re-checks run in gates_j4.sh, side by side, on the final file
 for g in walkstance legjoin hipjoin armcap legmatch kneefix; do SWMIN=122 s $g $RUN $T/2.blend $M/$g.py $T/$g.json --fix $T/2.blend; done
+s hipover $RUN $T/2.blend $J/hipover.py $T/2.blend      # hips over the feet (owner 0:32, 0:34)
 fi
+if [ -z "${FROM3:-}" ]; then      # FROM3=1 (with FROM2=1): limbs are done, start at fin/3.blend (hands-on props, sleeves, details, light)
 i=0; LST=; for g in ${GROUPS_:?}; do i=$((i+1)); LST=$LST,$T/L$i.blend      # GROUPS_ = "CHAR,CHAR,.. CHAR,.." people who touch each other stay in one group
 { $RUN $T/2.blend $J/limbshard.py cut $T/c$i.blend $g; bash $M/limbfix.sh $T/c$i.blend $CT $T/L$i.blend ${HANDS:+--hand $HANDS}; SWMIN=116 $RUN $T/L$i.blend $M/kneefix.py $T/kn$i.json --fix $T/L$i.blend; $RUN $T/L$i.blend $J/limbshard.py note $T/L$i.blend.scene.json; } > $T/limb$i.log 2>&1 & done; wait
 grep -haE "BROKE|^CHECK .*FAIL" $T/limb*.log | cut -c1-170
@@ -28,10 +30,14 @@ for i, p in enumerate(ps):
     ev += [e for e in sh if e not in ev]
 json.dump(ev, open(out, 'w'), indent=1); print('contacts', len(ev))
 P
+fi
 CT=$T/3.blend.contacts.json
 F=$D/final.blend; cp $T/3.blend $F
-[ $p = b ] && { s palm $RUN $F $J/palm.py $T/pm.blend J4_tart_boy=S12_boy:h3-1 J4_tart_boy_bitten=S12_boy:h3-1 J4_tart_S15=S13_boy:h31; [ -s $T/pm.blend ] && cp $T/pm.blend $F; }      # the tart lies in the painted hand
-[ $p = a ] && { s palm $RUN $F $J/palm.py $T/pm.blend J4_tart_shopman=S13_shopman:h31; [ -s $T/pm.blend ] && cp $T/pm.blend $F; }
+s hipsocket $RUN $F $J/hipsocket.py $T/hs.blend; [ -s $T/hs.blend ] && cp $T/hs.blend $F      # leg tops always behind the coat (owner 20:47Z)
+[ $p = b ] && { s palm $RUN $F $J/palm.py $T/pm.blend J4_tart_boy=S12_boy:h3-1 J4_tart_boy_bitten=S12_boy:h3-1 J4_tart_S15=S13_boy:h31 J4_ladle_mum=S12_family1:h3-1:grip; [ -s $T/pm.blend ] && cp $T/pm.blend $F; }      # the tart lies in the painted hand
+[ $p = a ] && { s palm $RUN $F $J/palm.py $T/pm.blend J4_tart_shopman=S13_shopman:h31 J4_basket_S12=S12_extra1:h31:hang=.215; [ -s $T/pm.blend ] && cp $T/pm.blend $F; }
+s sleeves $RUN $F ${SLV:-$C/sleeves.py} $T/slv.blend --roll 1; [ -s $T/slv.blend ] && cp $T/slv.blend $F; s sleevecheck $RUN $F ${SLV:-$C/sleeves.py} x --check --roll 1      # rolled band above the elbow (C, owner 0:25, plan A1)
+s details $RUN $F $J/details.py $F $p      # crumbs, sugar, custard, napkin
 FO=${FOL:-/home/user/w/foliage}; s foliage $RUN $F $FO/foliage_pass.py $T/fol.blend; [ -s $T/fol.blend ] && cp $T/fol.blend $F      # real leaves instead of green balls (owner, row 54)
 s lightpass $RUN $F $J/lightpass.py ${LPASS:?} $F
 [ $p = a ] && s lastframe $RUN $F $J/lastframe.py $F 1001 S12_extra
@@ -45,12 +51,19 @@ s tartspots $RUN $F $J/tartspots.py $F      # burnt patches, not three dots (a s
 [ $p = b ] && cp $J/reframe_pan.py ${KF:-/tmp/cam/camfollow}/ && s keepall $PY -I ${KF:-/tmp/cam/camfollow}/reframe_pan.py $F $J/reframe_j4_S16.json $T/rp.blend --shots S16 && [ -s $T/rp.blend ] && cp $T/rp.blend $F      # grandmother's face stays in the picture at the end
 [ $p = b ] && s join $PY -I ${KJ:-/home/user/w/k_new/camfollow}/shots/j4join.py $F $T/jj.blend && [ -s $T/jj.blend ] && cp $T/jj.blend $F      # S15 > S16 one calm move, no jump back (K)
 [ $p = a ] && COATS=$C/kit_lisbon/bodycards s shopcoat $RUN $F $J/shopcoat.py $T/sc.blend && [ -s $T/sc.blend ] && cp $T/sc.blend $F      # same coat drawings as S18/S19/S25 (C)
+[ $p = a ] && s keepall13 $PY -I ${KF:-/tmp/cam/camfollow}/reframe_pan.py $F $J/reframe_j4_S13.json $T/rp13.blend --shots S13 && [ -s $T/rp13.blend ] && cp $T/rp13.blend $F      # both men and the tray stay in the picture while the tart goes back
 SH=${SHADOW:-/home/user/w/shadow/shadowfix.py}; s shadow $RUN $F $SH $F $T/sh.blend; [ -s $T/sh.blend ] && cp $T/sh.blend $F      # track S @40c203107: the floor shadow has the same feet and leg gap as the person
 s shadowcheck $RUN $F $SH $F check
 [ $p = b ] && s boychew $RUN $F $J/boychew.py $T/bc.blend && [ -s $T/bc.blend ] && cp $T/bc.blend $F      # chewing mouth moves, no nose-like cheek line
+[ $p = a ] && s soot $RUN $F $J/soot.py $F      # smudge from the oven stays on his cheek
+[ $p = b ] && s custard $RUN $F $J/details.py $F c      # custard on both cheeks after the bite, stays in S16
 s worn $RUN $F $M/worn.py $T/worn.json --contacts $CT --fix $T/w.blend ${POPS:+--pop $POPS}; [ -s $T/w.blend ] && cp $T/w.blend $F      # heads bounce on steps, hats and hanging things spring back (M)
 s orphan $RUN $F $J/orphancheck.py --fix $T/or.blend; [ -s $T/or.blend ] && cp $T/or.blend $F      # rims of a hidden tray stayed in the picture (M)
+s laststep $RUN $F $J/laststep.py $T/ls.blend $([ $p = a ] && echo S13_shopman:-1:1038-1051); [ -s $T/ls.blend ] && cp $T/ls.blend $F      # knee snapped straight in one frame at the end of a walk; free hand comes out later
+[ $p = b ] && s taketart $RUN $F $J/taketart.py $T/tt.blend $CT && $RUN $T/tt.blend $J/palm.py $F J4_tart_boy=S12_boy:h31 J4_tart_boy_bitten=S12_boy:h31 > $T/palm2.log 2>&1      # the boy really takes the tart off the tray
+s standsocket $RUN $F $J/standsocket.py $T/ss.blend; [ -s $T/ss.blend ] && cp $T/ss.blend $F      # tops of STANDING legs behind the coat (black dots in the shirt that came and went)
 s fxclean $RUN $F $J/fxclean.py $F
+s hemclean $PY $J/hem_clean.py $F $T/hc.blend; [ -s $T/hc.blend ] && cp $T/hc.blend $F      # leg stubs painted into the coats (Q)
 s passlimit $RUN $F $J/passlimit.py $F
 s embed $RUN $F ${EMBED:?} $CT $J/camplan_j4$p.json
 echo FINISH2_DONE

@@ -104,3 +104,9 @@ sfx_story
      dm_v5 [-14.1, -19.8, -10.1, -15.8, -25.5, -20.4, -15.2, -9.6, -28.9, -28.9]
      dm_t10 [-16.1, -10.1, -8.3, -22.0, -22.5, -16.1, -11.4, -4.8, -17.9, -17.9]
 ```
+
+## Sharper big hits, fewer medium ones (Dec 22, version 2 prep mix a7)
+- `sharp()` in example_layers_lisbon_v4.py holds back 16 dB of whatever a big take plays before its loudest moment. Measured through the splitter: attack of the eight biggest hits 75 -> 40 ms (Rick 20-60), big hits 13.7 -> 10.0 a minute (Rick 1.0-11.3), their level -4.0 -> -4.8 (Rick's loud end is -4.9, still just above).
+- Settings: hero -4.4, det -6, space 2.4, bed_range_max_db 10. Changing hero alone can fail gate B2 (range of music + effects), because three or four loud seconds decide it.
+- Shots are switched one by one: `V2=S19,S20 DOOR=550 SD=1722 bash example_build_v8.sh NAME ',"space":2.4,"hero":-4.4,"det":-6,"bed_range_max_db":10'`.
+- Still outside Rick's middle 80 %: time from a big hit to the next pause, total hit count (the splitter over-reads it), pause share (fixed by the voice take).

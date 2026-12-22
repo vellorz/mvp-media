@@ -177,3 +177,16 @@ or a face at 15 %, spoken lines need the speaker's face. Rick's camera pushes 0-
 
 `seencheck.py BLEND plan OUT --shots S16 --clips DIR` (owner-issue row 18): renders two small stills per beat, with and without the named subject; the
 pixels that differ are the subject as the camera sees it. Then compares the rendered clip on those pixels. About 20 s per beat on 4 cloud cores.
+
+## Joins: no plain cuts (Dec 22, Q142)
+Rick, 7 videos: 0, 0, 0, 0, 2, 4 and 13 plain cuts, median none; 3-13 blends a minute (median 9), each 3-5 frames long; inside a place the camera travels
+(10-40 frames). `rick7/joins7.json`. Q's older 3-13 cuts a minute counted blends and snap zooms as cuts.
+| file | what |
+|---|---|
+| `cutrate.py` | counts plain cuts in a video or, with `--plan`, in a plan; also run by `camplan_check.py` |
+| `travel.py` | turns a cut inside one set into a camera move on the finished blend; `about` swings around a person; held props baked to the camera's bearing turn with it |
+| `xfade.py` | 4-frame blend between two sets, made in the join, no render |
+| `reframe.py` | pitch, pan and lens only: whole heads, less bare floor; cards and hands keep their contacts |
+
+Order on a journey: place_beats or the builder's cameras, apply_plan, insertcam, `travel.py`, `reframe.py`, then the gates. Before a travel check that nobody jumps
+or is swapped on the join frame (`plan["fades"]` is for those). Plan keys: `travels`, `fades`, `reframes` (plan/reframes_lisbon.json).

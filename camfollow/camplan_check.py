@@ -71,5 +71,11 @@ if zt:
     c = Counter(zt); pl = c.get("place", 0) / len(zt)
     print(f"  zoom targets: {dict(c)}  place share {pl:.2f} (Rick 0.16, max 0.25)  {'PASS' if pl <= 0.25 else 'FAIL'}")
     bad += pl > 0.25
+# PLAIN CUTS (Q142, Dec 22): Rick's median is none; places are joined by a 4-frame blend (xfade.py) or a camera move (travel.py)
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cutrate
+cs, sec = cutrate.plan_cuts(plan); v, r = cutrate.verdict(cs, sec)
+print(f"  plain cuts: {len(cs or [])} = {r} a minute (Rick 0-13.1, median 0)  {v}  {cs}")
+bad += v != "PASS"          # a plan has no excuse for the WARN band: every cut can still become a blend or a move
 print("camplan_check:", "PASS" if not bad else f"FAIL ({bad} shots)")
 sys.exit(1 if bad else 0)

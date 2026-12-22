@@ -84,11 +84,11 @@ def main():
         if named == "prop" and not any(o.type in ("MESH", "CURVE") for o in [ob] + list(ob.children_recursive)):
             fault(b, b["f0"], b["f1"], "UNMEASURED", "%s is a marker without a mesh: size and visibility not checked" % ob.name, None); continue
         fam = family(ob); mid = (b["f0"] + b["f1"]) // 2; sc.frame_set(mid); m = box(cam, ob, named); target = size(m, named) if m else 0
-        land, lost, hid, noface, hold = None, 0, 0, 0, 0
+        land, lost, hid, noface, hold = None, 0, 0, 0, 0; pov = any(v["f0"] == b["f0"] for v in plan.get("pov", []))   # povcheck.py judges the framing there
         for f in range(b["f0"], b["f1"] - R.BEAT_LEAD, 2):
             sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); q = box(cam, ob, named)
             on = size(q, named) > 0.02 if q is not None and named == "prop" else q is not None and 0 <= (q[0] + q[2]) / 2 <= 1 and 0 <= (q[1] + q[3]) / 2 <= 1
-            if land is None and on and target and 0.67 <= size(q, named) / target <= 1.5: land = f - b["f0"]
+            if land is None and on and target and (pov or 0.67 <= size(q, named) / target <= 1.5): land = f - b["f0"]
             if f < b["f0"] + R.BEAT_MOVE: continue
             hold += 1; lost += not on
             if not on: continue
@@ -152,7 +152,7 @@ def main():
             sc.frame_set(f); M = cam.matrix_world; p, d = M.translation.copy(), -M.col[2].to_3d().normalized()
             if pv: sp.append((f, math.degrees(d.angle(pv[1], 0)) + 20 * (p - pv[0]).length))
             pv = (p, d)
-        n = (s.get("whip_in") or {}).get("frames", 0); cuts = {b["f0"] for b in plan["beats"] if b.get("cut")}
+        n = (s.get("whip_in") or {}).get("frames", 0); cuts = {b["f0"] for b in plan["beats"] if b.get("cut")} | set(plan.get("fades", []))      # a blend in the joined video is a planned change of view
         for i, (f, v) in enumerate(sp):
             near = [w for g, w in sp[max(0, i - 2):i + 3] if g != f]
             if v > 12 and v > 4 * (max(near) if near else 0) and f > s["f0"] + n + 1 and f not in cuts: fault({"shot": s["shot"]}, f, f, "JUMP", "camera leaps in one frame", round(v, 1))

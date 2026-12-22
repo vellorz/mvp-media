@@ -46,7 +46,8 @@ B = [
  (46.2, 46.63, "hot ovens", "prop", "S2_bigoven1"),
  (46.63, 46.93, "and hid", "char_action", "shopman"),
  (46.93, 48.4, "the recipe in a locked room", "prop", "S2_ironbox"),   # first person: his own view, hands only
- (48.4, 50.3, "where only a few bakers were allowed.", "crowd", "baker1"),
+ (48.4, 48.77, "where only", "char", "shopman"),
+ (48.77, 50.3, "a few bakers were allowed.", "crowd", "baker1"),
  (50.3, 52.2, "You see, the monk was never just selling", "char", "monk"),
  (52.2, 52.9, "sweets,", "prop", "sweet"),
  (52.9, 54.3, "he was selling the custard tart", "prop", "tart"),

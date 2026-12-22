@@ -1814,17 +1814,32 @@
   },
   {
    "t0": 48.4,
-   "t1": 50.3,
+   "t1": 48.77,
    "f0": 1452,
+   "f1": 1463,
+   "words": "where only",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S20",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.03
+  },
+  {
+   "t0": 48.77,
+   "t1": 50.3,
+   "f0": 1463,
    "f1": 1509,
-   "words": "where only a few bakers were allowed.",
+   "words": "a few bakers were allowed.",
    "named": "crowd",
    "subject": "baker1",
    "shot": "S20",
    "target": {
     "char_h": 0.35
    },
-   "hold_zoom": 0.3
+   "hold_zoom": 0.254
   },
   {
    "t0": 50.3,
@@ -1839,7 +1854,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.152
+   "hold_zoom": 0.044
   },
   {
    "t0": 52.2,
@@ -1925,7 +1940,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.018
+   "hold_zoom": 0.126
   },
   {
    "t0": 60.0,
@@ -1969,7 +1984,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.3
+   "hold_zoom": 0.192
   },
   {
    "t0": 65.0,

@@ -313,6 +313,7 @@ def shopfront(x, era, rnd, glow_E):
                     adopt(tr, sh, cu, sp_)
     box('shop_glass', (wx, FY - 0.0, 1.55), (ww, 0.015, wh), M.glass_clear())
     for sx in (-1, 1): box('shop_wjamb', (wx + sx * (ww / 2 + 0.08), FY - 0.05, 1.55), (0.16, 0.12, wh + 0.2), frame_m, 0.01)
+    import windowfix; windowfix.cheeks(SET)   # side boards: the bare cut went black from a camera moving along the queue (draft fault 9)
     box('shop_wsill', (wx, FY - 0.1, 0.70), (ww + 0.35, 0.22, 0.08), frame_m, 0.01)
     box('shop_wlintel', (wx, FY - 0.06, 2.415), (ww + 0.35, 0.14, 0.27), frame_m, 0.01)   # hangs 7 cm into the opening: hides the unlit cut head (seamcheck)
     box('shop_riser', (wx, FY - 0.03, 0.36), (ww + 0.2, 0.08, 0.68), door_m, 0.006)

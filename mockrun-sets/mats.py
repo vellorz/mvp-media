@@ -291,7 +291,8 @@ def glass_clear(name='st_glass_clear'):
     m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; out = N['Material Output']
     N.remove(N['Principled BSDF']); tr = N.new('ShaderNodeBsdfTransparent'); gl = N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.04
     fr = N.new('ShaderNodeLayerWeight'); fr.inputs['Blend'].default_value = 0.25
-    mx = N.new('ShaderNodeMixShader'); L.new(fr.outputs['Fresnel'], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(gl.outputs[0], mx.inputs[2])
+    cap = N.new('ShaderNodeMath'); cap.name = 'cap'; cap.operation = 'MINIMUM'; cap.inputs[1].default_value = 0.16; L.new(fr.outputs['Fresnel'], cap.inputs[0])   # uncapped it mirrored a dark street and went black at a slant (S22)
+    mx = N.new('ShaderNodeMixShader'); L.new(cap.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(gl.outputs[0], mx.inputs[2])
     L.new(mx.outputs[0], out.inputs[0]); return m
 
 

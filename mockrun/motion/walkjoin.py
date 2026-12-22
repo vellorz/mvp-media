@@ -92,7 +92,11 @@ if FIX:
         nb = ends[i + 1] if e['end'] and i + 1 < len(ends) else ends[i - 1] if not e['end'] and i else None; S = next((v for v in shots.values() if v[0] <= e['f'] <= v[1]), (sc.frame_start, sc.frame_end + 1))
         room = abs(nb['f'] - e['f']) // 2 if nb and nb['ch'] == e['ch'] and nb['end'] != e['end'] else 999
         lim = S[1] - e['f'] - 1 if e['end'] else e['f'] - S[0] - 1; N = min(N0, room, lim)
-        if N < 3: print('  WALKJOIN no room at', e['ch'], e['f']); continue
+        if N < 3:                       # the stand is only a frame or two long: show the walk legs in their nearest pose instead
+            if lim < 0 or room < 3: print('  WALKJOIN no room at', e['ch'], e['f']); continue
+            fr = list(range(e['f'], S[1] + 1)) if e['end'] else list(range(S[0], e['f']))
+            for o, fo in e['legs'].values(): sethide(o, {f: False for f in fr}); sethide(fo, {f: False for f in fr})
+            sethide(e['card'], {f: True for f in fr}); print('  WALKJOIN_FIX', e['ch'] + e['suf'], 'walk legs held on f%d-%d' % (fr[0], fr[-1])); continue
         fr = list(range(e['f'], e['f'] + N)) if e['end'] else list(range(e['f'] - N, e['f'])); far = fr[-1] + 1 if e['end'] else fr[0] - 1
         sc.frame_set(far); T = cardlegs(e['card']); d = {s: (e['P'][s][2] - T[e['k'][s]][1]).length for s in e['P']}; first = max(d, key=d.get); st, lag = N * STEP / N0, N * LAG / N0
         for f in fr:

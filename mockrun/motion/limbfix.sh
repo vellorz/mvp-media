@@ -1,14 +1,14 @@
 #!/bin/bash
 # limbfix.sh (track M, Dec 22): the last limb step for one finished blend, after legfix.sh and after the standing cards (C's bl_stance) are final.
-#   limbfix.sh IN.blend CONTACTS.json OUT.blend [--hand CHAR:h31:F0-F1,...] [--idleout CHAR:SIDE,...] [--arms-only]
+#   limbfix.sh IN.blend CONTACTS.json OUT.blend [--hand CHAR:h31:F0-F1,...] [--idleout CHAR:SIDE,...] [--act CHAR:SIDE:F0-F1-F2:DEG,...] [--arms-only]
 # --arms-only runs shouldergap, armpose twice, farhide (arm layers: far arm hidden, near arm in front) and the checks.
-# kneefix (no rubber legs) > legmatch (arms as thick as legs) > walkbody (braced push, arms swing on walks) > walkjoin (no snap walk/stand, leg tops behind the torso) > pushpose (the near hand reaches out onto what is pushed) > knockswing >
+# kneefix (no rubber legs) > legmatch (arms as thick as legs) > walkbody (braced push, arms swing on walks) > actbody (body goes with the arm, nobody frozen; --act for a planned big action) > walkjoin (no snap walk/stand, leg tops behind the torso) > pushpose (the near hand reaches out onto what is pushed) > knockswing >
 # handpath (one smooth reach, only with --hand) > shouldergap > armpose twice > checks. IN.blend is never written. The contacts to use from
 # now on (a push gets its second hand) are OUT.blend.contacts.json. Exit 1 if a step broke; check results are printed, read them.
 set -u
 M="$(cd "$(dirname "$0")" && pwd)"; PY="${BPY:-/home/user/bpyenv/bin/python}"; R="$PY $M/bpyrun.py --"
-IN="$1"; C="$2"; OUT="$3"; shift 3; HAND=""; IDLE=(); ARMS=0
-while [ $# -gt 0 ]; do case "$1" in --hand) HAND="$2"; shift 2;; --arms-only) ARMS=1; shift;; --idleout) IDLE=(--idleout "$2"); shift 2;; *) echo "unknown $1"; exit 2;; esac; done
+IN="$1"; C="$2"; OUT="$3"; shift 3; HAND=""; ACTS=""; IDLE=(); ARMS=0
+while [ $# -gt 0 ]; do case "$1" in --hand) HAND="$2"; shift 2;; --act) ACTS="$2"; shift 2;; --arms-only) ARMS=1; shift;; --idleout) IDLE=(--idleout "$2"); shift 2;; *) echo "unknown $1"; exit 2;; esac; done
 [ "$(realpath "$IN")" = "$(realpath -m "$OUT")" ] && { echo "OUT must not be IN"; exit 2; }
 T="$(mktemp -d)"; cp "$IN" "$T/0.blend"; cp "$C" "$T/c.json"; n=0
 # bpy can crash on exit after a good save, so a step counts as done when its file is there
@@ -18,6 +18,7 @@ if [ $ARMS = 0 ]; then
 step kneefix "$M/kneefix.py" "$T/k.json" --fix "$(nx)"
 step legmatch "$M/legmatch.py" "$T/lm.json" --fix "$(nx)"
 step walkbody "$M/walkbody.py" "$T/c.json" "$T/wb.json" --fix "$(nx)"
+step actbody "$M/actbody.py" "$T/c.json" "$T/ab.json" --fix "$(nx)" ${ACTS:+--act "$ACTS"}
 step walkjoin "$M/walkjoin.py" "$T/w.json" --fix "$(nx)"
 if grep -Eq '"kind": *"push"' "$T/c.json"; then step pushpose "$M/pushpose.py" "$T/c.json" "$(nx)" "$T/c2.json"; mv "$T/c2.json" "$T/c.json"; fi
 if grep -Eq '"kind": *"knock"' "$T/c.json"; then step knockswing "$M/knockswing.py" "$T/c.json" "$T/kn.json" --fix "$(nx)"; fi

@@ -24,3 +24,4 @@ $R $S/final.blend $W/8no_n/mockrun/motion/worn.py $S/worn.json --contacts $S/lim
 [ $S = S24 ] && cp S24/final.blend S24/_l.blend && $R S24/_l.blend code/s24_look.py S24/_m.blend 2>/dev/null | grep _OK && $R S24/_m.blend code/s24_arm.py S24/_n.blend 2>/dev/null | grep _OK && $R S24/_n.blend code/armfront.py S24/final.blend S24_baker2_n31:1843-1853:.10 2>/dev/null | grep _OK
 echo V2_DONE $S $(date +%T)
 [ "$1" = S24 ] && $PY -I code/s24cam.py S24/final.blend S24/_c.blend && $R S24/_c.blend code/s24_sill.py S24/final.blend 2>/dev/null | grep _OK
+# S23 last step: $R S23/v5.blend code/s23_pocket.py S23/v6.blend (replaces the shh finger)

@@ -1,0 +1,110 @@
+[
+ {
+  "shot": "S12",
+  "char": "S12_monk",
+  "hand": "h31",
+  "prop": "J4_tray_S12",
+  "grab": 1078,
+  "release": 1210,
+  "kind": "hold"
+ },
+ {
+  "shot": "S12",
+  "char": "S12_monk",
+  "hand": "h3-1",
+  "prop": "J4_tray_S12",
+  "grab": 1078,
+  "release": 1210,
+  "kind": "hold"
+ },
+ {
+  "shot": "S14",
+  "char": "S12_boy",
+  "hand": "h3-1",
+  "prop": "J4_tray_S12_tart0",
+  "grab": 1109,
+  "release": 1109,
+  "kind": "grab"
+ },
+ {
+  "shot": "S14",
+  "char": "S12_boy",
+  "hand": "h3-1",
+  "prop": "J4_tart_boy",
+  "grab": 1109,
+  "release": 1115,
+  "kind": "hold"
+ },
+ {
+  "shot": "S14",
+  "char": "S12_boy",
+  "prop": "J4_tart_boy_bitten",
+  "kind": "bite",
+  "f0": 1116,
+  "surface": "pastry"
+ },
+ {
+  "shot": "S14",
+  "char": "S12_boy",
+  "hand": "h3-1",
+  "prop": "J4_tart_boy_bitten",
+  "grab": 1116,
+  "release": 1120,
+  "kind": "hold"
+ },
+ {
+  "shot": "S15",
+  "char": "S13_boy",
+  "hand": "h31",
+  "prop": "J4_tart_S15",
+  "grab": 1121,
+  "release": 1150,
+  "kind": "hold"
+ },
+ {
+  "shot": "S16",
+  "char": "S12_family2",
+  "hand": "h3-1",
+  "prop": "S12_boy_h3-1_hand",
+  "grab": 1184,
+  "release": 1206,
+  "kind": "hold"
+ },
+ {
+  "shot": "S16",
+  "char": "S12_family3",
+  "hand": "h3-1",
+  "prop": "J4_stick_gran",
+  "grab": 1151,
+  "release": 1210,
+  "kind": "hold"
+ },
+ {
+  "shot": "S16",
+  "char": "S12_family1",
+  "prop": "J4_barrelroll_barrel",
+  "kind": "bump",
+  "f0": 1197,
+  "surface": "wood"
+ },
+ {
+  "shot": "S16",
+  "char": "S12_family2",
+  "hand": "h3-1",
+  "prop": "S12_boy_h3-1_hand",
+  "grab": 1184,
+  "release": 1206,
+  "kind": "hold",
+  "world": true
+ },
+ {
+  "shot": "S12",
+  "char": "S12_monk",
+  "hand": "h3-1",
+  "prop": "J4_tray_S12",
+  "grab": 1078,
+  "release": 1210,
+  "kind": "hold",
+  "world": true
+ }
+]

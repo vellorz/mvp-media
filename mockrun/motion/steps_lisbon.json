@@ -572,5 +572,46 @@
     }
    ]
   }
+ ],
+ "flights": [
+  {
+   "shot": "S08",
+   "prop": "^J2_button$",
+   "what": "brass button",
+   "f0": 615,
+   "f1": 690,
+   "kind": "pop",
+   "ends": "rest",
+   "from": "S06_shopman_btop",
+   "cue": "J2_.*thread"
+  },
+  {
+   "shot": "S21",
+   "prop": "^tart_S21$",
+   "what": "hot tart",
+   "f0": 1509,
+   "f1": 1545,
+   "kind": "toss",
+   "ends": "hand"
+  },
+  {
+   "shot": "S02",
+   "prop": "^KEY2$",
+   "what": "key thrown to the other soldier",
+   "f0": 180,
+   "f1": 196,
+   "kind": "toss",
+   "ends": "hand"
+  },
+  {
+   "shot": "S18",
+   "prop": "^J4_cloth_S18$",
+   "what": "cloth falls",
+   "f0": 1334,
+   "f1": 1356,
+   "kind": "drop",
+   "ends": "rest",
+   "soft": true
+  }
  ]
 }

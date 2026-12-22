@@ -21,4 +21,6 @@ s clipok $R $OUT $J/clip_ok.py
 s faceink $R $OUT $J/faceink.py          # drawn faces: one ink colour, no plum stripe
 # trees and bushes last (rick-foliage, kqj95e): the camera, acting and shadowfix steps are many times slower with them in the file
 FOL=${FOL-$H/w/fol/rick-foliage/foliage_pass.py}; [ -n "$FOL" ] && { s foliage $PY $FOL $OUT $T/f.blend; [ -s $T/f.blend ] && mv $T/f.blend $OUT; }
+# owner Dec 22 20:47Z, leg openings that come and go: clean hem on the body cards (Q), leg tops always behind the coat (J4), LAST
+s hemclean $PY $J/hem_clean.py $OUT $T/h.blend; [ -s $T/h.blend ] && s hipsocket $R $T/h.blend $J/hipsocket.py $T/k.blend; [ -s $T/k.blend ] && mv $T/k.blend $OUT
 rm -rf $T; echo RUN_V4_DONE $OUT

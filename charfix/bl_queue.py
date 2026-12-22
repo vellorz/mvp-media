@@ -11,7 +11,7 @@ PY = os.environ.get('CARDPY') or shutil.which('python3') or shutil.which('python
 FD, BD = os.environ['FACEDIR'], os.environ['BODYDIR']
 CAST = json.loads(subprocess.check_output([PY, '-c', f'import sys;sys.path.insert(0,{HERE!r});import queuecast,json;print(json.dumps(queuecast.CAST[{MODE!r}]))']))
 O, sc = bpy.data.objects, bpy.context.scene
-ALT = {'eager': 'happy', 'side_eye': 'neutral', 'deadpan': 'neutral', 'grin': 'happy'}      # heads with glasses have fewer faces
+ALT = {'laugh': 'happy', 'look_down': 'content', 'annoyed': 'skeptical', 'look_up': 'surprise', 'eager': 'happy', 'side_eye': 'neutral', 'deadpan': 'neutral', 'grin': 'happy'}      # heads with glasses have fewer faces
 TMP = tempfile.mkdtemp(); people = {}
 for o in O:
     m = re.search(r'crowd_?(\d+)$', o.name)
@@ -20,7 +20,8 @@ if not people: print('QUEUE_FAIL no queue people'); sys.stdout.flush(); os._exit
 
 
 def face(new, rest):
-    for r in (rest, *(rest.replace(k, v, 1) for k, v in ALT.items() if rest.startswith(k))):
+    rs = [rest, *(rest.replace(k, v, 1) for k, v in ALT.items() if rest.startswith(k))]
+    for r in (*rs, *(re.sub(r'\+[A-Za-z]+', '', x) for x in rs)):                             # no blink drawn for this head: the plain face
         for n in (r, r.replace('.png', '@F.png')):
             p = os.path.join(FD, f'{new}_h_{n}')
             if os.path.exists(p): return p

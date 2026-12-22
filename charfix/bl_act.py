@@ -90,7 +90,7 @@ for ch, pl in PLAN.items():
             m = heads[h]; key, var = m[1], m[2] or ''; v = m[3] or {'L': 'QL', 'R': 'QR'}.get((m[4] or 'F')[0] if (m[4] or 'F1')[1:] not in ('1',) else 'F', 'F')
             if key in ('blink', 'blink_half'): key, var = 'neutral', '+blink' if key == 'blink' else '+blinkhalf'
             if key.startswith('back'): v, key = 'B', 'back'
-            by = at(pl.get('body'), f); nv = at(look, f) or (view_of(by) if by is not None else v); nk = at(pl.get('face'), f)
+            by = at(pl.get("body"), f); nv = at(look, f) or (view_of(by) if by is not None else v); nk = at(pl.get('face'), f)
             nk = nk if nk and not re.search(r'\+t[A-Z]', var) else key
             nv = 'Q' + nv[1] if nv[0] == 'P' else nv; changed = nk != key or (nv != v and at(pl.get('look'), f, at(pl.get('body'), f)) is not None)
             if CHECK:
@@ -106,7 +106,8 @@ for ch, pl in PLAN.items():
         for f in range(a, b + 1):
             if f in want:
                 h, key, var, v = want[f]; name = f"{ch}_d_{'back' if v == 'B' else key + var}~{v}"; src = D.get(h) or next((o for k, o in D.items() if HEAD.search(k) and k.startswith(ch + '_d_')), None)
-                p = path('face2cards', f'{kind}_h_back@B.png', f'{kind}_h_back.png') if v == 'B' else path('face2cards', f'{kind}_h_{key}{var}@{v}.png', f'{kind}_h_{key}@{v}.png', f'{kind}_h_{key}.png' if v == 'F' else '-')
+                p = path('face2cards', f'{kind}_h_back@B.png', f'{kind}_h_back.png') if v == 'B' else path('face2cards', f'{kind}_h_{key}{var}@{v}.png', f'{kind}_h_{key}@{v}.png', f'{kind}_h_{key}.png' if v == 'F' else '-',
+                                                                                       *([f'crowd6_h_{key}{var}@{v}.png', f'crowd6_h_{key}@{v}.png'] if 'crowd' in ch else []))      # bl_queue.py puts the right head on after this
                 if not p: bad.append(f'{kind}_h_{key}{var}@{v}.png is not in the kits'); continue
                 if src: vis.setdefault(twin(src, name + sfx, p), set()).add(f); n += not sfx
             if f in body:

@@ -261,7 +261,7 @@ for k in range(9):
     if f_out - 4 < f < f_show + 8: continue            # he stops and looks when the tray comes out
     sd = 1; hd = 'h31'; t = sorted([q for q in tops if q.location.x > -0.80], key=lambda q: (q.location.y, q.location.x)); t = t[k % len(t)]
     w = S(*t.location)
-    PR[hd] += [[f - 3, list(w + Vector((0.02, 0.0, 0.10)))], [f, list(w + Vector((0, 0.0, 0.035)))], [f + 2, list(w + Vector((0, 0.0, 0.035)))]]
+    PR[hd] += [[f - 3, list(w + Vector((-0.04, 0.0, 0.10)))], [f, list(w + Vector((-0.04, 0.0, 0.035)))], [f + 2, list(w + Vector((-0.04, 0.0, 0.035)))]]
     BA += [(f - 3, sd * .012, .02, -sd * 2.0), (f + 1, sd * .03, -.045, sd * 5.0)]
     if k < 8:
         s0 = t.scale.copy()
@@ -318,7 +318,7 @@ for f, p, tl in ((a, t0, 0), (f_grab + 2, t0, 0), (f_grab + 4, t0 + Vector((-.02
 for nm, of1, of2 in (('L', (.21, .10), (-.20, .13)), ('R', (.21, -.10), (.20, .13))):
     cl_ = box('S24_cloth_' + nm, (0, 0, 0), (.055, .075, .022), mat('j7_cloth', (0.86, 0.84, 0.78), 0.9), PROPS, 0.009, tray); key_hide(cl_, [(f_grab - 1, b)])
     st_ = box('S24_clothband_' + nm, (0, 0, 0), (.0565, .012, .0235), mat('j7_cloth_red', (0.62, 0.08, 0.06), 0.9), PROPS, 0.006, cl_); key_hide(st_, [(f_grab - 1, b)])
-    for f, q_ in ((f_grab, of1), (f_out + 1, of1), (f_show - 1, of2)): cl_.location = (q_[0], q_[1], .012); cl_.keyframe_insert('location', frame=f)
+    for f, q_ in ((f_grab, of1), (f_out + 2, of1)) + (((f_out + 4, (.02, .06, -.112)),) if nm == 'L' else ()) + ((f_show - 1, of2),): cl_.location = (q_[0], q_[1], q_[2] if len(q_) > 2 else .012); cl_.keyframe_insert('location', frame=f)
 # B: brow wipe, turn, grab, lean back and step, show
 for f, x_, y_ in ((a, -1.42, 3.06), (f_grab - 12, -1.42, 3.06), (f_grab - 5, -1.40, 3.03), (f_grab + 4, -1.41, 3.03), (f_out, -1.36, 3.02), (f_show, -1.44, 2.98), (b, -1.44, 2.98)):
     p = S(x_, y_); p.z = b2['root'].location.z; kloc(b2['root'], f, p)
@@ -326,7 +326,7 @@ body(b2, [(a, .0, -.01, 4), (a + 8, .015, .015, 7), (a + 13, -.01, .0, 3), (a + 
           (f_out + 3, .02, .01, 5), (f_show, 0, .03, -3), (f_show + 5, 0, 0, 2), (f_show + 14, .01, .012, -2), (b, 0, 0, 1)])
 for hd, off, off2 in (('h3-1', [0.21, 0.10, 0.02], [-0.20, 0.13, 0.02]), ('h31', [0.21, -0.10, 0.02], [0.20, 0.13, 0.02])):
     CONTACTS.append({'shot': 'S24', 'char': 'S24_baker2', 'hand': hd, 'prop': 'S24_tray', 'grab': f_grab, 'release': b - 1, 'kind': 'hold', 'far': True, 'present': True,
-                     'hw': [{'f0': f_grab, 'f1': f_out + 1, 'prop': 'S24_tray', 'off': off}, {'f0': f_show - 1, 'f1': b - 1, 'prop': 'S24_tray', 'off': off2}]})
+                     'hw': [{'f0': f_grab, 'f1': f_out + 2, 'prop': 'S24_tray', 'off': off}] + ([{'f0': f_out + 4, 'f1': f_out + 4, 'prop': 'S24_tray', 'off': [.02, .06, -.10]}] if hd == 'h3-1' else []) + [{'f0': f_show - 1, 'f1': b - 1, 'prop': 'S24_tray', 'off': off2}]})
 CONTACTS.append({'shot': 'S24', 'char': 'S24_baker2', 'hand': 'h31', 'prop': 'S24_baker2_hp', 'grab': a + 2, 'release': a + 21, 'kind': 'hold', 'present': True,
                  'hw': [{'f0': a + 2, 'f1': a + 21, 'prop': 'S24_baker2_hp', 'off': [.13, -.09, .30]}]})
 # the monk's spoon behind glass on the wall
@@ -341,7 +341,7 @@ CX = [float(x) for x in os.environ.get('CASE', '-1.12,5.98,2.12,1.5').split(',')
 def c24key(f, tx, ty, tz, lens):
     d_ = S(tx, ty, tz) - c24.matrix_world.translation; e_ = d_.to_track_quat('-Z', 'Y').to_euler(); c24.rotation_mode = 'XYZ'; c24.rotation_euler = e_; c24.keyframe_insert('rotation_euler', frame=f); c24.data.lens = lens; c24.data.keyframe_insert('lens', frame=f)
 c24.data.animation_data_clear(); bpy.context.view_layer.update()
-c24key(a, -.70, 2.8, 1.20, 30); c24key(f_grab - 12, -.76, 2.8, 1.20, 30.5); c24key(f_grab - 2, -1.12, 2.82, 1.20, 35); c24key(f_out + 4, -1.42, 2.85, 1.18, 40); c24key(b - 1, -1.42, 2.85, 1.18, 43)
+c24key(a, -.70, 2.8, 1.18, 28.5); c24key(f_grab - 10, -.72, 2.8, 1.18, 28.5); c24key(f_grab - 2, -1.12, 2.82, 1.20, 35); c24key(f_out + 4, -1.42, 2.85, 1.18, 40); c24key(b - 1, -1.42, 2.85, 1.18, 43)
 
 # ---------------- out ----------------
 sc['shots'] = json.dumps({k: list(v) for k, v in SH.items()})   # one camera per shot

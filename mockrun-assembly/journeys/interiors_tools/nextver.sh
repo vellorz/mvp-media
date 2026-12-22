@@ -5,5 +5,6 @@ $R nx/n.blend $M/shouldergap.py nx/sg.json --fix nx/n.blend
 $R nx/n.blend $M/armpose.py nx/ap1.json --contacts $C --fix nx/n.blend
 $R nx/n.blend $M/armpose.py nx/ap2.json --contacts $C --fix nx/n.blend
 $R nx/n.blend $M/armpose.py nx/ap3.json --contacts $C
+$R nx/n.blend $M/kneefix.py nx/knee.json --fix nx/n.blend   # last leg step (track M bbed5438)
 [ $J = J5 ] && export LOC_DAY=1; /home/user/bpyenv/bin/python /tmp/lp.py $PWD/nx/n.blend $PWD/nx/n.blend
 $R nx/n.blend /tmp/mo/embed_inputs.py $C /tmp/kplan.json; echo NXDONE

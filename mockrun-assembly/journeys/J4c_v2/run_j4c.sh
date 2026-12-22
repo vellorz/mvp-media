@@ -34,7 +34,9 @@ S=$W/occupu/mockrun-sets
 s legpool1 $PY $S/legpool.py $D/tr.blend $D/lp1.blend S17; s legpool2 $PY $S/legpool.py $D/lp1.blend $D/lp2.blend S18
 s light $RUN $D/lp2.blend $J/lightpass.py $S/lightonchar_pass.py $D/li.blend
 s shadow $PY $S/shadowfix.py $D/li.blend $D/sh.blend
-s pass $RUN $D/sh.blend $J/passlimit.py $D/final.blend
+CARDPY=$PY s coat $RUN $D/sh.blend $N/reoutfit.py $D/co.blend $CF $KIT/bodycards mustardcoat navy     # mustard coat + red waistcoat read as a hot dog
+s offstage $RUN $D/co.blend $J/offstage.py $D/of.blend S12_crowd8:1211:1357      # stands exactly behind the seventh: two people looked like one with four arms
+s pass $RUN $D/of.blend $J/passlimit.py $D/final.blend
 $RUN $D/final.blend $CF/bl_facedir.py x --check 2>&1 | grep -aE 'FACEDIR' | tail -1
 s embed $RUN $D/final.blend $W/bq/checks/embed_inputs.py $D/act.contacts.json $N/camplan_j4c.json; fi
 echo RUN_DONE

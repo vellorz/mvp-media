@@ -8,7 +8,7 @@ import bpy, sys, os, re, collections, statistics
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import seat
 a = sys.argv[sys.argv.index('--') + 1:]; OUT, CHECK = a[0], '--check' in a; sc = bpy.context.scene; O = bpy.data.objects
-LOW, CENTRE = -.20, 480                       # px from the card's lower edge to the middle of the head disc (all face cards)
+LOW, CENTRE = -.25, 480                       # px from the card's lower edge to the middle of the head disc (all face cards)
 KEEP = -.02                                   # a stretch may lift the head up to here
 
 

@@ -115,4 +115,6 @@ for f in fr: sc.frame_set(f); lo, hi = span(); bad.update({f: (round(lo, 3), rou
 print('FRAMING_OK' if not bad else 'FRAMING FAIL', bad)
 for n in ('fx_dust', 'fx_dust.001'):      # at full size the specks sit on faces and look like faults
     if n in O: O[n].hide_render = True; O[n].animation_data and [O[n].animation_data.action.fcurves.remove(c) for c in list(O[n].animation_data.action.fcurves) if c.data_path == 'hide_render'] if O[n].animation_data and O[n].animation_data.action else None
+sc['details'] = json.dumps([dict(shot='S06', what='recipe corner in the collar, wide sleeves swing late', has='recipe', f0=467, f1=526), dict(shot='S07', what='sleeve slides down as he raises the spoon', has='sleeve', f0=527, f1=582),
+    dict(shot='S08', what='apron button pops off, rings on the door', has='button', f0=583, f1=670), dict(shot='S09', what='spoon pulled up the sleeve; loose thread where the button was', has='thread', f0=671, f1=748)])
 sc['j2_details'] = 1; print('DETAILS_OK', POP, HIT); bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath)

@@ -1,0 +1,576 @@
+{
+ "video": "lisbon monk final",
+ "note": "read by mockrun/motion/stepcheck.py; a new video writes its own table with the shot plan",
+ "carried": [
+  "^KEY",
+  "S23_chain",
+  "S01_soldier.*key",
+  "S20_box_tip"
+ ],
+ "actions": [
+  {
+   "shot": "S23",
+   "action": "lock the door and take the key",
+   "f0": 1697,
+   "f1": 1798,
+   "steps": [
+    {
+     "do": "turn",
+     "obj": "S23_private_door$|S2_vault_door_pv",
+     "min": 25,
+     "hand": "S23_baker",
+     "what": "he pushes the door shut"
+    },
+    {
+     "do": "near",
+     "obj": "S23_key_(shaft|bow|bit)",
+     "at": "S2_vault_keyhole",
+     "what": "key in the lock"
+    },
+    {
+     "do": "turn",
+     "obj": "S23_key_(shaft|bow|bit)",
+     "of": "S23_private_door$",
+     "min": 60,
+     "at_all": "S2_vault_keyhole",
+     "hand": "S23_baker",
+     "slot": true,
+     "at": "S2_vault_keyhole",
+     "what": "he turns the key"
+    },
+    {
+     "do": "move",
+     "obj": "S23_bolt(?!_keeper)|S2_vault_lockplate",
+     "min": 0.008,
+     "within": 14,
+     "what": "the lock reacts",
+     "of": "S23_private_door$"
+    },
+    {
+     "do": "away",
+     "obj": "S23_key_(shaft|bow|bit)",
+     "at": "S2_vault_keyhole",
+     "dist": 0.05,
+     "hand": "S23_baker",
+     "what": "key comes out"
+    },
+    {
+     "do": "near",
+     "obj": "S23_key_(shaft|bow|bit)",
+     "at": "S23_chain|S23_beltchain",
+     "dist": 0.04,
+     "what": "key hangs on the chain"
+    }
+   ]
+  },
+  {
+   "shot": "S01",
+   "action": "slam the gate",
+   "f0": 0,
+   "f1": 112,
+   "steps": [
+    {
+     "do": "turn",
+     "obj": "GATE_leafL",
+     "what": "left leaf swings shut",
+     "min": 40,
+     "hand": "S01_soldierL"
+    },
+    {
+     "do": "turn",
+     "obj": "GATE_leafR",
+     "what": "right leaf swings shut",
+     "min": 40,
+     "hand": "S01_soldier_",
+     "overlap": true
+    },
+    {
+     "do": "move",
+     "obj": "J1_gate_ring|J1_ring_bolt",
+     "what": "the ring jumps off from the slam",
+     "min": 0.2,
+     "within": 70
+    }
+   ]
+  },
+  {
+   "shot": "S02",
+   "action": "nail up the notice",
+   "f0": 216,
+   "f1": 262,
+   "steps": [
+    {
+     "do": "turn",
+     "obj": "COAST_hammer",
+     "what": "hammer swings back and forward",
+     "min": 30,
+     "hand": "soldier"
+    },
+    {
+     "do": "near",
+     "obj": "COAST_hammer",
+     "what": "hammer hits the nail",
+     "at": "COAST_nail_0",
+     "dist": 0.03,
+     "overlap": true
+    },
+    {
+     "do": "move",
+     "obj": "COAST_nail_0",
+     "what": "nail goes in",
+     "min": 0.01,
+     "overlap": true,
+     "unseen": true
+    }
+   ]
+  },
+  {
+   "shot": "S05",
+   "action": "take the recipe out and put it back",
+   "f0": 401,
+   "f1": 466,
+   "steps": [
+    {
+     "do": "show",
+     "obj": "recipe_act|recipe_S05",
+     "what": "recipe comes out",
+     "hand": "S0[15]_monk"
+    },
+    {
+     "do": "gone",
+     "obj": "recipe_act$|recipe_S05",
+     "what": "recipe goes away again"
+    }
+   ]
+  },
+  {
+   "shot": "S07",
+   "action": "knock, the door opens",
+   "f0": 527,
+   "f1": 556,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "spoon_S06|S06_monk_h3-?1_hand",
+     "what": "he knocks on the door",
+     "at": "shop_door",
+     "dist": 0.05
+    },
+    {
+     "do": "turn",
+     "obj": "shop_doorR_hinge",
+     "what": "door swings open",
+     "min": 60,
+     "hand": "S06_shopman",
+     "grip": "shop_door"
+    }
+   ]
+  },
+  {
+   "shot": "S10",
+   "action": "crack the egg into the bowl",
+   "f0": 749,
+   "f1": 800,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "egg_S10",
+     "what": "egg is knocked on the bowl",
+     "at": "S10_bowl",
+     "dist": 0.03,
+     "hand": "S10_monk"
+    },
+    {
+     "do": "show",
+     "obj": "shell[AB]_S10",
+     "what": "shell opens in two halves",
+     "hand": "S10_monk"
+    },
+    {
+     "do": "show",
+     "obj": "yolk_S10",
+     "what": "yolk falls out",
+     "overlap": true
+    },
+    {
+     "do": "move",
+     "obj": "yolk_S10",
+     "what": "yolk drops into the bowl",
+     "min": 0.03,
+     "overlap": true
+    },
+    {
+     "do": "show",
+     "obj": "S10_shell_table",
+     "what": "shells are put down"
+    }
+   ]
+  },
+  {
+   "shot": "S10",
+   "action": "stir",
+   "f0": 845,
+   "f1": 870,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "spoon_S10",
+     "what": "spoon in the bowl",
+     "at": "S10_bowl",
+     "hand": "S10_monk"
+    },
+    {
+     "do": "move",
+     "obj": "spoon_S10",
+     "what": "it goes round",
+     "min": 0.03,
+     "at_all": "S10_bowl",
+     "hand": "S10_monk",
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "shot": "S10",
+   "action": "fill the tins",
+   "f0": 845,
+   "f1": 888,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "spoon_S10",
+     "what": "spoon into the custard",
+     "at": "S10_bowl_fill",
+     "hand": "S10_monk"
+    },
+    {
+     "do": "show",
+     "obj": "spooncream_S10",
+     "what": "custard on the spoon",
+     "overlap": true
+    },
+    {
+     "do": "near",
+     "obj": "spooncream_S10|spoon_S10",
+     "what": "cream goes into a cup",
+     "at": "S10_tin\\d_(cup|dough)",
+     "dist": 0.06
+    }
+   ]
+  },
+  {
+   "shot": "S11",
+   "action": "tray into the oven",
+   "f0": 888,
+   "f1": 930,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "S11_peel_handle",
+     "what": "he holds the shovel",
+     "at": "S2_oven_tray",
+     "dist": 0.5,
+     "hand": "S10_monk"
+    },
+    {
+     "do": "move",
+     "obj": "S2_oven_tray",
+     "what": "shovel and tray slide into the oven",
+     "min": 0.3,
+     "hand": "S10_monk",
+     "grip": "S11_peel",
+     "hand_dist": 0.13
+    }
+   ]
+  },
+  {
+   "shot": "S13",
+   "action": "take a tart, try it, put it back",
+   "f0": 1002,
+   "f1": 1077,
+   "steps": [
+    {
+     "do": "away",
+     "obj": "J4_tart_shopman",
+     "what": "tart leaves the tray",
+     "at": "J4_tray_S1[23]",
+     "dist": 0.05,
+     "hand": "S13_shopman"
+    },
+    {
+     "do": "near",
+     "obj": "J4_tart_shopman",
+     "what": "tart at the mouth",
+     "at": "S13_shopman_d_",
+     "dist": 0.12
+    },
+    {
+     "do": "near",
+     "obj": "J4_tart_shopman",
+     "what": "tart back on the tray",
+     "at": "J4_tray_S1[23]",
+     "dist": 0.03,
+     "hand": "S13_shopman"
+    }
+   ]
+  },
+  {
+   "shot": "S14",
+   "action": "buy and bite a tart",
+   "f0": 1078,
+   "f1": 1150,
+   "steps": [
+    {
+     "do": "away",
+     "obj": "J4_tart_boy$",
+     "what": "tart leaves the tray",
+     "at": "J4_tray",
+     "dist": 0.15,
+     "hand": "S12_boy",
+     "hand_dist": 0.13
+    },
+    {
+     "do": "near",
+     "obj": "J4_tart_boy$",
+     "what": "tart at the mouth",
+     "at": "S12_boy_d_",
+     "dist": 0.12
+    },
+    {
+     "do": "show",
+     "obj": "J4_tart_boy_bitten|J4_tart_S15_bit",
+     "what": "a bite is missing",
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "shot": "S19",
+   "action": "open the big oven",
+   "f0": 1357,
+   "f1": 1398,
+   "steps": [
+    {
+     "do": "turn",
+     "obj": "S2_bigoven2_door_drop",
+     "what": "oven door opens",
+     "min": 50,
+     "hand": "S19_",
+     "grip": "S2_bigoven2_door|OVEN_GRIP.001"
+    }
+   ]
+  },
+  {
+   "shot": "S20",
+   "action": "lock the recipe in the box",
+   "f0": 1399,
+   "f1": 1480,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "recipe_S20",
+     "what": "recipe goes into the box",
+     "at": "^BOX_(?!key|lock|shackle|hasp)|S2_ironbox",
+     "dist": 0.1,
+     "hand": "S20_"
+    },
+    {
+     "do": "turn",
+     "obj": "S2_ironbox_lid_pv",
+     "what": "lid closes",
+     "min": 45,
+     "hand": "S20_",
+     "grip": "S2_ironbox_lid",
+     "of": "S20_box_tip"
+    },
+    {
+     "do": "turn",
+     "obj": "BOX_hasp_pv",
+     "what": "hasp folds over",
+     "min": 30
+    },
+    {
+     "do": "near",
+     "obj": "BOX_lock_body",
+     "what": "padlock hangs on the hasp",
+     "at": "BOX_hasp|S2_ironbox_hasp",
+     "dist": 0.03
+    },
+    {
+     "do": "near",
+     "obj": "BOX_key_m",
+     "what": "key goes into the lock",
+     "at": "BOX_lock_keyhole",
+     "hand": "S20_",
+     "dist": 0.02
+    },
+    {
+     "do": "turn",
+     "obj": "BOX_key$",
+     "what": "key turns",
+     "min": 60,
+     "at_all": "BOX_lock",
+     "hand": "S20_",
+     "grip": "BOX_key_m",
+     "slot": false
+    },
+    {
+     "do": "turn",
+     "obj": "BOX_lock_swing|BOX_shackle",
+     "what": "the lock reacts",
+     "min": 2,
+     "within": 14
+    },
+    {
+     "do": "away",
+     "obj": "BOX_key_m",
+     "what": "key comes out",
+     "at": "BOX_lock_keyhole",
+     "dist": 0.03,
+     "hand": "S20_"
+    },
+    {
+     "do": "show",
+     "obj": "S20_key_pocket|S20_.*(cord|neck)",
+     "what": "key goes round the neck"
+    }
+   ]
+  },
+  {
+   "shot": "S20",
+   "action": "close the vault",
+   "f0": 1425,
+   "f1": 1445,
+   "steps": [
+    {
+     "do": "turn",
+     "obj": "S2_vault_door_pv",
+     "what": "vault door moves",
+     "min": 40,
+     "unseen": true
+    }
+   ]
+  },
+  {
+   "shot": "S21",
+   "action": "toss the hot tart and bite",
+   "f0": 1509,
+   "f1": 1584,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "tart_S21",
+     "what": "tart in one hand",
+     "at": "S21_monk_h31_hand|_h31_hand",
+     "dist": 0.1
+    },
+    {
+     "do": "near",
+     "obj": "tart_S21",
+     "what": "tart in the other hand",
+     "at": "_h3-1_hand",
+     "dist": 0.1
+    },
+    {
+     "do": "near",
+     "obj": "tart_S21",
+     "what": "tart at the mouth",
+     "at": "_d_",
+     "dist": 0.12
+    }
+   ]
+  },
+  {
+   "shot": "S24",
+   "action": "take the tray out",
+   "f0": 1799,
+   "f1": 1875,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "S24_tray|S2_oven_tray",
+     "what": "hands on the tray",
+     "at": "S24_baker2_h3-?1_hand",
+     "dist": 0.1,
+     "unseen": true
+    },
+    {
+     "do": "away",
+     "obj": "S24_tray",
+     "what": "tray comes out of the oven",
+     "at": "S2_oven_(hearth|body|base|mouth)",
+     "dist": 0.05,
+     "hand": "S24_baker2"
+    }
+   ]
+  },
+  {
+   "shot": "S24",
+   "action": "press the dough",
+   "f0": 1799,
+   "f1": 1836,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "S24_baker1_h3-?1_hand",
+     "what": "fist on the dough",
+     "at": "S2_tin_dough_top",
+     "dist": 0.03
+    },
+    {
+     "do": "stretch",
+     "obj": "S2_tin_dough_top",
+     "what": "dough gives way",
+     "min": 0.05,
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "shot": "S24",
+   "action": "whisk",
+   "f0": 1799,
+   "f1": 1836,
+   "steps": [
+    {
+     "do": "near",
+     "obj": "S24_whisk",
+     "what": "whisk in the bowl",
+     "at": "S2_.*bowl|S24_.*bowl",
+     "hand": "S24_baker3",
+     "unseen": true
+    },
+    {
+     "do": "move",
+     "obj": "S24_whisk",
+     "what": "it goes round",
+     "min": 0.03,
+     "hand": "S24_baker3",
+     "unseen": true
+    }
+   ]
+  },
+  {
+   "shot": "S25",
+   "action": "offer the best tart",
+   "f0": 1876,
+   "f1": 1945,
+   "steps": [
+    {
+     "do": "turn",
+     "obj": "S25_plate$",
+     "what": "plate turns round",
+     "min": 120,
+     "hand": "S25_shopman"
+    },
+    {
+     "do": "move",
+     "obj": "S25_plate$",
+     "what": "plate goes to the monk",
+     "min": 0.08,
+     "hand": "S25_shopman"
+    }
+   ]
+  }
+ ]
+}

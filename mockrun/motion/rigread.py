@@ -85,7 +85,7 @@ def solid(o):
     """search tree of a mesh in its own space, built once (props and sets do not change shape)"""
     if o.name not in _BV:
         from mathutils.bvhtree import BVHTree
-        try: _BV[o.name] = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get()) if len(o.data.polygons) else None
+        try: _BV[o.name] = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get()) if o.type == 'MESH' and len(o.data.polygons) else None
         except SystemError: _BV[o.name] = None      # an object the scene does not evaluate (hidden in its collection)
     return _BV[o.name]
 def family(o): return [m for m in [o] + list(o.children_recursive) if m.type == 'MESH' and shown(m) and not m.name.endswith('_SHW') and solid(m)]

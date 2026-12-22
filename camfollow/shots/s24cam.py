@@ -1,9 +1,9 @@
-"""S24, f1852-1876: push in on the burnt tarts once the tray is out (the tray filled 7 % of the picture, Rick's props 10 % or more).
+"""S24, f1846-1876: push in on the burnt tarts once the tray is out (the tray filled 7 % of the picture, Rick's props 10 % or more).
 Last camera step. usage: python -I s24cam.py IN.blend OUT.blend"""
 import bpy, math, sys
 
 
-def apply(f0=1852, f1=1868, lens=1.32, yaw=1.4, pitch=-2.2):
+def apply(f0=1846, f1=1871, lens=1.32, yaw=1.4, pitch=-2.2):
     sc = bpy.context.scene; c = bpy.data.objects["cam_S24"]; P = {}
     for f in range(f0, 1877): sc.frame_set(f); P[f] = (c.rotation_euler.copy(), c.data.lens)
     for f, (r, n) in P.items():

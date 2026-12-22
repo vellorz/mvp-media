@@ -26,6 +26,12 @@ def painted(L):
     sx, sz = L.dimensions.x / w, L.dimensions.z / h
     hip = next(runs(r) for r in range(t + 14, b) if len(runs(r)) == 2); ank = next(runs(r) for r in range(b - 40, t, -1) if len(runs(r)) == 2)
     return [(x - w / 2) * sx for x in hip], [(x - w / 2) * sx for x in ank], (h / 2 - t - 14) * sz
+def join(o, like):
+    """o goes into the same collections as like. Some are light-linking lists ("not lit by"): a new member counts as "lit by" there and switches the lamp off for the whole street, so the entry is copied too"""
+    for col in like.users_collection:
+        i = list(col.objects).index(like); col.objects.link(o); j = list(col.objects).index(o)
+        for k in ('link_state',):
+            setattr(col.collection_objects[j].light_linking, k, getattr(col.collection_objects[i].light_linking, k))
 rep = []; far_y = {}
 for C, p in P.items():
     root, lean, card = O[C], O[C + '_lean'], O[C + '_body_blegs']; hx, ax, hz = painted(card); toe = 62 * card.dimensions.x / 800
@@ -86,7 +92,7 @@ for C, p in P.items():
     ink = next(o for o in O if re.match(re.escape(C) + r'_n3[+-]?1$', o.name)); lp = ink.data.materials[0]
     for i in (0, 1):
         cu = bpy.data.curves.new(f'{C}_actleg{i * 2 - 1:+d}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = R; cu.bevel_resolution = 4; cu.use_fill_caps = True; o = O.new(cu.name, cu)
-        for col in card.users_collection: col.objects.link(o)
+        join(o, card)
         o.parent = root; s = cu.splines.new('POLY'); s.points.add(13); cu.materials.append(lp)
         for k in ink.keys():
             if k.startswith('lc_'): o[k] = ink[k]
@@ -101,7 +107,7 @@ for C, p in P.items():
         # round ends: a ball at the toe and the ankle
         for nm, n in (('toe', 13), ('ank', 12)):
             me = bpy.data.meshes.new(f'{C}_actball{nm}{i}'); import bmesh; bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=R); bm.to_mesh(me); bm.free(); me.materials.append(lp); b = O.new(me.name, me)
-            for col in card.users_collection: col.objects.link(b)
+            join(b, card)
             b.parent = root
             for k in ink.keys():
                 if k.startswith('lc_'): b[k] = ink[k]

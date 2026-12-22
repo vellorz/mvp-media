@@ -1,0 +1,80 @@
+{
+ "own_view": [
+  {
+   "hand": "S20_pov_handL",
+   "prop": "recipe_S20",
+   "grab": 1408,
+   "release": 1419
+  },
+  {
+   "hand": "S20_pov_handR",
+   "prop": "S2_ironbox_lid",
+   "grab": 1408,
+   "release": 1425
+  },
+  {
+   "hand": "S20_pov_handR",
+   "prop": "BOX_hasp",
+   "grab": 1427,
+   "release": 1429
+  },
+  {
+   "hand": "S20_pov_handL",
+   "prop": "BOX_lock_body",
+   "grab": 1426,
+   "release": 1451
+  },
+  {
+   "hand": "S20_pov_handR",
+   "prop": "BOX_lock_body",
+   "grab": 1432,
+   "release": 1435
+  },
+  {
+   "hand": "S20_pov_handR",
+   "prop": "BOX_key",
+   "grab": 1437,
+   "release": 1451
+  }
+ ],
+ "sound": {
+  "oven_grip": 1366,
+  "oven_door": [
+   1370,
+   1382
+  ],
+  "heat_whoosh": 1382,
+  "lid_shut": 1425,
+  "hasp": 1429,
+  "lock_hooked": 1432,
+  "lock_snap": 1434,
+  "key_in": [
+   1438,
+   1441
+  ],
+  "key_turn": [
+   1441,
+   1446
+  ],
+  "key_out": [
+   1446,
+   1448
+  ],
+  "lock_tug": 1449,
+  "key_pocket": 1459,
+  "baker_steps": {
+   "A": [
+    1455,
+    1475
+   ],
+   "B": [
+    1468,
+    1489
+   ],
+   "C": [
+    1481,
+    1501
+   ]
+  }
+ }
+}

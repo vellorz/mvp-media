@@ -1,0 +1,75 @@
+[
+ {
+  "shot": "S19",
+  "char": "S19_shopman",
+  "hand": "h3-1",
+  "prop": "S2_bigoven2_door",
+  "grab": 1366,
+  "release": 1383,
+  "kind": "pull",
+  "handle": "S2_bigoven2_handle"
+ },
+ {
+  "shot": "S19",
+  "char": "S19_baker1",
+  "hand": "h3-1",
+  "prop": "S19_logs",
+  "grab": 1357,
+  "release": 1398,
+  "kind": "hold"
+ },
+ {
+  "shot": "S19",
+  "char": "S19_baker2",
+  "hand": "h31",
+  "prop": "S19_peel",
+  "grab": 1357,
+  "release": 1398,
+  "kind": "hold"
+ },
+ {
+  "shot": "S20",
+  "char": "S20_shopman",
+  "hand": "h3-1",
+  "prop": "recipe_S20",
+  "grab": 1399,
+  "release": 1407,
+  "kind": "hold"
+ },
+ {
+  "shot": "S20",
+  "char": "S20_shopman",
+  "hand": "h31",
+  "prop": "S2_ironbox_lid",
+  "grab": 1399,
+  "release": 1407,
+  "kind": "hold"
+ },
+ {
+  "shot": "S20",
+  "char": "S20_shopman",
+  "hand": "h31",
+  "prop": "S20_key_pocket",
+  "grab": 1452,
+  "release": 1459,
+  "kind": "hold"
+ },
+ {
+  "shot": "S20",
+  "char": "S20_baker1",
+  "hand": "h3-1",
+  "prop": "S20_rollpin",
+  "grab": 1455,
+  "release": 1508,
+  "kind": "hold"
+ },
+ {
+  "shot": "S20",
+  "char": "S20_baker3",
+  "hand": "h3-1",
+  "prop": "S20_tray",
+  "grab": 1481,
+  "release": 1508,
+  "kind": "hold"
+ }
+]

@@ -8,7 +8,7 @@ Drawn like the robe: flat cloth with an ink outline that follows the arm curve <
      --grab    while one sleeve rolls, the other hand holds its cuff (moves that arm's hooks h3, b3b, b3; use it in S10)
   python bpyrun.py -- X.blend sleeves.py x --check [--roll SPEC]
 WHEN: after every arm step (limbfix, bl_armrest), before worn / light / shadowfix. Arms moved later: run it again, it replaces its own sleeves.
-Check (every frame): BARE = arm on screen, sleeve not; OFF = cloth away from the arm; STATE = long/rolled does not fit the story; SNAP = the cuff jumps although the arm does not."""
+Check (every frame): BARE = arm on screen, sleeve not; OFF = cloth away from the arm; STATE = long/rolled does not fit the story; SNAP = the cuff jumps although the arm does not; FLICKER = cloth and its ink at the same depth; THROUGH = the arm line is in front of the cloth."""
 import bpy, sys, os, re, json, math
 import numpy as np
 from mathutils import Vector
@@ -97,8 +97,15 @@ if CHECK:
                 if np.linalg.norm(x - ray * (x @ ray)) > .06 * HW[ch]: bad.setdefault((ch, sd, 'OFF'), []).append(f)
                 i = int(round(w[3] * 64)); x = w[:3] - r['cam']; ray = r['p'][i] - r['cam']; ray /= np.linalg.norm(ray)
                 if np.linalg.norm(x - ray * (x @ ray)) > .06 * HW[ch]: bad.setdefault((ch, sd, 'OFF'), []).append(f)
+                co = np.array([v.co[:] for v in m.data.vertices]); dist = np.linalg.norm(co - r['cam'], axis=1); big = [dist[list(P_.vertices)].min() for P_ in m.data.polygons if len(P_.vertices) > 6][:4]
+                if min(big[1] - big[0], big[3] - big[2]) < 6e-4 * HW[ch]: bad.setdefault((ch, sd, 'FLICKER'), []).append(f)
+                c_ = (co[:2 * N:2] + co[1:2 * N:2]) / 2; q = np.stack([np.interp(np.linspace(0, w[3], N), np.linspace(0, 1, 65), r['p'][:, i_]) for i_ in range(3)], 1)    # the arm at the same places along the sleeve
+                if (np.linalg.norm(q - r['cam'], axis=1) - np.linalg.norm(c_ - r['cam'], axis=1)).min() < ARM * HW[ch] * .98: bad.setdefault((ch, sd, 'THROUGH'), []).append(f)
                 if (f < 749 and w[4] > .01 or f >= 768 and w[4] < .99) and not arg('--roll'): bad.setdefault((ch, sd, 'STATE'), []).append(f)
-                if prev is not None and prev[0] == f - 1 and abs(w[3] - prev[1][3]) > .12: bad.setdefault((ch, sd, 'SNAP'), []).append(f)
+                if prev is not None and prev[0] == f - 1 and abs(w[3] - prev[1][3]) > .12:
+                    pr = R[ch, sd, f - 1]['p']; jump = np.linalg.norm((r['p'] - r['p'][0]) - (pr - pr[0]), axis=1).max() / HW[ch]
+                    if jump > .25: print(f'  note {ch} arm {sd} f{f}: the ARM itself jumps {jump:.2f} head widths in one frame (cut or pose pop), cloth goes with it')
+                    else: bad.setdefault((ch, sd, 'SNAP'), []).append(f)
                 prev = (f, w)
     clean(); print('SLEEVES', 'FAIL' if bad or not PEOPLE else 'PASS', len(PEOPLE), 'monks', '; '.join(f'{c} arm {s} {k} {len(v)} frames f{v[0]}-{v[-1]}' for (c, s, k), v in sorted(bad.items()))); sys.stdout.flush(); os._exit(1 if bad or not PEOPLE else 0)
 if not PEOPLE: print('SLEEVES_OK nobody here wears them'); sys.exit(0)
@@ -116,7 +123,7 @@ def build(r, roll, hw, sag, swing, patch):
     def lift(p, v, off):                     # over the arm; but behind the body stays behind the body
         if off > 0 and T is not None:
             d = p - T[0]; n = np.cross(T[1], T[2]); n = n if n @ v > 0 else -n; dep = d @ n
-            if dep < 0 and abs(d @ T[1]) < T[3] * 1.5 and abs(d @ T[2]) < T[4] * 1.4: off = min(off, -dep * .5)
+            if dep < 0 and abs(d @ T[1]) < T[3] * 1.5 and abs(d @ T[2]) < T[4] * 1.4: rad, st = ARM * hw * .53, .0022 * hw / .45; cap = max(-dep * .95, rad * 1.3); off = min(off, rad + (cap - rad) * (off - unit + st) / (11 * st))    # squeezed between the arm line and the body; the layers stay in order
         return off
     unit = ARM * hw * 1.15; VX = []
     def put(s, along, across, layer):
@@ -131,15 +138,15 @@ def build(r, roll, hw, sag, swing, patch):
     # shoulder cap: half a disc
     for grow, layer in ((0, 3), (INKW, 1)):
         for q in np.linspace(0, math.pi, 9): VX.append(put(0, -(.05 + grow) * math.sin(q), (flare(0) + grow) * math.cos(q), layer))
-    s, wp, wn = edge[-1]; half, mid = (wp + wn) / 2, (wp - wn) / 2; thick = .020 + .062 * roll; out = .006 + .026 * roll; steps = 1 - abs(((roll * 3) % 1) * 2 - 1) if 0 < roll < 1 else 0; thick += .02 * steps
-    Q = np.linspace(0, 2 * math.pi, NB, False); A, C = [np.sign(math.sin(q)) * abs(math.sin(q)) ** .6 for q in Q], [math.cos(q) for q in Q]
+    s, wp, wn = edge[-1]; half, mid = (wp + wn) / 2, (wp - wn) / 2; thick = .020 + .030 * roll; out = .006 + .034 * roll; steps = 1 - abs(((roll * 3) % 1) * 2 - 1) if 0 < roll < 1 else 0; thick += .02 * steps
+    Q = np.linspace(0, 2 * math.pi, NB, False); A, C = [np.sign(math.sin(q)) * abs(math.sin(q)) ** .4 for q in Q], [math.cos(q) for q in Q]
     for grow, layer in ((0, 7), (INKW * .85, 5)):     # hem / rolled band
-        for x, c in zip(A, C): VX.append(put(s, x * (thick + grow), mid + np.sign(c) * abs(c) ** .7 * (half + out + grow), layer))
+        for x, c in zip(A, C): VX.append(put(s, x * (thick + grow), mid + np.sign(c) * abs(c) ** .45 * (half + out + grow), layer))
     for grow in (0, INKW * .8):              # the open end, behind the arm
         for q in np.linspace(0, 2 * math.pi, NB, False): VX.append(put(s, thick * .6 + (.030 * wide + .012 + grow) * math.sin(q), mid + (half * .97 + grow) * math.cos(q), -9 if grow else -8))
-    for j, pos in enumerate((-.30, .34)):    # folds of the band: two ink lines, grow with the roll
-        w = .007 * ease((roll - .3 * j) * 3)
-        for c in np.linspace(-.82, .82, 7): x = thick * (pos + .22 * (1 - c * c)); y = mid + c * (half + out); VX += [put(s, x - w, y, 9), put(s, x + w, y, 9)]
+    for j, pos in enumerate((-.10, 9.)):    # folds of the band: two ink lines, grow with the roll
+        w = .008 * ease(roll * 3) * (j == 0); pos = pos if j == 0 else -.1
+        for c in np.linspace(-1., 1., 7): x = thick * (pos + .22 * (1 - c * c)); y = mid + c * (half + out); VX += [put(s, x - w, y, 9), put(s, x + w, y, 9)]
     for j, (x0, sg, ln) in enumerate(((.42, 1, .5), (.60, 1, .42), (.52, -1, .35))):          # creases from the inner side of the bend
         i = int(x0 * (N - 1)); s1, p1, n1 = edge[i]; w1 = p1 if sg > 0 else n1; bend = np.dot(np.cross(at(max(0, s1 - .2))[1], at(min(1, s1 + .2))[1]), at(s1)[3]) * sg; w = .008 * (.35 + .65 * ease(abs(bend) * 1.6))
         for c in np.linspace(0, 1, 6): y = sg * w1 * (1 - ln * c); ww = w * (1 - c) ** .6; x = .035 * c * (1 if j != 1 else -1); VX += [put(s1, x - ww, y, 5), put(s1, x + ww, y, 5)]
@@ -153,7 +160,7 @@ def faces():                                  # (corners, slot): 0 cloth, 1 ink,
     F, i = [], 0
     for slot in (0, 1): F += [((i + 2 * k, i + 2 * k + 1, i + 2 * k + 3, i + 2 * k + 2), slot) for k in range(N - 1)]; i += 2 * N
     for slot in (0, 1): F.append((tuple(range(i, i + 9)), slot)); i += 9
-    for slot in (0, 1): F.append((tuple(range(i, i + NB)), slot)); i += NB
+    for slot in (3, 1): F.append((tuple(range(i, i + NB)), slot)); i += NB
     for slot in (2, 1): F.append((tuple(range(i, i + NB)), slot)); i += NB
     for n in (7, 7, 6, 6, 6): F += [((i + 2 * k, i + 2 * k + 1, i + 2 * k + 3, i + 2 * k + 2), 1) for k in range(n - 1)]; i += 2 * n
     for slot in (3, 1): F.append((tuple(range(i, i + 8)), slot)); i += 8

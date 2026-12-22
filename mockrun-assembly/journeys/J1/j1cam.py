@@ -20,8 +20,8 @@ KEYS = [
  # S01: both leaves and both soldiers, push with the swing, crash on the slam, then the key insert
  (0,   Vector((0.0, 2.5, 1.45)), 6.3, 4, 'io'), (38, Vector((0.0, 2.7, 1.18)), 4.7, 5, 'io'),
  (45,  Vector((0.02, 2.7, 1.15)), 4.55, 5, 'io'),  (51, Vector((0.06, 2.7, 1.10)), 3.75, 5, 'out'), (55, Vector((0.10, 2.7, 1.10)), 3.65, 5, 'io'),
- (68,  Vector((lock.x - .16, 3.25, lock.z + .12)), 1.65, 30, 'io'), (94, Vector((lock.x - .14, 3.25, lock.z + .10)), 1.35, 34, 'io'),
- (107, Vector((lock.x - .24, 3.1, lock.z + .10)), 1.75, 24, 'io'),            # back off so his face turns to us
+ (68,  Vector((lock.x - .16, 3.25, lock.z + .12)), 1.65, 13, 'io'), (94, Vector((lock.x - .14, 3.25, lock.z + .10)), 1.35, 12, 'io'),
+ (107, Vector((lock.x - .24, 3.1, lock.z + .10)), 1.75, 12, 'io'),            # back off so his face turns to us
  # Owner 22:30Z: 15 s must not stay on one gate view. Hard cuts round the monk (track K, Rick: 6-11 backgrounds in the first 16 s, none > 7.25 s)
  (108, W(1.02, -50), 3.2, -50, 'cut'), (150, W(1.0, -48), 2.5, -48, 'io'),           # 'a monk was left in the street': houses and street behind him
  (153, Z(m, .95, .10), 3.7, -4, 'cut'), (158, Z(m, .95, .08), 3.6, -4, 'io'), (164, Z(m, .95, .03), 3.05, -1, 'out'), (199, Z(m, .97, .03), 2.85, 0, 'io'),   # the spoon; both soldiers guard the gate behind him, faces to us

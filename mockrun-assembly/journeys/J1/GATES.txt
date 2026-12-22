@@ -26,3 +26,7 @@ armtrace: 83 arm-step events (v1: 190), 1 elbow flip f389 (v1: 4). Before the mo
 lightonchar (f125, 180, 300, 435): faces PASS; monk body FAIL in S03 and S05 (lit too evenly, .88/.94), one soldier's floor shadow FAIL in S02.
 setmatch setcheck on f60, 300, 440 (set only): FAIL warm_share .87 (Rick max .84), 2 WARN, rest PASS.
 Not run: viewcheck (needs a clip), watching the shots in motion.
+
+S01 fix (Dec 22 01:14Z, S01 only: yard.py behind the open gate, lock close-up seen from the front, handkeep.py puts the key hand back):
+coplanar PASS, attachcheck PASS, linkcheck PASS, limbcheck FAIL 164 (known), contactcheck FAIL 11 character-frames (97 before).
+seamcheck f5 PASS, f80 FAIL (one 26 px spot). Seen on stills f2, 30, 64, 70, 82, 98, 104. S02-S05 were not re-checked on this blend.

@@ -10,4 +10,5 @@ $R $O $J/bubbles.py $H/w/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.jso
 # M's arm rules (8no9kp@0870caa9) on the monk only: spoon in a bent-elbow hold; on the pushing soldiers the pass makes the elbows jump, armflow stays there
 CHARS=S01_monk $R $O $J/armpose_one.py $H/j1/ap.json --contacts $H/j1/J1_build.contacts.json --fix $O | grep "ARMPOSE "
 $R $O $J/elbowsmooth.py $O S01_monk:-1:349-374 S01_monk:-1:380-400 | grep ELBOW
+$R $O $J/yard.py $O | grep YARD
 $R $O $J/finish_j1.py | grep FINISH; echo RUN_V2_DONE

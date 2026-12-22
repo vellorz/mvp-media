@@ -8,4 +8,6 @@ L = []
 for a_, b_, fr, why in T.get(next(s for s in ('S22', 'S23', 'S24') if s in a[0]), []):
     for x in [o.name for o in bpy.data.objects if o.name.startswith(a_)]:
         for y in [o.name for o in bpy.data.objects if o.name.startswith(b_)]: L += [dict(a=x, b=y, who=W, frames=fr, why=why), dict(a=y, b=x, who=W, frames=fr, why=why)]
+for o in bpy.data.objects:                 # the steam of the cooling tray: hard-edged puffs right in front of the lens on the last frames
+    if o.name.startswith('S2_cool_tray_steam'): o.hide_render = o.hide_viewport = True
 sc['clip_ok'] = json.dumps(L); print('CLIPOK', len(L)); bpy.ops.wm.save_as_mainfile(filepath=a[1]); os._exit(0)

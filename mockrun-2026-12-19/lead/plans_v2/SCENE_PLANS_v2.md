@@ -63,6 +63,7 @@ Owner note 5: plan how each scene plays out in detail BEFORE animating, here and
 **S23 f1697-1799 "Almost two hundred years later, the recipe is still a secret"** baker steps in from the room, sees us, startled; near hand takes the door edge, he turns his whole body and walks the door shut in two small steps, hip bumps it closed. Then a step to the lock; keep the key turn as it is; near arm in front, whole; far arm hidden or flat on the door when it has a job. On "secret" he looks at us over his shoulder, finger to his lips, pats the pocket with the key. Bouncy, light.
 **S24 f1799-1876 "still made by hand, and still burnt on top"** three bakers with three different hand jobs in rhythm (press, pour, dust sugar); on "burnt" one pulls the tray out with both hands on a cloth, arm length normal; spoon behind glass on the wall: DO NOT TOUCH.
 **S25 f1876-1975 "And the shop man never laughed at a monk again"** shop man holds the plate with the near arm, whole arm in front in every frame, far arm hidden; stands as in table B, belly in for once. He starts to laugh on "laughed", the monk (far arm hidden, near hand on his hip, one foot forward, spoon on his shoulder) raises one brow; the laugh turns into a cough and a small bow. Camera goes on to the poster.
+  - S25 as built (03:00Z, S25 builder): the shop man stands at an angle from the first frame, so his arm layers never switch; plate on the near hand, arm in front in every frame. f1887 small dip, f1892 chin up on "shop man". f1903-1918 holds the laugh in, then laughs, the tart jumps on the plate. Monk walks in with the spoon on his shoulder (near hand holds it, so no hand on the hip), stops f1910, stern, one brow up f1916, wags the spoon like a finger f1920-1928. f1918-1922 the shop man startles and hops back, coughs f1925 and f1929, bows with the plate from f1931. Camera leaves at f1931 (was 1928), whole poster f1945-1974.
 
 ## D. Who builds what, and who waits for whom
 1. FIRST, for everyone: M ships ONE arm-layer step (rule A1) + walk with swinging arms + whole-body action; C ships stances per person (B), the arm thickness, the new faces and the queue outfits. Both as scripts that run on finished blends. Q measures arm/leg thickness and checks A1 on Rick clips.
@@ -87,6 +88,60 @@ Research: thread "Learn Rick's bounce, hats and pacing". Its measured numbers re
    - S01 -> S02: the slam shakes a stone ball off the gate; it drops with the dust, rolls past the monk's feet in S02 as he says goodbye to everything, and he watches it leave too.
    - S16: the running family clips the barrel; it rolls out of the picture behind them, the other way.
 4. **2D people inside tight 3D things:** S22: passengers sit in the tram behind the windows, one biting into a tart. Nothing may poke through the tram. Needs the research result; leave out rather than hold S22.
-5. **Through someone's eyes:** S24 f1804-1830 "made by hand": we look down at our own two hands pressing dough into a tin, no body in view; then out to the three bakers. If it isn't clean, keep the plan in section C. One point-of-view moment is enough for this video.
+5. **Through someone's eyes:** S24 f1804-1830 "made by hand": we look down at our own two hands pressing dough into a tin, no body in view; then out to the three bakers. If it isn't clean, keep the plan in section C. One point-of-view moment is enough for this video. **CHANGED 02:51Z (lead): the point-of-view moment is S20, not S24. S24 stays as in section C. See section F.**
 6. **Scene length and joins:** K sets every join and length from the research on this video plus the other 7. No view shorter or longer than Rick's range.
 Order: 1 and 2 go into M's shared script (all scenes). 3 is done by the gate and queue builders. 4 and 5 are extras that must not hold a scene. 6 mostly needs no new render.
+
+## F. Decisions after the research (lead, 02:55Z). These beat sections C and E where they differ.
+- **S02 cutaway** f215-261 "closed every monastery": another gate by the sea or on a hill, one soldier hammering a board across it. Soldiers' walk-off stays visible f180-215.
+- **S01-S02 loose thing = the gate's own IRON RING, not a stone ball.** It comes off AFTER the slam, rolls slowly 0.5-1 s, tips flat and lies still. The monk stares at it. Nobody says anything.
+- **S05 stays as planned** (recipe pulled out of the collar, owner's note 0:13). No kitchen cutaway there.
+- **S03** soup bubble bursts at about f339, so the hungry face has time before the cut.
+- **S20** first-person view f1408-1452: two hands, lid and paper, then the padlock; then his face, then the bakers. **S24** has no first-person view.
+- **S22 tram, if used:** people just in front of the seat back, head clear of roof and pillars, only the sill covers them.
+- **Hats:** no delay between body and head. The hat tops out 2-3 f after the head, lands in 3 f and STAYS crooked. Aprons, belts and hair swing only a little (not seen lagging in Rick's clips).
+
+
+## F. Camera, joins and scene length (K, 02:58Z; agreed with the lead). Keys: camera/camera_plan.json, mvp-media nomqq7 camfollow/
+**Measured on 7 Rick videos:** 105 scenes, 10-21 a minute, middle 3.0 s; places joined by 4-6-frame blends or one camera travel, almost never a plain cut. Ours by this plan: 17.3 scenes a minute, middle 2.6 s, longest 9.4 s (check: scenepace.py).
+**Blends (no render needed, B adds them):** 215, 261, 749, 888, 931, 1002, 1078, 1121, 1211, 1357, 1408, 1452, 1509, 1585. **Camera travels inside a set:** 108, 153, 201, 348, 401, 1307.
+- **NEW: S02 f215-261 "had closed every monastery":** a DIFFERENT monastery: the gate set with sea and hill around it, another door colour, one soldier (soldier3, own stance) hammers a board across the door, cap hops with each blow. Camera on the whole man and the door, almost still. The two first soldiers must be seen walking off f180-215 before it. Set S, action gate builder. Not ready in time: release S02 without it, and drop blends 215 and 261 back to 261 only.
+- **S05:** f401-418 on his chest and hand in the collar, so we see where the paper comes from; f418-449 the recipe; f449-467 his face.
+- **S12:** camera nearly still, wide enough to see each passer look, turn away and leave.
+- **S13:** both men's feet and the curb in the picture first, then in to the shop man's face on "burnt".
+- **S19:** f1359-1386 hand on the handle and the door edge in one picture for the whole pull; he stands beside the opening, side-on. Fire only after the door is open.
+- **S20 = the first-person shot:** f1399-1408 we see him with the paper at the open box. f1408-1452 his own view: only two forearms from the lower sides, box and lock in the middle. One hand holds the lid, the other slides the paper in (1410-1422), lid shut (1424), lock hooked (1430), snapped (1435), key turned and out (1438-1449), one tug in the last 3 frames. f1452 his face, eyes left and right, key into the pocket, then the bakers. Rick: person first, blend in, about 2-4 s, blend out to the face; no head in view, eye height, level. Check: povcheck.py. If not clean in the preview: a normal close shot of the lock at the same frames.
+- **S23:** f1697-1746 whole body with both feet for the turn and the two steps; f1746-1776 the key turn as it is; f1776-1799 his face on "still a secret".
+- **S25:** both men head to foot first, then the poster.
+- **Grips and loose hats are ready** (M, mvp-media claude/project-thread-8no9kp @88578793): limbfix.sh now includes grips; worn.py is the last step, for hats and head bounce.
+- **S04 key:** the soldier carries it in his NEAR hand (f56-60, f190-260), never the hidden one.
+- **S19:** the bakers must STEP up to the oven (they stand 2.0-2.5 head widths away, an arm reaches 1.35), and their hands arrive on the handles before the door moves.
+- **S01 cap jolt** goes 2-3 frames after the actual slam in the final blend, not at a fixed frame. The slam sound sits on the same frame.
+- **Aprons and belts stay stiff** (Rick has no swinging ones in the clips we checked).
+- **Separate hats to draw (C), in this order:** baker's hat, shop man or father, two people in the queue. If a hat isn't ready, release the shot without it.
+- **Run order on every shot (C, 03:09Z):** C's cards/stances -> M's limbfix.sh -> C's bl_armrest.py (own resting arms per person) -> M's worn.py -> embed_inputs.py last. The first builder to combine armrest with farhide must look at every frame of the result and report to M and C. S22: rerun checks/stancevary.py. Full order: characters/v2/HOW_TO_RUN.md.
+- **Coat and feet against the face (03:18Z):** in rig_bookseller.blend the torso and leg cards can have scale x = -1, so a turned body's coat and shoes face the other way from the head. Print o.scale.x for names with _btop or _body_blegs, then LOOK at a still before and after: flip the card and its _SHW twin only where it is really wrong, because some blends may already make up for it. Do it before the arm and shoulder steps. Leg cards go 2 cm behind the torso (not 2 mm), so no thigh shows in front of the coat.
+- **limbfix.sh is slow on the full street** (over 10 min): run it on groups of people without the set, about 1 min in total.
+
+## G. S01-S05 as built (gate builder, 03:25Z Dec 22). Changes to sections C, E and F, with the frames as they are in the blend
+- S01: doors won in two heaves f8-15 and f23-30 with short back steps, strain, then the slam f60, caps land crooked f68. Key: ours, bit = shape of the slot; in f77-84, quarter turn f85-91, back and out f93-102. He carries it on his belt from f0.
+- Iron ring: hangs on the left door, drops f74-82, rolls f112-146 past the monk (he looks after it), lies flat from f151 and stays there through S04.
+- S02: soldiers leave f183 (left, march) and f198 (right, tosses the key f186-195, then strolls). Second monastery f215-260: hammer blows f223, 232, 241, 249.
+- S03 bubbles: home f281-297, bed f305-322, soup f328-340. "bed": the spoon stays in his fist and he dozes on the fist. After the soup he looks into the empty spoon until f357, so the hungry face runs over the join into S04.
+- S04: taps f392 and f398. S05: spoon into the belt loop f401-404, collar f414, stuck f418-424, out f425, open f429, finger on lips f449-456, paper back in the collar f457-461, walks off f461.
+
+## G. S19-S20 as built (oven, box and bakers thread, 03:35Z Dec 22). Beats section C where they differ.
+- **S19 f1357-1399:** shop man steps up f1357-1364, grips the bar f1366, sets his back foot, door follows the hand f1370-1382 and stops with it, lets go f1384, heat, wince, fans, grins. Baker 1 brings logs on his near arm; baker 2 leans on the peel, hops back, swings it down. Nobody else touches a door; oven 1 stays shut. Sign BURNT ON PURPOSE above the door. Camera eases in 20.5 to 23 mm during the pull.
+- **S20 f1408-1452 own view:** paper in 1411-1420, lid shut 1425, hasp 1429, lock hooked 1432, snap 1434, key in from below 1437-1440, turn 1440-1444, out 1444-1447, two short tugs 1449-1451.
+- **S20 f1452-1509:** his face, eyes left and right, key into the apron pocket f1459, turns to the door. He COUNTS the bakers in on his fingers (one 1471, two 1485, three 1497) instead of the flat stop palm; no fourth hat.
+- **Bakers:** A tall, long steps, rolling pin on the shoulder then upright, fist on hip, feet wide. B round, quick short steps, wipes his hands on his apron, toes together. C small and young, slow careful steps, tray of tarts on one palm, stays in the doorway. All three walk and stand differently.
+
+- **S10-S11, S21 as built (03:36Z, bakery builder).** S10: sleeves f749-767, egg taps f778 and f783, crack f787, dough f809/817/825 (before the whisking, as the words say), wooden spoon f845-873, spoon up and proud f876. S11: he pulls the tray out himself with the peel f894-904 (nothing moves alone), sniffs f907-910, jumps f911, shrugs f919 with the free hand; the other hand stays on the peel. S21: throws f1516 and f1529 (one flip), tart up at f1552, looks at us f1572. Ends at half figure with the tart, not on the close-up of the tart.
+- **RUN ORDER, newest (M, 04:04Z; replaces the 03:09Z one):** bl_facedir.py, legfix.sh, bl_stance.py, limbfix.sh, worn.py, limbchecks.sh (mvp-media 8no9kp @e85ea01c). Outdoor shots: foliage_pass.py before the light pass and shadowfix. Scenes posed by hand on every frame (J1 v4, S19-S20, S25) do NOT run limbfix, only the checks. S23: the owner likes the key turn, so close the gap to the hole without changing its timing or look.
+
+## As built, S22-S24 (06:30Z Dec 22, thread "Build present-day and poster scenes")
+- 07:40Z change: S23 f1782-1798 no 'shh' finger; key into the breast pocket (pats f1789, f1794), sly look, slow head shake.
+- 07:00Z change: S22 front man lifts a phone f1587-1595, photographs the tarts (flash f1612), leans in, lowers it f1627-1636, happy from f1648; striped man wears a red camera. S24 left baker's hand rests on the oven board and taps every 9 f, then slides to the tray f1829-1838.
+- **S23:** he pushes the door shut from INSIDE the room (f1706-1729), two steps to the lock (f1732-1748), side look at us, same key turn (f1764-1776), then "shh" with one upright finger under a visible smile (f1785-1798). The key STAYS in the lock, no pocket pat.
+- **S24:** middle baker holds the tins with one hand and presses dough with the other; right baker WHISKS custard, whisk leaning to the side (no pouring or sugar); left baker wipes his brow, takes the tray with cloths (f1837-1848), shows it (f1854). The far hand changes edges under the tray.
+- **S22:** everyone stands on the street in front of the curb, each free arm has its own sway and two small moves; tram "28 BELEM"; two hats hop.

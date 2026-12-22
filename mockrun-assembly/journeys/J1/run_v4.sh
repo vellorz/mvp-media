@@ -14,6 +14,7 @@ s bubbles $R $T/4.blend $J/bubbles.py $W $T/5.blend $J/bubble_pops.json
 cp $T/3.sounds.json $J/sounds_v4.json; cp $T/5.blend $OUT
 s sleeves env SLV=${SLV:-$J/v4_inputs/sleeves.py} $R $OUT $J/sleeves_j1.py $T/s.blend; [ -s $T/s.blend ] && mv $T/s.blend $OUT
 s finish $R $OUT $J/finish_j1.py
+s propfront $R $OUT $J/propfront.py $T/p.blend; [ -s $T/p.blend ] && mv $T/p.blend $OUT      # spoon out of and into the belt, in front of the sleeve
 s leafhide $R $OUT $J/leafhide.py
 s shadowfix $PY $S/shadowfix.py $OUT $T/6.blend; [ -s $T/6.blend ] && mv $T/6.blend $OUT
 s bodyshade $R $OUT $J/bodyshade.py

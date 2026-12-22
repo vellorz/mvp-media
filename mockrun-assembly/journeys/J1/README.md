@@ -31,3 +31,5 @@ The file on this branch replaces e454ad56 (withdrawn). Changed against v5:
 - Door ring falls f62-73 (in the picture), rocks on its edge, wobbles before it tips. Doors meet faster. Nail goes in a quarter per blow. Hammer head no longer flashes. Camera follows the key out of the lock (shift_x f94-108).
 - Far arm comes out from behind the body when he turns to us (f376 on). Chimney stands on the roof.
 Previews and crops: mp.sh / mc.sh idea = 3 processes, 34 % size, 2 samples; crops at 100 %.
+
+v9 (23:55Z): `propfront.py`, spoon leaving and entering the belt (f165-173, f402-413) moved in front of the sleeve along the line to the camera, so the picture doesn't shift. Only those frames differ from v8.

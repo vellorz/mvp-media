@@ -31,7 +31,7 @@ BACK, DROP, BOW, BACKLIM = float(E('BACK', .40)), float(E('DROP', .70)), float(E
 ARML = 1.19; DZ = float(E('DZ', .01))
 O = bpy.data.objects; sc = bpy.context.scene
 shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {})
-grip = {}; carry = {}          # carry: a prop that rides in the hand ("hold"); the arm keeps the root and elbow rules, the hand may move
+grip = {}; push = {}; carry = {}          # carry: a prop that rides in the hand ("hold"); the arm keeps the root and elbow rules, the hand may move
 O_ = bpy.data.objects
 def rides(e):                   # the prop follows the hand and is not at work on a fixed thing (key in a lock: contact "into", or a KEY prop)
     p = O_.get(e.get('prop', '')); h = O_.get('%s_%s' % (e['char'], e.get('hand', '')))
@@ -43,11 +43,15 @@ if CJ and os.path.exists(CJ):
         if 'grab' in e and 'release' in e:
             sd = re.sub(r'^h3', '', e.get('hand', '')) or '*'
             (carry if rides(e) else grip).setdefault((e['char'], sd), []).append((e['grab'], e['release']))
+            if e.get('kind') == 'push': push.setdefault((e['char'], sd), []).append((e['grab'], e['release']))
 MOVE = {}          # planned mannerisms (narract act "move"): the hand is where the plan put it; only layer the arm in front of the body
+for w_ in grip.values():          # <= 12 f between two jobs of one hand is not rest: folding it there made the hand pop for a frame (J1 f45, G34)
+    w_.sort(); w_ += [(p_[1], q_[0]) for p_, q_ in zip(w_, w_[1:]) if 0 < q_[0] - p_[1] <= 12]
 for ch_, sd_, a_, b_ in json.loads(sc.get('move_hold', '[]')): MOVE.setdefault((ch_, sd_), []).append((a_, b_))
 _ev = json.load(open(CJ)) if CJ and os.path.exists(CJ) else []; _ev = _ev.get('events', _ev) if isinstance(_ev, dict) else _ev
 for ch_, a_, b_ in {(e['char'], e['f0'], e['f1']) for e in _ev if e.get('kind') == 'bellylaugh'} | {tuple(x) for x in json.loads(sc.get('reactions', '[]'))}:
     for sd_ in ('1', '-1'): MOVE.setdefault((ch_, sd_), []).append((a_ + 6, b_ - 6))      # a laugh holds the belly: hands stay
+def ease(q): q = max(0.0, min(1.0, q)); return q * q * (3 - 2 * q)
 def mw(ch, sd, f):  # 1 inside a planned move incl. its 6 f in / out, easing to 0 over 4 f more
     d = min((max(a_ - 6 - f, f - b_ - 6, 0) for a_, b_ in MOVE.get((ch, sd), [])), default=99)
     return max(0.0, 1 - d / 4)
@@ -160,7 +164,7 @@ for S, (f0, f1) in sorted(shots.items()):
                 xa = (A - tc).dot(RT) * sgn; near_ = not (22 <= abs(yaw) <= 105 and sd == ('1' if F > 0 else '-1')) and abs(yaw) <= 105; rfb = rootfix(sd, yaw, F, halfw, xa, hx, rowcap(tv[0], A, RT, sgn, HW, .08 if near_ else 0)); rf = rfb and rfb[0]; tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
                 eb = max((O['%s_%s%s' % (c.name, q_, sd)].matrix_world.translation for q_ in ('b3', 'b3b')), key=lambda p_: (p_ - A - nv * (p_ - A).dot(nv)).length)
                 PTS.append(dict(ch=c.name, side=sd, f=f, yaw=yaw, held=bool(held), hw=1.0, **{q_: [round((p_ - tc).dot(R) / HW, 3), round((p_ - tc).dot(U) / HW, 3)] for q_, p_ in (('shoulder', A), ('elbow', eb.copy()), ('hand', H), ('body', tc))}))
-                rows[f] = dict(RT=RT, mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, crossf=crossf, root=bool(rfb and rfb[1]), sag=bool(sag_), idle=False, up_=not held and not pm_ and not carr and ox > .3 and oy > -.45, carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
+                rows[f] = dict(fx=fixd, RT=RT, mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, crossf=crossf, root=bool(rfb and rfb[1]), sag=bool(sag_), idle=False, up_=not held and not pm_ and not carr and ox > .3 and oy > -.45, carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
             run = []                                 # IDLEOUT: a free hand left hanging out near shoulder height with no job (Rick holds a gesture 18-42 f, T009)
             for f in sorted(rows) + [10 ** 9]:
                 if f in rows and rows[f]['up_'] and (not run or f == run[-1] + 1): run.append(f); continue
@@ -209,7 +213,8 @@ if FIX and work:
             tgt[f] = x['R'] * (Fq * (ru2 - ru)) + x['U'] * (rv2 - rv) + Dc * (rd2 - rd)
         # weight: 1 on turned free frames, eased 4 f toward held / front frames
         hard = [f for f in fr if rows[f]['held'] and not rows[f]['carr']]
-        def wt(f): return 1.0 if not hard else min(1.0, min(abs(f - g) for g in hard) / 4)
+        def wt(f):                                      # 10 f ease (Rick's hand moves take 5-12 f); 4 f made the hand jump when a grip ends
+            return ease(min((abs(f - g) for g in hard), default=99) / 10)
         sm = {}
         okf = {f for f in fr if not rows[f]['held'] or rows[f]['carr']}
         for f in fr:                                    # roots glide while the view stays, and snap only when the body turns
@@ -234,9 +239,9 @@ if FIX and work:
             q = {f: rel_(f) for f in run}
             for f in run:
                 k_ = {g: math.exp(-(g - f) ** 2 / 288) for g in run if abs(g - f) <= 36}; m_ = sum((q[g] * k for g, k in k_.items()), Vector()) / sum(k_.values())
-                d_ = (m_ - q[f]) * min(1.0, (min(f - run[0], run[-1] - f) + 1) / 4); x = rows[f]
+                d_ = (m_ - q[f]) * ease((min(f - run[0], run[-1] - f) + 1) / 10); x = rows[f]
                 sm[f] = sm[f] + x['R'] * d_.x + x['U'] * d_.y + x['R'].cross(x['U']) * d_.z
-        nfar = [0]
+        nfar = [0]; fxf = [g for g in fr if rows[g]['fx']]
         nfold = sum(1 for f in sm if sm[f].length > 1e-4)
         for f in fr:
             x = rows[f]
@@ -251,6 +256,8 @@ if FIX and work:
                 mid = (lo_ + hi_) / 2
                 if plen(mid) < Lr: lo_ = mid
                 else: hi_ = mid
+            pw = max((1 - max(g - f, f - r_, 0) / 6 for g, r_ in push.get((c.name, sd), [])), default=0)      # a push is a nearly straight arm (Rick, Q118)
+            if pw > 0: lo_ += (min(lo_, .1 * c_) - lo_) * pw
             nv = vv.normalized() if c_ > 1e-6 else -x['U']
             bd, k_ = bowdir(sd, x['yaw'], x['F'], x['R'], x['U'], nv)       # away from the body on its own side, down when reaching
             sag = bd * lo_ * k_
@@ -276,6 +283,7 @@ if FIX and work:
                 if abs(den) < 1e-6: continue
                 tpl = (tc - cp).dot(tn) / den
                 nd = max(dist, tpl + dz_) if far else min(dist, tpl - dz_)
+                if o is h3: nd = dist + (nd - dist) * ease(min((abs(f - g) for g in fxf), default=99) / 12)      # a hand on a fixed thing stays put: sliding it pulled the key out of the lock
                 W[o] = cp + dr * nd
             for o, P in W.items():
                 dl = to_ps(o, P) - o.location

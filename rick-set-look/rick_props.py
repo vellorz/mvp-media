@@ -19,11 +19,12 @@ FONT = os.path.join(HERE, 'fonts', 'AlfaSlabOne-Regular.ttf')      # SIL Open Fo
 R = math.radians
 
 LIMITS = {
-    'GATE key':  'KEY_big: origin = tip, +Z to the bow, bit on +X. Seated: tip at KEY_SEAT. Slide only at roll 0 (bit down), turn only while seated.',
+    'GATE key':  'KEY_big: origin = tip, +Z to the bow, bit on +X. Seated: tip at KEY_SEAT. Slide only with the bit down, turn only while seated; to pull it out bring the bit back down (a full turn does).',
     'BOX lid':   'lid pivot rotation X: 0 shut, down to -1.92 open',
     'BOX hasp':  'BOX_hasp_pv rotation X: 0 down over the staple, -1.5 lifted',
     'BOX lock':  'BOX_lock_swing rotation X: 0 hanging, -0.9 tipped up so the underside faces us. BOX_lock_body location Z: 0 shut, -0.018 '
-                 'open; only when open may it turn on Z (0 to 1.2). BOX_key location Z: 0 seated, -0.05 out; slide at roll 0, turn (rotation Z) 0 to 1.57 while seated.',
+                 'open; only when open may it turn on Z (0 to 1.2). BOX_key location Z: 0 seated, -0.05 out; slide at roll 0, turn (rotation Z) 0 to 1.57 while seated. '
+                 'Over a table: tip to -0.85 to slide the key, settle to -0.5 to turn it (the key then shows side-on).',
     'OVEN door': 'pivot rotation X: 0 shut, 1.3 open',
 }
 
@@ -199,7 +200,7 @@ def gate_lock(M, parent=None, key=True):
     return out
 
 # ---------------------------------------------------------------- 2. strong box, hasp, padlock and key
-PK = dict(shaft=.0036, bit_x=.0102, bit_t=.0040, bit_z=(.0025, .0135), collar=.0225, bow_z=.0560, bow_r=.0125, wire=.0034)
+PK = dict(shaft=.0036, bit_x=.0102, bit_t=.0040, bit_z=(.0025, .0135), collar=.0225, bow_z=.0590, bow_r=.0160, wire=.0042)
 PH = dict(r=.0046, w=.0056, d=.0114)
 PK_SEAT = .0205                                  # tip this far above the padlock's underside
 BOX = dict(w=.36, d=.24, h=.18, lid=.03, lid_over=.005, staple_z=.135)
@@ -417,7 +418,7 @@ def _firebox(name, x, y, z0, z1, parent, w=.25, deep=.55):
                     ('l', (-w - .012, 0, -.01), (-w, deep, h + .01)), ('r', (w, 0, -.01), (w + .012, deep, h + .01))): _box(name + '_' + n, a, b, soot, r, 0)
     _box(name + '_embers', (-w + .02, .10, 0), (w - .02, deep - .05, .028), glow, r, .012)
     for i, (x0, yy, zz, a) in enumerate(((0, .20, .055, 6), (.03, .34, .060, -9), (-.02, .27, .118, 24))): _lathe(name + '_log%d' % i, [(0, -.17), (.030, -.17), (.034, -.16), (.034, .16), (.030, .17), (0, .17)], log, r, (x0, yy, zz), (0, R(90), R(a)), 14)
-    fl = [_mat('rp_flame%d' % i, c, .9, 0, .08, 5, emit=e) for i, (c, e) in enumerate((((1.0, .075, .003), .95), ((1.0, .28, .012), 1.0), ((1.0, .58, .08), 1.0)))]      # flat flames: red-orange, orange, yellow heart
+    fl = [_mat('rp_flame%d' % i, c, .9, 0, .08, 5, emit=e) for i, (c, e) in enumerate((((1.0, .16, 0), .85), ((1.0, .36, 0), .95), ((1.0, .66, .10), 1.0)))]      # flat flames: red-orange, orange, yellow heart
     for i, (fx, fy, s) in enumerate(((-.17, .30, .75), (-.095, .20, 1.05), (-.01, .33, 1.30), (.075, .22, .95), (.155, .31, 1.10))):
         for k, (sc, m) in enumerate(zip((1, .66, .36), fl)):
             bm = bmesh.new(); row = []

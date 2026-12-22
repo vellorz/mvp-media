@@ -13,3 +13,10 @@
 - Dropped from the plan: the SOLD OUT board in S18. The monk stands in front of it from there, so the shop man's shock is about the queue and the cloth he let fall.
 - legjoin STUB reports are bumps of 0.011 head widths in the coat drawings, under a pixel or two at draft size; no gap or joint fault reported.
 - `lastfix.sh IN.blend act.contacts.json WORKDIR`: last step after run_j4c.sh (weight shifts for people who stand still, far arm at the end, elbow jumps, mittens in front). The saved blend has been through these steps, run one by one.
+
+## Final version (owner notes of Dec 22 19:13Z): `j4c_v3.blend`
+- `run_j4c.sh OUTDIR` now runs everything in one go, about 8 min (build, act, limbs, lastfix.sh, worn.py for the hat, details_v3.py, reviewfix.py). Needs also the worktree 8no9kp_new (branch 8no9kp @9b5a28e6 or newer).
+- Curb: the line stands 18 cm further out on the street; the cards face the camera, so a foot reaches up to .2 m towards the kerb. curbfeet.py (kbeb2u) passes on every frame.
+- S18: the shop man turns at f1331 to the SOLD OUT board, the picture widens to it (lens and shift). Monk and boy are off stage in both shots, he stood in front of the board.
+- Details: straw hat jumps at f1229 when the lanterns come on; 4 hops out of the line at f1259, 5 takes his place at f1279-1293; chalk on the shop man's fingers and forehead, dust from the board.
+- contactcheck FLOAT on crowd4 (f1260-1277) and crowd5 (f1280-1293) is those hops: they are in the air on purpose.

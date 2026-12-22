@@ -9,4 +9,5 @@ REL=4 run $D/h3.blend $R $D/h2.blend $M/farhide.py $D/far.json --contacts $C --f
 run $D/aj1.json $R $D/h3.blend $M/armjump.py $D/aj1.json --contacts $C
 run $D/h4.blend $R $D/h3.blend $M/armsmooth.py $D/aj1.json $C --fix $D/h4.blend
 run $D/h5.blend $R $D/h4.blend $M/gripfix.py $C $D/grip.json --front $D/h5.blend
-run $D/h7.blend $R $D/h5.blend $J/clothdab.py $D/h7.blend; echo LASTFIX_OK $D/h7.blend      # armsmooth once only: a second pass folded the arm of crowd3
+run $D/h6.blend $R $D/h5.blend $M/shouldergap.py $D/sg.json --fix $D/h6.blend
+run $D/h7.blend $R $D/h6.blend $J/clothdab.py $D/h7.blend; echo LASTFIX_OK $D/h7.blend      # armsmooth once only: a second pass folded the arm of crowd3

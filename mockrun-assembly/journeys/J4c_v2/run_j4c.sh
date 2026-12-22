@@ -37,9 +37,15 @@ s foliage $PY $W/kqj95e/rick-foliage/foliage_pass.py $D/cl.blend $D/fo.blend    
 s light $RUN $D/fo.blend $J/lightpass.py $S/lightonchar_pass.py $D/li.blend
 s shadow $PY $S/shadowfix.py $D/li.blend $D/sh.blend
 CARDPY=$PY s coat $RUN $D/sh.blend $N/reoutfit.py $D/co.blend $CF $KIT/bodycards mustardcoat navy     # mustard coat + red waistcoat read as a hot dog
-s offstage $RUN $D/co.blend $J/offstage.py $D/of.blend S12_crowd8:1211:1357      # stands exactly behind the seventh: two people looked like one with four arms
+s offstage $RUN $D/co.blend $J/offstage.py $D/of.blend S12_crowd8:1211:1357 S12_monk:1211:1357 S12_boy:1211:1357      # 8 stands exactly behind 7; monk and boy have no part here and stood before the board
 s pass $RUN $D/of.blend $J/passlimit.py $D/pa.blend
-s review $RUN $D/pa.blend $N/reviewfix.py $D/final.blend      # door light, dusk pool, push-in on the count
+W8=$W/8no9kp_new PY=$PY s lastfix bash $N/lastfix.sh $D/pa.blend $D/act.contacts.json $D/lf      # weight shifts, far arm, elbow jumps, mittens, cloth
+HL=$W/8no9kp_new/mockrun/motion; s hat $PY $HL/bpyrun.py -- $D/lf/h7.blend $HL/worn.py $D/worn.json --contacts $D/act.contacts.json --fix $D/hat.blend --pop S12_crowd3:1229:.5      # his hat jumps when the lanterns come on
+s details $RUN $D/hat.blend $N/details_v3.py $D/det.blend      # stepping out of the line, chalk
+s review $RUN $D/det.blend $N/reviewfix.py $D/final.blend      # door light, dusk pool, push-in on the count, S18 widens to the board
 $RUN $D/final.blend $CF/bl_facedir.py x --check 2>&1 | grep -aE 'FACEDIR' | tail -1
-s embed $RUN $D/final.blend $W/bq/checks/embed_inputs.py $D/act.contacts.json $N/camplan_j4c.json; fi
+$PY - $D/act.contacts.json $D/final.contacts.json <<'P'      # monk and boy are off stage: their contacts go too
+import json, sys; json.dump([e for e in json.load(open(sys.argv[1])) if e['char'] not in ('S12_monk', 'S12_boy')], open(sys.argv[2], 'w'), indent=1)
+P
+s embed $RUN $D/final.blend $W/bq/checks/embed_inputs.py $D/final.contacts.json $N/camplan_j4c.json; fi
 echo RUN_DONE

@@ -394,7 +394,7 @@ J4R = [(a17, b18)]
 
 # positions (pavement in front of the shop; road below y ~0.4; door leaf at y 2.25)
 P_MONK = G(door.x - 0.95, 1.86)              # left of the door, holding the tray out
-P_SHOP = G(door.x + 0.15, 1.85)              # shop man on the threshold apron
+P_SHOP = G(door.x - 0.10, 1.85)              # shop man on the threshold apron
 P_BOY = G(P_MONK.x - 0.50, P_MONK.y - 0.30)           # boy stops at the tray
 
 FM = ['happy', 'grin', 'proud', 'smug', 'blink', 'neutral']
@@ -458,7 +458,7 @@ CONTACTS.append(dict(CONTACTS[-1], hand='h3-1'))
 # ---- shop man: S17 counts the line, S18 stops laughing ----
 shop = add_char('S12_shopman', 'shopman', 'S12', P_SHOP + Vector((0, 0, 0.018)), ['laugh', 'smug_laugh', 'talk_o', 'talk_D', 'surprise', 'grin', 'grin_closed_teeth', 'stuck_grin', 'laugh_gone', 'nervous', 'oh', 'stunned', 'blink', 'look_up', 'worried', 'neutral'])
 show_char(shop, [(a17, b18)])
-turn_keys(shop, [(a17, 40), (1285, 40), (1295, 0), (1343, 0), (1349, -35), (b18, -35)], 'B')
+turn_keys(shop, [(a17, 40), (1285, 40), (1295, 0), (1325, 0), (1331, -35), (b18, -35)], 'B')      # f1331: he turns to the SOLD OUT board
 face_seq(shop, [(a17, 'laugh'), (1222, 'talk_o'), (1228, 'smug_laugh'), (1236, 'talk_D'), (1242, 'smug_laugh'), (1250, 'talk_o'), (1256, 'laugh'),
                 (1264, 'talk_D'), (1270, 'surprise'), (1282, 'blink'), (1285, 'grin'), (1312, 'grin_closed_teeth'), (1322, 'stuck_grin'),
                 (f_stop, 'oh'), (1339, 'laugh_gone'), (1346, 'blink'), (1349, 'worried')], F1)
@@ -483,23 +483,24 @@ CONTACTS.append({'shot': 'S17', 'char': 'S12_boy', 'hand': 'h3-1', 'prop': tbb.n
 
 # ---- the line. One row per person: place, [(frame, yaw)], [(frame, face)]. Outfit and head come from queuecast.CAST (bl_queue.py) ----
 #   yaw < 0 looks to the door (screen left), > 0 down the street, 180 = his back to us. Only the first one looks at the monk (owner).
+# the line stands on the street: the cards face the camera, so a foot reaches up to .2 m towards the kerb (it starts at y 1.52). Nobody nearer than y 1.27 (owner Dec 22: legs clipped into the kerb)
 QUEUE = [
- ((0.90, 1.20), [(a17, -40)], [(a17, 'eager'), (1234, 'happy'), (1262, 'eager'), (1284, 'happy')]),
- ((1.68, 1.45), [(a17, 10), (1262, 10), (1268, -10)], [(a17, 'neutral'), (1220, 'hmm_curly'), (1232, 'blink'), (1235, 'neutral'), (1262, 'skeptical'), (1278, 'blink'), (1281, 'neutral')]),
- ((2.46, 1.45), [(a17, 15)], [(a17, 'look_up'), (1229, 'surprise'), (1242, 'look_up'), (1262, 'sigh'), (1284, 'annoyed')]),
- ((3.24, 1.45), [(a17, 45)], [(a17, 'talk_D'), (1216, 'talk_o'), (1220, 'happy'), (1226, 'talk_D'), (1231, 'talk_teeth'), (1236, 'talk_o'), (1241, 'happy'), (1250, 'talk_D'), (1255, 'talk_o'), (1259, 'laugh'), (1276, 'talk_D'), (1281, 'talk_o'), (1286, 'happy')]),
- ((4.02, 1.20), [(a17, -45)], [(a17, 'content'), (1222, 'closed_O'), (1240, 'happy'), (1258, 'laugh_squeeze'), (1284, 'content')]),
- ((4.80, 1.20), [(a17, 15)], [(a17, 'look_down'), (1236, 'hmm_curly'), (1244, 'look_down'), (1270, 'annoyed'), (1282, 'look_down')]),
- ((5.70, 1.20), [(a17, 180)], [(a17, 'neutral')]),
- ((6.55, 1.45), [(a17, 60)], [(a17, 'neutral'), (1240, 'blink'), (1243, 'neutral')])]
+ ((0.90, 1.02), [(a17, -40)], [(a17, 'eager'), (1234, 'happy'), (1262, 'eager'), (1284, 'happy')]),
+ ((1.68, 1.27), [(a17, 10), (1262, 10), (1268, -10)], [(a17, 'neutral'), (1220, 'hmm_curly'), (1232, 'blink'), (1235, 'neutral'), (1262, 'skeptical'), (1278, 'blink'), (1281, 'neutral')]),
+ ((2.46, 1.27), [(a17, 15)], [(a17, 'look_up'), (1229, 'surprise'), (1242, 'look_up'), (1262, 'skeptical'), (1284, 'annoyed')]),
+ ((3.24, 1.27), [(a17, 45)], [(a17, 'talk_D'), (1216, 'talk_o'), (1220, 'happy'), (1226, 'talk_D'), (1231, 'talk_teeth'), (1236, 'talk_o'), (1241, 'happy'), (1250, 'talk_D'), (1255, 'talk_o'), (1259, 'laugh'), (1276, 'talk_D'), (1281, 'talk_o'), (1286, 'happy')]),
+ ((4.02, 1.05), [(a17, -45)], [(a17, 'content'), (1222, 'closed_O'), (1240, 'happy'), (1258, 'laugh_squeeze'), (1284, 'content')]),
+ ((4.80, 1.05), [(a17, 15)], [(a17, 'look_down'), (1236, 'hmm_curly'), (1244, 'look_down'), (1270, 'annoyed'), (1282, 'look_down')]),
+ ((5.70, 1.05), [(a17, 180)], [(a17, 'neutral')]),
+ ((6.55, 1.27), [(a17, 60)], [(a17, 'neutral'), (1240, 'blink'), (1243, 'neutral')])]
 KINDS = ['crowd1', 'crowd2', 'crowd3', 'crowd4', 'crowd5', 'crowd6', 'crowd1', 'crowd2']   # body cards; bl_queue.py swaps head and outfit
 for i, ((x, y), ys, fs) in enumerate(QUEUE):
     ch = add_char(f'S12_crowd{i + 1}', KINDS[i], 'S12', G(x, y), sorted({k for _, k in fs}) + ['back', 'blink'])
     show_char(ch, [(a17, b18)]); turn_keys(ch, ys + [(b18, ys[-1][1])], 'B'); face_seq(ch, fs, F1)
 # the sixth counts his money: three coins on the open palm
 coin = None
-for k, (dx, dz) in enumerate(((-0.030, 0.036), (0.002, 0.044), (0.032, 0.036))):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.020, depth=0.007); c_ = bpy.context.object; c_.name = f'J4_coin{k}'
+for k, (dx, dz) in enumerate(((-0.036, 0.036), (0.0, 0.044), (0.036, 0.036))):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.016, depth=0.007); c_ = bpy.context.object; c_.name = f'J4_coin{k}'
     c_.data.materials.append(mat('J4_gold', (0.90, 0.62, 0.12), 0.35))
     for c in list(c_.users_collection): c.objects.unlink(c_)
     col12.objects.link(c_); hold(c_, bpy.data.objects['S12_crowd6_h3-1'], (dx, -0.012, dz), (math.radians(70), 0, math.radians(20 * k - 20))); key_hide(c_, [(a17, b18)])

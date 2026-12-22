@@ -34,4 +34,5 @@ s whipfix $RUN $B $J/whipfix.py $B
 s legfix bash $MO/legfix.sh $B $WD/out.blend
 s legmatch $RUN $WD/out.blend $MO/legmatch.py $WD/legmatch.json --fix $WD/out.blend
 s linkfix $RUN $WD/out.blend $H/linkfix.py $WD/out.blend --fix $WD/out.blend
+[ $p = b ] && s castfix $RUN $WD/out.blend $J/castfix.py S16=S12
 echo CHAIN_DONE; } > $WD/tail.log 2>&1

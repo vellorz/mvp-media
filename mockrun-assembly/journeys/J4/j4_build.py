@@ -462,7 +462,7 @@ while f < F1 - 2:
 
 # ---- S12: three passers-by walk right past in profile (one sniffs) ----
 EX = []
-for i, (kind, x0, x1, y, fa, fb) in enumerate((('extra1', 1.9, -2.7, 0.72, a12 + 2, a12 + 62), ('extra2', 3.3, -0.6, 0.55, a12 + 10, b12 - 1),
+for i, (kind, x0, x1, y, fa, fb) in enumerate((('extra1', 1.9, -3.25, 0.72, a12 + 2, b12 - 1), ('extra2', 3.3, -0.6, 0.55, a12 + 10, b12 - 1),
                                                 ('extra3', 4.4, 0.9, 0.86, a12 + 20, b12 - 1))):
     ch = add_char(f'S12_extra{i + 1}', kind, 'S12', G(x0, y), ['neutral', 'deadpan', 'side_eye', 'hmm_curly', 'look_up', 'blink'], walker=True)
     vis = [(a12, b12)]; show_char(ch, vis, legs_ranges=legs_off(vis, [(fa, fb)]))
@@ -473,7 +473,7 @@ for i, (kind, x0, x1, y, fa, fb) in enumerate((('extra1', 1.9, -2.7, 0.72, a12 +
     face_seq(ch, seq, b12); EX.append(ch)
 
 # ---- shop man (J4 main): appears S17 at the door laughing, S18 face drops, cloth falls ----
-shop = add_char('S12_shopman', 'shopman', 'S12', P_SHOP, FS)
+shop = add_char('S12_shopman', 'shopman', 'S12', P_SHOP + Vector((0, 0, 0.018)), FS)   # soles were 0.05 HW in the doorstep (D30)
 show_char(shop, [(a17, b18)])
 turn_keys(shop, [(a17, 25), (a18 - 6, 25), (a18, 0), (b18, 0)], 'B')
 face_seq(shop, [(a17, 'smug_laugh'), (a17 + 18, 'laugh'), (a17 + 40, 'laugh_squeeze'), (a17 + 60, 'laugh'), (a18, 'smug_laugh'),
@@ -547,14 +547,14 @@ show_char(boy, vis_boy, legs_ranges=legs_off(vis_boy, [bw1, run1, run2]))
 walk_cards(boy, [bw1, run1, run2], step=3)   # ONE call: a second call re-keys the same cards and drops the first walk
 rb = boy['root']
 walk(boy, [G(P_BOY.x - 1.5, P_BOY.y), P_BOY], *bw1)
-P_RUN_OFF = G(P_BOY.x - 2.2, P_BOY.y - 0.15); P_BACK0 = P_RUN_OFF.copy()   # skids to a stop by the family, turns, runs back
+P_RUN_OFF = G(P_BOY.x - 1.35, P_BOY.y - 0.15); P_BACK0 = P_RUN_OFF.copy()   # skids to a stop by the family, turns, runs back
 P_STOP = G(P_BOY.x - 0.35, P_BOY.y - 0.05)
 kloc(rb, a15, P_BOY, 'CONSTANT'); kloc(rb, a16, P_BOY, 'LINEAR')
 walk(boy, [P_BOY, P_RUN_OFF], *run1); kloc(rb, run2[0] - 1, P_BACK0, 'CONSTANT')
 walk(boy, [P_BACK0, P_STOP + Vector((0.12, 0, 0)), P_STOP], *run2, ease=False)   # skid: overshoot 12 cm, settle
 kloc(rb, b18, P_STOP)
-turn_keys(boy, [(a14, 90), (bw1[1] + 1, 90), (bw1[1] + 4, 60), (b14, 60), (a16, -90), (run1[1], -90), (run1[1] + 3, -30), (run2[0] - 3, 30), (run2[0], 90), (b16 + 4, 90), (b16 + 8, 30), (b18, 30)], 'A')
-face_seq(boy, [(a14, 'eager'), (f_sec + 6, 'look_up'), (f_boy, 'determined'), (f_bite - 26, 'happy'), (a16, 'fired_up'), (run2[0], 'manic_grin'),
+turn_keys(boy, [(a14, 60), (b14, 60), (a16, -60), (run1[1], -60), (run1[1] + 3, -30), (run2[0] - 3, 30), (run2[0], 60), (b16 + 4, 60), (b16 + 8, 30), (b18, 30)], 'A')
+face_seq(boy, [(a14, 'eager'), (f_sec + 6, 'look_up'), (f_boy, 'determined'), (f_bite - 26, 'happy'), (a16, 'starstruck'), (run2[0], 'happy'),
                (b16, 'happy'), (a17, 'content'), (a18, 'surprise')], F1)
 # he takes a tart, holds it up to his eyes and says "Burnt." at it (Q93)
 hs13 = shop13['objs']['S13_shopman_h3-1']; hs0 = Vector((-0.10, -0.06, 0.0)); f_g13 = f_look + 11; T13t = T13[2]
@@ -615,12 +615,12 @@ FAM = []
 famkinds = [('family1', 'mum', 1.0), ('family2', 'dad', 1.0), ('family3', 'gran', 1.0), ('family4', 'kid1', 0.72), ('family5', 'kid2', 0.72)]
 fam_end = [Vector((-0.55, 0.42)), Vector((-1.15, 0.70)), Vector((-1.70, 0.35)), Vector((-0.95, 0.05)), Vector((-1.45, -0.10))]
 for i, ((nm, kind, s), d) in enumerate(zip(famkinds, fam_end)):
-    pe = G(P_STOP.x + d.x, P_STOP.y + d.y * 0.6); ps = G(pe.x - (2.0, 2.0, 1.5, 1.05, 1.05)[i], pe.y)   # near enough for real steps (Rick p90 4.9 steps/s)
+    pe = G(P_STOP.x + d.x, P_STOP.y + d.y * 0.6); ps = G(pe.x - (1.7, 1.7, 1.35, 1.0, 1.0)[i], pe.y)   # near enough for real steps (Rick p90 4.9 steps/s)
     ch = add_char(f'S12_{nm}', kind, 'S12', ps, ['neutral', 'eager', 'happy', 'surprise', 'open_smile', 'blink', 'content'], walker=True, scale=s)
     rw = (run2[0] + 2 + 2 * i, b16 - 1 + (2 if i > 2 else 0))
     vis = [(a16, b18)]; show_char(ch, vis, legs_ranges=legs_off(vis, [rw])); walk_cards(ch, [rw], step=3)
     kloc(ch['root'], a16, ps, 'CONSTANT'); walk(ch, [ps, pe], *rw); kloc(ch['root'], b18, pe)
-    turn_keys(ch, [(a16, 90), (rw[1] + 2, 90), (rw[1] + 5, 45), (b18, 45)], 'B')
+    turn_keys(ch, [(a16, 60), (rw[1] + 2, 60), (rw[1] + 5, 45), (b18, 45)], 'B')
     face_seq(ch, [(a16, 'eager'), (rw[1] + 1, 'surprise'), (rw[1] + 8, 'happy'), (a17 + 6 * i, 'content'), (a18 + 3 * i, 'surprise')], F1)
     FAM.append(ch)
 

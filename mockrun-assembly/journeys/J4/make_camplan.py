@@ -27,7 +27,7 @@ for b in d['beats']:
     elif b['shot'] == 'S17': b.update(subject='S12_crowd2', target={'char_h': 0.38})
     out.append(b)
 # a new background per beat (lead, 21 Dec): side -1 looks right along the street, side +1 the other way (teal house, lamp post)
-VIEW = {'S12': (-1, 45), 'S13': (1, 25), 'S14': (-1, 22), 'S15': (1, 40), 'S16': (1, 45), 'S17': (-1, 50), 'S18': (1, 28)}
+VIEW = {'S12': (-1, 45), 'S13': (1, 25), 'S14': (-1, 22), 'S15': (1, 40), 'S16': (1, 45), 'S17': (-1, 50), 'S18': (-1, 8)}
 for s in d['shots']:
     s['frame_spec'].update(side=VIEW[s['shot']][0], yaw=VIEW[s['shot']][1])
     if s['shot'] == 'S18':       # opposite side of the street: a cut, not a 7-frame orbit through the queue
@@ -37,6 +37,10 @@ for s in d['shots']:
 for b in out:      # 'burnt.' is a punch-in, not a pull-back after the slow push (Q94)
     if b['shot'] == 'S13' and b['words'].startswith('burnt'): b.update(target={'char_h': 0.74, 'face_h': 0.22}, hold_zoom=0.06)
     elif b['shot'] == 'S13': b.update(target={'char_h': 0.55, 'face_h': 0.16}, hold_zoom=0.15)      # K13, K20: closer from the start
+for b in out:      # S14 'on the second day' was too far away (D21)
+    if b['shot'] == 'S14' and b['named'] == 'crowd': b['target'] = {'char_h': 0.33}
+for b in out:      # S18: his face is the point, and nobody from the queue in front of him
+    if b['shot'] == 'S18': b.update(target={'char_h': 0.68, 'face_h': 0.21}, hold_zoom=0.08)
 last = max(x['f1'] for x in d['shots'])
 for b in out: b['f0'], b['f1'] = max(b['f0'], next(x['f0'] for x in d['shots'] if x['shot'] == b['shot'])), min(b['f1'], last)   # beats end inside the blend
 d['beats'] = out; json.dump(d, open(sys.argv[2], 'w'), indent=1)

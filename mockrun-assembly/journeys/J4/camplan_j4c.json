@@ -144,12 +144,12 @@
     "cam_h_rel": 0.72,
     "tilt_deg": 0,
     "lens": 24,
-    "yaw": 28,
+    "yaw": 8,
     "hero_h": 0.41,
     "fg": false,
     "sky": true,
     "hero": "shopman",
-    "side": 1,
+    "side": -1,
     "at": 0.3
    }
   }
@@ -209,10 +209,10 @@
    "subject": "shopman",
    "shot": "S18",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.68,
+    "face_h": 0.21
    },
-   "hold_zoom": 0.039
+   "hold_zoom": 0.08
   }
  ],
  "beats_doc": "Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.",

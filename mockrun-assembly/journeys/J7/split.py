@@ -6,9 +6,9 @@ TAG = {'S22': 'NOW', 'S23': 'VAULT', 'S24': 'SHOP'}
 kill = set()
 for s, t in TAG.items():
     if s == S: continue
-    kill |= set(D.collections['SET_%s_ALL' % t].all_objects) | {D.objects['SETROOT_' + t], D.objects['cam_' + s]}
+    kill |= set(D.collections['SET_%s_ALL' % t].all_objects) | {D.objects['SETROOT_' + t], D.objects['cam_' + s]}   # sets are there also in a one-shot build
     kill |= {o for o in D.objects if o.name.startswith(s + '_') or (o.name.startswith('LL_') and False)}
-    for c in ('CHR_' + s, 'SHC_' + s): kill |= set(D.collections[c].all_objects)
+    for c in ('CHR_' + s, 'SHC_' + s): kill |= set(D.collections[c].all_objects) if c in D.collections else set()
 D.batch_remove(list(kill))
 for s, t in TAG.items():
     if s != S:

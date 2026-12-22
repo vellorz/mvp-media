@@ -1,4 +1,5 @@
-import json
+import json,os
+DOOR=int(os.environ.get('DOOR','550')); SD=int(os.environ.get('SD','1722'))   # shop door open, S23 private door shut
 e=json.load(open('../lisbon/contacts_knock_b.json'))
 def mv(f,to,**k):
     x=next(x for x in e if x['f']==f);x['f_plan']=f;x['f']=to;x.update(k);return x
@@ -23,7 +24,10 @@ add(1046,'grab','tart shop man','S13','grab')
 mv(1092,1109); mv(1107,1116)          # boy takes the tart, bites
 mv(1332,1341)                         # cloth lands
 next(x for x in e if x['f']==1428)['f']=1427; next(x for x in e if x['f']==1439).update(f=1438,gain_db=2.0)   # box lid shuts, key in the lock (f1437, turns f1439)
-next(x for x in e if x['f']==1726)['f']=1727
+next(x for x in e if x['f']==1726)['f']=SD
 e=[x for x in e if x['f']!=1509]; add(1509,'grab','tart','S21','grab')
 next(x for x in e if x['f']==542)['gain_db']=2.0; next(x for x in e if x['f']==546)['gain_db']=4.3   # second and third knock a little louder
+# full-cut check Dec 22 00:50Z: the shop door swings open f541-547 (sound was f564); no footstep over the poster at the end
+next(x for x in e if x['f']==564).update(f=DOOR,gain_db=-2)
+e=[x for x in e if x['f'] not in (1942,152,232,344)]   # J1 v2: no spoon grab, no paper and no second pat in the picture
 e.sort(key=lambda x:x['f']); json.dump(e,open('../lisbon/contacts_v3.json','w'),indent=0); print(len(e))

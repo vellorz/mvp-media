@@ -84,7 +84,7 @@ def plan4(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         a('big_whoosh_1',1306,-15+det,max_s=.3,keep=1); d(CL,1338,-13); H('big_cloth_2',1350,-9,max_s=.35); d('pop_expression_3',1346,-16)
     if 'S23' in V2:
         a('door_open_wood_1',1714,-14+det,max_s=.6,keep=1); steps((1710,1717,1723),-18); H('big_door_2',1729,-6,max_s=.7); C('lay_iron_1',1730,-15); d('det_rattle_2',1734,-15,max_s=.2)
-        steps((1737,1746),-17); d('grab_1',1762,-15); d('det_lock_3',1768,-13,max_s=.2); a('det_lock_2',1776,-9+det,max_s=.4,keep=1); d('pop_bubbly_2',1787,-17,max_s=.2)
+        steps((1737,1746),-17); d('grab_1',1762,-15); d('det_lock_3',1768,-13,max_s=.2); a('det_lock_2',1776,-9+det,max_s=.4,keep=1); a('lay_cloth_0',1789,-17+det,max_s=.15,keep=1); a('lay_cloth_1',1794,-17+det,max_s=.15,keep=1)
     if 'S24' in V2:
         for i,f in enumerate((1803,1810,1817,1824,1831,1838)): a('big_dough_%d'%(i%3),f,(-9,-11,-10,-12,-11,-12)[i]+(hero if i==0 else det),max_s=.22,**({} if i==0 else dict(det=1,keep=1)))
         d('press_whisk_metal_3',1828,-17,max_s=.4); a('paper_slide_3',1843,-15+det,max_s=.3,keep=1); H('put_down_tray_metal_1',1847,-9,max_s=.5); d('lay_clatter_2',1849,-14,max_s=.4); d('big_burnt_1',1850,-20,max_s=.6); d('det_chime_1',1854,-19,max_s=.6)

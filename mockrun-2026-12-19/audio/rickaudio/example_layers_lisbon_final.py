@@ -32,16 +32,16 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
     if 'S01' in V2:
         d('door_open_wood_1',38,-16,max_s=.5); steps((44,52),-18); d('big_whoosh_1',55,-13,max_s=.15)
         H('big_gate_3',60,-3,max_s=1.3,fade=.6); C('lay_debris_0',61.5,-13); d(CL,68,-15)
-        d('det_lock_1',80,-12,max_s=.3); d('click_switch_1',88,-13); d('door_latch_2',91,-13); d('det_rattle_2',98,-17)
-        a('v2_ring_drop' if 0 else cut('v2_ring_3','ring_drop',3.98,4.45),81,-12+det,max_s=.35,keep=1)
+        d('det_lock_1',83,-12,max_s=.3); d('click_switch_1',88,-13); d('door_latch_2',91,-13); d('det_rattle_2',98,-17)
+        a(cut('v2_ring_3','ring_drop',3.98,4.45),71,-11+det,max_s=.35,keep=1); a('lay_iron_2',75,-17+det,max_s=.1,keep=1); a('lay_iron_3',78.5,-21+det,max_s=.08,keep=1)   # door ring falls on the step
         a('lay_debris_1',64,-19+det,align='start',max_s=.4,fade=.25,keep=1); a('lay_cloth_1',74,-18+det,max_s=.25,keep=1)   # grit from the arch, soldier shakes it off
     if 'S02' in V2:
         a(cut('v2_ring_3','ring_roll',.3,1.65),111,-13+det,align='start',max_s=1.3,fade=.4,keep=1)
         a(cut('v2_ring_0','ring_fall',3.1,4.4),150,-11+det,max_s=.9,fade=.4,keep=1)
-        d(CL,131,-18); steps((183,189,195,201,207),-16); d('det_rattle_1',189,-15); steps((201,210),-19)
+        d(CL,131,-18); steps((183,189,195,201,207),-16); steps((201,210),-19)
         for i,f in enumerate((223,232,241,249)):
             H('v2_hammer_%d'%i,f,(-6,-9,-8,-5)[i],max_s=.35); d('lay_boom_3',f-.8,-17,max_s=.2,lp=700)
-        a('v3_sleeve_1',185,-15+det,max_s=.2,keep=1); a('lay_cloth_2',188,-19+det,max_s=.15,keep=1)   # sleeve shaken back
+        a('det_coins_1',185,-17+det,max_s=.1,keep=1); a('det_coins_2',188,-18+det,max_s=.1,keep=1); a('det_coins_3',191,-19+det,max_s=.15,keep=1)   # soldier dangles the key
     if 'S03' in V2:
         for i,(f0,f1) in enumerate(((281,297),(305,322),(328,340))):
             a('pop_bubbly_%d'%(1+i),f0+1,(-4,-4,-9)[i]+det,max_s=.3,pan=(-.15,0,.15)[i],keep=1); a('det_bubble_%d'%i,f1,-7+det,max_s=.3,pan=(-.15,0,.15)[i],keep=1)
@@ -49,14 +49,15 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         a('lay_cloth_0',320,-19+det,max_s=.3,keep=1)
     if 'S04' in V2:
         d(SW,366,-13); H('big_bonk_2',392,-5,max_s=.7); C('lay_clatter_1',393.5,-15); d('impact_head_wood_1',398,-9,max_s=.3); d('det_chime_3',388,-19,max_s=.6)
-        a('det_swipe_2',393,-20+det,max_s=.25,lp=3500,keep=1); a('det_swipe_3',399,-21+det,max_s=.25,lp=3500,keep=1)   # flour puffs
     if 'S05' in V2:
         steps((404,410),-19); d(CL,414,-15); d('det_swipe_1',420,-17); H('big_scroll_3',425,-11,max_s=.5); d('page_1',429.5,-14); d('det_chime_0',436,-20,max_s=.6); d(CL,459,-15); steps((462,466),-18)
     if 'J2' in V2:   # S06-S09 version 2: plan3 stays, the new hits replace what sat near them
         L[:]=[l for l in L if not (l.get('det') and any(a0<=l['t']*30<=b0 for a0,b0 in ((556,569),(648,684),(738,749))))]
         a(SW,563,-14+det,max_s=.3,keep=1); H('thud_deep_1',653,-9,max_s=.3); C('lay_whip_1',652.3,-16); H('thud_deep_2',660,-6,max_s=.35); C('lay_whip_2',659.3,-13)
         a(CL,677,-15+det,max_s=.3,keep=1); a('det_swipe_1',744,-15+det,max_s=.25,keep=1)
-        a('v3_pop',630,-9+det,max_s=.15,keep=1); a('put_down_wood_3',635,-14+det,max_s=.1,keep=1); a('v3_ping',635.4,-10+det,max_s=.7,fade=.4,pan=.2,keep=1); a('det_coins_2',650,-20+det,max_s=.1,keep=1); a('det_coins_3',661,-24+det,max_s=.08,keep=1)   # apron button
+        for i,f in enumerate((601,606,610)): a('lay_cloth_%d'%i,f,-21+i+det,max_s=.08,keep=1)   # thread strains
+        a('v3_pop',612,-6+det,max_s=.13,keep=1); a('pop_bubbly_1',612,-10+det,max_s=.12,keep=1); a('det_swipe_1',614,-17+det,max_s=.1,keep=1); a('v3_ping',615,-7+det,max_s=.85,fade=.45,pan=.2,keep=1)
+        a('det_coins_2',629,-18+det,max_s=.08,keep=1); a('det_coins_3',638,-21+det,max_s=.07,keep=1); a(cut('v3_coin_0','coinend',.95,1.36),652,-20+det,max_s=.4,keep=1)
         a('v3_sleeve_1',562,-19+det,max_s=.3,keep=1); a('lay_cloth_1',747,-16+det,max_s=.2,keep=1)
     if 'S10' in V2:
         a('v3_sleeve_0',754,-11+det,max_s=.4,pan=-.15,keep=1); a('v3_sleeve_3',763,-12+det,max_s=.4,pan=.15,keep=1); d('put_down_wood_7',778,-13); d('put_down_wood_3',783,-11); H('big_egg_2',787,-9,max_s=.6); d('det_bubble_2',795,-13); d('put_down_plate_wood_0',798,-16); steps((770,803,841,877),-18)
@@ -68,7 +69,7 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         steps((1359,1363),-17); d('grab_1',1366,-13); a('door_open_wood_1',1375,-15+det,max_s=.5,keep=1); H('big_oven_1',1382,-8,max_s=.5); H('big_fire_3',1383,-3,max_s=1.,fade=.5); C('lay_fire_1',1384,-14); steps((1391,),-17); d(SW,1395,-17)
     if 'S20' in V2:
         a('paper_slide_3',1415,-13+det,max_s=.5,keep=1); H('big_door_2',1425,-4,max_s=.7,fade=.4); a('lay_boom_3',1425.3,-11+hero,max_s=.25,lp=700); C('lay_iron_1',1426,-13)
-        d('door_latch_2',1429,-11); d('det_rattle_0',1432,-14,max_s=.2); H('v2_padlock_3',1434,-6,max_s=.4); d('det_lock_3',1439,-11,max_s=.12); a('det_lock_2',1442,-9+det,max_s=.3,keep=1); a('put_down_wood_7',1451,-14+det,max_s=.15,keep=1); a('det_rattle_2',1453,-13+det,max_s=.07,keep=1); a('det_rattle_0',1456,-12+det,max_s=.1,keep=1); a('put_down_wood_7',1457.5,-15+det,max_s=.1,keep=1); a('put_down_wood_3',1460,-14+det,max_s=.15,keep=1); a('lay_cloth_2',1464,-20+det,max_s=.2,keep=1); a('det_coins_1',1468,-17+det,max_s=.25,keep=1); a(SW,1387,-20+det,max_s=.25,lp=3000,keep=1)
+        d('door_latch_2',1429,-11); d('det_rattle_0',1432,-14,max_s=.2); H('v2_padlock_3',1434,-6,max_s=.4); d('det_lock_3',1441,-11,max_s=.12); a('det_lock_2',1444,-9+det,max_s=.3,keep=1); a('det_rattle_1',1448,-17+det,max_s=.1,keep=1); a('put_down_wood_7',1453,-14+det,max_s=.15,keep=1); a('det_rattle_2',1455,-13+det,max_s=.07,keep=1); a('det_rattle_0',1458,-12+det,max_s=.1,keep=1); a('put_down_wood_3',1460,-14+det,max_s=.15,keep=1); a('lay_cloth_2',1464,-20+det,max_s=.2,keep=1); a('det_coins_1',1468,-17+det,max_s=.25,keep=1); a(SW,1385,-15+det,max_s=.25,lp=3000,keep=1)
         steps((1459,1466,1473,1480),-17); steps((1470,1477,1484,1492),-18); steps((1483,1494),-20); 
         for i,f in enumerate((1478,1490,1501)): d('pop_expression_%d'%(1+i),f,-16,max_s=.2)
     if 'S21' in V2:
@@ -79,7 +80,7 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
     if 'S13' in V2:
         steps((1010,1015,1020),-16); d(CL,1036,-18); d('lay_bite_0',1059,-15,max_s=.25); H('det_wobble_1',1068.6,-13,max_s=.5); d('big_burnt_0',1071,-19,max_s=.7); d('pop_expression_4',1074,-15,max_s=.2)
     if 'S14' in V2:
-        steps((1090,1094,1098),-15); d(CL,1102,-14); H('big_bite_1',1117,-8,max_s=.7,hp=90); a('drop_cloth_cloth_2',1115.8,-9+hero,max_s=.3)
+        steps((1090,1094,1098),-15); d(CL,1102,-14); a('grab_1',1110,-15+det,max_s=.15,keep=1); H('big_bite_1',1117,-8,max_s=.7,hp=90); a('drop_cloth_cloth_2',1115.8,-9+hero,max_s=.3)
     if 'S15' in V2:
         d('lay_debris_0',1124,-17,max_s=.5); d('pop_bubbly_3',1135,-14); d('det_chime_1',1141,-21,max_s=.6)
     if 'S16' in V2:
@@ -92,7 +93,7 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         a('big_whoosh_1',1306,-15+det,max_s=.3,keep=1); d(CL,1338,-13); H('big_cloth_2',1350,-9,max_s=.35); d('pop_expression_3',1346,-16)
     if 'S23' in V2:
         a('door_open_wood_1',1714,-14+det,max_s=.6,keep=1); steps((1710,1717,1723),-18); H('big_door_2',1729,-6,max_s=.7); C('lay_iron_1',1730,-15); d('det_rattle_2',1734,-15,max_s=.2)
-        steps((1737,1746),-17); d('grab_1',1762,-15); d('det_lock_3',1768,-13,max_s=.2); a('det_lock_2',1776,-9+det,max_s=.4,keep=1); a('lay_cloth_0',1789,-17+det,max_s=.15,keep=1); a('lay_cloth_1',1794,-17+det,max_s=.15,keep=1)
+        steps((1737,1746),-17); d('grab_1',1762,-15); a('det_lock_2',1766,-12+det,max_s=.15,keep=1); H('v2_padlock_3',1772,-8,max_s=.4); a('det_lock_1',1779,-15+det,max_s=.12,keep=1); a('det_rattle_1',1782,-15+det,max_s=.12,keep=1); a('det_lock_3',1788,-14+det,max_s=.12,keep=1); a('det_coins_1',1791,-17+det,max_s=.3,keep=1)
     if 'S24' in V2:   # final: tray leaves the oven and never touches the table
         for i,f in enumerate((1803,1811,1819,1831,1839)): a('big_dough_%d'%(i%3),f,(-9,-11,-10,-12,-13)[i]+(hero if i==0 else det),max_s=.22,**({} if i==0 else dict(det=1,keep=1)))
         d('press_whisk_metal_3',1825,-17,max_s=.4); H('put_down_tray_metal_1',1838,-10,max_s=.4); a('paper_slide_3',1843,-15+det,max_s=.35,keep=1); d('big_burnt_1',1849,-20,max_s=.6); d('det_chime_1',1854,-19,max_s=.6)

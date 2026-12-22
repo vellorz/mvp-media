@@ -13,15 +13,15 @@ N=dict(S01=[(60,'impact','gate','impact_gate_wood','wood',dict(hero=True)),(88,'
  S11=[(904,'put_down','tray','put_down_tray_metal','metal',{})],
  S12=[(971,'step','shoes','step_stone','stone',{})],
  S13=[(1010,'step','shop man','step_stone','stone',{}),(1046,'grab','tart shop man','grab','',{})],
- S14=[(1094,'step','boy','step_stone','stone',{}),(1109,'grab','tart','grab','',{}),(1117,'impact','bite','impact_bite','',dict(hero=True))],
+ S14=[(1094,'step','boy','step_stone','stone',{}),(1110,'grab','tart','grab','',{}),(1117,'impact','bite','impact_bite','',dict(hero=True))],
  S15=[], S17=[],
  S16=[(1159,'step','run','step_stone','stone',{}),(1191,'step','family','step_stone','stone',{})],
  S22=[(1612,'press','photo','click_switch','metal',{})],
  S18=[(1350,'drop','cloth','drop_cloth_cloth','cloth',dict(hero=True))],
  S19=[(1366,'grab','oven bar','grab','',{}),(1382,'door','oven door','door_door_metal','metal',{})],
- S20=[(1425,'door','box lid','thud_crate','wood',dict(hero=True)),(1434,'press','lock snaps','press_key_metal','metal',dict(gain_db=2.)),(1442,'press','key turns','press_key_metal','metal',{})],
+ S20=[(1425,'door','box lid','thud_crate','wood',dict(hero=True)),(1434,'press','lock snaps','press_key_metal','metal',dict(gain_db=2.)),(1444,'press','key turns','press_key_metal','metal',{})],
  S21=[(1516,'grab','tart','grab','',{})],
- S23=[(1729,'door','private door','door_door_metal','metal',{}),(1776,'press','key','press_key_metal','metal',dict(gain_db=-2))],
+ S23=[(1729,'door','private door','door_door_metal','metal',{}),(1772,'press','bolt','press_key_metal','metal',dict(gain_db=-2))],
  S24=[(1803,'press','dough','press_dough_metal','metal',{}),(1819,'press','dough','press_dough_metal','metal',dict(gain_db=-5)),(1831,'press','dough','press_dough_metal','metal',dict(gain_db=-5)),(1838,'put_down','tray','put_down_tray_metal','metal',{})],
  S25=[(1922,'impact','landing','thud_book','wood',dict(gain_db=-5))])
 e=[x for x in e if x['shot'] not in V2]

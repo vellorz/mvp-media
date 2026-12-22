@@ -26,6 +26,7 @@ Drop and knee are shares of the leg length. in / hold / out in frames.
 | land | #24 f873-903 climbs out, "furious" | 3/21/3 | 12 % | arrives, plants himself, anger, showdown |
 | duck | #34 f357-372 the shot | 6/10+/5 (out: INFERRED, he never comes back up in the shot) | 40 %, legs get short and stay straight | bang, something flies past, fright |
 | bend | #24 f6-25 "plant" | 5/8/10 | 16 %, knees forward, coat tips forward too | puts down or picks up something low |
+| hop | #10 f1342-1353 leaps out of the grave | crouch 3, air 3, landing 3-4 | crouch 25 %, feet 20 % up in the air, landing 13 % | one-off gag only; 'at' = take-off frame |
 | shift | #04 f699-712 "couldn't be happier" | 5/14/5 (hold and out INFERRED, the camera leaves) | 0, one foot .22 out, body half of it | cheering, getting comfortable, taking room |
 Also seen, no tool yet: bow with one leg folded (#12 f376-390: 5 in, 5 hold, 4 out, coat about 30 degrees), sitting down (#24 f584-598: about 12 f, hips first,
 then the knees), throwing stance (#34 f0-36: wide, the knee on the side he leans to bends), sideways kick step (#12 f1714-1734).
@@ -44,3 +45,27 @@ hemorder has one note left, ROOTJMP .09 head widths at f1007 inside the walk (li
 Not done: "bend" does not tip the coat (key the lean in the acting); arms and held props are not re-aimed; shadows of the new legs not checked; tested on one blend only;
 seated people are not handled. perf.py scenes already have bending legs and do not need legact.
 Standard checks stay the street queue's hipsocket.py --check and Q's hem_clean.py --check. hemorder.py is only for testing here.
+
+## 4. Jumps and moving along in a line (owner Dec 22 21:31Z: "No walking or bent legs in the jumping movement makes it look awful")
+Read frame by frame, by eye, one reader; the 7 videos were searched on sheets of every 8th frame, so a very short hop could be missed.
+- Rick has no queue that hops along. Two real jumps, both one-off gags:
+  #10 f1342-1353: 1 frame down to 25 % of the leg, 1 held, 1 rising, off at f1346, about 3 frames of air with long straight legs, down f1349, knees bent f1350, straight f1352, first step f1353.
+  All travel happens in the air; the shadow stays on the ground; one arm up in the crouch, both bent away from the body in the air.
+  #10 f613-630 (long skirt): 5 frames down, 3 held, 4 up, about 3 in the air, lands low.
+- Steps: brisk walk #10 f1353-1362 about 9 frames a step, jogger #24 f733-756 about 11. One foot planted, the other knee folds as it passes, the body goes over the planted foot.
+- A queue moving up (INFERRED): one or two steps of 8-10 frames each, next person 4-8 frames later, small knee give at the stop, never two people on the same frame.
+- Fault to catch: the whole figure leaves the ground with straight legs before, during and after.
+
+## 5. Small props that pop, fly, drop and bounce (owner Dec 22 21:30Z, brass button)
+| Rick | What | Frames |
+|---|---|---|
+| #22 f777-801 | helmet blown off: tilts 1 frame, clear of the head the next, a head height up in 3, then slower; steady spin | full turn in about 15 (24 degrees a frame), 25+ in the air |
+| #34 f353-371 | dummy head bursts: pieces fly apart in 3 frames, then hang and drift | 3 fast, 15 slow |
+| #10 f1333-1337 | leaf tossed off a head, lands back crooked | 4 |
+| #10 f1333-1360 | clods of earth | 20-25 in the air |
+| #34 f9-27 | wood chips, then lie still | 12-16 in the air |
+| #24 f114-139 | tyre: bounce about half its size high, second very low, tips with one rock back, still | 11, 6, 6-7 |
+| #35 f1325-1336 | knocked cone slides, half a turn, stops in a new pose | 10 |
+Rules: full speed on the first frame, no easing in; spin never stops in the air; a hit turns the direction in one frame and something answers it; falls speed up; after the last bounce dead still, in a new pose.
+The build-up before a pop (tilt, lift, tight thread, 5-6 frames) is INFERRED: no Rick example found.
+Tool: propfly.py (plan format in its header). Tested on a simple test scene only (button, door, floor), every frame looked at; not yet on a video scene. It does not test for walls in the way.

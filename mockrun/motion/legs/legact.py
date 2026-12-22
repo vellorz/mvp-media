@@ -9,6 +9,8 @@ Moves (Rick, LEG_AND_LIMB_RULES.md; frames in / hold / out; drop and knee as a s
   land      3 / 21 / 3   both knees bowed out, drop 12 %    climbs down, arrives, plants himself angry (#24 f873-903)
   duck      6 / 10 / 5   legs go SHORT and straight, drop 40 %, feet stay     bang, something flies past (#34 f357-372)
   bend      5 / 8 / 10   both knees forward, drop 16 %       plants or picks up something low (#24 f6-25)
+  hop       crouch 3, air 3, landing 3-4 frames; 'at' = the take-off frame: knees 25 % before, feet 20 % of the leg up, knees 13 % after (#10 f1342-1353)
+            going somewhere = key the travel on the root (delta_location) from at to at+3 only; one-off gag, Rick never moves a queue by hopping
   shift     5 / 14 / 5   one foot steps out .22 leg lengths, body goes half way  cheers, gets comfortable (#04 f699-712)
 The plan is a list, "at" = the frame on which the pose must be reached (the word, the bang, the landing):
   [{"char": "S13_shopman", "move": "knee_pop", "at": 1050, "side": 1}]           options: side (+1 / -1), size (1 = Rick's), hold, facing (+1 / -1: bend; left out = where the toes point)
@@ -23,11 +25,13 @@ from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; PLAN = json.load(open(a[0])); OUT = a[1]
 CH = set(filter(None, (a[a.index('--chars') + 1] if '--chars' in a else '').split(','))) | {p['char'] for p in PLAN}
 O = bpy.data.objects; sc = bpy.context.scene; BACK, INSET = .036, .035; TORSO = re.compile(r'_btop(_q\w+|_y[+-]?\d+)?$')
-MOVES = dict(knee_pop=dict(t=(2, 10, 3), drop=.05, knee=.55), land=dict(t=(3, 21, 3), drop=.12), duck=dict(t=(6, 10, 5), drop=.40), bend=dict(t=(5, 8, 10), drop=.16), shift=dict(t=(5, 14, 5), drop=0., step=.22))
+MOVES = dict(knee_pop=dict(t=(2, 10, 3), drop=.05, knee=.55), land=dict(t=(3, 21, 3), drop=.12), duck=dict(t=(6, 10, 5), drop=.40), bend=dict(t=(5, 8, 10), drop=.16), shift=dict(t=(5, 14, 5), drop=0., step=.22), hop=dict(t=(4, 3, 4), drop=.25))
+HOP = {-4: 0., -3: -.25, -2: -.25, -1: -.09, 0: .10, 1: .20, 2: .17, 3: 0., 4: -.13, 5: -.07, 6: -.025, 7: -.005, 8: 0.}      # body height per frame from take-off, share of the leg length (#10 f1342-1353)
 CAMS = sorted([k for k in sc.timeline_markers if k.camera], key=lambda k: -k.frame)
 def camof(f): return next((k.camera for k in CAMS if k.frame <= f), sc.camera)
 def sm(u): u = max(0., min(1., u)); return u * u * (3 - 2 * u)
 def env(p, f):
+    if p['move'] == 'hop': return float(-4 < f - p['at'] < 8)
     t0, h, t1 = MOVES[p['move']]['t']; h = p.get('hold', h); return sm((f - p['at'] + t0) / t0) if f <= p['at'] else 1 - sm((f - p['at'] - h) / t1)
 def fcv(ob, path, n):
     ad = ob.animation_data or ob.animation_data_create()
@@ -85,11 +89,13 @@ for ch in sorted(CH):
     dz, dx, PT, FT, stretch = {}, {}, {0: {}, 1: {}}, {0: {}, 1: {}}, []
     for f in FR:
         c = card_at[f]; up = Vector((0, 0, 1)); X = root.matrix_world.to_3x3().col[0].normalized(); LG = [(L0[f] @ ref[c.name][k] - W[f][k][1]).length for k in (0, 1)]; LEN = sum(LG) / 2
-        E = [(p, env(p, f) * p.get('size', 1)) for p in J if f >= p['at'] - 12 and env(p, f) > 0]; drop = sum(MOVES[p['move']]['drop'] * (e if p['move'] == 'duck' else e * e) for p, e in E) * LEN      # squared: a leg of fixed length bulges with the ROOT of the drop, so the knee itself eases and never snaps straight
+        E = [(p, env(p, f) * p.get('size', 1)) for p in J if f >= p['at'] - 12 and env(p, f) > 0]; drop = sum(MOVES[p['move']]['drop'] * (0. if p['move'] == 'hop' else e if p['move'] == 'duck' else e * e) for p, e in E) * LEN      # squared: a leg of fixed length bulges with the ROOT of the drop, so the knee itself eases and never snaps straight
         sh = Vector((0, 0, 0)); foot = [Vector((0, 0, 0)), Vector((0, 0, 0))]
         for p, e in E:
             if p['move'] == 'shift':
                 k = 0 if p.get('side', 1) < 0 else 1; d = X * ((-1 if k == 0 else 1) * MOVES['shift']['step'] * LEN); d.z = 0; foot[k] = d * e + up * (.05 * math.sin(math.pi * e)); sh = d * e * .5
+        for p, e in E:
+            if p['move'] == 'hop': h = HOP[f - p['at']] * LEN * p.get('size', 1); drop -= h; foot = [v + up * max(0., h) for v in foot]      # feet leave the ground with the body, knees bend only below standing height
         dz[f], dx[f] = -drop, sh; cp = camof(f).matrix_world.translation
         for k in (0, 1):
             H = L0[f] @ ref[c.name][k] + sh - up * drop; A, Q = W[f][k][1] + foot[k], W[f][k][2] + foot[k]; H = cp + (H - cp) * (1 + BACK / (H - cp).length); D = A - H; d = D.length; s = -1 if k == 0 else 1
@@ -97,7 +103,7 @@ for ch in sorted(CH):
             for p, e in E:      # rounded knee: the leg is an arc like Rick's, not two sticks
                 m = p['move']; fw = p.get('facing') or (1 if (Q - A).dot(X) > 0 else -1)      # knees bend to where the toes point
                 if m == 'duck': full = d      # Rick shortens the legs, no knees
-                kn = max(kn, 0 if m == 'duck' else 1); dirv = {'knee_pop': X * (s if k == (0 if p.get('side', 1) < 0 else 1) else 0), 'land': X * s, 'bend': X * fw, 'shift': X * s if k == (0 if p.get('side', 1) < 0 else 1) else X * 0}.get(m)
+                kn = max(kn, 0 if m == 'duck' else 1); dirv = {'knee_pop': X * (s if k == (0 if p.get('side', 1) < 0 else 1) else 0), 'land': X * s, 'bend': X * fw, 'hop': X * fw, 'shift': X * s if k == (0 if p.get('side', 1) < 0 else 1) else X * 0}.get(m)
                 if dirv is not None and dirv.length > .01: bend = MOVES[m].get('knee', 1.25) * .5 * math.sqrt(max(0., full * full - d * d)) if m != 'shift' else .16 * LEN * math.sin(math.pi * min(1., e)); side = side * (1 - min(1., e)) + dirv.normalized() * bend
             if d > full * 1.06: stretch.append(f)
             K = H.lerp(A, .5) + side; far = lambda v: cp + (v - cp) * (1 + .6 * BACK / (v - cp).length); PT[k][f] = [H, far(H.lerp(K, .62) + side * .10), far(K), A.lerp(K, .62) + side * .10, A]; FT[k][f] = [A, Q]      # far: a bent leg also stays clearly behind the coat

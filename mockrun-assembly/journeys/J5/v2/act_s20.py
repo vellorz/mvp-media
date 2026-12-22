@@ -129,7 +129,7 @@ def run():
         for k in c.keyframe_points: k.interpolation = 'CONSTANT'
     me.materials.append(m); pap.data = me
     vis(pap, (A, 1426)); follow(pap, A, 1426, papm)
-    # the same used sheet as at the gate (J1): floury thumbprint top left, custard stain bottom right
+    # the same used sheet as at the gate (J1): custard stain bottom right
     def blot(name, cx, cy, rx, ry, wob, cols):
         me = bpy.data.meshes.new(name); V, F = [], []
         for k, (rr, c) in enumerate(cols):
@@ -138,9 +138,8 @@ def run():
         me.from_pydata(V, [], F)
         for i, p_ in enumerate(me.polygons): p_.material_index = i
         o = bpy.data.objects.new(name, me); coll().objects.link(o); o.parent = pap; o.visible_shadow = False; vis(o, (A, 1426))
-    P_, F_ = (.62, .50, .30), (.93, .90, .84)
+    # flour thumbprint taken off, as in J1: nobody could tell what it was
     blot('stain_custard', .031, -.047, .0135, .0145, .13, [(1., (.24, .10, .012)), (.80, (.36, .16, .02))]); blot('stain_drop', .013, -.062, .004, .004, .1, [(1., (.24, .10, .012))])
-    blot('thumb_flour', -.035, .050, .0115, .016, .04, [(1., P_), (.86, F_), (.70, P_), (.54, F_), (.36, P_), (.20, F_)])
     pov(cam, lgrip, grip, pap)
     # the door of the locked room stands open INTO the room, so the leaf shows beside the doorway when the bakers come in (moves while we see through his eyes)
     dr = O['S2_vault_door_pv']; dr.animation_data_clear(); dr.rotation_euler.z = 0

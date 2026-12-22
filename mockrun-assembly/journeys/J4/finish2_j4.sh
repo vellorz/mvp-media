@@ -39,7 +39,9 @@ s lightpass $RUN $F $J/lightpass.py ${LPASS:?} $F
 [ $p = a ] && s reframe $PY -I ${KF:-/tmp/cam/camfollow}/reframe.py $F ${KF:-/tmp/cam/camfollow}/plan/camera_plan.json $T/r.blend --shots S12 && [ -s $T/r.blend ] && cp $T/r.blend $F
 cp $F $T/pre.blend; fi
 CT=$T/3.blend.contacts.json; F=$D/final.blend; [ -n "${TAIL:-}" ] && cp $T/pre.blend $F
+[ $p = a ] && KIT=$C/kit_lisbon/face2cards LIPDIR=$C QUOTES=$M/talk/quotes_lisbon_v2.json s shopface $RUN $F $J/shopface.py $T/sf.blend && [ -s $T/sf.blend ] && cp $T/sf.blend $F      # same shop man's face as in S18/S19/S25, and he says "burnt" with his mouth
 [ $p = a ] && cp $J/reframe_pan.py ${KF:-/tmp/cam/camfollow}/ && s keepall $PY -I ${KF:-/tmp/cam/camfollow}/reframe_pan.py $F $J/reframe_j4_S12.json $T/rp.blend --shots S12 && [ -s $T/rp.blend ] && cp $T/rp.blend $F      # the follower stays in the picture behind the woman (K, owner 0:32)
+s tartspots $RUN $F $J/tartspots.py $F      # burnt patches, not three dots (a skull in S15)
 [ $p = b ] && cp $J/reframe_pan.py ${KF:-/tmp/cam/camfollow}/ && s keepall $PY -I ${KF:-/tmp/cam/camfollow}/reframe_pan.py $F $J/reframe_j4_S16.json $T/rp.blend --shots S16 && [ -s $T/rp.blend ] && cp $T/rp.blend $F      # grandmother's face stays in the picture at the end
 SH=${SHADOW:-/home/user/w/shadow/shadowfix.py}; s shadow $RUN $F $SH $F $T/sh.blend; [ -s $T/sh.blend ] && cp $T/sh.blend $F      # track S @40c203107: the floor shadow has the same feet and leg gap as the person
 s shadowcheck $RUN $F $SH $F check

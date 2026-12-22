@@ -4,7 +4,7 @@ Tests a prop that goes into something (key -> keyhole) on every frame it is near
   side   how far the prop's axis passes from the middle of the hole, in the plane of the hole, in half hole sizes (1 = the edge)
   angle  between the prop and the direction straight into the hole
   roll   turning about its own axis: only allowed while it is in
-  size   the part that goes in (the first 45 % of the prop from its tip, with its bit) against the opening, measured across the way in, while it is at the hole
+  size   the part that goes in (what is past the face of the hole; the first 45 % of the prop from its tip if it never gets there) against the opening, measured across the way in, while it is at the hole
 Faults: TOOBIG (it does not fit the opening), TOOSMALL (it fills less than 45 % of the opening's long side), WRONGSHAPE (long and narrow in a square hole or the
 other way round: the two width-to-height ratios differ more than 2.2 times), MORPH (the prop's own size changes by > 3 % between frames), NEVERIN (no run of >= RUN frames in the hole), TURNOUT (it turns at the mouth of the hole, within .1 of its length, without being in), POKE (tip past the face but beside the hole),
 FROMINSIDE (the handle end is on the lock's side of the hole: straight out from the hole toward the handle there is lock, not open air).
@@ -36,9 +36,9 @@ def shape(o):
     t, b = mid.copy(), mid.copy(); t[ax], b[ax] = (hi, lo) if w[0] > w[1] else (lo, hi)
     s = np.zeros(3); s[(ax + 1) % 3] = 1
     return t, b, s
-def cross(o, tip, way):
+def cross(o, tip, way, c, n):
     """the outline of the part that goes in, looking along the way in: two half sizes (long, short), and its long direction"""
-    P = np.vstack([p for _, p in local(o)]); M = np.array(o.matrix_world); w = P @ M[:3, :3].T + M[:3, 3]; along = (tip - w) @ way; L = np.ptp(w @ way); q = w[along < .45 * L]; q = q - np.outer(q @ way, way); q = q - q.mean(0)
+    P = np.vstack([p for _, p in local(o)]); M = np.array(o.matrix_world); w = P @ M[:3, :3].T + M[:3, 3]; along = (tip - w) @ way; L = np.ptp(w @ way); past = (w - c) @ n > 0; q = w[past] if past.sum() > 7 else w[along < .45 * L]; q = q - np.outer(q @ way, way); q = q - q.mean(0)
     _, _, vt = np.linalg.svd(q, full_matrices=False); r = np.ptp(q @ vt[:2].T, axis=0) / 2; i = int(np.argmax(r)); return r[i], r[1 - i], vt[i]
 def hidden(o):
     return o.hide_render or max(abs(v) for v in o.matrix_world.to_scale()) < 1e-3
@@ -83,7 +83,7 @@ for f in range(sc.frame_start, sc.frame_end + 1):
         n = vt[2] * (1 if (c - b) @ vt[2] > 0 else -1); dn = float(d @ n)
         x = b + d * (((c - b) @ n) / dn) if abs(dn) > .2 else t; e = x - c
         side = math.hypot(e @ vt[0] / max(half[0], 1e-4), e @ vt[1] / max(half[1], 1e-4)); s = M[:3, :3] @ s; s = s / np.linalg.norm(s)
-        T[i].append(dict(wall=blocked(c, -n, L, [x for x in KIN[h] if x not in mesh(K)]), cr=cross(K, t, d), half=half, vt=vt, sc=float(K.matrix_world.to_scale().length), f=f, depth=round(float((t - c) @ n) / L, 3), side=round(side, 2), ang=round(math.degrees(math.acos(max(-1, min(1, dn)))), 1), s=s, d=d))
+        T[i].append(dict(wall=blocked(c, -n, L, [x for x in KIN[h] if x not in mesh(K)]), cr=cross(K, t, d, c, n), half=half, vt=vt, sc=float(K.matrix_world.to_scale().length), f=f, depth=round(float((t - c) @ n) / L, 3), side=round(side, 2), ang=round(math.degrees(math.acos(max(-1, min(1, dn)))), 1), s=s, d=d))
 rep, bad = [], 0
 for i, (k, h, w) in enumerate(pairs):
     R = T[i]

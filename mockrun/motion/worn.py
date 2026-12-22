@@ -7,7 +7,7 @@ movement"; "his body and head bob up and down"). Runs LAST, after limbfix, on on
   --hats CHAR:KIND,... only if the card's file name does not match a hatlayers folder
   python bpyrun.py -- X.blend worn.py OUT.json [--contacts C.json] [--fix OUT.blend] [--pop ...] [--hats ...]
 Check: STIFFHEAD = head glued to a body that moves; HATSTILL = the hat never leaves its seat although the head jerks more than gravity; HATOFF = hat > MAXLIFT off
-Settings: env HLAG 2 HDAMP .4 HMAX .035 NOD 4 GRAV .06 KICK 1.6 HATTILT 11 MAXLIFT .3 BOUNCE .07
+Settings: env HLAG 2 HDAMP .4 HMAX .035 NOD 4 GRAV .06 KICK 1.6 (a short dip needs more: 1.98 gave Rick's lift for .1 m in 3 frames) HATTILT 11 MAXLIFT .3 BOUNCE .07
 Rick, newest video f839-873 (one hop, read frame by frame): head sinks .22 HW in 10 f, shoots up .55 in 10 f, the hat stays on until the head STOPS, tops out .13 up and
 11 deg back 2-3 f later, lands 3 f after that and stays about 6 deg crooked. One hop, no bounce. On walks hat and head move together, so walk frames give no hops
 """
@@ -27,8 +27,9 @@ def fcs(o, path, n):
     ad = o.animation_data or o.animation_data_create(); A = ad.action or bpy.data.actions.new(o.name + 'Action'); ad.action = A; out = []
     for i in n: out.append(A.fcurves.find(path, index=i) or A.fcurves.new(path, index=i))
     return out
+def chain(o): return [o.parent] + chain(o.parent) if o.parent else []
 def write(o, path, i, d, add=True):
-    st = getattr(o, path)[i]; ad = o.animation_data; fc = ad.action.fcurves.find(path, index=i) if ad and ad.action else None
+    st = o.path_resolve(path)[i]; ad = o.animation_data; fc = ad.action.fcurves.find(path, index=i) if ad and ad.action else None
     has = fc and len(fc.keyframe_points); base = {f: (fc.evaluate(f) if has else st) if add else 0. for f in d}; fc = fcs(o, path, [i])[0]
     for f, v in d.items(): k = fc.keyframe_points.insert(f, base[f] + v, options={'FAST'}); k.interpolation = 'LINEAR'
     fc.update()
@@ -37,10 +38,15 @@ def popcurve(f, f0, s):                       # sink 8 f, shoot up 8 f, settle; 
     for (x0, y0), (x1, y1) in zip(K, K[1:]):
         if x0 <= x <= x1: q = (x - x0) / (x1 - x0); return s * (y0 + (y1 - y0) * q * q * (3 - 2 * q))
     return 0.
+def shown(o):                                 # on in at least one frame (an old hidden card must not decide which hat it is)
+    ad = o.animation_data; fc = ad.action.fcurves.find('hide_render') if ad and ad.action else None
+    return any(fc.evaluate(f) < .5 for f in FR) if fc and len(fc.keyframe_points) else not o.hide_render
+SEEN = {x.name for x in O if x.type == 'MESH' and '_d_' in x.name and shown(x)}
 chars = [o for o in O if O.get(o.name + '_hp') and O.get(o.name + '_lean') and O.get(o.name + '_whole')]; T = {}; faults = []; rep = {}
 meta = {}
 for c in chars:
     face = [x for x in c.children_recursive if '_d_' in x.name and x.type == 'MESH' and '_SHW' not in x.name]
+    face = [x for x in face if x.name in SEEN] or face
     if face: meta[c.name] = dict(faces=face, HW=face[0].dimensions.x * 810 / 1024, hp=O[c.name + '_hp'])
 chars = [c for c in chars if c.name in meta]
 if FIX and pops:                              # the pop goes in first, so head and hat react to it
@@ -59,7 +65,17 @@ if FIX and pops:                              # the pop goes in first, so head a
         was = {}
         for h, fs in hold.items():
             for f in fs: sc.frame_set(f); was[h, f] = O[h].matrix_world.translation.copy()
+        legs = [o for o in O if o.type == 'CURVE' and re.match(re.escape(c.name) + r'_\w*leg[+-]1(\.\d+)?$', o.name) and W not in chain(o) and o.data.splines and len(o.data.splines[0].points)]; hip = {}
+        for f in d if legs else ():           # tube legs are keyed in the world: their top goes along with the hips, the foot stays
+            sc.frame_set(f); hip[f] = {o.name: [(o.matrix_world @ q.co.xyz).z for q in o.data.splines[0].points] for o in legs if not o.hide_render}
         write(W, 'scale', 2, {f: b[f] * v for f, v in d.items()}, add=False)
+        for o in legs:
+            for i in range(len(o.data.splines[0].points)):
+                z = {}
+                for f in hip:
+                    if o.name not in hip[f]: continue
+                    q = hip[f][o.name]; g = c.matrix_world.translation.z; lo, hi = min(q), max(q); k = (q[i] - lo) / ((hi - lo) or 1); z[f] = (hi - lo) * (d[f] - 1) * k / o.matrix_world.to_scale().z
+                if z: write(o.data, 'splines[0].points[%d].co' % i, 2, z)
         new = {}
         for (h, f), p in was.items(): sc.frame_set(f); o = O[h]; new[h, f] = (o.parent.matrix_world @ o.matrix_parent_inverse).inverted() @ p
         for h, fs in hold.items():

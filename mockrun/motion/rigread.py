@@ -14,6 +14,9 @@ def shots():
 def events(path):
     if not path or not os.path.exists(path): return []
     e = json.load(open(path)); return e.get('events', e) if isinstance(e, dict) else e
+def events_in():
+    """the contacts written into the blend by embed_inputs.py"""
+    t = bpy.context.scene.get('gate_contacts'); e = json.loads(t) if isinstance(t, str) else []; return e.get('events', e) if isinstance(e, dict) else e
 def jobs(ev):
     """(char, side) -> [(first, last, kind, event)]: frames where a hand has something to do"""
     J = {}
@@ -79,7 +82,8 @@ def solid(o):
     """search tree of a mesh in its own space, built once (props and sets do not change shape)"""
     if o.name not in _BV:
         from mathutils.bvhtree import BVHTree
-        _BV[o.name] = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get()) if len(o.data.polygons) else None
+        try: _BV[o.name] = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get()) if len(o.data.polygons) else None
+        except SystemError: _BV[o.name] = None      # an object the scene does not evaluate (hidden in its collection)
     return _BV[o.name]
 def family(o): return [m for m in [o] + list(o.children_recursive) if m.type == 'MESH' and shown(m) and not m.name.endswith('_SHW') and solid(m)]
 def dist(p, L):

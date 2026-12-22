@@ -42,6 +42,8 @@ TURNPLAN=$TP TURNDIR=$KIT/face2cards BODYTURNDIR=$KIT/bodycards step turnsync $R
 step shouldergap $RUN $B $MO/shouldergap.py $WD/shoulder.json --fix $B
 # J1: direct journey camera instead of rickframe + camfollow (see j1cam.py)
 step j1cam      $RUN $B $HERE/journeys/J1/j1cam.py $B
+# K 02:26Z: plain cuts inside the set become camera moves; done here so hands, bubbles and turns are solved with the final camera
+echo "== travel $(date +%T)" | tee -a $LOG; $PY -I $K/travel.py $B $K/plan/camera_plan.json $WD/tr.blend >> $LOG 2>&1; [ -s $WD/tr.blend ] && mv $WD/tr.blend $B && echo '   travel ok' | tee -a $LOG
 step knockfix   $RUN $B $HERE/knockfix.py $CT $B
 step handworld  $RUN $B ${HWPY:-$HERE/journeys/J1/handworld.py} ${HWJSON} $B
 step blcollide  $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl.json
@@ -59,8 +61,7 @@ step seamfix    $RUN $B $HERE/seamfix.py $B
 step shouldergap2 $RUN $B $MO/shouldergap.py $WD/shoulder2.json --fix $B
 step footlock2  $RUN $B $MO/footlock.py $WD/footlock1.json --fix $B
 step rootsync   $RUN $B $MO/rootsync.py $B
-# J1: armflow.py replaces limbroot + armpose x2 + armsettle + handjitter (they corrected each other: elbow flips)
-step armflow    $RUN $B $HERE/journeys/J1/armflow.py $B $HARDARMS
+# arms: track M's armpose alone, at the very end (run_v3.sh); nothing here, stacked arm passes flip the elbows
 step talk       $RUN $B $MO/talk.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $B --report $WD/talk.json
 step propground $RUN $B $MO/propground.py $WD/propground1.json --fix $B
 step legjoin2   $RUN $B $MO/legjoin.py $WD/legjoin1.json --fix $B

@@ -11,7 +11,7 @@ sc = bpy.context.scene; O = bpy.data.objects; C = bpy.data.collections; cam = O[
 INK = (48, 28, 40, 255); WH = (255, 253, 248, 255); S = 3; N = 512
 def word(w, after): return next(int(round(x['start'] * 30)) for x in W if x['start'] * 30 >= after and x['word'].lower().strip('.,!?').startswith(w))
 home = word('home', 272); bed = word('bed', home); soup = word('soup', bed)
-SPAN = {'home': (home, bed - 6), 'bed': (bed, soup - 6), 'soup': (soup, 350)}       # visible frames incl. the 3-frame burst
+SPAN = {'home': (home - 2, home + 17), 'bed': (bed - 1, bed + 19), 'soup': (soup - 5, soup + 10)}       # visible frames incl. the 3-frame burst
 def canvas(): im = Image.new('RGBA', (N * S, N * S), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
 def P(*v): return [(x * S, y * S) for x, y in v]
 def poly(d, pts, fill, w=9): d.polygon(P(*pts), fill=fill); d.line(P(*pts, *pts[:2]), fill=INK, width=w * S, joint='curve')

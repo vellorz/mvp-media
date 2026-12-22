@@ -35,7 +35,7 @@ for c in key.animation_data.action.fcurves:
     if c.data_path == 'location':
         for kp in c.keyframe_points: kp.interpolation = 'LINEAR'
 heads = {sl.material for o in O if 'lc_c' in o and '_d_' in o.name for sl in o.material_slots if sl.material and 'LOC_f' in sl.material.node_tree.nodes}
-for m in heads:
+for m in (heads if '--faces' in sys.argv else ()):   # not needed since the light pass of occupu@b9b9a325
     N = m.node_tree.nodes; N['LOC_f'].inputs['To Min'].default_value = 0.74; N['LOC_fb'].inputs['To Min'].default_value = 0.60
 # walk legs = standing legs: same ink, same width (Q58)
 for n in ('walkleg_ink', 'walkleg_far'):

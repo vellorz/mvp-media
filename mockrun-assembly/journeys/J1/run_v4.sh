@@ -1,0 +1,15 @@
+#!/bin/bash
+# run_v4.sh (J1, owner notes of Dec 22): camera, then the hand-posed acting, on the set + cast blend that J1_chain.sh leaves behind.
+#   run_v4.sh BASE.blend OUT.blend      env FC = monkfaces.py output, SF = bareheads.py output, KIT = merged kit
+H=${H:-/home/user}; export J1DIR="$(cd "$(dirname "$0")" && pwd)"; J=$J1DIR; M=$H/w/8no9kp/mockrun/motion; S=${S:-$H/w/occupu/mockrun-sets}; PY=$H/bpyenv/bin/python; R="$PY $M/bpyrun.py --"
+IN=$(realpath "$1"); OUT=$(realpath -m "$2"); KIT=${KIT:-$H/kitJ1v2}; FC=${FC:-$H/j1x/fc}; SF=${SF:-$H/j1x/sf}; T=$(mktemp -d); W=$H/w/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json
+s() { echo "== $1 $(date +%T)"; shift; "$@" 2>&1 | grep -aE "^[A-Z0-9]+(_[A-Z0-9]+)* |_OK|Error|assert" | cut -c1-230; }
+s camera $R $IN $J/j1cam.py $T/1.blend
+s travel $PY -I $J/travel_k.py $T/1.blend $J/camera_plan_v2.json $T/2.blend
+s soldiers $R $T/2.blend $J/act_soldiers.py $KIT $SF $T/3.blend
+s monk $R $T/3.blend $J/act_monk.py $KIT $FC $T/4.blend
+s bubbles $R $T/4.blend $J/bubbles.py $W $T/5.blend $J/bubble_pops.json
+cp $T/3.sounds.json $J/sounds_v4.json; cp $T/5.blend $OUT
+s finish $R $OUT $J/finish_j1.py
+s shadowfix $PY $S/shadowfix.py $OUT $T/6.blend; [ -s $T/6.blend ] && mv $T/6.blend $OUT
+rm -rf $T; echo RUN_V4_DONE $OUT

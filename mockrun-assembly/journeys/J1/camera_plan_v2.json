@@ -1,0 +1,2195 @@
+{
+ "_doc": "make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.",
+ "subjects": {
+  "monk": "S06_monk",
+  "recipe": "recipe_S05",
+  "shop_door": "shop_doorR_hinge",
+  "soldier": "S01_soldier",
+  "shopman": "S06_shopman",
+  "boy": "S14_boy",
+  "baker": "S19_baker",
+  "crowd": "S22_crowd",
+  "monk_hand": "S06_monk_handR",
+  "oven": "S11_oven",
+  "oven1": "S19_oven1",
+  "private_door": "S23_private_door",
+  "tray": "S10_tray",
+  "gate_leaf": "GATE_leafR",
+  "bowl": "S10_bowl",
+  "oven_tray": "S2_oven_tray",
+  "sweet": "tart_S21",
+  "spoon": "spoon_S01",
+  "passer1": "extra1",
+  "poster": "S2_POSTER",
+  "tart": "tart_custard"
+ },
+ "framing": {
+  "status": "MEASURED: P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames, labels INFERRED by calibrated agents)",
+  "hero_prefixes": [
+   "monk"
+  ],
+  "hero_h": {
+   "exterior_medium": [
+    0.16,
+    0.41,
+    0.62
+   ],
+   "interior": [
+    0.27,
+    0.48,
+    0.73
+   ],
+   "exterior_wide": [
+    0.05,
+    0.11,
+    0.22
+   ],
+   "all": [
+    0.15,
+    0.42,
+    0.7
+   ],
+   "tiny_share": 0.1
+  },
+  "tiny_beat": {
+   "below": 0.15,
+   "max_share": 0.2
+  },
+  "cam_height_m": [
+   0.3,
+   0.6
+  ],
+  "eye_height_ok_share": 0.3,
+  "lens_mm": [
+   18,
+   28
+  ],
+  "yaw_off_facade_deg": "exterior p50 10-20, p75 30; interior p50 0, p75 20",
+  "tilt_up_deg": [
+   0,
+   16
+  ],
+  "foreground_near_lens": true,
+  "sky_top20_median": 0.24,
+  "yaw_off_facade_by": "camera, rig LOCKED_TRACK -> camera",
+  "rig_yaw_tol_deg": null,
+  "rig_note": "rig LOCKED_TRACK targets the journey camera (mt_build), so pans are safe: yaw cap off. Set 8 if a rig is baked to a fixed yaw.",
+  "cam_height": "level camera at ~0.72 of the character's height (horizon 0.26 hero heights above torso centre; 'eye' label 78 %, 'low' 4 %)",
+  "tilt": "level 78 % (horizon median 0.52 of frame)",
+  "foreground": "present in 21 % (ext medium) / 30 % (interior) of frames, covering 0.07-0.21 (p50 0.12-0.16); kinds furniture, person, plant, vehicle",
+  "sky_top20": "ext medium p50 0.16 (p25 0, p75 0.63); interior 0",
+  "supersedes": "pop report's low 0.3-0.6 m up-tilted camera (by eye on 40 frames)"
+ },
+ "shots": [
+  {
+   "shot": "S01",
+   "cam": "cam_S01",
+   "f0": 0,
+   "f1": 113,
+   "line": "One morning, soldiers slammed the big monastery gate shut, and a monk was left in the street with nothing but a wooden spoon.",
+   "lead_camera": "push-in following gate swing (crash zoom on slam); then tilt down following key turn",
+   "follow": [
+    {
+     "subject": "gate_leaf",
+     "f0": 3,
+     "f1": 45,
+     "class": "carry",
+     "push": 0.25,
+     "target": "prop"
+    },
+    {
+     "subject": "key",
+     "f0": 70,
+     "f1": 107,
+     "class": "fall",
+     "track": 0.6,
+     "push": 0.15
+    }
+   ],
+   "crash": [
+    {
+     "f": 47,
+     "scale": 1.8,
+     "frames": 8,
+     "close": true,
+     "target": "prop",
+     "subject": "gate_leaf"
+    }
+   ],
+   "nochain": [],
+   "note": "push following the gate swing, crash on the slam (G162 startle: always a move); then tilt down with the key into the lock (guide 842)",
+   "journey": "J1",
+   "join_in": "start",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "soldier",
+    "at": 0.2,
+    "note": "wide low on the gate swing; the key turn is an insert"
+   }
+  },
+  {
+   "shot": "S02",
+   "cam": "cam_S01",
+   "f0": 113,
+   "f1": 272,
+   "line": "The country had closed every monastery, so he had no home, no bed and no soup.",
+   "lead_camera": "slow pull back reveal; then pan following soldiers marching off; leaves blow",
+   "follow": [
+    {
+     "subject": "soldiers",
+     "f0": 200,
+     "f1": 267,
+     "class": "walk"
+    }
+   ],
+   "crash": [
+    {
+     "f": 161,
+     "scale": 1.4,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    }
+   ],
+   "nochain": [],
+   "note": "slow pull reveal on the monk (chain), snap push on his blink; then pan follows the soldiers marching off (5.3 s shot: three beats)",
+   "journey": "J1",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": true,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.6,
+    "note": "pull-back reveal ends medium-wide"
+   }
+  },
+  {
+   "shot": "S03",
+   "cam": "cam_S01",
+   "f0": 272,
+   "f1": 347,
+   "line": "The country had closed every monastery, so he had no home, no bed and no soup.",
+   "lead_camera": "3 snap punch-ins on No/No/No",
+   "follow": [],
+   "crash": [
+    {
+     "f": 280,
+     "scale": 1.35,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    },
+    {
+     "f": 304,
+     "scale": 1.35,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    },
+    {
+     "f": 329,
+     "scale": 1.35,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    }
+   ],
+   "nochain": [],
+   "note": "3 snap punch-ins on No/No/No (land on each word)",
+   "journey": "J1",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.55,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.2,
+    "note": "punch-ins: waist crop"
+   }
+  },
+  {
+   "shot": "S04",
+   "cam": "cam_S01",
+   "f0": 347,
+   "f1": 401,
+   "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
+   "lead_camera": "push-in to head",
+   "follow": [],
+   "crash": [
+    {
+     "f": 374,
+     "scale": 1.6,
+     "frames": 9,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    }
+   ],
+   "nochain": [],
+   "note": "push-in to the head, snap on the tap",
+   "journey": "J1",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.5,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.2
+   }
+  },
+  {
+   "shot": "S05",
+   "cam": "cam_S01",
+   "f0": 401,
+   "f1": 467,
+   "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
+   "lead_camera": "dive into robe pocket",
+   "follow": [
+    {
+     "subject": "recipe",
+     "f0": 411,
+     "f1": 447,
+     "class": "reach",
+     "target": "prop"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "dive into the robe pocket = G162 reach push +30 %",
+   "journey": "J1",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.3
+   }
+  },
+  {
+   "shot": "S06",
+   "cam": "cam_S06",
+   "f0": 467,
+   "f1": 527,
+   "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
+   "lead_camera": "truck-follow side walk (HARDEST SHOT: turn front->profile + walk + camera follow)",
+   "follow": [
+    {
+     "subject": "monk",
+     "f0": 485,
+     "f1": 527,
+     "class": "walk",
+     "push": 0.45
+    }
+   ],
+   "crash": [],
+   "nochain": [
+    [
+     467,
+     485
+    ]
+   ],
+   "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 45 % push: Rick main character median 0.34 of frame height, a tiny beat under 0.15 resolves to 0.35+ (guide 2i-12)",
+   "journey": "J2",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.22,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.1,
+    "note": "1-in-5 tiny beat: walk push resolves to ~0.36 at the door (B mt_build J2)",
+    "hero_x": 0.4
+   }
+  },
+  {
+   "shot": "S07",
+   "cam": "cam_S06",
+   "f0": 527,
+   "f1": 583,
+   "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
+   "lead_camera": "small push; then hold then pan to door opening",
+   "follow": [
+    {
+     "subject": "shop_door",
+     "f0": 536,
+     "f1": 556,
+     "class": "point",
+     "push": 0.12,
+     "target": "prop"
+    }
+   ],
+   "crash": [
+    {
+     "f": 531,
+     "scale": 1.4,
+     "frames": 6,
+     "close": true,
+     "target": "hand",
+     "subject": "monk_hand"
+    },
+    {
+     "f": 566,
+     "scale": 1.6,
+     "frames": 12,
+     "target": "face",
+     "subject": "monk",
+     "close": true,
+     "why": "Q16: quoted line 'I can bake.' -> speaker's face big"
+    }
+   ],
+   "nochain": [],
+   "note": "snap push on the first knock; then pan + small push to the opening door (door opens f540-547 at take 2, B)",
+   "journey": "J2",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": true,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.5
+   }
+  },
+  {
+   "shot": "S08",
+   "cam": "cam_S06",
+   "f0": 583,
+   "f1": 671,
+   "line": "The shop man laughed so hard his belly shook.",
+   "lead_camera": "crash zoom on laugh",
+   "follow": [
+    {
+     "subject": "shopman",
+     "f0": 603,
+     "f1": 651,
+     "class": "reach",
+     "push": 0.15,
+     "target": "face"
+    }
+   ],
+   "crash": [],
+   "nochain": [
+    [
+     603,
+     651
+    ]
+   ],
+   "note": "lead Dec 21: medium head-to-knees, small push-in on the belly shake (no 2x crash)",
+   "journey": "J2",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 1.2,
+    "fg": false,
+    "sky": true,
+    "hero": "shopman",
+    "at": 0.1,
+    "note": "lead: medium head-to-knees, head in the upper third; small push on the belly shake f603-651",
+    "hero_x": 0.5
+   }
+  },
+  {
+   "shot": "S09",
+   "cam": "cam_S06",
+   "f0": 671,
+   "f1": 749,
+   "line": "\"Sweets? From a monk? Nobody will buy that.\"",
+   "lead_camera": "pan across with pointing finger",
+   "follow": [],
+   "crash": [
+    {
+     "f": 674,
+     "scale": 1.6,
+     "frames": 12,
+     "target": "face",
+     "subject": "shopman",
+     "close": true,
+     "why": "Q16: quoted line -> speaker's face big"
+    }
+   ],
+   "nochain": [],
+   "note": "Q16: push onto the shop man's face on the first quoted syllable (replaces the finger pan)",
+   "journey": "J2",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "shopman",
+    "at": 0.3
+   }
+  },
+  {
+   "shot": "S10",
+   "cam": "cam_S10",
+   "f0": 749,
+   "f1": 888,
+   "line": "The monk baked anyway, tiny cups of crispy pastry with yellow cream inside and black spots on top.",
+   "lead_camera": "push-in as monk rolls sleeves; then tilt following tray",
+   "follow": [
+    {
+     "subject": "tray",
+     "f0": 832,
+     "f1": 881,
+     "class": "slide",
+     "track": 0.6
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "push-in on the sleeve roll (chain); then top-down tilt following the tray of tins",
+   "journey": "J3",
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "int",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 10,
+    "hero_h": 0.48,
+    "fg": true,
+    "sky": false,
+    "hero": "monk",
+    "at": 0.3,
+    "note": "interior low: counter edge as foreground"
+   }
+  },
+  {
+   "shot": "S11",
+   "cam": "cam_S10",
+   "f0": 888,
+   "f1": 931,
+   "line": "The monk baked anyway, tiny cups of crispy pastry with yellow cream inside and black spots on top.",
+   "lead_camera": "dive into oven mouth then pull",
+   "follow": [
+    {
+     "subject": "tray",
+     "f0": 903,
+     "f1": 925,
+     "class": "slide",
+     "push": -0.25
+    }
+   ],
+   "crash": [
+    {
+     "f": 892,
+     "scale": 1.7,
+     "frames": 9,
+     "target": "prop",
+     "subject": "oven",
+     "close": true
+    }
+   ],
+   "nochain": [],
+   "note": "dive into the oven mouth (crash), then pull with the tray coming out",
+   "journey": "J3",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "insert",
+    "cam_h": null,
+    "lens": 28,
+    "fg": false,
+    "sky": false,
+    "note": "oven dive insert"
+   }
+  },
+  {
+   "shot": "S12",
+   "cam": "cam_S12",
+   "f0": 931,
+   "f1": 1002,
+   "line": "On the first day, people walked right past, and the shop man took one look and said, \"Burnt.\"",
+   "lead_camera": "pan following passers-by",
+   "follow": [
+    {
+     "subject": "passer1",
+     "f0": 938,
+     "f1": 995,
+     "class": "walk"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "pan follows the passers-by (line says 'walked': must follow)",
+   "journey": "J4",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 30,
+    "hero_h": 0.18,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "side": -1,
+    "at": 0.3,
+    "note": "passers-by wide"
+   }
+  },
+  {
+   "shot": "S13",
+   "cam": "cam_S13",
+   "f0": 1002,
+   "f1": 1078,
+   "line": "On the first day, people walked right past, and the shop man took one look and said, \"Burnt.\"",
+   "lead_camera": "snap punch-in on 'Burnt'",
+   "follow": [],
+   "crash": [
+    {
+     "f": 1044,
+     "scale": 1.6,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "shopman"
+    }
+   ],
+   "nochain": [],
+   "note": "snap punch-in on 'Burnt'",
+   "journey": "J4i",
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "insert",
+    "cam_h": null,
+    "lens": 28,
+    "fg": false,
+    "sky": false,
+    "hero": "shopman",
+    "hero_h": 0.55,
+    "note": "insert punch-in"
+   }
+  },
+  {
+   "shot": "S14",
+   "cam": "cam_S12",
+   "f0": 1078,
+   "f1": 1121,
+   "line": "On the second day, a little boy took one bite and ran home to fetch his whole family.",
+   "lead_camera": "push following boy's approach; then push to face",
+   "follow": [
+    {
+     "subject": "boy",
+     "f0": 1080,
+     "f1": 1102,
+     "class": "walk",
+     "push": 0.15,
+     "target": "face"
+    }
+   ],
+   "crash": [
+    {
+     "f": 1110,
+     "scale": 1.5,
+     "frames": 7,
+     "close": true,
+     "target": "face",
+     "subject": "boy"
+    }
+   ],
+   "nochain": [],
+   "note": "push following the boy's approach; push to the face on the bite",
+   "journey": "J4",
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": true,
+    "sky": true,
+    "hero": "boy",
+    "side": -1,
+    "at": 0.5
+   }
+  },
+  {
+   "shot": "S15",
+   "cam": "cam_S13",
+   "f0": 1121,
+   "f1": 1151,
+   "line": "On the second day, a little boy took one bite and ran home to fetch his whole family.",
+   "lead_camera": "hold then crash zoom",
+   "follow": [],
+   "crash": [
+    {
+     "f": 1139,
+     "scale": 2.0,
+     "frames": 8,
+     "close": true,
+     "target": "face",
+     "subject": "boy"
+    }
+   ],
+   "nochain": [],
+   "note": "hold, then crash zoom on the huge eyes",
+   "journey": "J4i",
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "insert",
+    "cam_h": null,
+    "lens": 28,
+    "fg": false,
+    "sky": false,
+    "hero": "boy",
+    "hero_h": 0.55
+   }
+  },
+  {
+   "shot": "S16",
+   "cam": "cam_S12",
+   "f0": 1151,
+   "f1": 1211,
+   "line": "On the second day, a little boy took one bite and ran home to fetch his whole family.",
+   "lead_camera": "whip-follow run left then right",
+   "follow": [
+    {
+     "subject": "boy",
+     "f0": 1154,
+     "f1": 1178,
+     "class": "run"
+    },
+    {
+     "subject": "boy",
+     "f0": 1184,
+     "f1": 1208,
+     "class": "run"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "whip-follow the run off left, then back with the family (line: 'ran home and came back')",
+   "journey": "J4",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "boy",
+    "side": -1,
+    "at": 0.3
+   }
+  },
+  {
+   "shot": "S17",
+   "cam": "cam_S12",
+   "f0": 1211,
+   "f1": 1307,
+   "line": "On the third day, the line went out the door and down the street, and the shop man stopped laughing.",
+   "lead_camera": "crane pull-back following the queue down the street (reveal)",
+   "follow": [
+    {
+     "subject": "queue_tracker",
+     "f0": 1216,
+     "f1": 1302,
+     "class": "walk",
+     "push": -0.35,
+     "track": 0.8
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "crane pull-back following the queue down the street; queue_tracker = an empty the builder keys along the queue",
+   "journey": "J4",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "shopman",
+    "side": -1,
+    "at": 0.0,
+    "note": "start low on the shop man, crane pull-back ends HIGH (Rick aerial reveal): the one tiny beat"
+   }
+  },
+  {
+   "shot": "S18",
+   "cam": "cam_S12",
+   "f0": 1307,
+   "f1": 1357,
+   "line": "On the third day, the line went out the door and down the street, and the shop man stopped laughing.",
+   "lead_camera": "slow push",
+   "follow": [],
+   "crash": [
+    {
+     "f": 1330,
+     "scale": 1.5,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "shopman"
+    }
+   ],
+   "nochain": [],
+   "note": "slow push (chain); snap on the face drop",
+   "journey": "J4",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "shopman",
+    "side": -1,
+    "at": 0.3
+   }
+  },
+  {
+   "shot": "S19",
+   "cam": "cam_S19",
+   "f0": 1357,
+   "f1": 1399,
+   "line": "He built big hot ovens and hid the recipe in a locked room where only a few bakers were allowed.",
+   "lead_camera": "push following new oven doors swinging open",
+   "follow": [
+    {
+     "subject": "oven1",
+     "f0": 1361,
+     "f1": 1391,
+     "class": "carry"
+    }
+   ],
+   "crash": [
+    {
+     "f": 1372,
+     "scale": 1.4,
+     "frames": 6,
+     "close": true,
+     "target": "prop",
+     "subject": "oven1"
+    },
+    {
+     "f": 1384,
+     "scale": 1.4,
+     "frames": 6,
+     "close": true,
+     "target": "prop",
+     "subject": "oven1"
+    }
+   ],
+   "nochain": [],
+   "note": "follow the wheeled ovens; two snaps on 'Big ones' / 'Hot ones'",
+   "journey": "J5",
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "int",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 10,
+    "hero_h": 0.48,
+    "fg": true,
+    "sky": false,
+    "hero": "shopman",
+    "at": 0.3
+   }
+  },
+  {
+   "shot": "S20",
+   "cam": "cam_S19",
+   "f0": 1399,
+   "f1": 1509,
+   "line": "He built big hot ovens and hid the recipe in a locked room where only a few bakers were allowed.",
+   "lead_camera": "tilt following key into lock; then pan along bakers",
+   "follow": [
+    {
+     "subject": "key",
+     "f0": 1410,
+     "f1": 1443,
+     "class": "fall",
+     "track": 0.6
+    },
+    {
+     "subject": "baker1",
+     "f0": 1460,
+     "f1": 1498,
+     "class": "walk"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "tilt with the key into the lock; then pan following the bakers in",
+   "journey": "J5",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "int",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 10,
+    "hero_h": 0.48,
+    "fg": false,
+    "sky": false,
+    "hero": "shopman",
+    "at": 0.6
+   }
+  },
+  {
+   "shot": "S21",
+   "cam": "cam_S21",
+   "f0": 1509,
+   "f1": 1585,
+   "line": "You see, the monk was never just selling sweets, he was selling the custard tart that Lisbon still lines up for today.",
+   "lead_camera": "slow push (turn beat, 6 f early cut)",
+   "follow": [],
+   "crash": [],
+   "nochain": [],
+   "note": "slow push (chain); turn beat",
+   "journey": "J6",
+   "join_in": "cut",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": true,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.3
+   }
+  },
+  {
+   "shot": "S22",
+   "cam": "cam_S22",
+   "f0": 1585,
+   "f1": 1697,
+   "line": "You see, the monk was never just selling sweets, he was selling the custard tart that Lisbon still lines up for today.",
+   "lead_camera": "dissolve (time word) + push down a modern queue",
+   "follow": [
+    {
+     "subject": "tram",
+     "f0": 1607,
+     "f1": 1675,
+     "class": "vehicle",
+     "track": 0.5
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "dissolve in, push down the modern queue, pan with the passing tram",
+   "journey": "J7",
+   "join_in": "dissolve",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 30,
+    "hero_h": 0.18,
+    "fg": false,
+    "sky": true,
+    "hero": "crowd",
+    "at": 0.5
+   }
+  },
+  {
+   "shot": "S23",
+   "cam": "cam_S22",
+   "f0": 1697,
+   "f1": 1799,
+   "line": "Almost two hundred years later, the recipe is still a secret, still made by hand, and still burnt on top.",
+   "lead_camera": "dive toward a door marked private",
+   "follow": [],
+   "crash": [
+    {
+     "f": 1738,
+     "scale": 1.7,
+     "frames": 8,
+     "close": true,
+     "target": "prop",
+     "subject": "private_door"
+    }
+   ],
+   "nochain": [],
+   "note": "dive toward the private door (crash)",
+   "journey": "J7",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "int",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 10,
+    "hero_h": 0.48,
+    "fg": false,
+    "sky": false,
+    "hero": "baker",
+    "at": 0.3
+   }
+  },
+  {
+   "shot": "S24",
+   "cam": "cam_S22",
+   "f0": 1799,
+   "f1": 1876,
+   "line": "Almost two hundred years later, the recipe is still a secret, still made by hand, and still burnt on top.",
+   "lead_camera": "tilt along tins; then snap punch-in",
+   "follow": [
+    {
+     "subject": "tray",
+     "f0": 1841,
+     "f1": 1864,
+     "class": "slide",
+     "track": 0.6
+    }
+   ],
+   "crash": [
+    {
+     "f": 1868,
+     "scale": 1.5,
+     "frames": 6,
+     "target": "prop",
+     "subject": "tray",
+     "close": true
+    }
+   ],
+   "nochain": [],
+   "note": "tilt along the tins; tray out; snap punch-in on the callback",
+   "journey": "J7",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "insert",
+    "cam_h": null,
+    "lens": 28,
+    "fg": false,
+    "sky": false,
+    "note": "tins insert"
+   }
+  },
+  {
+   "shot": "S25",
+   "cam": "cam_S25",
+   "f0": 1876,
+   "f1": 1975,
+   "line": "And the shop man never laughed at a monk again.",
+   "lead_camera": "pull from the two men to the framed Lisbon poster on the bakery wall (whole poster + border in frame >= last 30 f)",
+   "follow": [
+    {
+     "subject": "monk",
+     "f0": 1881,
+     "f1": 1916,
+     "class": "walk"
+    }
+   ],
+   "crash": [],
+   "nochain": [
+    [
+     1916,
+     1975
+    ]
+   ],
+   "note": "follow the monk walking in; then the builder's own keyed pull to the framed poster owns 40-100 % (whole poster + border in frame for the last >= 30 f)",
+   "journey": "J8",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   },
+   "frame_spec": {
+    "kind": "int",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 10,
+    "hero_h": 0.48,
+    "fg": false,
+    "sky": false,
+    "hero": "monk",
+    "at": 0.9,
+    "note": "poster fully visible incl. border: no foreground, poster wins over hero size"
+   }
+  }
+ ],
+ "_budget": {
+  "planned_crashes": 18,
+  "minutes": 1.1,
+  "planned_crashes_per_min": 16.4,
+  "follow_windows": 20,
+  "whips": 8,
+  "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
+ },
+ "zoom_targets_rick": {
+  "source": "rickzoom.py end frames, Rick #22 + #35, 56 zoom-ins, by-eye labels (K, Dec 21)",
+  "face_or_character": 0.46,
+  "prop_or_hand": 0.38,
+  "place": 0.16,
+  "torso_only": 0.0,
+  "status": "P-Z1 (Astra, 35 videos) to confirm"
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 1.1,
+   "f0": 0,
+   "f1": 33,
+   "words": "One morning,",
+   "named": "place",
+   "subject": null,
+   "shot": "S01",
+   "target": {
+    "char_h": 0.1
+   },
+   "hold_zoom": 0.147
+  },
+  {
+   "t0": 1.1,
+   "t1": 2.3,
+   "f0": 33,
+   "f1": 69,
+   "words": "soldiers slammed",
+   "named": "char_action",
+   "subject": "soldier",
+   "shot": "S01",
+   "target": {
+    "char_h": 0.4,
+    "face_h": 0.1
+   },
+   "hold_zoom": 0.071,
+   "cut": true
+  },
+  {
+   "t0": 2.3,
+   "t1": 3.6,
+   "f0": 69,
+   "f1": 108,
+   "words": "the big monastery gate shut,",
+   "named": "prop",
+   "subject": "gate_leaf",
+   "shot": "S01",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.198,
+   "cut": true
+  },
+  {
+   "t0": 3.6,
+   "t1": 5.1,
+   "f0": 108,
+   "f1": 153,
+   "words": "and a monk was left in the street",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S02",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.235,
+   "cut": true,
+   "spec": {
+    "yaw": 62,
+    "side": 1
+   }
+  },
+  {
+   "t0": 5.1,
+   "t1": 6.7,
+   "f0": 153,
+   "f1": 201,
+   "words": "with nothing but a wooden spoon.",
+   "named": "prop",
+   "subject": "spoon",
+   "shot": "S02",
+   "target": {
+    "prop_fill": 0.14
+   },
+   "hold_zoom": 0.08,
+   "cut": true,
+   "spec": {
+    "yaw": 40,
+    "side": 1,
+    "down": -8
+   }
+  },
+  {
+   "t0": 6.7,
+   "t1": 7.17,
+   "f0": 201,
+   "f1": 215,
+   "words": "The country",
+   "named": "place",
+   "subject": null,
+   "shot": "S02",
+   "target": {
+    "char_h": 0.1
+   },
+   "hold_zoom": 0.005,
+   "cut": true
+  },
+  {
+   "t0": 7.17,
+   "t1": 8.7,
+   "f0": 215,
+   "f1": 261,
+   "words": "had closed every monastery,",
+   "named": "char_action",
+   "subject": "soldier3",
+   "shot": "S02",
+   "target": {
+    "char_h": 0.4,
+    "face_h": 0.1
+   },
+   "hold_zoom": 0.029,
+   "cut": true
+  },
+  {
+   "t0": 8.7,
+   "t1": 9.9,
+   "f0": 261,
+   "f1": 297,
+   "words": "so he had no home,",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S03",
+   "target": {
+    "char_h": 0.64,
+    "face_h": 0.24
+   },
+   "hold_zoom": 0.096,
+   "cut": true,
+   "spec": {
+    "yaw": 62,
+    "side": -1
+   }
+  },
+  {
+   "t0": 9.9,
+   "t1": 10.6,
+   "f0": 297,
+   "f1": 318,
+   "words": "no bed,",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S03",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.016,
+   "spec": {
+    "yaw": 62,
+    "side": -1,
+    "hero_x": 0.3
+   }
+  },
+  {
+   "t0": 10.6,
+   "t1": 11.6,
+   "f0": 318,
+   "f1": 348,
+   "words": "and no soup.",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S03",
+   "target": {
+    "char_h": 0.64,
+    "face_h": 0.24
+   },
+   "hold_zoom": 0.157,
+   "spec": {
+    "yaw": 62,
+    "side": -1,
+    "hero_x": 0.3
+   }
+  },
+  {
+   "t0": 11.6,
+   "t1": 13.37,
+   "f0": 348,
+   "f1": 401,
+   "words": "But he still had one thing in his head,",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S04",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.142,
+   "cut": true,
+   "spec": {
+    "yaw": 35,
+    "side": 1
+   }
+  },
+  {
+   "t0": 13.37,
+   "t1": 13.95,
+   "f0": 401,
+   "f1": 418,
+   "words": "a secret",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S05",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.21
+   },
+   "hold_zoom": -0.025,
+   "cut": true
+  },
+  {
+   "t0": 13.95,
+   "t1": 14.97,
+   "f0": 418,
+   "f1": 449,
+   "words": "recipe only the",
+   "named": "prop",
+   "subject": "recipe",
+   "shot": "S05",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": -0.011
+  },
+  {
+   "t0": 14.97,
+   "t1": 15.57,
+   "f0": 449,
+   "f1": 467,
+   "words": "monks knew.",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S05",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.014
+  },
+  {
+   "t0": 15.6,
+   "t1": 16.4,
+   "f0": 468,
+   "f1": 492,
+   "words": "So he walked",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S06",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.21
+   },
+   "hold_zoom": 0.047
+  },
+  {
+   "t0": 16.4,
+   "t1": 17.6,
+   "f0": 492,
+   "f1": 528,
+   "words": "to the sugar shop by the river,",
+   "named": "place",
+   "subject": null,
+   "shot": "S06",
+   "target": {
+    "char_h": 0.1
+   },
+   "hold_zoom": -0.133
+  },
+  {
+   "t0": 17.6,
+   "t1": 18.8,
+   "f0": 528,
+   "f1": 564,
+   "words": "knocked, and said,",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S07",
+   "target": {
+    "char_h": 0.4,
+    "face_h": 0.1
+   },
+   "hold_zoom": 0.023
+  },
+  {
+   "t0": 18.8,
+   "t1": 19.5,
+   "f0": 564,
+   "f1": 585,
+   "words": "I can bake.",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S07",
+   "target": {
+    "char_h": 0.6,
+    "face_h": 0.22
+   },
+   "hold_zoom": 0.11,
+   "kind": "quote",
+   "speaker": "monk"
+  },
+  {
+   "t0": 19.5,
+   "t1": 22.4,
+   "f0": 585,
+   "f1": 672,
+   "words": "The shop man laughed so hard his belly shook.",
+   "named": "char_action",
+   "subject": "shopman",
+   "shot": "S08",
+   "target": {
+    "char_h": 0.85,
+    "face_h": 0.3
+   },
+   "hold_zoom": 0.0,
+   "kind": "reaction",
+   "main": true,
+   "zoom_keys": [
+    [
+     585,
+     0.95
+    ],
+    [
+     603,
+     0.95
+    ],
+    [
+     616,
+     1.03
+    ],
+    [
+     671,
+     1.05
+    ]
+   ],
+   "spec": {
+    "cam_h_rel": 0.75,
+    "hero_x": 0.4
+   }
+  },
+  {
+   "t0": 22.4,
+   "t1": 23.05,
+   "f0": 672,
+   "f1": 692,
+   "words": "Sweets?",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S09",
+   "target": {
+    "char_h": 0.6,
+    "face_h": 0.22
+   },
+   "hold_zoom": 0.052,
+   "spec": {
+    "hero_x": 0.36
+   },
+   "kind": "quote",
+   "speaker": "shopman"
+  },
+  {
+   "t0": 23.05,
+   "t1": 23.95,
+   "f0": 692,
+   "f1": 718,
+   "words": "From a monk?",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S09",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.18
+   },
+   "hold_zoom": 0.021,
+   "spec": {
+    "hero_x": 0.62
+   }
+  },
+  {
+   "t0": 23.95,
+   "t1": 25.1,
+   "f0": 718,
+   "f1": 753,
+   "words": "Nobody will buy that.",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S09",
+   "target": {
+    "char_h": 0.6,
+    "face_h": 0.22
+   },
+   "hold_zoom": 0.181,
+   "spec": {
+    "hero_x": 0.36
+   },
+   "kind": "quote",
+   "speaker": "shopman"
+  },
+  {
+   "t0": 25.1,
+   "t1": 26.1,
+   "f0": 753,
+   "f1": 783,
+   "words": "The monk baked",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S10",
+   "target": {
+    "char_h": 0.4,
+    "face_h": 0.1
+   },
+   "hold_zoom": 0.059
+  },
+  {
+   "t0": 26.1,
+   "t1": 26.7,
+   "f0": 783,
+   "f1": 801,
+   "words": "anyway,",
+   "named": "prop",
+   "subject": "bowl",
+   "shot": "S10",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.091
+  },
+  {
+   "t0": 26.7,
+   "t1": 28.1,
+   "f0": 801,
+   "f1": 843,
+   "words": "tiny cups of crispy pastry",
+   "named": "prop",
+   "subject": "tray",
+   "shot": "S10",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.07
+  },
+  {
+   "t0": 28.1,
+   "t1": 29.6,
+   "f0": 843,
+   "f1": 888,
+   "words": "with yellow cream inside and",
+   "named": "prop",
+   "subject": "bowl",
+   "shot": "S10",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": -0.017
+  },
+  {
+   "t0": 29.6,
+   "t1": 30.9,
+   "f0": 888,
+   "f1": 927,
+   "words": "black spots on top.",
+   "named": "prop",
+   "subject": "oven_tray",
+   "shot": "S11",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.198
+  },
+  {
+   "t0": 30.9,
+   "t1": 31.9,
+   "f0": 927,
+   "f1": 957,
+   "words": "On the first day,",
+   "named": "place",
+   "subject": null,
+   "shot": "S12",
+   "target": {
+    "char_h": 0.1
+   },
+   "hold_zoom": 0.134
+  },
+  {
+   "t0": 31.9,
+   "t1": 33.4,
+   "f0": 957,
+   "f1": 1002,
+   "words": "people walked right past,",
+   "named": "crowd",
+   "subject": "passer1",
+   "shot": "S12",
+   "target": {
+    "char_h": 0.35
+   },
+   "hold_zoom": 0.05
+  },
+  {
+   "t0": 33.4,
+   "t1": 35.6,
+   "f0": 1002,
+   "f1": 1068,
+   "words": "and the shop man took one look and said,",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S13",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.176
+  },
+  {
+   "t0": 35.6,
+   "t1": 36.0,
+   "f0": 1068,
+   "f1": 1080,
+   "words": "burnt.",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S13",
+   "target": {
+    "char_h": 0.6,
+    "face_h": 0.22
+   },
+   "hold_zoom": 0.009,
+   "kind": "quote",
+   "speaker": "shopman"
+  },
+  {
+   "t0": 36.0,
+   "t1": 36.9,
+   "f0": 1080,
+   "f1": 1107,
+   "words": "On the second day,",
+   "named": "place",
+   "subject": null,
+   "shot": "S14",
+   "target": {
+    "char_h": 0.1
+   },
+   "hold_zoom": 0.01
+  },
+  {
+   "t0": 36.9,
+   "t1": 38.3,
+   "f0": 1107,
+   "f1": 1149,
+   "words": "a little boy took one bite",
+   "named": "char_action",
+   "subject": "boy",
+   "shot": "S15",
+   "target": {
+    "char_h": 0.4,
+    "face_h": 0.1
+   },
+   "hold_zoom": 0.027
+  },
+  {
+   "t0": 38.3,
+   "t1": 39.4,
+   "f0": 1149,
+   "f1": 1182,
+   "words": "and ran home",
+   "named": "char_action",
+   "subject": "boy",
+   "shot": "S16",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.21
+   },
+   "hold_zoom": -0.047
+  },
+  {
+   "t0": 39.4,
+   "t1": 40.4,
+   "f0": 1182,
+   "f1": 1212,
+   "words": "to fetch his whole family.",
+   "named": "crowd",
+   "subject": "family",
+   "shot": "S16",
+   "target": {
+    "char_h": 0.35
+   },
+   "hold_zoom": 0.084
+  },
+  {
+   "t0": 40.4,
+   "t1": 41.3,
+   "f0": 1212,
+   "f1": 1239,
+   "words": "On the third day,",
+   "named": "place",
+   "subject": null,
+   "shot": "S17",
+   "target": {
+    "char_h": 0.1
+   },
+   "hold_zoom": -0.1
+  },
+  {
+   "t0": 41.3,
+   "t1": 43.6,
+   "f0": 1239,
+   "f1": 1308,
+   "words": "the line went out the door and down the street,",
+   "named": "crowd",
+   "subject": "queue_tracker",
+   "shot": "S17",
+   "target": {
+    "char_h": 0.35
+   },
+   "hold_zoom": 0.133
+  },
+  {
+   "t0": 43.6,
+   "t1": 45.3,
+   "f0": 1308,
+   "f1": 1359,
+   "words": "and the shop man stopped laughing.",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S18",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.267
+  },
+  {
+   "t0": 45.3,
+   "t1": 46.2,
+   "f0": 1359,
+   "f1": 1386,
+   "words": "He built big",
+   "named": "char_action",
+   "subject": "shopman",
+   "shot": "S19",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.21
+   },
+   "hold_zoom": 0.053
+  },
+  {
+   "t0": 46.2,
+   "t1": 46.63,
+   "f0": 1386,
+   "f1": 1399,
+   "words": "hot ovens",
+   "named": "prop",
+   "subject": "S2_bigoven1",
+   "shot": "S19",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.021
+  },
+  {
+   "t0": 46.63,
+   "t1": 46.93,
+   "f0": 1399,
+   "f1": 1408,
+   "words": "and hid",
+   "named": "char_action",
+   "subject": "shopman",
+   "shot": "S20",
+   "target": {
+    "char_h": 0.4,
+    "face_h": 0.1
+   },
+   "hold_zoom": 0.006
+  },
+  {
+   "t0": 46.93,
+   "t1": 48.53,
+   "f0": 1408,
+   "f1": 1456,
+   "words": "the recipe in a locked room",
+   "named": "prop",
+   "subject": "S2_ironbox",
+   "shot": "S20",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.12
+  },
+  {
+   "t0": 48.53,
+   "t1": 50.3,
+   "f0": 1456,
+   "f1": 1509,
+   "words": "where only a few bakers were allowed.",
+   "named": "crowd",
+   "subject": "baker1",
+   "shot": "S20",
+   "target": {
+    "char_h": 0.35
+   },
+   "hold_zoom": 0.294
+  },
+  {
+   "t0": 50.3,
+   "t1": 52.2,
+   "f0": 1509,
+   "f1": 1566,
+   "words": "You see, the monk was never just selling",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S21",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.152
+  },
+  {
+   "t0": 52.2,
+   "t1": 52.9,
+   "f0": 1566,
+   "f1": 1587,
+   "words": "sweets,",
+   "named": "prop",
+   "subject": "sweet",
+   "shot": "S21",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.106
+  },
+  {
+   "t0": 52.9,
+   "t1": 54.3,
+   "f0": 1587,
+   "f1": 1629,
+   "words": "he was selling the custard tart",
+   "named": "prop",
+   "subject": "tart",
+   "shot": "S22",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.07
+  },
+  {
+   "t0": 54.3,
+   "t1": 56.5,
+   "f0": 1629,
+   "f1": 1695,
+   "words": "that Lisbon still lines up for today.",
+   "named": "crowd",
+   "subject": "crowd",
+   "shot": "S22",
+   "target": {
+    "char_h": 0.35
+   },
+   "hold_zoom": 0.185
+  },
+  {
+   "t0": 56.5,
+   "t1": 58.2,
+   "f0": 1695,
+   "f1": 1746,
+   "words": "Almost 200 years later,",
+   "named": "char_action",
+   "subject": "baker",
+   "shot": "S23",
+   "target": {
+    "char_h": 0.4,
+    "face_h": 0.1
+   },
+   "hold_zoom": -0.073
+  },
+  {
+   "t0": 58.2,
+   "t1": 59.2,
+   "f0": 1746,
+   "f1": 1776,
+   "words": "the recipe is",
+   "named": "prop",
+   "subject": "private_door",
+   "shot": "S23",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": -0.011
+  },
+  {
+   "t0": 59.2,
+   "t1": 60.0,
+   "f0": 1776,
+   "f1": 1800,
+   "words": "still a secret,",
+   "named": "char",
+   "subject": "baker",
+   "shot": "S23",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.018
+  },
+  {
+   "t0": 60.0,
+   "t1": 61.0,
+   "f0": 1800,
+   "f1": 1830,
+   "words": "still made by hand,",
+   "named": "char_action",
+   "subject": "baker",
+   "shot": "S24",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.21
+   },
+   "hold_zoom": 0.059
+  },
+  {
+   "t0": 61.0,
+   "t1": 62.6,
+   "f0": 1830,
+   "f1": 1878,
+   "words": "and still burnt on top.",
+   "named": "prop",
+   "subject": "tray",
+   "shot": "S24",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.243
+  },
+  {
+   "t0": 62.6,
+   "t1": 65.0,
+   "f0": 1878,
+   "f1": 1950,
+   "words": "And the shop man never laughed at a monk again.",
+   "named": "char",
+   "subject": "shopman",
+   "shot": "S25",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.3
+  },
+  {
+   "t0": 65.0,
+   "t1": 65.9,
+   "f0": 1950,
+   "f1": 1977,
+   "words": "(poster payoff)",
+   "named": "prop",
+   "subject": "poster",
+   "shot": "S25",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.045
+  }
+ ],
+ "beats_doc": "Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.",
+ "subjects_by_shot": {
+  "S22": {
+   "tart": "S2_counter_tray"
+  }
+ },
+ "travels": [
+  {
+   "f": 108,
+   "n": 30
+  },
+  {
+   "f": 153,
+   "n": 28,
+   "about": "S01_monk"
+  },
+  {
+   "f": 201,
+   "n": 28
+  },
+  {
+   "f": 348,
+   "n": 20,
+   "about": "S01_monk"
+  },
+  {
+   "f": 401,
+   "n": 26,
+   "about": "S01_monk"
+  },
+  {
+   "f": 1307,
+   "n": 20
+  }
+ ],
+ "fades": [
+  215,
+  261,
+  749,
+  888,
+  931,
+  1002,
+  1078,
+  1121,
+  1211,
+  1357,
+  1408,
+  1456,
+  1509,
+  1585
+ ],
+ "reframes": [
+  {
+   "shot": "S10",
+   "f0": 749,
+   "f1": 780,
+   "objects": [
+    "S10_monk_head",
+    "S10_bowl"
+   ],
+   "top": 0.66,
+   "bottom": 0.22,
+   "max_zoom": 1.25,
+   "min_zoom": 1.0,
+   "soft_out": 18
+  },
+  {
+   "shot": "S10",
+   "f0": 797,
+   "f1": 845,
+   "objects": [
+    "S10_monk_head",
+    "S10_monk_d_*",
+    "S10_tray"
+   ],
+   "top": 0.96,
+   "bottom": 0.24,
+   "max_zoom": 1.0,
+   "min_zoom": 0.72,
+   "soft_in": 5,
+   "keep_x": [
+    "S10_monk_head",
+    "S10_monk_d_*"
+   ]
+  },
+  {
+   "shot": "S10",
+   "f0": 845,
+   "f1": 888,
+   "objects": [
+    "S10_monk_head",
+    "S10_monk_d_*",
+    "S10_bowl"
+   ],
+   "top": 0.96,
+   "bottom": 0.24,
+   "max_zoom": 1.0,
+   "min_zoom": 0.72,
+   "keep_x": [
+    "S10_monk_head",
+    "S10_monk_d_*"
+   ]
+  },
+  {
+   "shot": "S12",
+   "f0": 931,
+   "f1": 1002,
+   "objects": [
+    "S12_monk"
+   ],
+   "top": 0.48,
+   "bottom": 0.16,
+   "max_zoom": 1.4,
+   "min_zoom": 1.0,
+   "soft_out": 36
+  },
+  {
+   "shot": "S19",
+   "f0": 1357,
+   "f1": 1399,
+   "objects": [
+    "S19_shopman"
+   ],
+   "top": 0.53,
+   "bottom": 0.14,
+   "max_zoom": 1.2,
+   "min_zoom": 1.0
+  },
+  {
+   "shot": "S20",
+   "f0": 1455,
+   "f1": 1509,
+   "objects": [
+    "S20_shopman"
+   ],
+   "top": 0.57,
+   "bottom": 0.14,
+   "max_zoom": 1.12,
+   "min_zoom": 1.0
+  },
+  {
+   "shot": "S24",
+   "f0": 1799,
+   "f1": 1838,
+   "objects": [
+    "S24_baker1",
+    "S2_bowl"
+   ],
+   "top": 0.62,
+   "bottom": 0.16,
+   "max_zoom": 1.15,
+   "min_zoom": 1.0
+  }
+ ],
+ "calms": [
+  {
+   "f0": 140,
+   "f1": 175,
+   "sigma": 4
+  },
+  {
+   "f0": 266,
+   "f1": 337,
+   "sigma": 5
+  },
+  {
+   "f0": 352,
+   "f1": 392,
+   "sigma": 11
+  }
+ ],
+ "scenes": [
+  0,
+  215,
+  261,
+  467,
+  749,
+  888,
+  931,
+  1002,
+  1078,
+  1151,
+  1211,
+  1307,
+  1357,
+  1399,
+  1509,
+  1585,
+  1697,
+  1799,
+  1876
+ ],
+ "frames": 1975,
+ "pov": [
+  {
+   "shot": "S20",
+   "f0": 1408,
+   "f1": 1456,
+   "who": "shopman",
+   "show": [
+    "S20_pov_*"
+   ],
+   "look_at": "S2_ironbox",
+   "push": 0.12
+  }
+ ]
+}

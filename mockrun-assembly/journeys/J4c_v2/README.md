@@ -12,3 +12,4 @@
 - `reviewfix.py`: door light, dusk pool, softer change between the floor pools, push-in on the shop man counting (Q's review of 2dd260dc).
 - Dropped from the plan: the SOLD OUT board in S18. The monk stands in front of it from there, so the shop man's shock is about the queue and the cloth he let fall.
 - legjoin STUB reports are bumps of 0.011 head widths in the coat drawings, under a pixel or two at draft size; no gap or joint fault reported.
+- `lastfix.sh IN.blend act.contacts.json WORKDIR`: last step after run_j4c.sh (weight shifts for people who stand still, far arm at the end, elbow jumps, mittens in front). The saved blend has been through these steps, run one by one.

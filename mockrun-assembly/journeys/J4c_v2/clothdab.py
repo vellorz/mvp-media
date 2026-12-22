@@ -4,7 +4,7 @@ Uses delta keys only, so the hold on the hand and the drop at f1338 are untouche
 import bpy, sys
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]
-HANG, DAB, SIZE = Vector((.085, 0, -.055)), Vector((.05, 0, .02)), .62          # metres to screen right and up, share of the full size
+HANG, DAB, SIZE = Vector((.066, 0, -.055)), Vector((.038, 0, .015)), .62          # metres to screen right and up, share of the full size
 IN0, IN1, OUT0, OUT1, TAKE, DROP, LAND = 1306, 1311, 1331, 1336, 1297, 1338, 1350
 sc = bpy.context.scene; c = bpy.data.objects['J4_cloth_S18']
 def ease(a, b, f): t = min(1, max(0, (f - a) / (b - a))); return t * t * (3 - 2 * t)

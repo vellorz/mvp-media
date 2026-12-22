@@ -96,7 +96,7 @@ CUTS = ("soldiers slammed", "the big monastery gate shut,", "and a monk was left
 # How one view gives way to the next (cutrate.py, xfade.py, travel.py; Rick's median is 0 plain cuts, 9 quick blends a minute):
 # inside one set the camera travels there; between two sets the clips blend over 4 frames when they are joined. No plain cut is left.
 TRAVELS = [{"f": 108, "n": 30}, {"f": 153, "n": 28, "about": "S01_monk"}, {"f": 201, "n": 28},
-           {"f": 348, "n": 20, "about": "S01_monk"}, {"f": 401, "n": 26, "about": "S01_monk"}, {"f": 1307, "n": 20}]
+           {"f": 348, "n": 20, "about": "S01_monk"}, {"f": 401, "n": 26, "about": "S01_monk"}, {"f": 1151, "n": 18}, {"f": 1307, "n": 20}]
 # Small snaps spread out, so fast zooms stay under Rick's p90 of 26.9 a minute: the three "no" punch-ins, the S04 push, two settles
 CALMS = [{"f0": 140, "f1": 175, "sigma": 4}, {"f0": 266, "f1": 337, "sigma": 5}, {"f0": 352, "f1": 392, "sigma": 11}]
 FADES = [215, 261, 749, 888, 931, 1002, 1078, 1121, 1211, 1357, 1408, 1452, 1509, 1585]
@@ -135,6 +135,8 @@ if __name__ == "__main__":
     next(b for b in out if b["f0"] == POV[0]["f0"])["hold_zoom"] = POV[0]["push"]
     next(b for b in out if "spoon" in b["words"])["target"] = {"prop_fill": 0.14}   # held up beside his face, both in frame
     j["beats"] = out
+    for sh in shots:      # S15 -> S16 stays on the same boy: a whip there swung away, jumped back 61 degrees and swung again (shots/j4join.py)
+        if sh["shot"] == "S16": sh["whip_in"] = None
     j["subjects"].update(passer1="extra1", poster="S2_POSTER", tart="tart_custard", spoon="spoon_act", recipe="recipe_act", soldier3="S01_soldierL", gate_leaf="GATE_leafR", bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
     j["subjects_by_shot"] = {"S22": {"tart": "S2_counter_tray"}}
     j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "

@@ -731,11 +731,7 @@
    "note": "whip-follow the run off left, then back with the family (line: 'ran home and came back')",
    "journey": "J4",
    "join_in": "whip",
-   "whip_in": {
-    "dir": -1,
-    "frames": 5,
-    "deg": 35
-   },
+   "whip_in": null,
    "frame_spec": {
     "kind": "ext",
     "cam_h_rel": 0.72,
@@ -2046,6 +2042,10 @@
    "f": 401,
    "n": 26,
    "about": "S01_monk"
+  },
+  {
+   "f": 1151,
+   "n": 18
   },
   {
    "f": 1307,

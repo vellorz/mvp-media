@@ -22,13 +22,9 @@ MIN, HOLD, REACH, REL = (float(os.environ.get(k, d)) for k, d in (('MIN', .06), 
 ONLY = set(filter(None, (arg('--shots') or '').split(','))); O = bpy.data.objects; sc = bpy.context.scene
 JOB = R.jobs(R.events(arg('--contacts')))
 def job(c, s, f): return any(g - REACH <= f <= r + REL and (k != 'push' or e.get('far')) for g, r, k, e in JOB.get((c, s), []))
-def inframe(P, cam):
-    """which points are inside the picture"""
-    M = np.array(cam.matrix_world.normalized().inverted()); p = P @ M[:3, :3].T + M[:3, 3]; fr = np.array([v[:] for v in cam.data.view_frame(scene=sc)]); z = -p[:, 2]; k = np.abs(fr[:, :2]).max(0) / abs(fr[0, 2])
-    return (z > 0) & (np.abs(p[:, 0]) < k[0] * z) & (np.abs(p[:, 1]) < k[1] * z)
 def layers(card, C, P, cam):
     """share of the arm's visible points that lie over the body (front), behind it (hid) and beside it (out)"""
-    P = P[inframe(P, cam)]
+    P = P[R.inframe(P, cam)]
     if len(P) < 5: return 'OFFSCREEN'
     on, behind = card.hit(C, P); return (float((on & (behind >= 0)).mean()), float((on & (behind < 0)).mean()), float((~on).mean()))
 T = {}; seen = 0
@@ -42,7 +38,7 @@ for S, (f0, f1) in sorted(R.shots().items()):
             tv = [o for o in tor if R.shown(o)]
             if c.hide_render or not tv: continue
             card = R.Card(tv[0]); y = int(R.TORSO.search(tv[0].name).group(2) or 0)
-            if not inframe(card.points(), cam).any(): continue
+            if not R.inframe(card.points(), cam).any(): continue
             row = T.setdefault(c.name, {}).setdefault(f, dict(view=tv[0].name, yaw=y)); seen += 1
             for s, (n3, hs) in arms.items():
                 if n3 is None or not R.shown(n3): row[s] = None; continue

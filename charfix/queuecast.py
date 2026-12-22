@@ -93,17 +93,17 @@ COST = {
     'tealtee':     lambda w: (shirt(w, (40, 170, 168), placket=False, trousers=(226, 214, 184)), w.bar(-10, 9, 0, .55, DARK, slope=34), w.dot(24, .60, 26, DARK), w.dot(24, .60, 13, (150, 190, 214))),
 }
 CAST = {
-    'OLD': [('crowd1', 'mustardcoat', ['planted', 'hip', 'hip']), ('customer', 'winedress', ['attention', 'front', 'front']),
-            ('crowd3', 'bluebraces', ['hipshot', 'hip', 'down']), ('crowd4', 'apron', ['plain', 'crossed', 'crossed']),
-            ('crowd5', 'greycoat', ['easy', 'behind', 'behind']), ('crowd6', 'brick', ['bowed', 'down', 'hip']),
-            ('extra1', 'plumcape', ['close', 'front', 'front']), ('crowd2', 'redcheck', ['plain', 'down', 'down']),
-            ('crowd3', 'navy', ['crossed', 'behind', 'behind']), ('crowd4', 'ochrevest', ['tired', 'down', 'down'])],
-    'NOW': [('crowd1', 'redhoodie', ['hipshot', 'front', 'front']), ('crowd4', 'raincoat', ['close', 'behind', 'behind']),
-            ('crowd5', 'stripetee', ['plain', 'crossed', 'crossed']), ('customer', 'denim', ['easy', 'hip', 'down']),
-            ('crowd6', 'football', ['planted', 'hip', 'hip']), ('extra1', 'suit', ['attention', 'down', 'down']),
-            ('crowd3', 'puffer', ['crossed', 'down', 'hip']), ('dad', 'backpack', ['bowed', 'front', 'front']),
-            ('gran', 'pinkdots', ['tired', 'front', 'front']), ('crowd2', 'leather', ['bowed', 'behind', 'behind']),
-            ('extra3', 'lilac', ['plain', 'down', 'down']), ('crowd1', 'tealtee', ['easy', 'crossed', 'crossed'])],
+    'OLD': [('crowd1', 'mustardcoat', ['planted', 'chin', 'chin']), ('customer', 'winedress', ['attention', 'crossed', 'crossed']),
+            ('crowd3', 'bluebraces', ['hipshot', 'hip', 'down']), ('crowd4', 'apron', ['plain', 'wave', 'down']),
+            ('crowd5', 'greycoat', ['easy', 'down', 'hold']), ('crowd6', 'brick', ['bowed', 'hold', 'hold']),
+            ('extra1', 'plumcape', ['close', 'behind', 'behind']), ('crowd2', 'redcheck', ['plain', 'hip', 'hip']),
+            ('crowd3', 'navy', ['crossed', 'front', 'front']), ('crowd4', 'ochrevest', ['tired', 'down', 'down'])],
+    'NOW': [('crowd1', 'redhoodie', ['hipshot', 'front', 'front']), ('crowd4', 'raincoat', ['easy', 'hold', 'down']),
+            ('crowd5', 'stripetee', ['plain', 'wave', 'down']), ('customer', 'denim', ['crossed', 'hip', 'hip']),
+            ('crowd6', 'football', ['planted', 'hold', 'hold']), ('extra1', 'suit', ['attention', 'hip', 'behind']),
+            ('crowd3', 'puffer', ['hipshot', 'chin', 'down']), ('dad', 'backpack', ['bowed', 'down', 'behind']),
+            ('gran', 'pinkdots', ['close', 'crossed', 'crossed']), ('crowd2', 'leather', ['planted', 'down', 'hip']),
+            ('extra3', 'lilac', ['plain', 'down', 'down']), ('crowd1', 'tealtee', ['tired', 'behind', 'behind'])],
 }
 WC.COSTUMES.update(COST)
 

@@ -124,6 +124,10 @@ for ch, pl in PLAN.items():
             stay = {f for f in busy if isT and before[f] and body[f][0] + sfx == o.name and f'{ch}_btop_y{body[f][1]:+04d}{sfx}' == o.name}
             keep[o] = {f: (f in mine or f in stay) if f in busy else before[f] for f in before}
         for o, v in keep.items(): write(o, v)
+    if pl.get('arms') and not CHECK:                                                 # [[frame, his left arm, his right arm]] -> armpose.py (track M)
+        A = [q for q in json.loads(sc.get('arm_rest', '[]')) if q[0] != ch]; E = [x[0] for x in pl['arms'][1:]] + [b + 1]
+        for (f0, l, r_), e in zip(pl['arms'], E): A += [[ch, -1, f0, e - 1, l], [ch, 1, f0, e - 1, r_]]
+        sc['arm_rest'] = json.dumps(A)
     r['turnsync'] = json.dumps(sync); r['act'] = json.dumps(pl); print('ACT', ch, kind, 'head frames changed', n, 'body frames', len(body))
 if CHECK:
     print('ACTCHECK', 'FAIL' if bad else 'PASS', len(bad), bad[:6]); sys.stdout.flush(); os._exit(1 if bad else 0)

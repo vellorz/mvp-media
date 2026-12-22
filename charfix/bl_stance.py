@@ -67,8 +67,8 @@ on = {}
 for r in chars:
     h = hidden(O[r.name + '_body_blegs']); on[r.name] = [f for f in range(a, b + 1) if not h(f)]
 marks = sorted({m.frame for m in sc.timeline_markers if a <= m.frame <= b} | {a}); shot = lambda f: max((m for m in marks if m <= f), default=a)
-used, miss, rests = {}, [], []                         # shot start -> stances taken; the plan goes first, then the rest in name order
-for r in sorted(chars, key=lambda r: (r.name not in PLAN, r.name)):
+used, miss, rests = {}, [], []                         # shot start -> stances taken; the plan goes first, then the leads, then name order
+for r in sorted(chars, key=lambda r: (r.name not in PLAN, r['kind'] not in ('monk', 'shopman', 'boyL'), r.name)):
     ch, kind, frames = r.name, r['kind'], on[r.name]
     if not frames: continue
     look = base(kind); shots = {shot(f) for f in frames}
@@ -112,6 +112,7 @@ for r in sorted(chars, key=lambda r: (r.name not in PLAN, r.name)):
     for g, nxt in zip(segs, [s[0] for s in segs[1:]] + [b + 1]):
         if nxt > g[0]: rests += [[ch, -1, g[0], nxt - 1, g[2]], [ch, 1, g[0], nxt - 1, g[3]]]
     print('STANCE', ch, kind, segs, {('%s/%s' % k): len(v) for k, v in need.items()})
+done = {q[0] for q in rests}; rests += [q for q in json.loads(sc.get('arm_rest', '[]')) if q[0] not in done]      # keep what bl_act.py planned for others
 sc['arm_rest'] = json.dumps(rests)
 for ch in miss: print('STANCE MISS', ch, 'no', O[ch]['kind'] + '_blegs.png in BODYDIRS')
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(OUT))

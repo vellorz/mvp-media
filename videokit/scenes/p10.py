@@ -57,6 +57,6 @@ def p10c(a, b):
     hold(crate((.62, .42, .44), (0, 0, 0), 0, label='OPTIQUE'), a, b, CM); hold(crate((.42, .32, .28), (0, 0, 0), 0, label='FRAGILE'), a, b, lambda f: CM(f) @ Matrix.Translation((-.04, 0, .44)) @ Matrix.Rotation(.04 * math.sin(f * .9 + 1) * (f < fl), 4, 'Y'))
     rp = tube([(0, 0, 0)] * 6, .014, mats.flat('vk_net', (.24, .16, .08), .9), name='pull'); u_ = lambda f: min(1, max(0, f - fl - 2) / 7.) ** 2
     def RP(f):      # taut while he pulls; let go, it drops and lies flat on the slope
-        q, h = CM(f) @ Vector((.31, 0, .24)), s.HW[-1][min(f, fl + 2)]; T_ = [q, q.lerp(h, .33), q.lerp(h, .66), h, h + Vector((.05, -.02, -.10)), h + Vector((.03, -.02, -.24))]; x0 = q.x; G_ = [q] + [Vector((x, 1.14 - .05 * math.sin(i * 1.7), gz(x) + .016)) for i, x in enumerate((x0 + .05, x0 + .20, x0 + .36, x0 + .50, x0 + .64))]
+        q, h = CM(f) @ Vector((.31, 0, .24)), s.HW[-1][min(f, fl + 2)]; T_ = [q, q.lerp(h, .33), q.lerp(h, .66), h, h + Vector((.05, -.02, -.10)), h + Vector((.03, -.02, -.24))]; x0 = q.x; G_ = [q] + [Vector((x0 + dx, y, gz(x0 + dx) + .016)) for dx, y in ((.05, 1.12), (.20, .98), (.30, 1.22), (.44, .96), (.40, .84))]      # loose bends, like a rope and not a stick
         return [t.lerp(g, u_(f)) for t, g in zip(T_, G_)]
     rope_anim(rp, RP, a, b); pg = bird(None); hold(pg, a, b, lambda f: CM(f) @ Matrix.Translation((.02, 0, .725 + .012 * abs(math.sin(f * .9)))) @ Matrix.Rotation(math.radians(5 * math.sin(f * .45)), 4, 'Y')); cam.bake()

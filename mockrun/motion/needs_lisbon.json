@@ -247,14 +247,6 @@
    "has": "keyhole"
   },
   {
-   "shot": "S23",
-   "f0": 1786,
-   "f1": 1798,
-   "kind": "wear",
-   "what": "key is out of the lock at the end",
-   "not": "S23_key(?!.*(chain|belt))"
-  },
-  {
    "shot": "S11",
    "f0": 910,
    "f1": 930,

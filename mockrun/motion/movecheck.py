@@ -154,6 +154,7 @@ for n, rows in D.items():
                     if body < .05 and tilt < 2: bad('wholebody', 'ARMONLY', n + ' arm ' + s, range(f, g + 1), 'body %.2f HW, tilt %.1f deg' % (body, tilt))
     if 'armswing' in WANT:
         for w in runs([f for f in vis if rows[f]['legs'] == 'walk']):
+            if len(w) < 3: continue
             if len(w) < 12 or np.linalg.norm(rows[w[-1]]['root'] - rows[w[0]]['root']) / rows[w[0]]['hw'] < .8: continue
             d = rows[w[-1]]['root'] - rows[w[0]]['root']; d[2] = 0; d /= np.linalg.norm(d); y = np.median([rows[f]['yaw'] for f in w]); far = ('1' if y > 0 else '-1') if 22 <= abs(y) <= 158 else None
             for s in ('1', '-1'):
@@ -166,6 +167,7 @@ for n, rows in D.items():
                 elif r_ > .2: bad('armswing', 'INPHASE', n + ' arm ' + s, q, 'corr with own leg %.2f' % r_)
     if 'walkbounce' in WANT:
         for w in runs([f for f in vis if rows[f]['legs'] == 'walk']):
+            if len(w) < 3: continue
             hw = rows[w[0]]['hw']; x = np.array(w, float); S2 = np.array([[np.array(t[2]) for t in rows[f]['feet']] for f in w]); go = np.linalg.norm(np.diff(S2, axis=0), axis=2) > .02 * hw
             steps = sum(int(np.sum(~go[:-1, i] & go[1:, i])) for i in (0, 1)) + int(go[0].any())
             if len(w) < 14 or steps < 2 or np.linalg.norm(rows[w[-1]]['root'] - rows[w[0]]['root']) < .8 * hw: continue

@@ -19,6 +19,11 @@ def footpts(c):
             q = [o.matrix_world @ x.co.xyz for x in o.data.splines[0].points]; W = bpy.data.objects.get(o.name.replace('F', '', 1) if not m.group(2) else c.name + '_wleg' + m.group(1) + m.group(2)); kn = (W.matrix_world @ W.data.splines[0].points[-2 if len(W.data.splines[0].points) > 2 else 0].co.xyz) if W else q[0]
             out.append(np.array([list(q[0].lerp(q[-1], t)) for t in np.linspace(0, 1, 7)] + [list(q[0].lerp(kn, t)) for t in (.12, .25, .4, .55)]))
     if len(out) == 2: return out, 'walk'
+    act, kind = [], rr.feet(c)[1]
+    for sd in ('+1', '-1'):                                        # drawn legs of the acting engine
+        F, W = bpy.data.objects.get(c.name + '_actfoot' + sd), bpy.data.objects.get(c.name + '_actleg' + sd)
+        if F and W and rr.shown(F): q = [F.matrix_world @ x.co.xyz for x in F.data.splines[0].points]; kn = W.matrix_world @ W.data.splines[0].points[len(W.data.splines[0].points) // 2].co.xyz; act.append(np.array([list(q[0].lerp(q[-1], t)) for t in np.linspace(0, 1, 7)] + [list(q[0].lerp(kn, t)) for t in (.12, .25, .4, .55)]))
+    if len(act) == 2: return act, kind
     for o in c.children_recursive:
         if o.type == 'MESH' and '_body_blegs' in o.name and not o.name.endswith('_SHW') and rr.shown(o):
             C = rr.Card(o)
@@ -31,7 +36,7 @@ def footpts(c):
                     if len(ys):
                         y0 = ys.min(); xs = np.nonzero(s[y0:y0 + max(int(h * .02), 2)].any(0))[0]; an = np.nonzero(s[min(y0 + int(h * .06), ys.max())])[0]
                         _PX[im].append(np.array([((x + a + .5) / w, (y0 + 1.5) / h, 1.) for x in np.linspace(xs.min(), xs.max(), 7)] + [((an.mean() + a + .5) / w, (y0 + h * k) / h, 1.) for k in (.03, .06, .1, .15)]))
-            r = [(p @ C.V) @ C.M[:3, :3].T + C.M[:3, 3] for p in _PX[im]]
+            r = [(p @ C.V + rr.bent(o, p)) @ C.M[:3, :3].T + C.M[:3, 3] for p in _PX[im]]
             if len(r) == 2: return r, 'card'
     return None, None
 def main():

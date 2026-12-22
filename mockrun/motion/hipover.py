@@ -5,15 +5,16 @@ All in head widths (HW), measured along the picture from the middle of the lowes
   OFFFEET  a standing person's coat bottom is not between the two feet (more than .04 outside): the body leans off its own legs
   SLIDE    on standing legs the coat's bottom slides more than SLIDEMAX (.2) over the hips within 24 frames: the body moves and the legs stay behind
   LEGOFF   a hip lies below the painted coat, or outside it by more than .03: the leg is not attached
+People whose head is under 6 % of the picture's width are skipped (nobody can see it).
 Needs 3 frames in a row. Walking legs are tested for HIPEDGE and LEGOFF only. Limits set by eye on version 2: they fail the owner's frames and pass the queue people Q called clean;
-it cannot run on a Rick video. A planned odd pose: contacts event {"kind": "lean", "char", "f0", "f1", "why"} (SLIDE and OFFFEET only). Result line: HIPOVER OK / FAIL / NOT RUN."""
+it cannot run on a Rick video. A planned odd pose: contacts event {"kind": "lean", "char", "f0", "f1", "why"} (SLIDE and OFFFEET only; a push or pull with the feet braced counts as one). Result line: HIPOVER OK / FAIL / NOT RUN."""
 import bpy, re, sys, os, json
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rigread as rr
-E_ = lambda k, d: float(os.environ.get(k, d)); HIPMAX, SLIDEMAX, RUN = E_('HIPMAX', .19), E_('SLIDEMAX', .2), 3
+E_ = lambda k, d: float(os.environ.get(k, d)); HIPMAX, SLIDEMAX, RUN = E_('HIPMAX', .19), E_('SLIDEMAX', .2), 3; SMALL = .06
 def main():
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]; out = next(x for x in a if x.endswith('.json')); ev = rr.events(a[a.index('--contacts') + 1]) if '--contacts' in a else rr.events_in()
-    sc = bpy.context.scene; S = rr.shots(); names = rr.people()[0]; bad, T, seen = {}, {}, 0; lean = {(e['char'], f) for e in ev if e.get('kind') == 'lean' and e.get('why') for f in range(e['f0'], e['f1'] + 1)}
+    sc = bpy.context.scene; S = rr.shots(); names = rr.people()[0]; bad, T, seen = {}, {}, 0; lean = {(e['char'], f) for e in ev if e.get('char') and (e.get('kind') == 'lean' and e.get('why') or e.get('kind') in ('push', 'pull')) for f in range(int(e.get('f0', e.get('grab', 0))), int(e.get('f1', e.get('release')) or e.get('f0', e.get('grab', 0))) + 1)}
     P = {n: [o for o in bpy.data.objects[n].children_recursive if o.type == 'MESH' and rr.TORSO.search(o.name) and '_SHW' not in o.name] for n in names}
     def hit(k, n, f, v): bad.setdefault((k, n), {})[f] = v
     for f in range(sc.frame_start, sc.frame_end + 1):
@@ -26,7 +27,9 @@ def main():
             if not L: continue
             p = rr.Card(t).points(33); see = rr.inframe(p, cam)
             if not see.any() or not rr.inframe(np.array([list(q[0]) for q in L]), cam).any(): continue
-            hw = rr.headw(bpy.data.objects[n]) / -(Q[2, :3] @ np.array(t.matrix_world.translation) + Q[2, 3]); s = scr(p) / hw; lo, H = s[:, 1].min(), np.ptp(s[:, 1]); b = s[s[:, 1] < lo + .2 * H]; mid = (b[:, 0].min() + b[:, 0].max()) / 2
+            hw = rr.headw(bpy.data.objects[n]) / -(Q[2, :3] @ np.array(t.matrix_world.translation) + Q[2, 3])
+            if hw / (np.abs(np.array([v[:] for v in cam.data.view_frame(scene=sc)])[:, 0]).max() / abs(cam.data.view_frame(scene=sc)[0][2]) * 2) < SMALL: continue
+            s = scr(p) / hw; lo, H = s[:, 1].min(), np.ptp(s[:, 1]); b = s[s[:, 1] < lo + .2 * H]; mid = (b[:, 0].min() + b[:, 0].max()) / 2
             hip = np.array([scr(q[0])[0] / hw for q in L]); foot = np.array([scr(q[2])[0] / hw for q in L]); hx, fx = hip[:, 0] - mid, foot[:, 0] - mid; seen += 1
             T.setdefault(n, []).append((f, kind, float(hx.mean()), float(np.abs(hx).max()), float(fx.min()), float(fx.max())))
             if np.abs(hx).max() > HIPMAX: hit('HIPEDGE', n, f, float(hx[np.abs(hx).argmax()]))

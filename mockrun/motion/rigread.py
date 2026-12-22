@@ -100,6 +100,7 @@ def blocks(C, P, L, eps=.002):
                 if h[0] is not None and (m.matrix_world @ h[0] - Vector(p)).length > eps: out[i] = True
     return out
 _FT = {}
+_ACT, _BD = {}, {}
 def feet_before(c, f):
     """soles of the walk legs one frame earlier, from their curves' own keys (walk legs are keyed in world space)"""
     out = []
@@ -112,6 +113,18 @@ def feet_before(c, f):
             if k: q[i] = k.evaluate(f - 1)
         out.append(F.matrix_world @ Vector(q))
     return out
+def bent(o, uv):
+    """how far shape keys move the painted points uv [(u, v, 1)] of a card, in the card's own space (a leg card can lean or step by its keys)"""
+    K = o.data.shape_keys; uv = np.asarray(uv, float)[:, :2]; D = np.zeros((len(uv), 3))
+    if not K or not any(abs(k.value) > 1e-6 and not k.mute for k in K.key_blocks[1:]): return D
+    if o.name not in _BD or _BD[o.name][0] != len(K.key_blocks):
+        me = o.data; L = me.uv_layers.active; q = np.zeros((len(me.vertices), 2))
+        for l in me.loops: q[l.vertex_index] = L.data[l.index].uv[:]
+        C = {k.name: np.array([x.co[:] for x in k.data]) for k in K.key_blocks}; _BD[o.name] = (len(K.key_blocks), q, {k.name: C[k.name] - C[k.relative_key.name] for k in K.key_blocks[1:]})
+    _, q, M = _BD[o.name]; w = 1 / (((uv[:, None] - q[None]) ** 2).sum(2) + 1e-7) ** 3; w /= w.sum(1, keepdims=True)
+    for k in K.key_blocks[1:]:
+        if abs(k.value) > 1e-6 and not k.mute: D += k.value * (w @ M[k.name])
+    return D
 def feet(c, dg=None):
     """[(hip, knee, sole, toe)] of the two legs the camera sees: walk legs if they are on, else the painted leg card (knee None)"""
     L = {}
@@ -120,6 +133,14 @@ def feet(c, dg=None):
         if m and shown(o):
             F = O.get(c.name + '_wleg' + m.group(1) + 'F' + (m.group(2) or '')); p = [o.matrix_world @ x.co.xyz for x in o.data.splines[0].points]; q = [F.matrix_world @ x.co.xyz for x in F.data.splines[0].points] if F else [p[-1]] * 2; L[m.group(1)] = (p[0], p[1], q[0], q[-1])
     if len(L) == 2: return [L['+1'], L['-1']], 'walk'
+    act = []
+    for sd in ('+1', '-1'):                                        # drawn legs of the acting engine (perf.py): thigh, knee, sole; own foot curve
+        o, F = O.get(c.name + '_actleg' + sd), O.get(c.name + '_actfoot' + sd)
+        if o and shown(o) and len(o.data.splines[0].points) >= 3: p = [o.matrix_world @ x.co.xyz for x in o.data.splines[0].points]; q = [F.matrix_world @ x.co.xyz for x in F.data.splines[0].points] if F else [p[-1]]; act.append((p[0], p[len(p) // 2], q[0], q[-1]))
+    if len(act) == 2:
+        f = bpy.context.scene.frame_current; g, old, was = _ACT.get(c.name, (None, None, 'card'))
+        if g != f: was = 'walk' if g == f - 1 and max((a[2] - b).length for a, b in zip(act, old)) > .008 else 'card'; _ACT[c.name] = (f, [a[2].copy() for a in act], was)
+        return act, was                                            # standing unless a sole moved since the last frame
     for o in c.children_recursive:
         if o.type == 'MESH' and re.search(r'_body_blegs', o.name) and not o.name.endswith('_SHW') and shown(o):
             C = Card(o)
@@ -132,7 +153,7 @@ def feet(c, dg=None):
                     if len(ys): r.append([(np.nonzero(s[y])[0].mean() + a + .5, y + .5) for y in (ys.max(), ys.min())])
                 _FT[im] = [[(x / w, y / h, 1.) for x, y in q] for q in r]
             out = []
-            for q in _FT[im]: v = (np.array(q) @ C.V) @ C.M[:3, :3].T + C.M[:3, 3]; out.append((Vector(v[0]), None, Vector(v[1]), Vector(v[1])))
+            for q in _FT[im]: v = (np.array(q) @ C.V + bent(o, q)) @ C.M[:3, :3].T + C.M[:3, 3]; out.append((Vector(v[0]), None, Vector(v[1]), Vector(v[1])))
             if len(out) == 2: return out, 'card'
     return None, None
 def reach(C, p, L):

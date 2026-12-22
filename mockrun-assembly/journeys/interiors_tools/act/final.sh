@@ -8,3 +8,4 @@ $R /tmp/lf/$J.b.blend /tmp/sc/sleeves_cuff.py /tmp/lf/$J.sl.blend --roll "$ROLL"
 /home/user/bpyenv/bin/python /tmp/sn/shadowfix.py /tmp/lf/$J.sl.blend /tmp/lf/$J.c.blend 2>&1 | grep "^SHADOWFIX" | cut -c1-250
 $R /tmp/lf/$J.c.blend /tmp/mo/embed_inputs.py $C /tmp/kplan.json 2>&1 | grep -v Read | tail -2
 /home/user/bpyenv/bin/python act/details.py /tmp/lf/$J.c.blend $J | grep DETAILS
+/home/user/bpyenv/bin/python /tmp/sc/hem_clean.py /tmp/lf/$J.c.blend /tmp/lf/$J.h.blend | grep -i hem; mv /tmp/lf/$J.h.blend /tmp/lf/$J.c.blend; /home/user/bpyenv/bin/python /tmp/sc/hem_clean.py --check /tmp/lf/$J.c.blend | grep HEMCHECK

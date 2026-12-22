@@ -1,1 +1,75 @@
-[]
+[
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h3-1",
+  "prop": "egg_S10",
+  "grab": 772,
+  "release": 787,
+  "kind": "hold"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h3-1",
+  "prop": "spoon_S10",
+  "grab": 845,
+  "release": 874,
+  "kind": "hold"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h3-1",
+  "prop": "spoon_S10",
+  "grab": 874,
+  "release": 888,
+  "kind": "hold",
+  "present": true
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h31",
+  "prop": "S10_doughball0",
+  "grab": 809,
+  "release": 811,
+  "kind": "push"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h31",
+  "prop": "S10_doughball1",
+  "grab": 817,
+  "release": 819,
+  "kind": "push"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h31",
+  "prop": "S10_doughball2",
+  "grab": 825,
+  "release": 827,
+  "kind": "push"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h31",
+  "prop": "S11_peel_handle",
+  "grab": 888,
+  "release": 917,
+  "kind": "hold"
+ },
+ {
+  "shot": "S10",
+  "char": "S10_monk",
+  "hand": "h3-1",
+  "prop": "S11_peel_handle",
+  "grab": 917,
+  "release": 931,
+  "kind": "hold"
+ }
+]

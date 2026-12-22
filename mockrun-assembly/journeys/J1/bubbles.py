@@ -21,7 +21,7 @@ def cloud(d):
     for x, y, r in lobes: d.ellipse(P((x - r + 11, y - r + 35), (x + r - 11, y + r + 13)), fill=WH)
     d.rounded_rectangle(P((86, 80), (426, 330)), 60 * S, fill=WH)
 def house(d):
-    d.rectangle(P((330, 98), (358, 160)), fill=(150, 84, 58, 255), outline=INK, width=9 * S)
+    d.rectangle(P((304, 92), (334, 176)), fill=(150, 84, 58, 255), outline=INK, width=9 * S)
     poly(d, [(170, 190), (342, 190), (342, 316), (170, 316)], (244, 214, 160, 255)); poly(d, [(142, 196), (256, 92), (370, 196)], (196, 66, 48, 255))
     d.rectangle(P((236, 240), (280, 316)), fill=(122, 74, 42, 255), outline=INK, width=8 * S); d.rectangle(P((188, 214), (222, 248)), fill=(124, 196, 232, 255), outline=INK, width=7 * S); d.rectangle(P((292, 214), (326, 248)), fill=(124, 196, 232, 255), outline=INK, width=7 * S)
 def bedp(d):

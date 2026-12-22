@@ -27,7 +27,7 @@ HINGE = {'R': Vector((1.6, 3.55, 0)), 'L': Vector((-1.6, 3.55, 0))}; LEAF = {'R'
 def theta(f):
     if f < P38:                                                   # two heaves that each win a few degrees, then the run
         return 52. - 5. * ease((f - 8) / 7.) - 5.5 * ease((f - 23) / 7.) - .2 * math.sin(f * 1.3)
-    if f <= SLAM: u = (f - P38) / (SLAM - P38); return 41.5 * (1 - (.35 * u + .65 * u ** 2.2))
+    if f <= SLAM: u = (f - P38) / (SLAM - P38); return 41.5 * (1 - (.25 * u + .75 * u ** 2.9))
     if f <= 68: return 2.4 * math.sin(math.pi * (f - SLAM) / 4.) * math.exp(-(f - SLAM) / 4.) if f - SLAM < 4 else 0.
     return 0.
 for s_, lf in LEAF.items():
@@ -156,7 +156,7 @@ BR = track([(0, (-.045, -.05, -17)), (7, (-.03, -.07, -13)), (12, (-.066, -.045,
     (77, (.0, -.035, 3)), (84, (.05, -.035, 10)), (91, (.055, -.055, 14)), (97, (.045, -.04, 9)), (103, (-.02, -.02, -4), 'S'), (109, (.0, -.03, 4)), (120, (.012, -.04, 5)), (135, (.02, -.046, 6)), (150, (.01, -.038, 4)), (165, (.02, -.045, 6)),
     (178, (.0, -.05, 2)), (182, (.0, -.07, 0)), (186, (.0, .005, -3), 'S'), (192, (.0, -.005, -2)), (196, (.0, -.045, 3)), (202, (.0, -.02, 5)), (261, (.0, -.02, 5))])
 HR = track([(0, (.0, -.02, 5)), (14, (.0, -.03, 2)), (27, (.0, -.015, 7)), (34, (.02, .012, 14)), (38, (.0, -.01, 6)), (44, (-.01, -.035, -2), 'S'), (57, (-.01, -.03, 0)), (62, (-.075, -.045, -20), 'S'), (67, (.01, .0, 5)), (69, (.01, -.035, 9)), (71, (-.03, -.01, -13), 'S'), (73, (.016, -.008, 11)), (75, (-.012, -.004, -5)), (78, (.02, -.01, 7)), (84, (.03, -.02, 9)), (91, (.03, -.03, 13)),
-    (95, (.0, .0, 4)), (103, (-.01, .01, -5), 'S'), (110, (.0, .0, -4)), (135, (-.012, .0, -7)), (150, (-.004, .004, -5)), (170, (-.01, .0, -7)), (180, (.0, -.01, 0)), (186, (-.01, .02, -12), 'S'), (192, (-.01, .02, -12)), (198, (.0, -.01, 4)), (261, (.0, 0, 0))])
+    (95, (.0, .0, 4)), (103, (-.01, .01, -5), 'S'), (110, (.0, .0, -4)), (135, (-.012, .0, -7)), (150, (-.004, .004, -5)), (170, (-.01, .0, -7)), (180, (.0, -.01, 0)), (186, (-.012, .008, -7), 'S'), (192, (-.012, .006, -7)), (198, (.0, -.01, 4)), (261, (.0, 0, 0))])
 YR = track([(0, -60), (62, -60), (64, -30, 'L'), (66, 0, 'L'), (70, 45, 'L'), (100, 45), (104, 30), (178, 30), (182, 0), (194, 0), (199, 60, 'L'), (261, 60)])
 BL = track([(0, (.045, -.05, 16)), (8, (.03, -.072, 12)), (13, (.066, -.045, 24), 'S'), (20, (.05, -.055, 18)), (24, (.03, -.075, 12)), (29, (.07, -.045, 25), 'S'), (33, (.025, -.08, 12)), (38, (.04, -.082, 15)), (45, (.075, -.05, 23), 'S'), (57, (.08, -.042, 23)), (62, (.02, -.02, 9), 'S'), (67, (.0, -.06, -3)), (74, (.0, -.045, -2)), (80, (.0, .0, 0)), (166, (.0, .004, 0)), (170, (.0, -.02, 2)), (180, (.0, -.014, 2)), (183, (.0, .012, -2)), (261, (.0, .006, 0))])
 HL = track([(0, (.0, -.022, -5)), (12, (.0, -.03, -2)), (26, (.0, -.016, -6)), (33, (-.02, .01, -13)), (38, (.0, -.01, -6)), (45, (.01, -.035, 2), 'S'), (58, (.01, -.03, 0)), (63, (.075, -.045, 19), 'S'), (68, (.0, .0, -6)), (76, (.0, -.01, -4)), (82, (.0, .02, 0)), (166, (.0, .02, 0)), (170, (.0, -.01, 5)), (180, (.0, -.005, 5)), (184, (.0, .010, -3)), (261, (0, .008, 0))])
@@ -164,7 +164,7 @@ YL = track([(0, 60), (63, 60), (66, 30, 'L'), (69, 15), (80, 0), (180, 0), (184,
 FACER = [(0, 'effort'), (28, 'closed_annoyed'), (38, 'strain_red'), (48, 'effort'), (62, 'startle'), (66, 'phew'), (68, 'closed_annoyed'), (76, 'side_eye'), (84, 'effort'), (92, 'smug_grin'), (108, 'sly'), (128, 'side_eye'), (150, 'smug'), (172, 'smug_grin'), (186, 'grin'), (194, 'smug'), (204, 'whistle')]
 FACEL = [(0, 'strain_red'), (20, 'effort'), (28, 'closed_annoyed'), (38, 'effort'), (62, 'startle'), (65, 'phew'), (78, 'stern'), (128, 'blink'), (131, 'stern'), (160, 'determined'), (168, 'annoyed'), (181, 'proud'), (188, 'stern')]
 HOP = track([(60, 0), (64, .15, 'S'), (68, .0, 'I'), (70, .02, 'S'), (72, 0, 'I')]); SPINR = track([(60, 0), (65, 30, 'S'), (68, 15), (71, 13)]); SPINL = track([(60, 0), (65, -26, 'S'), (68, -13), (71, -11)])
-HANG = track([(0, 200), (62, 200), (77, 90), (102, 90), (108, 60), (114, 172), (124, 188), (134, 174), (146, 184), (160, 178), (182, 178), (186, 20, 'S'), (192, 200), (196, 178), (261, 178)])
+HANG = track([(0, 200), (62, 200), (77, 90), (102, 90), (108, 60), (114, 172), (124, 188), (134, 174), (146, 184), (160, 178), (182, 178), (185, 156), (188, 202), (191, 162), (194, 190), (198, 178), (261, 178)])
 PR, PLl, KK, KQ = {}, {}, {}, {}
 def facef(seq, f): return [k for g_, k in seq if g_ <= f][-1]
 def gait(s_, f, w):
@@ -215,13 +215,11 @@ for f in FR:
         t = ease((f - 64) / 12.); a0 = bodyworld(f, (-.02, -.09, .02 + .13 * math.sin(math.pi * t))); KK[f] = a0.lerp(KOUT, t); KQ[f] = qflat(f, 185 - 150 * ease((f - 64) / 7.)).slerp(qdir(Vector((0, 1, 0))), ease((f - 69) / 8.))
     elif f <= 102: k_, r_ = lockkey(f); KK[f] = k_; KQ[f] = qdir(Vector((0, 1, 0)), r_)
     else:
-        q = {True: (.02, .13)}[True]; hx = track([(102, (.05, .16)), (107, (.03, .20)), (114, (-.02, .09)), (178, (-.02, .09)), (182, (-.07, -.03)), (185, (-.17, .30), 'S'), (189, (-.20, .20)), (194, (-.20, .24)), (196, (-.18, .12), 'S'), (202, (-.10, -.04))])(f)
+        q = {True: (.02, .13)}[True]; hx = track([(102, (.05, .16)), (107, (.03, .20)), (114, (-.02, .09)), (178, (-.02, .09)), (185, (-.13, .15), 'S'), (194, (-.135, .145)), (202, (-.10, -.04))])(f)
         if 111 <= f < 182: am_ = ease((f - 111) / 6.) * ease((182 - f) / 6.); hx = (hx[0] - .05 * am_ * (1 - math.cos((f - 111) * .27)) , hx[1] + .055 * am_ * (1 - math.cos((f - 111) * .27)))      # weighs the key in his hand
         if f >= W0['R']: g_ = p['hand'][-1]; e_ = ease((f - W0['R']) / 5.); hx = (hx[0] * (1 - e_) + g_[0] * e_, hx[1] * (1 - e_) + g_[1] * e_)
         w_ = bodyworld(f, (hx[0], -.070, hx[1])); t = ease((f - 102) / 5.); KK[f] = KOUT.lerp(w_, t); KQ[f] = qdir(Vector((0, 1, 0))).slerp(qflat(f, HANG(f)[0]), t)
         X, Y = A.axes(f, p['pos']); p['hand'][-1] = (hx[0] - .012, hx[1] - .02) if t >= 1 else tuple(KK[f] - Y * .055 * (1 - t) - Y * .016 * t - X * .02 + Vector((0, 0, -.022))); p['held'] = True
-        if 185 < f < 195:                                                                                       # the toss: up, two turns, back into the hand
-            u = (f - 185) / 10.; a0, b0 = bodyworld(185, (-.17, -.086, .30)), bodyworld(195, (-.19, -.086, .20)); KK[f] = a0.lerp(b0, u) + Vector((0, 0, .46 * 4 * u * (1 - u))); KQ[f] = qflat(f, 20 + 720 * u)
         continue
     X, Y = A.axes(f, p['pos']); p['hand'][-1] = tuple(KK[f] - Y * .055 - X * .03 + Vector((0, 0, -.022)))      # the mitten closes over the ring, in front of it
 kroot.rotation_quaternion = KQ[0]; qs = []; prev = None
@@ -231,6 +229,7 @@ for f in FR:
     qs.append(tuple(q)); prev = q
 keys(kroot, 'location', FR, [tuple(KK[f]) for f in FR]); keys(kroot, 'rotation_quaternion', FR, qs)
 if COAST:
+    outby = lambda f: .088 * (1 - sum(f >= h_ for h_ in HITS) / 4.)                                             # a long nail, a quarter further in with every blow
     B, ham = ACT['L'], O['COAST_hammer']; N0 = O['COAST_nail_0'].matrix_world.translation + Vector((0, -.036, 0)); HL_ = .265; HITS = (223, 232, 241, 249)
     p0 = gnd(Vector((N0.x - .54, -400.42, 0))); FB = {-1: gnd(Vector((N0.x - .72, -400.50, 0))), 1: gnd(Vector((N0.x - .33, -400.36, 0)))}          # one foot up on the step
     def blow(f):
@@ -246,12 +245,12 @@ if COAST:
         d = dict(PLl[f]); bk = ease((f - 233) / 5.); st_ = [(217, 223), (235, 241)]; up_ = max([math.sin(math.pi * (f - a_) / (b_ - a_)) for a_, b_ in st_ if a_ <= f <= b_] or [0.]); FBk = {-1: gnd(FB[-1] + Vector((-.13 * bk, 0, 0))), 1: FB[1]}; pb = gnd(p0 + Vector((-.05 * k + .035 * (1 - k) - .03 * bk, 0, 0))); pb.z = p0.z
         d.update(pos=pb, body=b, yaw=60 if not last or f < HITS[-1] + 5 else 30, foot=FBk, lift={-1: (.05 * math.sin(math.pi * bk), .03 * (1 - k)), 1: (.085 * up_, 0.)}, arm=.21, low=k < .5, face='smug_grin' if last else 'effort' if hit else 'determined')
         if last: e_ = ease((f - HITS[-1] - 2) / 5.); b = (.02 - .03 * e_, -.04 + .03 * e_, 9 - 12 * e_); h = (.0, .01 * e_, 2 - 8 * e_)
-        d['body'], d['head'] = b, h; ups = B.world(f, pb, B.from_body(Vector((-.27, -.12, .15)), b)); g_ = ghit.lerp(ups, k) + Vector((0, -.12 * math.sin(math.pi * k), -.05 * math.sin(math.pi * k))); q_ = q_hit.slerp(q_mid, k * 2) if k < .5 else q_mid.slerp(q_up, k * 2 - 1)      # a flat swing from the side, so hand and hammer never pass his face
+        d['body'], d['head'] = b, h; ups = B.world(f, pb, B.from_body(Vector((-.27, -.12, .15)), b)); gh_ = ghit + Vector((0, -outby(f), 0)); g_ = gh_.lerp(ups, k) + Vector((0, -.12 * math.sin(math.pi * k), -.05 * math.sin(math.pi * k))); q_ = q_hit.slerp(q_mid, k * 2) if k < .5 else q_mid.slerp(q_up, k * 2 - 1)      # a flat swing from the side, so hand and hammer never pass his face
         if last: e2 = ease((f - HITS[-1] - 2) / 6.); g_ = ghit.lerp(B.world(f, pb, B.from_body(Vector((-.12, -.09, -.03)), b)), e2); q_ = q_hit.slerp(q_mid, e2 * 2) if e2 < .5 else q_mid.slerp(q_rest, e2 * 2 - 1)
         since = min([f - h_ for h_ in HITS if f >= h_] or [99]); hop = .06 * math.sin(math.pi * min(1, since / 6.)) if since < 6 else 0; d['hat'] = (0., hop, -6 - 9 * (hop / .06))
         X, Y = B.axes(f, pb); d['hand'] = {-1: tuple(g_ - Y * .05), 1: (.12, -.02)}; PLl[f] = d; HK.append(tuple(g_)); HQ.append(tuple(q_))
     ham.parent = None; ham.rotation_mode = 'QUATERNION'; ham.scale = (1.15,) * 3; keys(ham, 'location', list(range(C0, C1)), HK); keys(ham, 'rotation_quaternion', list(range(C0, C1)), HQ)
-    nail = O['COAST_nail_0']; mw = nail.matrix_world.copy(); nail.parent = None; nail.matrix_world = mw; outby = lambda f: .042 * (1 - sum(f >= h_ for h_ in HITS) / 4.); keys(nail, 'location', list(range(C0, C1)), [tuple(mw.translation + Vector((0, -outby(f), 0))) for f in range(C0, C1)])
+    nail = O['COAST_nail_0']; mw = nail.matrix_world.copy(); nail.parent = None; nail.matrix_world = mw; y0_ = min((mw @ v.co).y for v in nail.data.vertices); nail.scale.z *= 2.3; bpy.context.view_layer.update(); y1_ = min((nail.matrix_world @ v.co).y for v in nail.data.vertices); mw.translation.y += y0_ - y1_; keys(nail, 'location', list(range(C0, C1)), [tuple(mw.translation + Vector((0, -outby(f), 0))) for f in range(C0, C1)])
 SHOWR = [f for f in range(0, END) if not (COAST and C0 <= f < C1)]
 for o in kp: vis(o, set(SHOWR))
 ACT['R'].build(PR, SHOWR); ACT['L'].build(PLl, range(0, END))
@@ -273,7 +272,7 @@ for k in range(16):
 rg = random.Random(9); GRIT = [ink('grit_a', (.62, .54, .42)), ink('grit_b', (.36, .30, .24))]; A = ACT['R']; A.P = PR; TOPZ = lambda f: A.from_body(Vector((PR[f]['head'][0], 0, .352 + PR[f]['head'][1] + .43)), PR[f]['body'])
 for k in range(26):
     on = k < 15; r = rg.uniform(.011, .021); t0 = SLAM + 1 + rg.randint(0, 4); land = 67 + k % 3; gx = rg.uniform(-.12, .12) if on else rg.uniform(-.55, .30); me = bpy.data.meshes.new('grit')
-    me.from_pydata([(r * rg.uniform(.7, 1.15) * math.cos(rad(t_)), 0, r * rg.uniform(.7, 1.15) * math.sin(rad(t_))) for t_ in range(0, 360, 60)], [], [tuple(range(6))]); me.materials.append(GRIT[k % 3 == 0]); o = bpy.data.objects.new(f'J1_grit{k}', me); link(o, bodylike); o.visible_shadow = False; o.rotation_mode = 'XYZ'; L_, Q_ = [], []; off_ = 71 + k % 3; end = off_ + 8 if on else land + 9
+    me.from_pydata([(r * rg.uniform(.7, 1.15) * math.cos(rad(t_)), 0, r * rg.uniform(.7, 1.15) * math.sin(rad(t_))) for t_ in range(0, 360, 60)], [], [tuple(range(6))]); me.materials.append(GRIT[k % 3 == 0]); o = bpy.data.objects.new(f'J1_grit{k}', me); link(o, bodylike); o.visible_shadow = False; o.rotation_mode = 'XYZ'; L_, Q_ = [], []; off_ = 71 + k % 3; end = off_ + 5 if on else land + 9
     Fk = list(range(t0, end))
     for f in Fk:
         X, Y = A.axes(f, PR[f]['pos'])
@@ -281,7 +280,7 @@ for k in range(26):
             top = A.world(f, PR[f]['pos'], TOPZ(min(f, off_))) + X * gx - Y * (.10 + .002 * k) - Vector((0, 0, 1.2 * gx * gx))
             if f < land: u = (f - t0) / (land - t0); p = top + Vector((0, 0, 1.25 * (1 - u * u)))
             elif f < off_: p = top
-            else: v = f - off_; s_ = 1 if (k + off_) % 2 else -1; p = top + X * s_ * (.075 * v + .008 * (k % 4)) + Vector((0, 0, .05 * v - .022 * v * v))
+            else: v = f - off_; s_ = 1 if (k + off_) % 2 else -1; p = top + X * s_ * ((.05 if s_ < 0 else .034) * v + .008 * (k % 4)) + Vector((0, 0, .055 * v - .030 * v * v))
         else:
             q = PR[f]['pos'] + X * (gx - .25) - Y * (.12 + .004 * k); u = min(1., (f - t0) / (land - t0)); p = Vector((q.x, q.y, q.z + 2.3 * (1 - u * u) + .02 + (.05 * math.sin(min(1, (f - land) / 5.) * math.pi) if f > land else 0)))
         L_.append(tuple(p)); d_ = -Y; Q_.append((0, .5 * f * (1 if k % 2 else -1), math.atan2(d_.x, -d_.y)))
@@ -291,20 +290,31 @@ for k in range(26):
 RR = .125; bpy.ops.mesh.primitive_torus_add(major_radius=RR, minor_radius=.020, major_segments=40, minor_segments=10); ring = bpy.context.object; ring.name = 'J1_gate_ring'; ring.data.materials.append(pbr('ring_iron', (.13, .12, .13), .5, .42)); bpy.ops.object.shade_smooth(); link(ring, setlike)
 bolt = prism('J1_ring_bolt', [(.035 * math.cos(rad(t)), .035 * math.sin(rad(t))) for t in range(0, 360, 24)], -.05, .01, ring.data.materials[0]); mk = O['S01_monk'].matrix_world.translation.copy()
 ld = {f: leaf_pt('L', f, 1.28, .045) for f in FR}; bolt.rotation_mode = 'XYZ'; keys(bolt, 'location', FR, [tuple(leaf_pt('L', f, 1.28, 0.) + Vector((0, 0, 1.60))) for f in FR]); keys(bolt, 'rotation_euler', FR, [(0, 0, -rad(abs(theta(f)))) for f in FR])
-start = ld[SLAM].copy(); drop = Vector((start.x + .05, start.y - .30, 0)); stop = Vector((mk.x + .42, mk.y - .30, 0)); RF0, RF1 = 112, 146; dirv = (stop - drop).normalized(); perp = Vector((dirv.y, -dirv.x, 0)); L_, Q_ = [], []
+start = ld[SLAM].copy(); drop = Vector((start.x + .05, start.y - .30, 0)); stop = Vector((mk.x + .42, mk.y - .30, 0)); RF0, RF1 = 112, 146; RD0, RD1, RL0 = 62, 73, 71; dirv = (stop - drop).normalized(); perp = Vector((dirv.y, -dirv.x, 0)); L_, Q_ = [], []
 CTRL = Vector((mk.x - .95, mk.y - .75, 0)); way = lambda t: drop * (1 - t) ** 2 + CTRL * (2 * t * (1 - t)) + stop * t ** 2; WL = sum((way((i + 1) / 40.) - way(i / 40.)).length for i in range(40)); dirv = (CTRL - drop).normalized()      # a bow round his feet, on the camera's side
 zr = lambda p: gnd(Vector((p.x, p.y, 0))).z
 q_door = Quaternion((1, 0, 0), rad(90)); q_roll = Matrix((dirv, Vector((0, 0, 1)), dirv.cross(Vector((0, 0, 1))))).transposed().to_quaternion(); q_flat = Quaternion((0, 0, 1), .6)
 for f in FR:
-    if f < 74: th = -abs(theta(f)); sw = math.radians(16 * math.sin((f - SLAM) * 1.1) * math.exp(-(f - SLAM) / 7.)) if f > SLAM else 0; nl = Vector((-math.sin(rad(-th)), -math.cos(rad(-th)), 0)); L_.append(ld[f] + nl * .02 + Vector((math.sin(sw) * RR, 0, 1.60 - math.cos(sw) * RR))); Q_.append(Quaternion((0, 0, 1), rad(th)) @ q_door); continue
-    if f < 84: u = (f - 74) / 10.; p = start.lerp(drop, u); z1 = zr(drop) + RR + .02; z0 = 1.60 - RR; L_.append(Vector((p.x, p.y, max(z1, z0 - (z0 - z1) * (u * 1.25) ** 2) + (.07 * math.sin(math.pi * (u - .8) / .2) if u > .8 else 0)))); Q_.append(q_door.slerp(q_roll, min(1, u * 1.3))); continue
+    if f < RD0: th = -abs(theta(f)); sw = math.radians(16 * math.sin((f - SLAM) * 1.1) * math.exp(-(f - SLAM) / 7.)) if f > SLAM else 0; nl = Vector((-math.sin(rad(-th)), -math.cos(rad(-th)), 0)); L_.append(ld[f] + nl * .02 + Vector((math.sin(sw) * RR, 0, 1.60 - math.cos(sw) * RR))); Q_.append(Quaternion((0, 0, 1), rad(th)) @ q_door); continue
+    if f < RD1: u = (f - RD0) / float(RD1 - RD0); p = start.lerp(drop, u); z1 = zr(drop) + RR + .02; z0 = 1.60 - RR; L_.append(Vector((p.x, p.y, max(z1, z0 - (z0 - z1) * (u * 1.25) ** 2) + (.07 * math.sin(math.pi * (u - .8) / .2) if u > .8 else 0)))); Q_.append(q_door.slerp(q_roll, min(1, u * 1.3))); continue
     u = max(0., min(1., (f - RF0) / (RF1 - RF0))); s_ = 1 - (1 - u) ** 1.7; p = way(s_); roll = -s_ * WL / (RR + .02); tg = (way(min(1., s_ + .02)) - way(max(0., s_ - .02))).normalized(); q_roll = Matrix((tg, Vector((0, 0, 1)), tg.cross(Vector((0, 0, 1))))).transposed().to_quaternion(); z = zr(p)
     tip = ease((f - RF1) / 5.) if f > RF1 else 0; wob = math.sin((f - RF1) * 1.7) * .25 * math.exp(-(f - RF1 - 4) / 5.) if f > RF1 + 4 else 0
-    q = q_roll @ Quaternion((0, 0, 1), roll); L_.append(Vector((p.x, p.y, z + RR * math.cos(tip * math.pi / 2) + .023 + .02 * abs(wob)))); Q_.append(q.slerp(q_flat @ Quaternion((1, 0, 0), wob), tip))
+    ln = .22 * math.sin((f - RD1) * .75) * math.exp(-(f - RD1) / 9.) if f < RF0 else .20 * math.sin((f - 134) * math.pi / 4.) * ((f - 134) / 12.) if 134 < f < RF1 else 0.      # rocks on its edge after the bounce, and again before it tips
+    sd_ = tg.cross(Vector((0, 0, 1))); q = Quaternion(tg, ln) @ q_roll @ Quaternion((0, 0, 1), roll); p = p + sd_ * RR * math.sin(ln); L_.append(Vector((p.x, p.y, z + RR * math.cos(tip * math.pi / 2) * math.cos(ln) + .023 + .02 * abs(wob)))); Q_.append(q.slerp(q_flat @ Quaternion((1, 0, 0), wob), tip))
 ring.rotation_mode = 'QUATERNION'; qs = []; prev = None
 for q in Q_:
     if prev and prev.dot(q) < 0: q = -q
     qs.append(tuple(q)); prev = q
 keys(ring, 'location', FR, [tuple(p) for p in L_]); keys(ring, 'rotation_quaternion', FR, qs)
-json.dump({'slam': SLAM, 'cap_land': 68, 'ring_drop': 82, 'ring_flat': RF1 + 5, 'key_in': 84, 'key_turn': 91, 'key_out': 102, 'key_toss': 186, 'key_catch': 195, 'claps': [167, 170, 175], 'hammer': list(HITS) if COAST else []}, open(os.path.splitext(OUT)[0] + '.sounds.json', 'w'))
+# the camera leaves the lock a touch later, so the key is whole in the picture while it comes out
+cam_ = bpy.context.scene.camera; sx = track([(94, 0.), (102, .07), (108, 0.)]); cd = cam_.data; s0 = cd.shift_x; cd.animation_data_create(); fc_ = [c for c in (cd.animation_data.action.fcurves if cd.animation_data.action else []) if c.data_path == 'shift_x']
+base_ = {f: (fc_[0].evaluate(f) if fc_ else s0) for f in FR}; keys(cd, 'shift_x', FR, [(base_[f] + (sx(f)[0] if 94 <= f <= 108 else 0.),) for f in FR])
+for n in ('COAST_hammer_head', 'COAST_hammer_face'):                                                         # no white flash of sun on the hammer head
+    for m_ in (O[n].data.materials if n in O else []):
+        for nd in (m_.node_tree.nodes if m_ and m_.use_nodes else []):
+            if nd.type == 'BSDF_PRINCIPLED':
+                for k_, v_ in (('Roughness', .85), ('Metallic', .1), ('Specular IOR Level', .1)):
+                    for lk in list(nd.inputs[k_].links): m_.node_tree.links.remove(lk)
+                    nd.inputs[k_].default_value = v_
+json.dump({'slam': SLAM, 'cap_land': 68, 'ring_drop': RL0, 'ring_flat': RF1 + 5, 'key_in': 84, 'key_turn': 91, 'key_out': 102, 'key_dangle': [185, 188, 191], 'claps': [167, 170, 175], 'hammer': list(HITS) if COAST else []}, open(os.path.splitext(OUT)[0] + '.sounds.json', 'w'))
 bpy.context.view_layer.update(); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('ACT_SOLDIERS_OK', OUT)

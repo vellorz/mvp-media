@@ -125,6 +125,10 @@ def build(r, roll, hw, sag, swing, patch):
             d = p - T[0]; n = np.cross(T[1], T[2]); n = n if n @ v > 0 else -n; dep = d @ n
             if dep < 0 and abs(d @ T[1]) < T[3] * 1.5 and abs(d @ T[2]) < T[4] * 1.4: rad, st = ARM * hw * .53, .0022 * hw / .45; cap = max(-dep * .95, rad * 1.3); off = min(off, rad + (cap - rad) * (off - unit + st) / (11 * st))    # squeezed between the arm line and the body; the layers stay in order
         return off
+    def soft(s, across, x):                 # 1 = full ink; 0 = none: start of the sleeve, seen inside the coat
+        if T is None: return 1.
+        p, _, n, _, _ = at(s); d = p + n * across * hw - T[0]; q = (d @ T[1] / (T[3])) ** 2
+        return 1 - (1 - ease((q - .25) / .3)) * (1 - ease((x - .25) / .4))
     unit = ARM * hw * 1.15; VX = []
     def put(s, along, across, layer):
         p, t, n, v, _ = at(s); off = lift(p, v, unit + layer * .0022 * hw / .45) if layer > -5 else -unit - .002; return p + t * along * hw + n * across * hw + v * off
@@ -134,10 +138,11 @@ def build(r, roll, hw, sag, swing, patch):
         w = flare(x); g = at(s)[4]; hang = .42 * wide * x ** 2 * abs(g); lag = swing * wide * x ** 2
         edge.append((s, w * (1 + (hang if g > 0 else -hang * .5)) + lag, w * (1 + (hang if g < 0 else -hang * .5)) - lag))
     for grow, layer in ((0, 3), (INKW, 1)):   # cloth, then its ink
-        for i, (s, wp, wn) in enumerate(edge): b = -grow if i == 0 else 0; VX += [put(s, b, wp + grow, layer), put(s, b, -wn - grow, layer)]
+        for i, (s, wp, wn) in enumerate(edge):  # over the chest the cloth runs into the robe: no line round the shoulder, it grows in along the arm (a closed line read as a mitten, R 22 Dec)
+            b = -grow if i == 0 else 0; gs = [grow * soft(s, q, i / (N - 1)) if grow else 0. for q in (wp, -wn)]; VX += [put(s, b * min(gs) / grow if grow else 0, wp + gs[0], layer), put(s, b * min(gs) / grow if grow else 0, -wn - gs[1], layer)]
     # shoulder cap: half a disc
     for grow, layer in ((0, 3), (INKW, 1)):
-        for q in np.linspace(0, math.pi, 9): VX.append(put(0, -(.05 + grow) * math.sin(q), (flare(0) + grow) * math.cos(q), layer))
+        for q in np.linspace(0, math.pi, 9): g_ = grow * (soft(0, -.05 * math.sin(q), 0) if grow else 1); VX.append(put(0, -(.05 + g_) * math.sin(q), (flare(0) + g_) * math.cos(q), layer))
     s, wp, wn = edge[-1]; half, mid = (wp + wn) / 2, (wp - wn) / 2; thick = .020 + .030 * roll; out = .006 + .034 * roll; steps = 1 - abs(((roll * 3) % 1) * 2 - 1) if 0 < roll < 1 else 0; thick += .02 * steps
     Q = np.linspace(0, 2 * math.pi, NB, False); A, C = [np.sign(math.sin(q)) * abs(math.sin(q)) ** .4 for q in Q], [math.cos(q) for q in Q]
     for grow, layer in ((0, 7), (INKW * .85, 5)):     # hem / rolled band

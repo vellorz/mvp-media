@@ -51,7 +51,7 @@ YAW = track([(97, -120), (125, -120), (133, -30), (141, -30), (145, 30), (152, 3
     (272, 30), (320, 30), (376, 30), (381, 0), (403, 0), (406, -15), (408, -15), (411, 30), (414, 30), (417, 15), (429, 15), (431, 0), (459, 0), (463, 60, 'L'), (467, 60)])
 # hands. W -1 = his right (viewer's left; near side when he faces right), W 1 = the other. (x, z) in body space, elbow side sign
 HN = track([(97, (-.13, -.03)), (122, (-.13, -.02)), (131, (-.17, .06)), (137, (-.12, .02)), (152, (-.12, .0)),
-    (156, (-.03, .15), 'S'), (158, (-.055, .165)), (160, (-.03, .15)), (164, (-.075, .0)), (166, (-.10, .01)), (169, (-.0707, .055)), (172, (-.0707, .055)), (179, (-.30, .33), 'S'), (182, (-.305, .325)), (184, (-.275, .345), 'L'), (186, (-.325, .305), 'L'), (188, (-.28, .34), 'L'), (190, (-.31, .32), 'L'), (191, (-.305, .325)), (195, (-.20, .02)), (200, (-.19, -.0)),
+    (156, (-.03, .15), 'S'), (158, (-.055, .165)), (160, (-.03, .15)), (164, (-.075, .0)), (166, (-.10, .01)), (169, (-.0707, .055)), (172, (-.0707, .055)), (179, (-.30, .33), 'S'), (182, (-.305, .325)), (187, (-.297, .335)), (191, (-.305, .325)), (195, (-.20, .02)), (200, (-.19, -.0)),
     (210, (-.12, .08)), (222, (-.10, .11)), (240, (-.125, -.03)), (260, (-.12, -.05)), (261, (-.115, -.04), 'H'),
     (272, (-.10, -.05)), (278, (-.13, -.03)), (285, (-.005, .13), 'S'), (290, (.005, .14)), (296, (-.005, .13)), (298, (-.13, .11), 'S'), (304, (-.115, -.05)), (306, (-.118, -.045)),
     (311, (-.24, .40)), (315, (-.25, .43)), (320, (-.175, .335)), (322, (-.175, .33)), (324, (-.29, .20), 'S'), (328, (-.125, -.05)), 
@@ -61,7 +61,7 @@ HN = track([(97, (-.13, -.03)), (122, (-.13, -.02)), (131, (-.17, .06)), (137, (
     (451, (-.045, .10), 'S'), (456, (-.045, .10)), (459, (.0, .27)), (461, (.0, .262)), (464, (-.12, .02)), (467, (-.19, -.02))])
 EB_N = track([(272, -1)])
 HF = track([(97, (.12, -.02)), (122, (.12, .0)), (131, (.17, .06)), (137, (.05, .11)), (152, (.05, .11)), (156, (.12, -.02), 'S'), (160, (.045, .04)), (163, (.075, .03)), (166, (.05, .03)), (172, (.13, .02)), (179, (.18, .07), 'S'), (191, (.16, .05)), (195, (.125, -.03)), (200, (.122, -.035)),
-    (376, (.12, .0)), (382, (.155, .015)), (400, (.155, .02)), (407, (.05, .12)), (431, (.135, .0)), (446, (.14, .01)), (451, (.075, .115), 'S'), (456, (.075, .11)), (462, (.12, .0))])
+    (376, (.05, .02)), (380, (.115, .01)), (384, (.155, .015)), (400, (.155, .02)), (407, (.05, .12)), (431, (.135, .0)), (446, (.14, .01)), (451, (.075, .115), 'S'), (456, (.075, .11)), (462, (.12, .0))])
 # spoon: tilt in the hand (+ = bowl to the right), 0 = bowl straight up
 SP = track([(97, 0), (169, -14), (172, -14), (179, -5, 'S'), (186, 5), (191, 2), (195, 70), (200, 78), (209, 18), (222, 14), (240, 140), (260, 150), (261, 150, 'H'),
     (272, 150), (278, 120), (285, 6, 'S'), (296, 2), (298, -20, 'S'), (304, 196), (306, 190), (311, -26), (315, -34), (320, -30), (324, -60, 'S'), (328, -168), (331, -330), (333, -400), (338, -308), (340, -335), (344, -318), (357, -316),
@@ -195,21 +195,24 @@ def calm(d, r=3):
 AR = {-1: O[C + '_n3-1'].data.bevel_depth, 1: O[C + '_n31'].data.bevel_depth}
 LOG = []
 for w in (-1, 1):
-    ap, b1, b2, h3 = (O[C + n % w] for n in ('_ap%d', '_b3%d', '_b3b%d', '_h3%d')); K = {o: [] for o in (ap, b1, b2, h3)}; EL = {}
+    ap, b1, b2, h3 = (O[C + n % w] for n in ('_ap%d', '_b3%d', '_b3b%d', '_h3%d')); K = {o: [] for o in (ap, b1, b2, h3)}; EL = {}; DY = []; HZ_ = O[C + '_h3%d_hand' % w].location.z
     for f in FR_:
         q = P[f]['n'] if w == -1 else P[f]['r']; s_ = Vector((w * .062 * math.cos(rad(P[f]['y'])), 0, .285)); h_ = Vector((q[0], 0, q[1])); EL[f] = (solve(s_, h_, w) - (s_ + h_) / 2).dot(perp(h_ - s_))
     EL = calm(EL)
     for f in FR_:
-        nr = near(f); y = -.052 if nr == w or nr == 0 else .03; q = P[f]['n'] if w == -1 else P[f]['r']
+        nr = near(f); y = -.052 if (nr == w or nr == 0) and not (f >= 376 and CARD[f] * w > 0) else .03;      # half turned: the far arm comes out from behind him, it doesn't pop up on his front
+        q = P[f]['n'] if w == -1 else P[f]['r']
         S = Vector((w * .062 * math.cos(rad(P[f]['y'])), 0, .285)); H = Vector((q[0], 0, q[1])); E = (S + H) / 2 + perp(H - S) * EL[f]
         if w == -1:                                                                                     # hand in the collar: elbow out to the side and low, clear of chest and chin
             k_ = max(0., min(1., (f - 412) / 3., (427 - f) / 2.), min(1., (f - 456) / 2., (464 - f) / 2.)); E = E.lerp(S + Vector((-.125, 0, -.085)), k_)
         if (H - S).length > .343: LOG.append((f, w, round((H - S).length, 3)))
-        yh = y - .034 if q[1] > .2 or nr == w or nr == 0 else y
+        yh = y - .034 if (q[1] > .2 or nr == w or nr == 0) and y < 0 else y
         yh += .003 * w                                                                                    # the two hand cards never at one depth: where they overlap, one would cut the other out
-        if 429 <= f <= 457: yh = min(yh, -.086) - .022                                                      # mittens clear of the paper they hold
+        front = (w == -1 and 166 <= f <= 404) or 420 <= f <= 460                                            # the mitten round the spoon's handle or over the paper's edge: only the hand card comes forward, the cuff stays behind the prop
+        DY.append((0., .0005 + ((-.170 + .003 * w) - yh if front else 0.), HZ_))
         for o, v, yy in ((ap, S, -.022 if y < 0 else .02), (b1, E + (S - E) * .22, y), (b2, E + (H - E) * .22, y), (h3, H, yh)): K[o].append((v.x, yy, v.z))
     for o, v in K.items(): new_keys(o, 'location', FR_, v)
+    new_keys(O[C + '_h3%d_hand' % w], 'location', FR_, DY)
     show = {f for f in FR_ if near(f) in (0, w)}
     for n in ('_n3%d', '_h3%d_hand', '_n3cap%d', '_h3%d_hand_SHW'):
         if C + n % w in O: vis(O[C + n % w], show)
@@ -247,11 +250,11 @@ def body_child(name, src=None):
     o = src.copy(); o.data = src.data.copy(); o.name = name; o.animation_data_clear(); o.parent = lean; o.matrix_parent_inverse = Matrix.Identity(4); o.rotation_mode = 'XYZ'
     for c in list(o.constraints): o.constraints.remove(c)
     link(o); return o
-Y_HAND, Y_PROP = -.086, -.068; SPS = 1.2; BELT = 404
+Y_HAND, Y_PROP, Y_FRONT = -.086, -.068, -.148; SPS = 1.2; BELT = 404; GRAB = 174   # Y_FRONT: in front of both sleeves (their cloth reaches -.134)
 vis(O['spoon_S01'], set()); sp = body_child('spoon_act', O['spoon_S01']); sp.scale = (SPS,) * 3; L_, R_ = [], []
 for f in FR_:
     p = P[f]
-    if 172 <= f < BELT: y = Y_PROP; L_.append((p['n'][0], y, p['n'][1])); R_.append((0, rad(p['s']), 0))
+    if 172 <= f < BELT: y = Y_FRONT if GRAB <= f < 402 else Y_PROP; L_.append((p['n'][0], y, p['n'][1])); R_.append((0, rad(p['s']), 0))
     else: L_.append((max(-.0707, .1 * math.sin(rad(p['y'] - 45))), -.03, .055)); R_.append((0, rad(-14 + 8 * math.sin(f * .8) * (f > 459)), 0))   # tucked under the rope belt
 new_keys(sp, 'location', FR_, L_); new_keys(sp, 'rotation_euler', FR_, R_); vis(sp, set(FR_))
 
@@ -278,7 +281,7 @@ L_, R_, S_ = [], [], []
 for f in FR_:
     h = Vector((P[f]['n'][0], 0, P[f]['n'][1])); d = h - Q; free = 425 <= f <= 457; ln = FL_ if free else min(FL_, max(.012, d.length + (.018 if f < 425 else 0)))
     an = math.atan2(d.x, d.z) if d.length > .02 and not free else {425: .5, 426: .75, 427: .9, 428: .5}.get(f, .15); top = h + Vector((math.sin(an), 0, math.cos(an))) * .02
-    L_.append((top.x, Y_PROP, top.z)); R_.append((0, an, 0)); S_.append((1, 1, ln))
+    L_.append((top.x, Y_FRONT, top.z)); R_.append((0, an, 0)); S_.append((1, 1, ln))
 new_keys(fold, 'location', FR_, L_); new_keys(fold, 'rotation_euler', FR_, R_); new_keys(fold, 'scale', FR_, S_); vis(fold, set(range(420, 429)) | set(range(457, 461)))
 # the open sheet: flicks open upward from the mitten, is hugged to the chest, folds shut again
 vis(O['recipe_S05'], set()); pg = body_child('recipe_act', O['recipe_S05']); L_, R_, S_ = [], [], []
@@ -297,12 +300,11 @@ def blot(name, cx_, cy_, r, wob, cols):
         m_ = bpy.data.materials.new(name); m_.use_nodes = True; nt = m_.node_tree; nt.nodes.clear(); e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*c_, 1); u_ = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], u_.inputs[0]); me.materials.append(m_)
     for pl, k_ in zip(me.polygons, mi): pl.material_index = k_
     o = bpy.data.objects.new(name, me); link(o); o.parent = pg; o.visible_shadow = False; o.hide_render = True; STN.append(o)
-# used paper: a custard stain (upper right corner) and a floury thumbprint (lower left)
+# used paper: a custard stain in the upper right corner (the thumbprint was cut Dec 22: nobody could tell what it was)
 blot('stain_custard', .058, -.062, (.024, .020), .13, [(1., (.62, .33, .06)), (.80, (.80, .50, .10))]); blot('stain_drop', .028, -.082, (.006, .006), .1, [(1., (.62, .33, .06))])
-blot('thumb_flour', -.070, .066, (.019, .024), .04, [(1., (.93, .90, .84)), (.72, (.70, .56, .34)), (.56, (.93, .90, .84)), (.36, (.70, .56, .34)), (.20, (.93, .90, .84))])
-us = track([(428, .25), (431, 1.14, 'S'), (433, .95), (435, 1.0), (455, 1.0), (458, .3)]); cx = track([(428, (.05, .07)), (433, (.085, .095)), (446, (.085, .095)), (451, (.045, .065)), (457, (.045, .05))]); tw = track([(428, 22), (431, -5, 'S'), (434, 5), (440, 3), (446, 6), (451, -9), (456, -7)])
+us = track([(428, .60), (430, .64), (434, 1.10, 'S'), (436, .96), (438, 1.0), (451, 1.0), (454, .62), (457, .60)]); uw = track([(428, .60), (431, 1.0), (453, 1.0), (457, .62)]); cx = track([(427, (-.03, -.05)), (434, (.085, .095), 'S'), (446, (.085, .095)), (451, (.045, .065)), (454, (.045, .045)), (457, (.01, -.045))]); tw = track([(428, 22), (431, -5, 'S'), (434, 5), (440, 3), (446, 6), (451, -9), (456, -7)])
 for f in FR_:
-    u = us(f)[0]; c = cx(f); L_.append((P[f]['n'][0] + c[0], Y_PROP, P[f]['n'][1] + c[1] * (.4 + .6 * u))); R_.append((rad(90), rad(tw(f)[0]), 0)); S_.append((.78, 1.1 * u, 1))
+    u = us(f)[0]; c = cx(f); L_.append((P[f]['n'][0] + c[0], Y_FRONT, P[f]['n'][1] + c[1] * (.4 + .6 * u))); R_.append((rad(90), rad(tw(f)[0]), 0)); S_.append((.78 * uw(f)[0], 1.1 * u, 1))
 new_keys(pg, 'location', FR_, L_); new_keys(pg, 'rotation_euler', FR_, R_); new_keys(pg, 'scale', FR_, S_); vis(pg, set(range(429, 457))); [vis(o_, set(range(429, 457))) for o_ in STN]
 # flour jumps out of his hair where the spoon taps it
 import random
@@ -318,7 +320,7 @@ def disc(name, r, cols):
 MAT_ = {}
 for c_ in ((.88, .86, .80), (.45, .41, .36)):
     m_ = bpy.data.materials.new('flour'); m_.use_nodes = True; nt = m_.node_tree; nt.nodes.clear(); e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*c_, 1); u_ = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], u_.inputs[0]); MAT_[c_] = m_
-for hit, amt in ((392, 1.), (398, .75)):
+for hit, amt in ():        # flour puffs cut Dec 22 21:48Z: read as a small cloud with dots across his face
     p = P[hit]; a_ = rad(p['s']); src = Vector((p['n'][0] + .17 * 1.2 * math.sin(a_), 0, p['n'][1] + .17 * 1.2 * math.cos(a_)))
     for k in range(8):
         big = k < 2; r = (rf.uniform(.034, .042) * (1 if k == 0 else .6) if big else rf.uniform(.006, .011)) * amt; o = disc(f'flour{hit}_{k}', r, [(.007 if big else .003, (.45, .41, .36)), (0., (.88, .86, .80))]); sx = 0 if big else (k - 4.5) * .035; Lk = 10 if big else 9; vx, vz = ((-.03, -.13)[k] if big else rf.uniform(-.14, .05)), rf.uniform(.05, .11) if big else rf.uniform(.10, .20); Fk = [f for f in range(hit, hit + Lk) if f < 409]

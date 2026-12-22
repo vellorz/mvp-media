@@ -29,6 +29,6 @@ for o in OB:
         c.update()
 import json                                    # one supporting detail per shot, named for planneeds.py
 sc['details'] = json.dumps([dict(shot=s, what=w, has=h, f0=a, f1=b) for s, w, h, a, b in (
-    ('S01', 'grit trickles from the arch onto the cap, he blinks and shakes it off', 'J1_grit0', 61, 84), ('S02', 'the loose sleeve slips over the spoon hand, he shakes it back', 'S01_monk_sleeve-1', 173, 190),
-    ('S03', 'patch on the sleeve elbow, the sleeve slides to the elbow in the yawn', 'S01_monk_sleeve-1', 305, 322), ('S04', 'flour jumps out of his hair at each tap', 'flour392_0', 392, 408), ('S05', 'flour thumbprint and custard stain on the recipe', 'stain_custard', 429, 456))])
+    ('S01', 'grit trickles from the arch onto the cap, he blinks and shakes it off', 'J1_grit0', 61, 78), ('S02', 'the iron ring of the slammed door rolls past him and tips over', 'J1_gate_ring', 118, 160),
+    ('S03', 'patch on the sleeve elbow, the sleeve slides to the elbow in the yawn', 'S01_monk_sleeve-1', 305, 322), ('S04', 'he taps the spoon on his head, twice', 'S01_monk_sleeve-1', 389, 400), ('S05', 'flour thumbprint and custard stain on the recipe', 'stain_custard', 429, 456))])
 bpy.ops.wm.save_mainfile(compress=True); print('BODYSHADE_OK', len(OB), 'cards', n, 'card-frames turned')

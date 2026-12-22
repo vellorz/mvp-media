@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "shot": "S21",
+  "char": "S21_monk",
+  "hand": "h3-1",
+  "prop": "tart_S21",
+  "grab": 1509,
+  "release": 1516,
+  "kind": "hold",
+  "world": true
+ },
+ {
+  "shot": "S21",
+  "char": "S21_monk",
+  "hand": "h31",
+  "prop": "tart_S21",
+  "grab": 1524,
+  "release": 1529,
+  "kind": "hold",
+  "world": true
+ },
+ {
+  "shot": "S21",
+  "char": "S21_monk",
+  "hand": "h3-1",
+  "prop": "tart_S21",
+  "grab": 1538,
+  "release": 1585,
+  "kind": "hold",
+  "world": true
+ }
+]

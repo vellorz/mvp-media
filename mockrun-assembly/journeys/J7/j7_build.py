@@ -172,7 +172,7 @@ LEAK0 = next(o for o in vtop.all_objects if o.name.startswith('S2_vault_door_lea
 for o in vtop.all_objects:
     if o.parent == vroot and o.name.startswith(('S2_vault_table', 'S2_ironbox', 'S2_recipe_paper', 'S2_vault_lantern', 'S2_vault_halo')): o.location.y += 0.52
     if o.type == 'LIGHT' and o.name.startswith('S2_vault_door_leak'):   # daylight behind the open door dies as it shuts
-        for f, v in ((a, .35), (f_go + 4, .3), (f_slam, 0.0)): o.data.energy = LEAK0 * v; o.data.keyframe_insert('energy', frame=f)
+        for f, v in ((a, .35), (f_go + 2, .3), (f_go + 11, 0.0)): o.data.energy = LEAK0 * v; o.data.keyframe_insert('energy', frame=f)
     if o.type == 'LIGHT' and o.name.startswith('S2_vault_cold_fill'): o.data.energy *= float(os.environ.get('COLD23', '2.6'))
 box('S23_passage_wall', (-1.95, 0.9, 1.1), (0.05, 2.4, 2.6), mat('j7_passage', (0.20, 0.13, 0.08), 0.9), PROPS, 0, vroot)
 for o in vtop.all_objects:
@@ -229,7 +229,7 @@ filled = [o for o in tins if o.location.x < -1.2 and 2.2 < o.location.y < 2.4]
 for o in filled: o.location += Vector((0.62, 0.33, 0))
 tops = sorted([o for o in filled if o.name.startswith('S2_tin_dough_top')], key=lambda o: (o.location.y, o.location.x))
 bowl, bfill, bfill0 = one('S2_bowl.004'), one('S2_bowl_fill'), None
-BC = Vector((-0.24, 2.55, 0)); dv = BC - Vector((bowl.location.x, bowl.location.y, 0))
+BC = Vector((-0.20, 2.55, 0)); dv = BC - Vector((bowl.location.x, bowl.location.y, 0))
 for o in (bowl, bfill): o.location += dv
 for o in by('S2_egg') + by('S2_bowl'):
     if o is not bowl and -0.7 < o.location.x < -0.2 and 2.4 < o.location.y < 2.75: o.location += Vector((-0.12, -0.42, 0))
@@ -239,7 +239,7 @@ b1 = add_char('S24_baker1', kmap['S24']['baker_1'], 'S24', A_, ['content', 'dete
 b2 = add_char('S24_baker2', kmap['S24']['baker_2'], 'S24', B_, ['determined', 'proud', 'blink', 'smile', 'content', 'grin_closed_teeth', 'sigh', 'dot_sweat', 'grin', 'smug'])
 cust = add_char('S24_baker3', 'baker3', 'S24', C_, ['happy', 'content', 'grin', 'blink', 'smile', 'surprise', 'open_smile'])
 for ch in (b1, b2, cust):
-    r = ch['root']; r.location.z = ground(r.location.x, r.location.y); show_char(ch, (a, b), legs_ranges=[])   # the table hides the legs; two loose feet under it looked like a fault
+    r = ch['root']; r.location.z = ground(r.location.x, r.location.y) + {'S24_baker1': .10, 'S24_baker2': .08, 'S24_baker3': .12}[ch['inst']]; show_char(ch, (a, b), legs_ranges=[])   # the table hides the legs; two loose feet under it looked like a fault
 f_grab = f_burnt - 7; f_out = f_burnt + 3; f_show = f_burnt + 10       # hands on the tray, tray out, turned to us
 for ch, ks in ((b1, [[a, 15], [b, 15]]),
                (b2, [[a, -30], [f_grab - 13, -30], [f_grab - 11, -45], [f_grab - 8, -75], [f_out + 1, -75], [f_out + 3, -45], [f_out + 6, -15], [b, -15]]),
@@ -254,14 +254,14 @@ def body(ch, keys, sway=None):
     for f, x_, z_, t_ in keys:
         ln.location = l0 + Vector((x_, 0, z_)); ln.keyframe_insert('location', frame=int(f)); ln.rotation_euler.y = r0_ + math.radians(t_); ln.keyframe_insert('rotation_euler', frame=int(f))
 # A: presses with both hands in turn, the body drops into every press
-p0 = wf('made', a) - 1; PR = {'h3-1': [], 'h31': []}; BA = [(a, 0, .015, 0)]
+p0 = wf('made', a) - 1; PR = {'h3-1': [], 'h31': []}; BA = [(a, 0, .015, 0)]; tl_ = min(tops, key=lambda q: (q.location.x, q.location.y))   # one clear job (Q): left hand keeps the tins still, right hand presses
 for k in range(9):
     f = a + 4 + 7 * k
     if f > b - 4: break
     if f_out - 4 < f < f_show + 8: continue            # he stops and looks when the tray comes out
-    sd = -1 if k % 2 == 0 else 1; hd = 'h3-1' if sd < 0 else 'h31'; t = [q for q in tops if (q.location.x < -0.77) == (sd < 0)]; t = t[(k // 2) % len(t)]
+    sd = 1; hd = 'h31'; t = sorted([q for q in tops if q.location.x > -0.80], key=lambda q: (q.location.y, q.location.x)); t = t[k % len(t)]
     w = S(*t.location)
-    PR[hd] += [[f - 3, list(w + Vector((0, 0.0, 0.13)))], [f, list(w + Vector((0, 0.0, 0.035)))], [f + 2, list(w + Vector((0, 0.0, 0.035)))]]
+    PR[hd] += [[f - 3, list(w + Vector((0.02, 0.0, 0.10)))], [f, list(w + Vector((0, 0.0, 0.035)))], [f + 2, list(w + Vector((0, 0.0, 0.035)))]]
     BA += [(f - 3, sd * .012, .02, -sd * 2.0), (f + 1, sd * .03, -.045, sd * 5.0)]
     if k < 8:
         s0 = t.scale.copy()
@@ -269,6 +269,7 @@ for k in range(9):
             t.scale = (s0.x * (1.05 if sz < 1 else 1), s0.y * (1.05 if sz < 1 else 1), s0.z * sz); t.keyframe_insert('scale', frame=ff)
         t.scale = s0
 body(b1, BA + [(b, 0, 0, 0)])
+PR['h3-1'] = [[a, list(S(tl_.location.x - .05, tl_.location.y, tl_.location.z + .02))], [b - 1, list(S(tl_.location.x - .05, tl_.location.y, tl_.location.z + .02))]]
 for hd, pts in PR.items():
     CONTACTS.append({'shot': 'S24', 'char': 'S24_baker1', 'hand': hd, 'prop': 'tins', 'grab': pts[0][0], 'release': pts[-1][0], 'kind': 'press', 'far': True,
                      'hw': [{'f0': pts[0][0], 'f1': pts[-1][0], 'pts': pts}]})
@@ -279,7 +280,7 @@ bpy.context.view_layer.update(); wm_ = {o: sroot.matrix_world.inverted() @ o.mat
 tip = Vector((-0.34, 2.09, 1.09)); base = Vector((-0.39, 2.07, 0.93))         # the drawn whisk lies there: head up at the wires, handle low
 for o in wh: o.hide_render = o.hide_viewport = True
 stl, wd = mat('j7_whisk', (0.62, 0.62, 0.60), 0.35, 0, 0.8), mat('j7_whisk_wood', (0.45, 0.26, 0.12), 0.6)
-cyl('S24_whisk_handle', (0, 0, 0.20), 0.013, 0.16, wd, PROPS, parent=wv)
+cyl('S24_whisk_handle', (0, 0, 0.18), 0.013, 0.12, wd, PROPS, parent=wv)
 for k in range(5):
     cu_ = bpy.data.curves.new('S24_whisk_wire', 'CURVE'); cu_.dimensions = '3D'; cu_.bevel_depth = 0.0028; sp_ = cu_.splines.new('POLY'); sp_.points.add(12)
     for q in range(13):
@@ -290,11 +291,11 @@ BC_ = []
 f_stop = f_burnt + 2
 for f in range(a, b + 1):
     ph = (min(f, f_stop) - a) * 2 * math.pi / 11; q = 0 if f <= f_stop else min(1, (f - f_stop) / 8)
-    wv.location = (BC.x + .055 * math.cos(ph), BC.y + .045 * math.sin(ph), .955 + .012 * math.sin(2 * ph) + .06 * q); wv.rotation_euler = (-.10 + .12 * math.sin(ph), .16 * math.cos(ph) + .22, 0)
+    wv.location = (BC.x + .055 * math.cos(ph), BC.y + .045 * math.sin(ph), .955 + .012 * math.sin(2 * ph) + .06 * q); wv.rotation_euler = (-.10 + .12 * math.sin(ph), .14 * math.cos(ph) + .62, 0)   # leans to the side: whisk and fist stay off his face
     wv.keyframe_insert('location', frame=f); wv.keyframe_insert('rotation_euler', frame=f)
     if (f - a) % 3 == 0: BC_.append((f, .022 * math.cos(ph - .5) + .02 * q, -.012 + .012 * math.sin(ph - .5) + .02 * q, 3.5 * math.cos(ph - .5) - 6 * q))
 body(cust, BC_)
-CONTACTS += [{'shot': 'S24', 'char': 'S24_baker3', 'hand': 'h31', 'prop': 'S24_whisk_handle', 'grab': a, 'release': b - 1, 'kind': 'hold', 'hw': [{'f0': a, 'f1': b - 1, 'prop': 'S24_whisk', 'off': [0, 0.012, .235]}]},
+CONTACTS += [{'shot': 'S24', 'char': 'S24_baker3', 'hand': 'h31', 'prop': 'S24_whisk_handle', 'grab': a, 'release': b - 1, 'kind': 'hold', 'hw': [{'f0': a, 'f1': b - 1, 'prop': 'S24_whisk', 'off': [0, 0.012, .20]}]},
              {'shot': 'S24', 'char': 'S24_baker3', 'hand': 'h3-1', 'prop': bowl.name, 'grab': a, 'release': b - 1, 'kind': 'hold', 'far': True, 'hw': [{'f0': a, 'f1': b - 1, 'pts': [[a, list(S(BC.x - .15, BC.y + .05, 1.02))]]}]}]
 # oven glow blew out the tray (stills): dim the fire key; black spots modelled so 'burnt on top' reads
 for o in list(stop.all_objects):
@@ -311,8 +312,13 @@ for tt in [o for o in tray.children_recursive if '_tart_top' in o.name]:
         ang = k * 1.7 + gs.random(); rr = 0.006 + 0.004 * k
         cyl('S24_spot', (p.x + rr * math.cos(ang), p.y + rr * math.sin(ang), p.z + 0.0025), gs.uniform(0.005, 0.009), 0.0025, mat('j7_spot', (0.03, 0.015, 0.008), 0.8), PROPS, v=10, parent=tray)
 t0 = Vector((-1.99, 3.0, tray.location.z)); tray.rotation_mode = 'XYZ'; e0 = tray.rotation_euler.copy()
-for f, p, tl in ((a, t0, 0), (f_grab + 2, t0, 0), (f_grab + 4, t0 + Vector((-.02, 0, 0)), 0), (f_out, Vector((-1.62, 3.0, .97)), 0), (f_out + 3, Vector((-1.52, 2.84, 1.00)), 4), (f_show, Vector((-1.45, 2.66, .955)), 20), (b, Vector((-1.45, 2.65, .965)), 22)):
+for f, p, tl in ((a, t0, 0), (f_grab + 2, t0, 0), (f_grab + 4, t0 + Vector((-.02, 0, 0)), 0), (f_out, Vector((-1.62, 3.0, .97)), 0), (f_out + 3, Vector((-1.54, 2.82, .955)), 5), (f_show, Vector((-1.45, 2.66, .925)), 20), (b, Vector((-1.45, 2.65, .935)), 22)):
     kloc(tray, f, p); tray.rotation_euler = (e0.x + math.radians(tl), e0.y, e0.z); tray.keyframe_insert('rotation_euler', frame=f)
+# folded cloths round the tray's hot edge, one under each fist
+for nm, of1, of2 in (('L', (.21, .10), (-.20, .13)), ('R', (.21, -.10), (.20, .13))):
+    cl_ = box('S24_cloth_' + nm, (0, 0, 0), (.055, .075, .022), mat('j7_cloth', (0.86, 0.84, 0.78), 0.9), PROPS, 0.009, tray); key_hide(cl_, [(f_grab - 1, b)])
+    st_ = box('S24_clothband_' + nm, (0, 0, 0), (.0565, .012, .0235), mat('j7_cloth_red', (0.62, 0.08, 0.06), 0.9), PROPS, 0.006, cl_); key_hide(st_, [(f_grab - 1, b)])
+    for f, q_ in ((f_grab, of1), (f_out + 1, of1), (f_show - 1, of2)): cl_.location = (q_[0], q_[1], .012); cl_.keyframe_insert('location', frame=f)
 # B: brow wipe, turn, grab, lean back and step, show
 for f, x_, y_ in ((a, -1.42, 3.06), (f_grab - 12, -1.42, 3.06), (f_grab - 5, -1.40, 3.03), (f_grab + 4, -1.41, 3.03), (f_out, -1.36, 3.02), (f_show, -1.44, 2.98), (b, -1.44, 2.98)):
     p = S(x_, y_); p.z = b2['root'].location.z; kloc(b2['root'], f, p)
@@ -335,7 +341,7 @@ CX = [float(x) for x in os.environ.get('CASE', '-1.12,5.98,2.12,1.5').split(',')
 def c24key(f, tx, ty, tz, lens):
     d_ = S(tx, ty, tz) - c24.matrix_world.translation; e_ = d_.to_track_quat('-Z', 'Y').to_euler(); c24.rotation_mode = 'XYZ'; c24.rotation_euler = e_; c24.keyframe_insert('rotation_euler', frame=f); c24.data.lens = lens; c24.data.keyframe_insert('lens', frame=f)
 c24.data.animation_data_clear(); bpy.context.view_layer.update()
-c24key(a, -.72, 2.8, 1.07, 31); c24key(f_grab - 4, -.80, 2.8, 1.08, 33); c24key(f_out + 4, -1.42, 2.85, 1.16, 41); c24key(b - 1, -1.42, 2.85, 1.16, 44)
+c24key(a, -.70, 2.8, 1.20, 30); c24key(f_grab - 12, -.76, 2.8, 1.20, 30.5); c24key(f_grab - 2, -1.12, 2.82, 1.20, 35); c24key(f_out + 4, -1.42, 2.85, 1.18, 40); c24key(b - 1, -1.42, 2.85, 1.18, 43)
 
 # ---------------- out ----------------
 sc['shots'] = json.dumps({k: list(v) for k, v in SH.items()})   # one camera per shot

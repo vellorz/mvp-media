@@ -14,9 +14,11 @@ CF=$W/8lsacm/charfix; $R $X $CF/bl_facedir.py $X 2>&1 | grep -aE 'FACEDIR|Error'
 bash $W/8no_n/mockrun/motion/limbfix.sh $X $S/${s}_build.contacts.json $S/limb.blend $LFARGS > $S/limb.log 2>&1; grep "CHECK\|BROKE\|logs" $S/limb.log
 [ $S = S23 ] && $PY $W/occupu/mockrun-sets/keylamp.py S23/limb.blend S23/limb.blend S23 watts=${KEYW:-60} side=left 2>&1 | grep KEYLAMP_OK
 [ $S = S23 ] && export LOC_SHADE_F=.50 LOC_SHADE=.25
+[ $S = S24 ] && export LOC_SHADE_F=.78
 bash code/look.sh $S/limb.blend $S/final.blend
 [ $S = S23 ] && $R $S/final.blend code/s23_final.py $S/final.blend 2>/dev/null | grep OK
 
 # hats and heads follow the movement: always the last step (track M)
 $R $S/final.blend $W/8no_n/mockrun/motion/worn.py $S/worn.json --contacts $S/limb.blend.contacts.json --fix $S/worn.blend 2>&1 | grep "WORN done"; [ -s $S/worn.blend ] && mv $S/worn.blend $S/final.blend
+[ $S = S23 ] && $R S23/final.blend code/armfront.py S23/af.blend S23_baker_n3-1:1722-1736:.05 S23_baker_n31:1756-1759:.05 2>/dev/null | grep _OK && $R S23/af.blend code/s23_shh.py S23/final.blend 2>/dev/null | grep _OK
 echo V2_DONE $S $(date +%T)

@@ -63,7 +63,7 @@ d = H - p0
 for f, u, sx, sz in ((POP, .20, 1.7, .80), (POP + 1, .50, 2.3, .66), (POP + 2, .80, 2.0, .72)): p = p0.lerp(H, u); p.y = p0.y - .02 + (H.y - p0.y + .02) * u ** 3; p.z += .05 * 4 * u * (1 - u); mw[f] = smear(p, d, sx, sz)
 mw[HIT] = smear(H, d, .62, 1.30)                      # squashed on the ring
 # springs away: true throw and fall, two bounces, then the coin wobble
-rest = [Vector((-.035, 2.20)), Vector((.030, 2.175)), Vector((.055, 2.165))]; p = H.copy(); vz = math.sqrt(2 * G * UP); f0 = float(HIT); ang = 0.; lands = []; low = FLOOR + R * .8
+rest = [Vector((-.045, 2.33)), Vector((.035, 2.32)), Vector((.065, 2.315))]; p = H.copy(); vz = math.sqrt(2 * G * UP); f0 = float(HIT); ang = 0.; lands = []; low = FLOOR + R * .8
 segs = []
 for i in range(3):
     T = (vz + math.sqrt(vz * vz + 2 * G * max(p.z - low, 0))) / G; e = Vector((*rest[i], low)); segs.append((f0, T, p.copy(), e, vz, ang)); ang += SPIN[i] * T; lands.append(round(f0 + T)); v_ = vz - G * T; f0 += T; p = e
@@ -130,7 +130,7 @@ if not sc.get('j2_button'):
         for (a, x), (z, y) in zip(K, K[1:]):
             if a <= f <= z: u = (f - a) / (z - a); return x + (y - x) * u * u * (3 - 2 * u)
         return 0
-    HEAD = [(HIT - 1, 0), (HIT + 2, -13), (HIT + 6, -8), (L1, 9), (L1 + 4, 5), (L2, 10), (L2 + 8, 8), (L2 + 18, 0)]; BODY = [(HIT - 1, 0), (HIT + 2, -7), (HIT + 7, -4), (L1, 2), (L2 + 6, 2), (L2 + 16, 0)]
+    HEAD = [(HIT - 1, 0), (HIT + 2, -11), (HIT + 6, -7), (L1, 9), (L1 + 4, 5), (L2, 10), (L2 + 8, 8), (L2 + 18, 0)]; BODY = [(HIT - 1, 0), (HIT + 2, -3.5), (HIT + 7, -2), (L1, 2), (L2 + 6, 2), (L2 + 16, 0)]
     for n, K in ((M + '_hp', HEAD), (M + '_lean', BODY)):
         c = next(c for c in O[n].animation_data.action.fcurves if c.data_path == 'rotation_euler' and c.array_index == 1); x = {f: c.evaluate(f) + math.radians(path(K, f)) for f in range(K[0][0], K[-1][0] + 1)}
         for f, y in x.items(): c.keyframe_points.insert(f, y).interpolation = 'LINEAR'

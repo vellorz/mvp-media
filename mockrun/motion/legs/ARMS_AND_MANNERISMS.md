@@ -49,3 +49,12 @@ startled, you_do_it, furious, wave_off) that start arm, body, head, legs and fac
 Which mannerism fits which line: `mannerplan.py suggest` (track M) and `Q15/MANNERISM_RULES.md`. Put "at" on the word.
 The eight are building blocks. Invent more by adding a line to MAN: 2-3 parts, one carries the size (mannerisms/METHOD.md B).
 Rick's sizes for things we changed: arm height and width come from Q22 and the frames above; head and body angles (3-9 degrees) are INFERRED from the pictures.
+
+## 4. Tests and limits (Dec 22)
+- S13, the shop man, scene frozen on f1030 and the eight mannerisms, the duck and the hop played one after another: every frame looked at. Arm length constant, no elbow flips, feet planted,
+  leg shadows there. Sample: /mnt/project-files/mock-run-2026-12-19/motion/final/arm_and_mannerism_sample.mp4. Because the scene is frozen, breathing and idle motion are missing in it.
+- S13 as it really plays, "bend" while he takes the tart: hand on the tray 0 mm off, tart arrives at the mouth (LEG_AND_LIMB_RULES.md section 3).
+- S23, the baker, front view, both arms: startled, furious, show_off with the other arm, hip, cover_ears on 12 stills. Poses right. The FACE part did not run there: his face cards are not in the
+  Lisbon kit folder (facekey says MISSING), give it the kit he was built from.
+- Not tested: "reach" on an object, "mouth" with a real cup, side views, seated people, a person who walks during the move, the full check chain (limbchecks.sh) on a finished scene.
+- On a 3/4 view the far arm is hidden (owner's rule), so two-armed moves show one arm there; armact prints HIDDENARM.

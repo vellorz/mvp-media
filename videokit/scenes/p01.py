@@ -4,9 +4,10 @@ A0, A1 = 0, T.at(1, 'army') - 4
 
 @seg('p01', A0, A1)
 def p01(a, b):
+    """hunting for the moon with a spyglass he sees it, jumps from the crate into the basket and the whole balloon sways; the sailor reads the flying manual upside down, two helpers hang on the ropes"""
     hop, inn = T.at(1, 'climbed') - 2, T.at(1, 'climbed') + 13      # leaves the step, lands in the basket
     B = yard(); swing(B, a, b, lambda f: ((ring(f, inn, .8, 20), ring(f, inn, -3.2, 18, 20) + .5 * math.sin(f / 14.), 0), (0, 1.2, .012 * math.sin(f / 11.) - max(0, .05 * math.exp(-(f - inn) / 5.)) * (f >= inn)))); crate((.50, .46, .27), (-1.12, 1.18, 0), .06)
-    cam = Cam().shot(a, b, [(a, (-.62, -3.3, .60), (-.42, 1.2, 1.50), 31), (hop - 8, (-.55, -3.1, .66), (-.40, 1.2, 1.40), 31), (inn + 4, (-.18, -2.6, .85), (-.04, 1.2, 1.20), 33, 'out'), (b, (.02, -2.0, 1.0), (.02, 1.2, 1.06), 36)])
+    cam = Cam().shot(a, b, [(a, (-1.00, -.95, 1.30), (-1.00, 1.2, 1.36), 34), (a + 7, (-.98, -1.05, 1.28), (-.98, 1.2, 1.36), 34), (a + 27, (-.55, -3.1, .66), (-.40, 1.2, 1.40), 31), (hop - 4, (-.52, -3.0, .68), (-.38, 1.2, 1.38), 31), (inn + 4, (-.18, -2.6, .85), (-.04, 1.2, 1.20), 33, 'out'), (b, (.02, -2.0, 1.0), (.02, 1.2, 1.06), 36)])
     s = Actor('sci', 'crowd1', 'extra3'); s.hat('tophat', .62, .26)      # on the crate, hunting for the moon with a spyglass; sees it, jumps
     s.set(x=[(a, -1.12), (hop, -1.08), (inn, -.27, 'lin')], y=[(a, 1.15)], z=[(a, .28), (hop, .28), ((hop + inn) // 2, .80, 'out'), (inn, .05, 'in')], hip=[(a, 0.0), (a + 12, .03), (hop - 12, .0), (hop - 4, -.11), (hop + 3, .02, 'out'), (inn, .0), (inn + 4, -.10, 'out'), (inn + 14, 0.0)], lean=[(a, -4), (a + 14, -8), (hop - 14, -2), (hop, 14), (inn, -6), (inn + 9, 3), (inn + 24, 0)], yaw=[(a, 45), (inn + 20, 0)], face=[(a, 'look_up'), (hop - 16, 'shock'), (hop - 3, 'grin'), (inn + 4, 'fired_up')], head=[(a, (-.01, 0, -8)), (hop - 16, (-.01, 0, -10)), (hop - 11, (.01, .01, 4), 'over'), (inn, (0, 0, 0)), (inn + 4, (0, -.03, 4), 'out'), (inn + 16, (0, 0, -3)), (b, (0, 0, 3))])
     s.plant = [hop, inn]; s.legpose = [(hop, inn, {1: ((.10, 0, .42), (.02, 0, .16), (1, 0, -.4)), -1: ((-.02, 0, .40), (-.14, 0, .18), (1, 0, -.6))})]

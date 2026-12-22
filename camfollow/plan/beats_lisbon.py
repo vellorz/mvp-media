@@ -87,9 +87,9 @@ CUTS = ("soldiers slammed", "the big monastery gate shut,", "and a monk was left
         "The country had closed every monastery,", "so he had no home,", "But he still had one thing in his head,", "a secret recipe only the monks knew.")
 # How one view gives way to the next (cutrate.py, xfade.py, travel.py; Rick's median is 0 plain cuts, 9 quick blends a minute):
 # inside one set the camera travels there; between two sets the clips blend over 4 frames when they are joined. No plain cut is left.
-TRAVELS = [{"f": 108, "n": 18}, {"f": 153, "n": 16, "about": "S01_monk"}, {"f": 201, "n": 18}, {"f": 261, "n": 20, "about": "S01_monk"},
+TRAVELS = [{"f": 108, "n": 24}, {"f": 153, "n": 16, "about": "S01_monk"}, {"f": 201, "n": 28},
            {"f": 348, "n": 20, "about": "S01_monk"}, {"f": 401, "n": 18, "about": "S01_monk"}, {"f": 1307, "n": 20}]
-FADES = [749, 888, 931, 1002, 1078, 1121, 1211, 1357, 1509, 1585]
+FADES = [261, 749, 888, 931, 1002, 1078, 1121, 1211, 1357, 1509, 1585]
 # Heads whole, less bare table and floor (faults 7, 10 and L22); shares of the frame height, 0 = bottom edge
 REFRAMES = json.loads(open(__file__.replace("beats_lisbon.py", "reframes_lisbon.json")).read())
 if __name__ == "__main__":

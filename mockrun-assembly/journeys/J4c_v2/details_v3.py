@@ -20,8 +20,9 @@ im = next((i for i in bpy.data.images if i.name.startswith('F_under')), None)
 if im:
     import numpy as np
     w, h = im.size; p = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(p); p = p.reshape(h, w, 4); r, g, b, al = (p[:, :, k] for k in range(4))
-    up = np.arange(h)[:, None] > h * .69; skin = (r > .62) & (al > .5) & up; side = (r - b > .08) & (r < .6) & (al > .05)
-    p[side, 3] = 0; p[skin, :3] = (.329, .251, .282); im.pixels.foreach_set(p.ravel()); im.update(); im.pack(); print('HAIR', int(skin.sum()), int(side.sum()))
+    up = np.arange(h)[:, None] > h * .665; skin = (r > .62) & (al > .5) & up; side = (r - b > .08) & (r < .6) & (al > .05)
+    p[side, 3] = 0; X = (np.arange(w)[None, :] / w - .507) / .3714; Y = (1 - np.arange(h)[:, None] / h - .5286) / .3829; p[(X * X + Y * Y > 1.03) & (abs(Y) < .48), 3] = 0      # and the outline of that side hair
+    p[skin, :3] = (.329, .251, .282); im.pixels.foreach_set(p.ravel()); im.update(); im.pack(); print('HAIR', int(skin.sum()), int(side.sum()))
 
 def hops(ch, H):
     """H = [(first frame, last frame, dx, dy, height)]"""
@@ -38,6 +39,16 @@ def hops(ch, H):
             for p in fc.keyframe_points: p.interpolation = 'LINEAR'
 hops('S12_crowd4', [(1259, 1265, -.05, -.36, .07), (1271, 1277, 0, 0, .10)])
 hops('S12_crowd5', [(1279, 1285, -.40, .11, .06), (1287, 1293, -.38, .11, .06)])
+
+# one clean arc for the hat: up from f1228, top at f1233, down on the head at f1239 (worn.py held it flat in the air for five frames)
+q = O['S12_crowd3_hat']
+for fc in q.animation_data.action.fcurves:
+    if fc.data_path == 'location' and fc.array_index == 2:
+        z0 = fc.evaluate(1227); up = fc.evaluate(1234) - z0
+        for p in fc.keyframe_points:
+            f = p.co.x
+            if 1228 <= f <= 1239: p.co.y = z0 + up * (1 - ((1233 - f) / (5 if f < 1233 else 6)) ** 2); p.interpolation = 'LINEAR'
+        fc.update()
 
 def chalk(name, col, e):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = 1

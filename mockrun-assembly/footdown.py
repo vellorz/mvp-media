@@ -1,4 +1,4 @@
-"""footdown.py: close small foot gaps left by kneefix (contactcheck FLOAT). Run right after kneefix --fix.
+"""footdown.py: close small foot gaps left by kneefix (contactcheck FLOAT) and lift feet that dip into the floor (SINK). Run right after kneefix --fix.
   bpyrun.py -- X.blend footdown.py [MAXGAP m, default .06]
 The lowest walking foot of each on-screen character is stretched down to the ground (hip fixed, foot moved fully), so the body does not jitter."""
 import bpy, sys, os
@@ -21,6 +21,8 @@ for F in range(s.frame_start, s.frame_end + 1):
             lo = min(pts, key=lambda p: p.z); g = ground(dg, lo, R)
             if g: c.append((lo.z - g[0].z, sd))
         if c and .015 < min(c)[0] < MAXG: edits.append((F, R, min(c)[1], min(c)[0] - .004))
+        for g_, sd in c:                                  # a sunk foot (contactcheck SINK) comes up, knee and hip stay
+            if -MAXG < g_ < -.006: edits.append((F, R, sd, g_ - .002))
 for F, R, sd, d in edits:
     s.frame_set(F)
     w = O[R + '_wleg' + sd]; P = [Vector(p.co[:3]) for p in w.data.splines[0].points]

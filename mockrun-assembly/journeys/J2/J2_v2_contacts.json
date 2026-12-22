@@ -1,1 +1,106 @@
-[{"shot": "S05", "char": "S05_monk", "hand": "h31", "prop": "recipe_S05", "grab": 415, "release": 461, "kind": "hold"}, {"shot": "S05", "char": "S05_monk", "hand": "h31", "prop": "S05_monk_btop", "grab": 407, "release": 413, "kind": "pat"}, {"shot": "S07", "char": "S06_monk", "hand": "h3-1", "prop": "shop_doorR", "grab": 538, "release": 539, "kind": "knock", "world": [-0.01799999549984932, 2.550999879837036, 0.9900000095367432], "world_back": [-0.18799999356269836, 2.4809999465942383, 0.9600000381469727]}, {"shot": "S07", "char": "S06_monk", "hand": "h3-1", "prop": "shop_doorR", "grab": 542, "release": 543, "kind": "knock", "world": [-0.01799999549984932, 2.550999879837036, 0.9900000095367432], "world_back": [-0.18799999356269836, 2.4809999465942383, 0.9600000381469727]}, {"shot": "S07", "char": "S06_monk", "hand": "h3-1", "prop": "shop_doorR", "grab": 546, "release": 547, "kind": "knock", "world": [-0.01799999549984932, 2.550999879837036, 0.9900000095367432], "world_back": [-0.18799999356269836, 2.4809999465942383, 0.9600000381469727]}, {"shot": "S07", "char": "S06_shopman", "hand": "h31", "prop": "shop_doorR", "grab": 547, "release": 556, "kind": "hold"}, {"shot": "S08", "char": "S06_shopman", "kind": "bellylaugh", "f0": 603, "f1": 651, "release": null}, {"shot": "S07", "char": "S06_monk", "hand": "h3-1", "prop": "S06_monk_spoon", "grab": 562, "release": 748, "kind": "hold", "present": true}]
+[
+ {
+  "shot": "S05",
+  "char": "S05_monk",
+  "hand": "h31",
+  "prop": "recipe_S05",
+  "grab": 415,
+  "release": 461,
+  "kind": "hold"
+ },
+ {
+  "shot": "S05",
+  "char": "S05_monk",
+  "hand": "h31",
+  "prop": "S05_monk_btop",
+  "grab": 407,
+  "release": 413,
+  "kind": "pat"
+ },
+ {
+  "shot": "S07",
+  "char": "S06_monk",
+  "hand": "h3-1",
+  "prop": "shop_doorR",
+  "grab": 538,
+  "release": 539,
+  "kind": "knock",
+  "world": [
+   -0.01799999549984932,
+   2.550999879837036,
+   0.9900000095367432
+  ],
+  "world_back": [
+   -0.18799999356269836,
+   2.4809999465942383,
+   0.9600000381469727
+  ]
+ },
+ {
+  "shot": "S07",
+  "char": "S06_monk",
+  "hand": "h3-1",
+  "prop": "shop_doorR",
+  "grab": 542,
+  "release": 543,
+  "kind": "knock",
+  "world": [
+   -0.01799999549984932,
+   2.550999879837036,
+   0.9900000095367432
+  ],
+  "world_back": [
+   -0.18799999356269836,
+   2.4809999465942383,
+   0.9600000381469727
+  ]
+ },
+ {
+  "shot": "S07",
+  "char": "S06_monk",
+  "hand": "h3-1",
+  "prop": "shop_doorR",
+  "grab": 546,
+  "release": 547,
+  "kind": "knock",
+  "world": [
+   -0.01799999549984932,
+   2.550999879837036,
+   0.9900000095367432
+  ],
+  "world_back": [
+   -0.18799999356269836,
+   2.4809999465942383,
+   0.9600000381469727
+  ]
+ },
+ {
+  "shot": "S07",
+  "char": "S06_shopman",
+  "hand": "h31",
+  "prop": "shop_doorR",
+  "grab": 547,
+  "release": 556,
+  "kind": "hold",
+  "world": true
+ },
+ {
+  "shot": "S08",
+  "char": "S06_shopman",
+  "kind": "bellylaugh",
+  "f0": 603,
+  "f1": 651,
+  "release": 651
+ },
+ {
+  "shot": "S07",
+  "char": "S06_monk",
+  "hand": "h3-1",
+  "prop": "S06_monk_spoon",
+  "grab": 562,
+  "release": 748,
+  "kind": "hold",
+  "present": true,
+  "world": true
+ }
+]

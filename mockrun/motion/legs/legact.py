@@ -6,8 +6,10 @@ frame, by two tubes (_actleg+1, _actleg-1 and their feet ...F; rigread.py alread
   the feet stand exactly where the painted feet stood; the painted feet's own steps (shape keys) are kept
 Moves (Rick, LEG_AND_LIMB_RULES.md; frames in / hold / out; drop and knee as a share of the leg length):
   knee_pop  2 / 10 / 3   one knee gives, body sinks 5 %     hard word in an argument (#35 f839-856)
-  land      3 / 21 / 3   both knees bowed out, drop 12 %    climbs down, arrives, plants himself angry (#24 f873-903)
-  duck      6 / 10 / 5   legs go SHORT and straight, drop 40 %, feet stay     bang, something flies past (#34 f357-372)
+  land      3 / 4 / 5    both knees give, drop 10 %          comes down from a hop, a box, a step
+  stance    3 / 21 / 3   both knees bowed out, drop 8 %      plants himself, furious (#24 f873-903; Rick 12 %, on our longer legs that is a squat)
+  duck      6 / 10 / 5   knees forward, drop 25 %, feet stay  bang, something flies past (#34 f357-372; there the legs go short and straight by 40 %, which
+                         on our people reads as a man who shrinks: second reader, Dec 22. So ours bend)
   bend      5 / 8 / 10   both knees forward, drop 16 %       plants or picks up something low (#24 f6-25)
   hop       crouch 3, air 3, landing 3-4 frames; 'at' = the take-off frame: knees 25 % before, feet 20 % of the leg up, knees 13 % after (#10 f1342-1353)
             going somewhere = key the travel on the root (delta_location) from at to at+3 only; one-off gag, Rick never moves a queue by hopping
@@ -15,8 +17,12 @@ Moves (Rick, LEG_AND_LIMB_RULES.md; frames in / hold / out; drop and knee as a s
 The plan is a list, "at" = the frame on which the pose must be reached (the word, the bang, the landing):
   [{"char": "S13_shopman", "move": "knee_pop", "at": 1050, "side": 1}]           options: side (+1 / -1), size (1 = Rick's), hold, facing (+1 / -1: bend; left out = where the toes point)
 Rick's legs act rarely (5 of 63 gesture strips, rule 358): at most one leg move per person per shot, on the shot's biggest word. More = LEGBUSY.
-  python bpyrun.py -- X.blend legact.py PLAN.json OUT.blend [--chars A,B]     a person in --chars without a move still gets the one steady pair of legs
-Order: after the acting, before hipsocket / hem_clean / hipover checks and before shadowfix. Hands on a fixed prop: run gripfix afterwards, the body sinks."""
+HANDS: when the body sinks, a hand at work on a thing that does not sink with it (door, tray of someone else, table) must stay where it was. Give
+  --contacts C.json and those hands are pinned in the world during the move (grab, push, pull, or "world": true; a carried prop goes along with the body),
+  or name them yourself: "pin": [1, -1] in the plan. PIN prints how much the arm had to reach; over 8 % = choose a smaller move.
+  python bpyrun.py -- X.blend legact.py PLAN.json OUT.blend [--chars A,B] [--contacts C.json]     a person in --chars without a move still gets the one steady pair of legs
+Order: after the acting, before hipsocket / hem_clean / hipover checks and before shadowfix (shadowfix_legs.py here = that tool, which also knows these legs).
+On a blend that already went through shadowfix the new legs get their shadow here. Hands on a fixed prop: run gripfix afterwards, the body sinks."""
 import bpy, sys, os, re, json, math
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import beancard
@@ -25,8 +31,10 @@ from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; PLAN = json.load(open(a[0])); OUT = a[1]
 CH = set(filter(None, (a[a.index('--chars') + 1] if '--chars' in a else '').split(','))) | {p['char'] for p in PLAN}
 O = bpy.data.objects; sc = bpy.context.scene; BACK, INSET = .036, .035; TORSO = re.compile(r'_btop(_q\w+|_y[+-]?\d+)?$')
-MOVES = dict(knee_pop=dict(t=(2, 10, 3), drop=.05, knee=.55), land=dict(t=(3, 21, 3), drop=.12), duck=dict(t=(6, 10, 5), drop=.40), bend=dict(t=(5, 8, 10), drop=.16), shift=dict(t=(5, 14, 5), drop=0., step=.22), hop=dict(t=(4, 3, 4), drop=.25))
+MOVES = dict(knee_pop=dict(t=(2, 10, 3), drop=.05, knee=.55), land=dict(t=(3, 4, 5), drop=.10, knee=.85), stance=dict(t=(3, 21, 3), drop=.08, knee=.85), duck=dict(t=(6, 10, 5), drop=.25, knee=1.), bend=dict(t=(5, 8, 10), drop=.16), shift=dict(t=(5, 14, 5), drop=0., step=.22), hop=dict(t=(4, 3, 4), drop=.25))
 HOP = {-4: 0., -3: -.25, -2: -.25, -1: -.09, 0: .10, 1: .20, 2: .17, 3: 0., 4: -.13, 5: -.07, 6: -.025, 7: -.005, 8: 0.}      # body height per frame from take-off, share of the leg length (#10 f1342-1353)
+TUCK = {0: .02, 1: .07, 2: .07}      # knees give a little in the air (second reader, Dec 22)
+EV = json.load(open(a[a.index('--contacts') + 1])) if '--contacts' in a else []; EV = EV.get('events', EV) if isinstance(EV, dict) else EV
 CAMS = sorted([k for k in sc.timeline_markers if k.camera], key=lambda k: -k.frame)
 def camof(f): return next((k.camera for k in CAMS if k.frame <= f), sc.camera)
 def sm(u): u = max(0., min(1., u)); return u * u * (3 - 2 * u)
@@ -89,31 +97,50 @@ for ch in sorted(CH):
     dz, dx, PT, FT, stretch = {}, {}, {0: {}, 1: {}}, {0: {}, 1: {}}, []
     for f in FR:
         c = card_at[f]; up = Vector((0, 0, 1)); X = root.matrix_world.to_3x3().col[0].normalized(); LG = [(L0[f] @ ref[c.name][k] - W[f][k][1]).length for k in (0, 1)]; LEN = sum(LG) / 2
-        E = [(p, env(p, f) * p.get('size', 1)) for p in J if f >= p['at'] - 12 and env(p, f) > 0]; drop = sum(MOVES[p['move']]['drop'] * (0. if p['move'] == 'hop' else e if p['move'] == 'duck' else e * e) for p, e in E) * LEN      # squared: a leg of fixed length bulges with the ROOT of the drop, so the knee itself eases and never snaps straight
+        E = [(p, env(p, f) * p.get('size', 1)) for p in J if f >= p['at'] - 12 and env(p, f) > 0]; drop = sum(MOVES[p['move']]['drop'] * (0. if p['move'] == 'hop' else e * e) for p, e in E) * LEN      # squared: a leg of fixed length bulges with the ROOT of the drop, so the knee itself eases and never snaps straight
         sh = Vector((0, 0, 0)); foot = [Vector((0, 0, 0)), Vector((0, 0, 0))]
         for p, e in E:
             if p['move'] == 'shift':
                 k = 0 if p.get('side', 1) < 0 else 1; d = X * ((-1 if k == 0 else 1) * MOVES['shift']['step'] * LEN); d.z = 0; foot[k] = d * e + up * (.05 * math.sin(math.pi * e)); sh = d * e * .5
         for p, e in E:
-            if p['move'] == 'hop': h = HOP[f - p['at']] * LEN * p.get('size', 1); drop -= h; foot = [v + up * max(0., h) for v in foot]      # feet leave the ground with the body, knees bend only below standing height
+            if p['move'] == 'hop': h = HOP[f - p['at']] * LEN * p.get('size', 1); drop -= h; foot = [v + up * (max(0., h) + TUCK.get(f - p['at'], 0.) * LEN) for v in foot]      # feet leave the ground with the body, knees bend only below standing height
         dz[f], dx[f] = -drop, sh; cp = camof(f).matrix_world.translation
         for k in (0, 1):
             H = L0[f] @ ref[c.name][k] + sh - up * drop; A, Q = W[f][k][1] + foot[k], W[f][k][2] + foot[k]; H = cp + (H - cp) * (1 + BACK / (H - cp).length); D = A - H; d = D.length; s = -1 if k == 0 else 1
-            R0 = L0[f] @ ref[c.name][k]; R0 = cp + (R0 - cp) * (1 + BACK / (R0 - cp).length); full = (R0 - W[f][k][1]).length * (1 + .003 * min(1., sum(e for p, e in E)) ** 2); side = X * (ART[c.name][0][k]['bow'] or 0); kn = 0.
+            R0 = L0[f] @ ref[c.name][k]; R0 = cp + (R0 - cp) * (1 + BACK / (R0 - cp).length); full = (R0 - W[f][k][1]).length * (1 + .003 * min(1., sum(e for p, e in E)) ** 2); side = X * (ART[c.name][0][k]['bow'] or 0)
             for p, e in E:      # rounded knee: the leg is an arc like Rick's, not two sticks
                 m = p['move']; fw = p.get('facing') or (1 if (Q - A).dot(X) > 0 else -1)      # knees bend to where the toes point
-                if m == 'duck': full = d      # Rick shortens the legs, no knees
-                kn = max(kn, 0 if m == 'duck' else 1); dirv = {'knee_pop': X * (s if k == (0 if p.get('side', 1) < 0 else 1) else 0), 'land': X * s, 'bend': X * fw, 'hop': X * fw, 'shift': X * s if k == (0 if p.get('side', 1) < 0 else 1) else X * 0}.get(m)
+                dirv = {'knee_pop': X * (s if k == (0 if p.get('side', 1) < 0 else 1) else 0), 'land': X * s, 'stance': X * s, 'bend': X * fw, 'duck': X * fw, 'hop': X * fw, 'shift': X * s if k == (0 if p.get('side', 1) < 0 else 1) else X * 0}.get(m)
                 if dirv is not None and dirv.length > .01: bend = MOVES[m].get('knee', 1.25) * .5 * math.sqrt(max(0., full * full - d * d)) if m != 'shift' else .16 * LEN * math.sin(math.pi * min(1., e)); side = side * (1 - min(1., e)) + dirv.normalized() * bend
             if d > full * 1.06: stretch.append(f)
             K = H.lerp(A, .5) + side; far = lambda v: cp + (v - cp) * (1 + .6 * BACK / (v - cp).length); PT[k][f] = [H, far(H.lerp(K, .62) + side * .10), far(K), A.lerp(K, .62) + side * .10, A]; FT[k][f] = [A, Q]      # far: a bent leg also stays clearly behind the coat
     if any(abs(v) > 1e-6 or dx[f].length > 1e-6 for f, v in dz.items()):
-        par = lean.parent.matrix_world.to_3x3() if lean.parent else None; C = fcv(lean, 'delta_location', 3); old = {f: [c.evaluate(f) for c in C] for f in range(sc.frame_start, sc.frame_end + 1)}
+        span = lambda p: (p['at'] - 4, p['at'] + 8) if p['move'] == 'hop' else (p['at'] - MOVES[p['move']]['t'][0], p['at'] + p.get('hold', MOVES[p['move']]['t'][1]) + MOVES[p['move']]['t'][2])
+        pin = {}; EASE = 5      # side -> {frame: weight}: how far that hand stays where it is in the world; full while it is at work, eased off over 5 frames
+        for p in J:
+            u, v = span(p)
+            for s in p.get('pin', []): pin.setdefault(int(s), {}).update({f: 1. for f in range(u, v + 1)})
+            for e in EV:
+                if e.get('char') == ch and 'grab' in e and (e.get('kind') in ('grab', 'push', 'pull', 'knock') or e.get('world')) and e['grab'] <= v and e['release'] >= u: 
+                    q = pin.setdefault(int(str(e['hand']).replace('h3', '')), {}); q.update({f: max(q.get(f, 0.), sm((f - e['grab'] + 2 + EASE) / EASE) if f < e['grab'] - 2 else 1 - sm((f - e['release'] - 2) / EASE) if f > e['release'] + 2 else 1.) for f in range(u, v + 1)})
+        HN = {(s, k): O['%s_%s%d' % (ch, k, s)] for s in pin for k in ('ap', 'b3', 'b3b', 'h3')}; was = {}
+        for f in sorted(set().union(*pin.values())) if pin else []: sc.frame_set(f); was[f] = {k: o.matrix_world.translation.copy() for k, o in HN.items()}
+        C = fcv(lean, 'delta_location', 3); old = {f: [c.evaluate(f) for c in C] for f in range(sc.frame_start, sc.frame_end + 1)}
         for i, c in enumerate(C):
             V = dict((f, old[f][i]) for f in old)
             for f in FR:
                 sc.frame_set(f); v = lean.parent.matrix_world.to_3x3().inverted() @ (dx[f] + Vector((0, 0, dz[f]))) if lean.parent else dx[f] + Vector((0, 0, dz[f])); V[f] += v[i]
             put(c, V)
+        for s, wt in pin.items():
+            fs = sorted(f for f in wt if f in was); K = {k: {} for k in ('b3', 'b3b', 'h3')}; worst = 0.
+            for f in fs:
+                sc.frame_set(f); d = (was[f][(s, 'h3')] - HN[(s, 'h3')].matrix_world.translation) * wt[f]; now = {k: HN[(s, k)].matrix_world.translation.copy() for k in ('ap', 'b3', 'b3b', 'h3')}; ln = lambda P: sum((P[x] - P[y]).length for x, y in (('b3', 'ap'), ('b3b', 'b3'), ('h3', 'b3b')))
+                new = dict(now, b3=now['b3'] + d * .33, b3b=now['b3b'] + d * .70, h3=now['h3'] + d); worst = max(worst, abs(ln(new) / ln(now) - 1))
+                for k in K: o = HN[(s, k)]; K[k][f] = o.location + (o.parent.matrix_world @ o.matrix_parent_inverse).to_3x3().inverted() @ (new[k] - now[k])
+            for k, D in K.items():
+                for i, c in enumerate(fcv(HN[(s, k)], 'location', 3)):
+                    edge = {f: c.evaluate(f) for f in (fs[0] - 1, fs[-1] + 1)} if len(c.keyframe_points) else {}; put(c, {**edge, **{f: v[i] for f, v in D.items()}})
+            print('   PIN', ch, 'hand', s, 'f%d-%d' % (fs[0], fs[-1]), 'arm length changes by at most %.0f %%' % (worst * 100))
     r = ART[cards[0].name][1] / 2 * cards[0].matrix_world.to_scale().x; vis = set(FR)
     for k in (0, 1):
         for n, D, m in ((f'{ch}_actleg{2 * k - 1:+d}', PT[k], 5), (f'{ch}_actleg{2 * k - 1:+d}F', FT[k], 2)):
@@ -123,8 +150,18 @@ for ch in sorted(CH):
                 for i in range(4): put(cs[i], {f: (*D[f][j], 1.)[i] for f in FR})
             hc = fcv(o, 'hide_render', 1)[0]; hv = fcv(o, 'hide_viewport', 1)[0]
             for c in (hc, hv): put(c, {f: float(f not in vis) for s in segs for f in (s[0] - 1, s[0], s[-1], s[-1] + 1)} | {sc.frame_start: float(sc.frame_start not in vis)}, 'CONSTANT')
+    lr = O.get(ch + '_SHWL'); model = next((O[c.name + '_SHW'] for c in cards if c.name + '_SHW' in O), None); tw = 0
+    if lr and model:      # the blend went through shadowfix already: give the new legs their shadow twins here, built the way shadowfix builds them
+        for n in [f'{ch}_actleg{x}{y}' for x in ('+1', '-1') for y in ('', 'F')]:
+            o = O[n]; q = O.get(n + '_SHW')
+            if q: bpy.data.objects.remove(q)
+            q = o.copy(); q.name = n + '_SHW'; [c.objects.unlink(q) for c in list(q.users_collection)]; link_like(q, model); q.data = o.data.copy(); q.data.bevel_depth = o.data.bevel_depth * 2.6; tw += 1
+            if o.data.animation_data and o.data.animation_data.action:
+                q.data.animation_data_create(); q.data.animation_data.action = o.data.animation_data.action
+            q.visible_camera = q.visible_diffuse = q.visible_glossy = q.visible_transmission = q.visible_volume_scatter = False; q.visible_shadow = True; o.visible_shadow = False
+            q.constraints.clear(); c = q.constraints.new('COPY_TRANSFORMS'); c.name = 'SF_same'; c.target = o; c.target_space = 'CUSTOM'; c.space_object = root; q.parent = lr; q.matrix_parent_inverse.identity(); c.owner_space = 'LOCAL'
     for c in cards:
         for o in [c] + [x for x in O if x.name == c.name + '_SHW']:
             h = fcv(o, 'hide_render', 1)[0]; h.keyframe_points.clear(); put(h, {sc.frame_start: 1.}, 'CONSTANT')
-    print('LEGACT', ch, 'f%d-%d' % (FR[0], FR[-1]), 'moves', [(p['move'], p['at']) for p in J] or 'none', 'thickness %.3f m' % (2 * r), 'STRETCH f%s' % stretch[:6] if stretch else 'no stretch')
+    print('LEGACT', ch, 'f%d-%d' % (FR[0], FR[-1]), 'moves', [(p['move'], p['at']) for p in J] or 'none', 'thickness %.3f m' % (2 * r), 'STRETCH f%s' % stretch[:6] if stretch else 'no stretch', '| %d shadow twins' % tw if tw else '| no shadow twins yet: run shadowfix_legs.py last')
 sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('LEGACT_OK', OUT); sys.stdout.flush()

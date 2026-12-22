@@ -30,6 +30,9 @@ Drop and knee are shares of the leg length. in / hold / out in frames.
 | shift | #04 f699-712 "couldn't be happier" | 5/14/5 (hold and out INFERRED, the camera leaves) | 0, one foot .22 out, body half of it | cheering, getting comfortable, taking room |
 Also seen, no tool yet: bow with one leg folded (#12 f376-390: 5 in, 5 hold, 4 out, coat about 30 degrees), sitting down (#24 f584-598: about 12 f, hips first,
 then the knees), throwing stance (#34 f0-36: wide, the knee on the side he leans to bends), sideways kick step (#12 f1714-1734).
+**Changed after a second reader looked at the sample (Dec 22 21:40Z), so the tool differs from the table:** duck bends the knees and drops 25 % (short straight legs read
+as a man who shrinks); land is 3/4/5 with a 10 % drop (held 21 frames it read as a squat); the long angry version is its own move, `stance`, 3/21/3, drop 8 %;
+hop tucks the legs 7 % in the air. Arms and mannerisms: ARMS_AND_MANNERISMS.md.
 Always: feet stay where they are (except shift), knees are ROUND arcs, never corners, and in bend they point where the toes point; the knee eases in and out (no straight-to-bent in one frame); the leg starts with the word or one frame before; the arm and face move with it.
 At most one leg move per person per shot.
 
@@ -38,11 +41,14 @@ Replaces the painted legs by one pair of tubes for every standing frame; hips be
 by construction. Works with no move at all ("--chars A,B").
     python bpyrun.py -- X.blend hipsocket.py X1.blend              walking legs behind the coat
     python bpyrun.py -- X1.blend legact.py PLAN.json X2.blend --chars S12_monk,S13_shopman
-    then gripfix (hands on a fixed prop: the body sinks), hem_clean, shadowfix with tube-leg shadows (shadowfix_j5.py), then the checks
+    then gripfix (hands on a fixed prop: the body sinks), hem_clean, shadowfix with tube-leg shadows (shadowfix_legs.py), then the checks
     python bpyrun.py -- X2.blend hemorder.py OUT.json              own check: OVER, THIN, FLIP, ROOTJMP
 Test: S12S13_v9 (the version the owner watched) fails hemorder on S13 f1010-1024; after hipsocket + legact: hipsocket OK, hipover OK (6 people, 321 person-frames),
 hemorder has one note left, ROOTJMP .09 head widths at f1007 inside the walk (limit .08 is a guess, not from Rick).
-Not done: "bend" does not tip the coat (key the lean in the acting); arms and held props are not re-aimed; shadows of the new legs not checked; tested on one blend only;
+Real-scene test (Dec 22, S13, the man takes the tart, "bend" at f1047): without help his hand and the tart sank 10 cm below the tray. With --contacts the hand stays on
+the tray (0 mm) while it takes the tart and follows the body again when it goes to the mouth; the arm length changes by up to 10 % for a few frames.
+Shadows: on a blend that already had shadowfix, legact now makes the shadow twins of the new legs itself; seen on the paving in S13 and in the hop.
+Not done: "bend" does not tip the coat (key the lean in the acting);
 seated people are not handled. perf.py scenes already have bending legs and do not need legact.
 Standard checks stay the street queue's hipsocket.py --check and Q's hem_clean.py --check. hemorder.py is only for testing here.
 

@@ -43,6 +43,8 @@ CT=$T/3.blend.contacts.json; F=$D/final.blend; [ -n "${TAIL:-}" ] && cp $T/pre.b
 [ $p = a ] && cp $J/reframe_pan.py ${KF:-/tmp/cam/camfollow}/ && s keepall $PY -I ${KF:-/tmp/cam/camfollow}/reframe_pan.py $F $J/reframe_j4_S12.json $T/rp.blend --shots S12 && [ -s $T/rp.blend ] && cp $T/rp.blend $F      # the follower stays in the picture behind the woman (K, owner 0:32)
 s tartspots $RUN $F $J/tartspots.py $F      # burnt patches, not three dots (a skull in S15)
 [ $p = b ] && cp $J/reframe_pan.py ${KF:-/tmp/cam/camfollow}/ && s keepall $PY -I ${KF:-/tmp/cam/camfollow}/reframe_pan.py $F $J/reframe_j4_S16.json $T/rp.blend --shots S16 && [ -s $T/rp.blend ] && cp $T/rp.blend $F      # grandmother's face stays in the picture at the end
+[ $p = b ] && s join $PY -I ${KJ:-/home/user/w/k_new/camfollow}/shots/j4join.py $F $T/jj.blend && [ -s $T/jj.blend ] && cp $T/jj.blend $F      # S15 > S16 one calm move, no jump back (K)
+[ $p = a ] && COATS=$C/kit_lisbon/bodycards s shopcoat $RUN $F $J/shopcoat.py $T/sc.blend && [ -s $T/sc.blend ] && cp $T/sc.blend $F      # same coat drawings as S18/S19/S25 (C)
 SH=${SHADOW:-/home/user/w/shadow/shadowfix.py}; s shadow $RUN $F $SH $F $T/sh.blend; [ -s $T/sh.blend ] && cp $T/sh.blend $F      # track S @40c203107: the floor shadow has the same feet and leg gap as the person
 s shadowcheck $RUN $F $SH $F check
 s worn $RUN $F $M/worn.py $T/worn.json --contacts $CT --fix $T/w.blend ${POPS:+--pop $POPS}; [ -s $T/w.blend ] && cp $T/w.blend $F      # heads bounce on steps, hats and hanging things spring back (M)

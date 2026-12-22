@@ -40,3 +40,4 @@ walkphase_2: WALKPHASE OK 1/1 walks pass
 headgap_2: headgap PASS 223 char-frames, worst {'extra3': (1001, np.float64(-0.226)), 'monk': (1007, np.float64(-0.125)), 'shopman': (1006, np.float64(-0.107))} fails 0
 handprop: HANDPROP FAIL {'THROUGH': 13, 'SLIP': 4, 'SLIDE': 1}
 GATES_DONE
+# final file: lipflap PASS and talkcheck OK for 'burnt' with the spoken time corrected to f1061-1077 (the shared word list says f1069-1072 and both checks FAIL with it)

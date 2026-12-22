@@ -4,6 +4,7 @@ cd /home/user; p=$1; J=/home/user/mvp-media/mockrun-assembly/journeys/J4; D=$OUT
 cp $D/out.blend $F
 [ $p = b ] && $RUN $F $J/facefix.py $F S13_boy:1121:1151 content@1121,surprise@1130,starstruck@1139
 [ $p = b ] && $RUN $F $J/facefix.py $F S12_boy:1114:1121 happy~PR@1114   # was a scowl on the bite
+[ $p = a ] && $RUN $F $J/facefix.py $F S13_shopman:1061:1078 deadpan+tP~QL@1061,deadpan+tL~QL@1064,deadpan+tP~QL@1070,deadpan+tC~QL@1074   # 'burnt' sounds f1061-1077 in the voice file, the word list says 1069
 [ $p = c ] && $RUN $F $J/offstage.py $F S12_crowd1:1307:1357 S12_monk:1307:1357
 [ $p != a ] && $RUN $F $J/sideface.py $F /home/user/kit_j4 boyL
 # last arm steps (track M @bbed5438): shoulders, then the arm rule twice

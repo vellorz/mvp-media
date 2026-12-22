@@ -9,3 +9,4 @@ bash code/look.sh $T/6.blend S22/final.blend
 st fdcheck $R S22/final.blend $CF/bl_facedir.py x --check
 st headseat $R S22/final.blend $CF/bl_headseat.py x --check
 M=$W/8no_n/mockrun/motion; $R S22/final.blend $M/worn.py S22/worn.json --contacts $T/5.blend.contacts.json --pop S22_crowd_3:1606:.12 --fix S22/v2/7.blend 2>&1 | grep "WORN\|crowd"; $R S22/v2/7.blend code/s22_arms.py S22/v5.blend $T/5.blend.contacts.json 2>&1 | grep ARMS22; echo V2_DONE
+$R S22/v5.blend code/s22_modern.py S22/v6.blend 0 0.13 2>&1 | grep _OK; $R S22/v6.blend code/linkfix.py 2>&1 | grep LINKCHECK

@@ -44,7 +44,7 @@ def gate(r, B, quiet=False):
         if x is None: bad.append(k); res = "FAIL (no data)"; x = float("nan")
         else:
             soft = e["p10"] <= x <= e["p90"]; hard = e["min"] * 0.9 <= x <= e["max"] * 1.1
-            res = "ok" if soft else ("warn (outside p10..p90, inside Rick min..max)" if hard else "FAIL (outside Rick min..max)")
+            res = "ok" if soft else (("warn (outside p10..p90, inside Rick min..max)" if e["min"] <= x <= e["max"] else "WARN (outside Rick min..max, inside the 10 % margin)") if hard else "FAIL (outside Rick min..max)")
             if not hard: bad.append(k)
             elif not soft: WARN.append(k)
         if not quiet:

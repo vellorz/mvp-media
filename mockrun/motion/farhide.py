@@ -17,9 +17,9 @@ shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) els
 ev = json.load(open(CJ)) if CJ and os.path.exists(CJ) else []; ev = ev.get('events', ev) if isinstance(ev, dict) else ev; JOB = {}; PUSH = {}
 for e in ev:
     if e.get('kind') == 'bellylaugh':
-        for s in ('1', '-1'): JOB.setdefault((e['char'], s), []).append((e['f0'], e['f1']))
-    elif 'grab' in e and e.get('hand'): (PUSH if e.get('kind') == 'push' and not e.get('far') else JOB).setdefault((e['char'], re.sub(r'^h3', '', e['hand'])), []).append((e['grab'], e['release']))
-for c, s, x, y in json.loads(sc.get('move_hold', '[]')): JOB.setdefault((c, str(s)), []).append((x, y))
+        for s in ('1', '-1'): PUSH.setdefault((e['char'], s), []).append((e['f0'], e['f1']))      # an angled laugh: the near hand holds the belly, the far arm stays hidden
+    elif 'grab' in e and e.get('hand'): (PUSH if not e.get('far') and (e.get('kind') == 'push' or re.search(r'_btop', e.get('prop') or '')) else JOB).setdefault((e['char'], re.sub(r'^h3', '', e['hand'])), []).append((e['grab'], e['release']))
+for c, s, x, y in json.loads(sc.get('move_hold', '[]')): PUSH.setdefault((c, str(s)), []).append((x, y))
 def hid(o, f): c = o.animation_data.action.fcurves.find('hide_render') if o.animation_data and o.animation_data.action else None; return c.evaluate(f) > .5 if c and len(c.keyframe_points) else o.hide_render
 def pts(o):
     if o.type == 'CURVE': return [o.matrix_world @ Vector(p.co[:3]) for s in o.data.splines for p in (s.points if len(s.points) else s.bezier_points)]

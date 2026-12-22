@@ -7,7 +7,7 @@ movement"; "his body and head bob up and down"). Runs LAST, after limbfix, on on
   --hats CHAR:KIND,... only if the card's file name does not match a hatlayers folder
   python bpyrun.py -- X.blend worn.py OUT.json [--contacts C.json] [--fix OUT.blend] [--pop ...] [--hats ...]
 Check: STIFFHEAD = head glued to a body that moves; HATSTILL = the hat never leaves its seat although the head jerks more than gravity; HATOFF = hat > MAXLIFT off
-Settings: env HLAG 2 HDAMP .4 HMAX .035 NOD 4 GRAV .06 KICK 1.6 HATTILT 11 MAXLIFT .3
+Settings: env HLAG 2 HDAMP .4 HMAX .035 NOD 4 GRAV .06 KICK 1.6 HATTILT 11 MAXLIFT .3 BOUNCE .07
 Rick, newest video f839-873 (one hop, read frame by frame): head sinks .22 HW in 10 f, shoots up .55 in 10 f, the hat stays on until the head STOPS, tops out .13 up and
 11 deg back 2-3 f later, lands 3 f after that and stays about 6 deg crooked. One hop, no bounce. On walks hat and head move together, so walk frames give no hops
 """
@@ -16,7 +16,7 @@ from mathutils import Vector, Matrix
 D_ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D_); import beancard, linklike
 a = sys.argv[sys.argv.index('--') + 1:]; OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
-FIX, E = arg('--fix'), os.environ.get; HLAG, HDAMP, HMAX, NOD, GRAV, KICK, HATTILT, MAXLIFT = (float(E(k, d)) for k, d in (('HLAG', 2), ('HDAMP', .4), ('HMAX', .035), ('NOD', 4), ('GRAV', .06), ('KICK', 1.6), ('HATTILT', 11), ('MAXLIFT', .3)))
+FIX, E = arg('--fix'), os.environ.get; HLAG, HDAMP, HMAX, NOD, GRAV, KICK, HATTILT, MAXLIFT, BOUNCE = (float(E(k, d)) for k, d in (('HLAG', 2), ('HDAMP', .4), ('HMAX', .035), ('NOD', 4), ('GRAV', .06), ('KICK', 1.6), ('HATTILT', 11), ('MAXLIFT', .3), ('BOUNCE', .07)))
 O = bpy.data.objects; sc = bpy.context.scene; F0, F1 = sc.frame_start, sc.frame_end; FR = range(F0, F1 + 1)
 shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else {k: list(v) for k, v in dict(shots or {}).items()}
 CUTS = {x for v in shots.values() for x in v}; ev = json.load(open(arg('--contacts'))) if '--contacts' in a else []; ev = ev.get('events', ev) if isinstance(ev, dict) else ev
@@ -76,7 +76,29 @@ def runs(fs, P):
         if out and out[-1][-1] == f - 1 and f not in CUTS and (P[f][2] - P[f - 1][2]).length < .35: out[-1].append(f)
         else: out.append([f])
     return [r for r in out if len(r) > 5]
+def vis(objs):
+    out = {}
+    for f in FR: out[f] = False
+    for o in objs:
+        ad = o.animation_data; fc = ad.action.fcurves.find('hide_render') if ad and ad.action else None
+        for f in FR: out[f] = out[f] or ((fc.evaluate(f) < .5) if fc else not o.hide_render)
+    return out
 w0 = 2 * math.pi / (HLAG * 3.6); SUB = 6
+def footbeat(n, W):                           # {f: quick head bounce} on walk frames: low when the feet are widest apart, then every ~3.2 f (Rick newest video f553-590, .07 top to bottom)
+    out = {}
+    for o in [o for o in O if o.type == 'CURVE' and re.match(re.escape(n) + r'_wleg\+1(\.\d+)?$', o.name)]:
+        p = O.get(o.name.replace('_wleg+1', '_wleg-1')); on = vis([o]); fs = [f for f in FR if on[f]]
+        if not p or len(fs) < 8: continue
+        d = []
+        for f in fs: sc.frame_set(f); d.append((o.matrix_world @ o.data.splines[0].points[-1].co.xyz - p.matrix_world @ p.data.splines[0].points[-1].co.xyz).length / W)
+        moving = [i for i in range(1, len(fs)) if abs(d[i] - d[i - 1]) > .03]; mx = []
+        for i in range(2, len(fs) - 2):
+            if d[i] == max(d[max(0, i - 4):i + 5]) and d[i] > .5 and (not mx or i - mx[-1] > 5): mx.append(i)
+        for i, j in zip(mx, mx[1:]):
+            if j - i > 22: continue
+            k = max(1, round((j - i) / 3.2))
+            for q in range(i, j + (j == mx[-1])): out[fs[q]] = -BOUNCE / 2 * math.cos(2 * math.pi * k * (q - i) / (j - i))
+    return out
 for c in chars:
     P = T.get(c.name)
     if not P: continue
@@ -93,7 +115,10 @@ for c in chars:
                 for q, ac in ((s, az[i]), (sx, ax[i])): q[1] += (-ac - 2 * HDAMP * w0 * q[1] - w0 * w0 * q[0]) * h; q[0] += q[1] * h
             tz, tx = HMAX * math.tanh(s[0] / HMAX), HMAX * math.tanh(sx[0] / HMAX); e = min(1., (r[-1] - f) / 3) if r[-1] != F1 else 1.
             hz[f], hx[f] = tz * e, tx * e * .6; ht[f] = math.radians(NOD) * math.tanh(sx[0] / HMAX) * e
-    m.update(runs=R, hz=hz, hx=hx, ht=ht); rep[n] = dict(head=[round(min(hz.values(), default=0), 3), round(max(hz.values(), default=0), 3)], jerk=round(jerk, 3))
+    b = footbeat(n, m['HW']); n_b = len(b)
+    for f, v in b.items():
+        if f in hz: hz[f] = v
+    m.update(runs=R, hz=hz, hx=hx, ht=ht); rep[n] = dict(head=[round(min(hz.values(), default=0), 3), round(max(hz.values(), default=0), 3)], jerk=round(jerk, 3), bounce_frames=n_b)
 # ---- hats
 def view_of(name): q = re.search(r'~(\w+)$', name); return q.group(1) if q else ('B' if re.search(r'_d_back', name) else 'F')
 def kind_of(o):
@@ -114,13 +139,6 @@ def mask_node(mat, img, invert):
     if invert: s = nt.nodes.new('ShaderNodeMath'); s.operation = 'SUBTRACT'; s.inputs[0].default_value = 1; nt.links.new(src, s.inputs[1]); src = s.outputs[0]
     nt.links.new(src, m.inputs[1])
     for l in L: nt.links.new(m.outputs[0], l.to_socket)
-def vis(objs):
-    out = {}
-    for f in FR: out[f] = False
-    for o in objs:
-        ad = o.animation_data; fc = ad.action.fcurves.find('hide_render') if ad and ad.action else None
-        for f in FR: out[f] = out[f] or ((fc.evaluate(f) < .5) if fc else not o.hide_render)
-    return out
 def hidekeys(o, on):
     fc = fcs2(o); last = None
     for f in FR:

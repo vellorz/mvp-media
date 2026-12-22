@@ -88,9 +88,11 @@ for r in sorted(chars, key=lambda r: (r.name not in PLAN, r['kind'] not in ('mon
     segs[0][0] = min(segs[0][0], a); need = {}
     for f in frames: need.setdefault((next(s[1] for s in reversed(segs) if s[0] <= f), FACE.get(view.get(f, 'F'))), []).append(f)
     if any(card(kind, *k) is None for k in need): miss.append(ch); continue
+    top = next((x for x in r.children_recursive if '_btop' in x.name and '_SHW' not in x.name), None)
     for suf in ('', '_SHW'):
         o = O.get(ch + '_body_blegs' + suf)
         if not o: continue
+        if top and o.scale.x * top.scale.x < 0 and not (suf and o.parent == O[ch + '_body_blegs']): o.scale.x *= -1     # one-way feet run the way the coat does (bl_facedir.py)
         hid = hidden(o); shown = {f for f in range(a, b + 1) if not hid(f)}
         for i, (k, fr) in enumerate(sorted(need.items(), key=lambda kv: -len(kv[1]))):
             t = o

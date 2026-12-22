@@ -2,10 +2,11 @@
 Cause: rig_bookseller.blend holds its torso and leg cards with scale x = -1, so the drawing <kind>_btop_y+045 (front to the viewer's right) shows up
 mirrored while the face ~QR does not. Scale alone does not tell (parents and UVs can mirror too), so this measures which way each picture runs on screen.
   python bpyrun.py -- X.blend bl_facedir.py OUT.blend [--check]        FIRST step, before anything that places arms or shoulders
-Torso cards: always the same hand as the person's face cards. Leg cards: only turned over when their toes point against the face in most frames.
+Torso cards: always the same hand as the person's face cards. Leg cards: turned over when their toes point against the face in most frames, or, if the toes show no
+direction (standing legs), like the torso, so that bl_stance.py's one-way feet come out right.
 The _SHW twin follows its card. Cards that are already right are left alone, so a second run changes nothing.
 --check: every frame, every person: FACEDIR FAIL lists person, part, frames; exit 1"""
-import bpy, sys, os, re, collections
+import bpy, sys, os, re, collections, cv2
 import numpy as np
 a = sys.argv[sys.argv.index('--') + 1:]; OUT, CHECK = a[0], '--check' in a; sc = bpy.context.scene; O = bpy.data.objects
 CARD = re.compile(r'^(.+?)_(btop|body_blegs|blegs|d)(_.*|[A-Za-z0-9].*)?$'); MINYAW = 20
@@ -26,14 +27,16 @@ def toes(o):                                 # +1 both feet point right in the p
     if im.name not in TOES:
         w, h = im.size
         if not w or not im.has_data and not len(im.pixels): TOES[im.name] = 0; return 0
-        px = np.empty(w * h * im.channels, np.float32); im.pixels.foreach_get(px); al = px.reshape(h, w, -1)[..., -1] > .5; ys = np.where(al.any(1))[0]; t = 0
-        if len(ys):
-            y0, H = ys[0], ys[-1] - ys[0]; foot = al[y0:y0 + max(2, int(.045 * H))].any(0); shin = al[y0 + int(.10 * H):y0 + int(.13 * H)].any(0); votes = []
+        px = np.empty(w * h * im.channels, np.float32); im.pixels.foreach_get(px); al = (px.reshape(h, w, -1)[..., -1] > .5).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(al, 8); votes = []
+        for i in range(1, n):                    # one piece per leg, each with its own ground line; joined legs vote once per foot
+            if st[i, 3] < .5 * np.ptp(np.where(al.any(1))[0]): continue
+            leg = lab == i; y0, H = st[i, 1], st[i, 3]; foot = leg[y0:y0 + max(2, int(.045 * H))].any(0); shin = leg[y0 + int(.10 * H):y0 + int(.13 * H)].any(0)
             e = np.flatnonzero(np.diff(np.r_[0, foot.astype(int), 0]))
             for l, r in zip(e[::2], e[1::2]):
-                s = np.where(shin[max(0, l - 6):r + 6])[0]
-                if len(s) and r - l > 1.6 * (np.ptp(s) + 1): votes.append(np.sign((l + r) / 2 - (max(0, l - 6) + s.mean())))
-            t = int(votes[0]) if votes and len(set(votes)) == 1 and (len(votes) > 1 or al[y0 + int(.3 * H)].sum() < .2 * w) else 0
+                x0 = max(0, l - 6); s = np.where(shin[x0:r + 6])[0]
+                if len(s) and r - l > 1.6 * (np.ptp(s) + 1): votes.append(int(np.sign((l + r) / 2 - (x0 + s.mean()))))
+        t = votes[0] if votes and len(set(votes)) == 1 else 0
         TOES[im.name] = t
     return TOES[im.name]
 
@@ -74,16 +77,24 @@ turn = {}
 S = scan(1)
 for (c, part, n), r in S.items():
     if part == 'coat': turn[n] = sum(h for _, h, _, _ in r) < 0
-    else: v = [want * got for _, _, want, got in r if want and got]; turn[n] = sum(v) < 0
-for c, v in P.items():                       # drawings that are never shown follow the rest of the person
-    seen = [turn[o.name] for o in v['btop'] if o.name in turn]
-    for o in v['btop']: turn.setdefault(o.name, bool(seen) and sum(seen) * 2 > len(seen))
-n = 0
+    else: v = [want * got for _, _, want, got in r if want and got]; turn[n] = sum(v) < 0 or not sum(v) and sum(h for _, h, _, _ in r) < 0
+for c, v in P.items():                       # all coat drawings of one person run the same way: the turned ones decide, by frames shown
+    vote = collections.Counter()
+    for o in v['btop']:
+        r = S.get((c, 'coat', o.name), ())
+        for _, h, _, _ in r: vote[(o.scale.x > 0) == (h > 0)] += 10 if YAW[o.name] else 1
+    good = vote[True] >= vote[False]         # True: scale x above 0 is right for this person
+    for o in v['btop']: turn[o.name] = bool(vote) and (o.scale.x > 0) != good
+n, done = 0, set()
+def right(o, sign):                          # keys too; copies of a card can share one action
+    global n
+    ad = o.animation_data; fc = ad.action.fcurves.find('scale', index=0) if ad and ad.action else None; n += o.scale.x * sign < 0
+    if fc and fc.as_pointer() not in done:
+        done.add(fc.as_pointer())
+        for k in fc.keyframe_points:
+            if k.co.y * sign < 0: k.co.y *= -1; k.handle_left.y *= -1; k.handle_right.y *= -1
+    o.scale.x = abs(o.scale.x) * sign
 for name, t in turn.items():
-    if not t: continue
-    for o in (O[name], O.get(name + '_SHW')):
-        if not o or o is not O[name] and o.parent == O[name]: continue       # a child twin turns with its card
-        fc = o.animation_data.action.fcurves.find('scale', index=0) if o.animation_data and o.animation_data.action else None
-        for k in fc.keyframe_points if fc else (): k.co.y *= -1; k.handle_left.y *= -1; k.handle_right.y *= -1
-        o.scale.x *= -1; n += 1
+    o, twin = O[name], O.get(name + '_SHW'); sign = (1 if o.scale.x > 0 else -1) * (-1 if t else 1); right(o, sign)
+    if twin and twin.parent != o: right(twin, sign)                      # a child twin turns with its card
 print('FACEDIR_OK turned', n, 'cards;', len(turn) - sum(turn.values()), 'left;', 'legs turned', sorted(k for k, t in turn.items() if t and '_btop' not in k)[:12]); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(OUT), compress=True)

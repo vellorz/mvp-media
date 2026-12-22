@@ -248,7 +248,8 @@ for n, c in (('S2_bounce', (1, .95, .88)), ('S2_PAY_beam_spot', (1, .85, .68)), 
 pl, hand, tart = O['S25_plate'], O[SM + '_h3-1'], O['S25_plate_tart']; pos = {}
 for f in range(A, B + 1):
     sc.frame_set(f); bpy.context.view_layer.update(); R = O[SM].matrix_world.to_3x3()
-    pos[f] = hand.matrix_world.translation + R @ Vector((.062, -.035, .026))
+    t = track([(1928, 0), (1933, 1)])(f)          # in the bow the lens looks down on the plate: he holds it by the rim, hand in front
+    pos[f] = hand.matrix_world.translation + R @ Vector((.062, -.035, .026)).lerp(Vector((.100, .012, .008)), t)
 for i in range(3): bake(pl, 'location', i, lambda f: pos[f][i])
 hop = lambda f: sum(.022 * math.sin(math.pi * (f - a) / 5.0) for a in (1907, 1913) if a < f < a + 5) + (.04 * math.sin(math.pi * (f - 1919) / 6.0) if 1919 < f < 1925 else 0)
 z0 = tart.location.z; bake(tart, 'location', 2, lambda f: z0 + hop(f))

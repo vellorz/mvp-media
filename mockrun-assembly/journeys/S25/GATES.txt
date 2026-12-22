@@ -8,3 +8,4 @@ FAIL, on purpose or false alarm:
 FAIL, small and open: legjoin WALKFEET f1881 (1 f), screencheck LEGFUSE f1911 (1 f, feet pass each other as he stops),
  screencheck HEADLAP f1925 (.18) and f1943 (out of frame), LEGLEN 15 character-frames (mostly the camera pull), camprobe flags f1882 f1888 f1942
 Owned arms: do not run armpose, shouldergap --fix or legjoin --fix after s25_act.py.
+Plate hand visible in the bow: looked at f1932 f1935 f1938 (hand on the rim, in front). screencheck and camprobe last run before s25_feet.py and the rim grip.

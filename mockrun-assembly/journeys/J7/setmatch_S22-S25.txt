@@ -1,0 +1,45 @@
+== S22 band_new
+set of 3 stills vs Rick frame band (126 frames): gate p10..p90, warn p25..p75
+  WARN fine             2.802  Rick aim 1.880  ok 0.757..2.731  gate 0.262..3.880  too high
+  FAIL mid              3.746  Rick aim 1.914  ok 1.037..3.017  gate 0.561..3.717  too high
+  FAIL coarse           4.434  Rick aim 2.357  ok 1.532..3.336  gate 1.013..4.054  too high
+  WARN grain            0.712  Rick aim 0.899  ok 0.724..1.050  gate 0.506..1.204  too low
+  FAIL strong_edge      0.118  Rick aim 0.049  ok 0.036..0.074  gate 0.023..0.098  too high
+  WARN calm             0.154  Rick aim 0.250  ok 0.160..0.355  gate 0.080..0.452  too low
+  FAIL rich             0.652  Rick aim 0.368  ok 0.259..0.510  gate 0.195..0.624  too high
+  FAIL tile_col_std    16.536  Rick aim 8.276  ok 5.253..11.429  gate 3.088..14.764  too high
+  WARN chroma_p50      10.437  Rick aim 16.055  ok 10.659..20.601  gate 8.594..26.455  too low
+  FAIL set_ink          0.024  Rick aim 0.008  ok 0.005..0.011  gate 0.003..0.023  too high
+== S23 band_night
+set of 3 stills vs Rick frame band (19 frames): gate p10..p90, warn p25..p75
+  FAIL grain            0.582  Rick aim 0.989  ok 0.915..1.134  gate 0.763..1.179  too low
+  FAIL strong_edge      0.005  Rick aim 0.031  ok 0.024..0.050  gate 0.019..0.075  too low
+  FAIL rich             0.058  Rick aim 0.229  ok 0.166..0.408  gate 0.123..0.469  too low
+  FAIL colourful       17.014  Rick aim 30.660  ok 27.276..38.164  gate 24.134..44.324  too low
+  FAIL sat_share        0.000  Rick aim 0.022  ok 0.013..0.043  gate 0.006..0.067  too low
+  WARN hue_spread       2.000  Rick aim 4.000  ok 3.000..5.000  gate 2.000..6.000  too low
+  FAIL warm_share       1.000  Rick aim 0.266  ok 0.145..0.529  gate 0.095..0.635  too high
+  FAIL L90              0.331  Rick aim 0.528  ok 0.414..0.607  gate 0.360..0.671  too low
+  FAIL set_ink          0.003  Rick aim 0.007  ok 0.004..0.016  gate 0.004..0.035  too low
+  FAIL wc_split         0.000  Rick aim 17.979  ok 12.447..25.684  gate 11.375..28.034  too low
+== S24 band_new
+set of 3 stills vs Rick frame band (126 frames): gate p10..p90, warn p25..p75
+  WARN grain            0.692  Rick aim 0.899  ok 0.724..1.050  gate 0.506..1.204  too low
+  WARN strong_edge      0.036  Rick aim 0.049  ok 0.036..0.074  gate 0.023..0.098  too low
+  FAIL chroma_p50      35.548  Rick aim 16.055  ok 10.659..20.601  gate 8.594..26.455  too high
+  WARN chroma_p90      53.668  Rick aim 37.082  ok 27.631..49.210  gate 20.864..61.944  too high
+  FAIL sat_share        0.376  Rick aim 0.078  ok 0.024..0.186  gate 0.007..0.349  too high
+  WARN hue_spread       2.000  Rick aim 4.000  ok 3.000..5.000  gate 2.000..6.000  too low
+  FAIL warm_share       0.963  Rick aim 0.349  ok 0.195..0.646  gate 0.090..0.839  too high
+  WARN L50              0.343  Rick aim 0.508  ok 0.343..0.609  gate 0.240..0.668  too low
+  WARN L90              0.633  Rick aim 0.829  ok 0.708..0.889  gate 0.533..0.965  too low
+  FAIL wc_split        32.184  Rick aim 8.804  ok 0.740..16.867  gate -7.263..28.053  too high
+== S25 band_new
+set of 3 stills vs Rick frame band (126 frames): gate p10..p90, warn p25..p75
+  WARN coarse           1.289  Rick aim 2.357  ok 1.532..3.336  gate 1.013..4.054  too low
+  WARN strong_edge      0.032  Rick aim 0.049  ok 0.036..0.074  gate 0.023..0.098  too low
+  WARN rich             0.235  Rick aim 0.368  ok 0.259..0.510  gate 0.195..0.624  too low
+  WARN tile_col_std     5.143  Rick aim 8.276  ok 5.253..11.429  gate 3.088..14.764  too low
+  FAIL chroma_p50      31.211  Rick aim 16.055  ok 10.659..20.601  gate 8.594..26.455  too high
+  WARN hue_spread       2.000  Rick aim 4.000  ok 3.000..5.000  gate 2.000..6.000  too low
+  FAIL warm_share       0.976  Rick aim 0.349  ok 0.195..0.646  gate 0.090..0.839  too high

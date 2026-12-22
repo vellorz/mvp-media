@@ -1,0 +1,31 @@
+{
+ "narrator": "/mnt/project-files/mock-run-2026-12-19/audio/character_voices/narr_cut.wav",
+ "full_narrator": "/mnt/project-files/mock-run-2026-12-19/audio/character_voices/n1.wav",
+ "lines": [
+  {
+   "who": "monk",
+   "file": "/mnt/project-files/mock-run-2026-12-19/audio/character_voices/monk_1.wav",
+   "t0": 18.755,
+   "t1": 19.515,
+   "text": "I can bake",
+   "gain_db": 0
+  },
+  {
+   "who": "shop man",
+   "file": "/mnt/project-files/mock-run-2026-12-19/audio/character_voices/shopman_1.wav",
+   "t0": 22.24,
+   "t1": 25.09,
+   "text": "Sweets? From a monk? Nobody will buy that.",
+   "gain_db": 0
+  },
+  {
+   "who": "shop man",
+   "file": "/mnt/project-files/mock-run-2026-12-19/audio/character_voices/shopman_2.wav",
+   "t0": 35.355,
+   "t1": 36.005,
+   "text": "Burnt",
+   "gain_db": 0
+  }
+ ],
+ "room_db": -14
+}

@@ -152,16 +152,16 @@ def lockkey(f):
 
 # ---- the two performances
 seam = {-1: (-.108, -.045), 1: (.108, -.045)}
-BR = track([(0, (-.045, -.05, -17)), (7, (-.03, -.07, -13)), (12, (-.066, -.045, -24), 'S'), (19, (-.05, -.055, -19)), (23, (-.03, -.075, -13)), (28, (-.07, -.045, -25), 'S'), (34, (-.025, -.085, -12)), (38, (-.04, -.08, -16)), (44, (-.075, -.045, -24), 'S'), (56, (-.08, -.04, -23)), (61, (-.02, -.02, -10), 'S'), (65, (.01, -.055, -2)), (71, (.0, -.03, 4)),
+BR = track([(0, (-.045, -.05, -17)), (7, (-.03, -.07, -13)), (12, (-.066, -.045, -24), 'S'), (19, (-.05, -.055, -19)), (23, (-.03, -.075, -13)), (28, (-.07, -.045, -25), 'S'), (34, (-.025, -.085, -12)), (38, (-.04, -.08, -16)), (44, (-.075, -.045, -24), 'S'), (56, (-.08, -.04, -23)), (61, (-.02, -.02, -10), 'S'), (65, (.01, -.055, -2)), (69, (.0, -.065, 2)), (71, (-.008, -.03, -2), 'S'), (73, (.01, -.03, 6)), (75, (-.004, -.03, 1)),
     (77, (.0, -.035, 3)), (84, (.05, -.035, 10)), (91, (.055, -.055, 14)), (97, (.045, -.04, 9)), (103, (-.02, -.02, -4), 'S'), (109, (.0, -.03, 4)), (120, (.012, -.04, 5)), (135, (.02, -.046, 6)), (150, (.01, -.038, 4)), (165, (.02, -.045, 6)),
     (178, (.0, -.05, 2)), (182, (.0, -.07, 0)), (186, (.0, .005, -3), 'S'), (192, (.0, -.005, -2)), (196, (.0, -.045, 3)), (202, (.0, -.02, 5)), (261, (.0, -.02, 5))])
-HR = track([(0, (.0, -.02, 5)), (14, (.0, -.03, 2)), (27, (.0, -.015, 7)), (34, (.02, .012, 14)), (38, (.0, -.01, 6)), (44, (-.01, -.035, -2), 'S'), (57, (-.01, -.03, 0)), (62, (-.075, -.045, -20), 'S'), (67, (.01, .0, 5)), (72, (.02, -.01, 7)), (84, (.03, -.02, 9)), (91, (.03, -.03, 13)),
+HR = track([(0, (.0, -.02, 5)), (14, (.0, -.03, 2)), (27, (.0, -.015, 7)), (34, (.02, .012, 14)), (38, (.0, -.01, 6)), (44, (-.01, -.035, -2), 'S'), (57, (-.01, -.03, 0)), (62, (-.075, -.045, -20), 'S'), (67, (.01, .0, 5)), (69, (.01, -.035, 9)), (71, (-.03, -.01, -13), 'S'), (73, (.035, -.01, 17)), (75, (-.012, -.004, -5)), (78, (.02, -.01, 7)), (84, (.03, -.02, 9)), (91, (.03, -.03, 13)),
     (95, (.0, .0, 4)), (103, (-.01, .01, -5), 'S'), (110, (.0, .0, -4)), (135, (-.012, .0, -7)), (150, (-.004, .004, -5)), (170, (-.01, .0, -7)), (180, (.0, -.01, 0)), (186, (-.01, .02, -12), 'S'), (192, (-.01, .02, -12)), (198, (.0, -.01, 4)), (261, (.0, 0, 0))])
 YR = track([(0, -60), (62, -60), (64, -30, 'L'), (66, 0, 'L'), (70, 45, 'L'), (100, 45), (104, 30), (178, 30), (182, 0), (194, 0), (199, 60, 'L'), (261, 60)])
 BL = track([(0, (.045, -.05, 16)), (8, (.03, -.072, 12)), (13, (.066, -.045, 24), 'S'), (20, (.05, -.055, 18)), (24, (.03, -.075, 12)), (29, (.07, -.045, 25), 'S'), (33, (.025, -.08, 12)), (38, (.04, -.082, 15)), (45, (.075, -.05, 23), 'S'), (57, (.08, -.042, 23)), (62, (.02, -.02, 9), 'S'), (67, (.0, -.06, -3)), (74, (.0, -.045, -2)), (80, (.0, .0, 0)), (166, (.0, .004, 0)), (170, (.0, -.02, 2)), (180, (.0, -.014, 2)), (183, (.0, .012, -2)), (261, (.0, .006, 0))])
 HL = track([(0, (.0, -.022, -5)), (12, (.0, -.03, -2)), (26, (.0, -.016, -6)), (33, (-.02, .01, -13)), (38, (.0, -.01, -6)), (45, (.01, -.035, 2), 'S'), (58, (.01, -.03, 0)), (63, (.075, -.045, 19), 'S'), (68, (.0, .0, -6)), (76, (.0, -.01, -4)), (82, (.0, .02, 0)), (166, (.0, .02, 0)), (170, (.0, -.01, 5)), (180, (.0, -.005, 5)), (184, (.0, .024, -3)), (261, (0, .02, 0))])
 YL = track([(0, 60), (63, 60), (66, 30, 'L'), (69, 15), (80, 0), (180, 0), (184, 60, 'L'), (261, 60)])
-FACER = [(0, 'effort'), (28, 'closed_annoyed'), (38, 'strain_red'), (48, 'effort'), (62, 'startle'), (66, 'phew'), (76, 'side_eye'), (84, 'effort'), (92, 'smug_grin'), (108, 'sly'), (128, 'side_eye'), (150, 'smug'), (172, 'smug_grin'), (186, 'grin'), (194, 'smug'), (204, 'whistle')]
+FACER = [(0, 'effort'), (28, 'closed_annoyed'), (38, 'strain_red'), (48, 'effort'), (62, 'startle'), (66, 'phew'), (68, 'closed_annoyed'), (76, 'side_eye'), (84, 'effort'), (92, 'smug_grin'), (108, 'sly'), (128, 'side_eye'), (150, 'smug'), (172, 'smug_grin'), (186, 'grin'), (194, 'smug'), (204, 'whistle')]
 FACEL = [(0, 'strain_red'), (20, 'effort'), (28, 'closed_annoyed'), (38, 'effort'), (62, 'startle'), (65, 'phew'), (78, 'stern'), (128, 'blink'), (131, 'stern'), (160, 'determined'), (168, 'annoyed'), (181, 'proud'), (188, 'stern')]
 HOP = track([(60, 0), (64, .15, 'S'), (68, .0, 'I'), (70, .02, 'S'), (72, 0, 'I')]); SPINR = track([(60, 0), (65, 30, 'S'), (68, 15), (71, 13)]); SPINL = track([(60, 0), (65, -26, 'S'), (68, -13), (71, -11)])
 HANG = track([(0, 200), (62, 200), (77, 90), (102, 90), (108, 60), (114, 172), (124, 188), (134, 174), (146, 184), (160, 178), (182, 178), (186, 20, 'S'), (192, 200), (196, 178), (261, 178)])
@@ -240,7 +240,7 @@ if COAST:
         return 0. if f == n else ease(min(1, max(0, u) / .62)) if u < .66 else 1 - ((u - .66) / .34) ** 1.4
     HQ, HK = [], []; dirh = lambda x, z: Vector((x, 0, z)).normalized()
     def hq(shaft, face): z = shaft.normalized(); y = (face - z * face.dot(z)).normalized(); return Matrix((y.cross(z), y, z)).transposed().to_quaternion()
-    q_hit, q_up = hq(Vector((.92, .0, .38)), Vector((0, 1, 0))), hq(Vector((-.80, -.25, .45)), Vector((.4, -.9, .1))); q_mid, q_rest = hq(Vector((.25, -.92, .12)), Vector((.9, .3, 0))), hq(Vector((.25, -.05, -.97)), Vector((.9, .3, 0))); ghit = N0 - Vector((.92, 0, .38)).normalized() * HL_ + Vector((0, -.035, 0))
+    q_hit, q_up = hq(Vector((.92, .0, .38)), Vector((0, 1, 0))), hq(Vector((-.50, -.25, .85)), Vector((.4, -.9, .1))); q_mid, q_rest = hq(Vector((.25, -.92, .12)), Vector((.9, .3, 0))), hq(Vector((.25, -.05, -.97)), Vector((.9, .3, 0))); ghit = N0 - Vector((.92, 0, .38)).normalized() * HL_ + Vector((0, -.035, 0))
     for f in range(C0, C1):
         k = blow(f); hit = any(0 <= f - h < 3 for h in HITS); last = f > HITS[-1] + 2; b = (.02 - .06 * k, -.045 + .035 * k - (.02 if hit else 0), 9 - 17 * k); h = (.02 - .02 * k, -.02 + .025 * k, 2 + 7 * k)
         d = dict(PLl[f]); bk = ease((f - 233) / 5.); st_ = [(217, 223), (235, 241)]; up_ = max([math.sin(math.pi * (f - a_) / (b_ - a_)) for a_, b_ in st_ if a_ <= f <= b_] or [0.]); FBk = {-1: gnd(FB[-1] + Vector((-.13 * bk, 0, 0))), 1: FB[1]}; pb = gnd(p0 + Vector((-.05 * k + .035 * (1 - k) - .03 * bk, 0, 0))); pb.z = p0.z
@@ -269,16 +269,34 @@ for k in range(16):
         me = bpy.data.meshes.new('puff'); me.from_pydata(V, [], Fc); me.materials.append(mat); o = bpy.data.objects.new(f'J1_puff{k}_{j}', me); link(o, bodylike); o.visible_shadow = False
         Fk = list(range(t0, t0 + L_ + 1)); keys(o, 'location', Fk, [(x + vx * (1 - (1 - (f - t0) / L_) ** 2), 3.30 - .25 * (1 - (1 - (f - t0) / L_) ** 2) + dy - .01 * k, gz + z0 + .22 * (f - t0) / L_) for f in Fk]); sz = [(lambda u: (.35 + .95 * (1 - (1 - min(1, u * 1.6)) ** 2)) * (1 - max(0, (u - .45) / .55) ** 1.5) + .001)((f - t0) / L_) for f in Fk]; keys(o, 'scale', Fk, [(s_, s_, s_) for s_ in sz]); vis(o, set(Fk[:-1]))
 
+# ---- grit shaken out of the arch by the slam: trickles down on R's cap, sits there, flies off when he shakes his head
+rg = random.Random(9); GRIT = [ink('grit_a', (.62, .54, .42)), ink('grit_b', (.36, .30, .24))]; A = ACT['R']; A.P = PR; TOPZ = lambda f: A.from_body(Vector((PR[f]['head'][0], 0, .352 + PR[f]['head'][1] + .43)), PR[f]['body'])
+for k in range(26):
+    on = k < 15; r = rg.uniform(.011, .021); t0 = SLAM + 1 + rg.randint(0, 4); land = 67 + k % 3; gx = rg.uniform(-.12, .12) if on else rg.uniform(-.55, .30); me = bpy.data.meshes.new('grit')
+    me.from_pydata([(r * rg.uniform(.7, 1.15) * math.cos(rad(t_)), 0, r * rg.uniform(.7, 1.15) * math.sin(rad(t_))) for t_ in range(0, 360, 60)], [], [tuple(range(6))]); me.materials.append(GRIT[k % 3 == 0]); o = bpy.data.objects.new(f'J1_grit{k}', me); link(o, bodylike); o.visible_shadow = False; o.rotation_mode = 'XYZ'; L_, Q_ = [], []; off_ = 71 + k % 3; end = off_ + 8 if on else land + 9
+    Fk = list(range(t0, end))
+    for f in Fk:
+        X, Y = A.axes(f, PR[f]['pos'])
+        if on:
+            top = A.world(f, PR[f]['pos'], TOPZ(min(f, off_))) + X * gx - Y * (.10 + .002 * k) - Vector((0, 0, 1.2 * gx * gx))
+            if f < land: u = (f - t0) / (land - t0); p = top + Vector((0, 0, 1.25 * (1 - u * u)))
+            elif f < off_: p = top
+            else: v = f - off_; s_ = 1 if (k + off_) % 2 else -1; p = top + X * s_ * (.075 * v + .008 * (k % 4)) + Vector((0, 0, .05 * v - .022 * v * v))
+        else:
+            q = PR[f]['pos'] + X * (gx - .25) - Y * (.12 + .004 * k); u = min(1., (f - t0) / (land - t0)); p = Vector((q.x, q.y, q.z + 2.3 * (1 - u * u) + .02 + (.05 * math.sin(min(1, (f - land) / 5.) * math.pi) if f > land else 0)))
+        L_.append(tuple(p)); d_ = -Y; Q_.append((0, .5 * f * (1 if k % 2 else -1), math.atan2(d_.x, -d_.y)))
+    keys(o, 'location', Fk, L_); keys(o, 'rotation_euler', Fk, Q_); vis(o, set(Fk))
+
 # ---- the gate's iron ring: drops off after the slam, rolls slowly past the monk, tips flat and lies still
 RR = .125; bpy.ops.mesh.primitive_torus_add(major_radius=RR, minor_radius=.020, major_segments=40, minor_segments=10); ring = bpy.context.object; ring.name = 'J1_gate_ring'; ring.data.materials.append(pbr('ring_iron', (.13, .12, .13), .5, .42)); bpy.ops.object.shade_smooth(); link(ring, setlike)
 bolt = prism('J1_ring_bolt', [(.035 * math.cos(rad(t)), .035 * math.sin(rad(t))) for t in range(0, 360, 24)], -.05, .01, ring.data.materials[0]); mk = O['S01_monk'].matrix_world.translation.copy()
-ld = {f: leaf_pt('L', f, 1.28, .045) for f in FR}; keys(bolt, 'location', FR, [tuple(ld[f] + Vector((0, .045, 1.60))) for f in FR])
+ld = {f: leaf_pt('L', f, 1.28, .045) for f in FR}; bolt.rotation_mode = 'XYZ'; keys(bolt, 'location', FR, [tuple(leaf_pt('L', f, 1.28, 0.) + Vector((0, 0, 1.60))) for f in FR]); keys(bolt, 'rotation_euler', FR, [(0, 0, -rad(abs(theta(f)))) for f in FR])
 start = ld[SLAM].copy(); drop = Vector((start.x + .05, start.y - .30, 0)); stop = Vector((mk.x + .42, mk.y - .30, 0)); RF0, RF1 = 112, 146; dirv = (stop - drop).normalized(); perp = Vector((dirv.y, -dirv.x, 0)); L_, Q_ = [], []
 CTRL = Vector((mk.x - .95, mk.y - .75, 0)); way = lambda t: drop * (1 - t) ** 2 + CTRL * (2 * t * (1 - t)) + stop * t ** 2; WL = sum((way((i + 1) / 40.) - way(i / 40.)).length for i in range(40)); dirv = (CTRL - drop).normalized()      # a bow round his feet, on the camera's side
 zr = lambda p: gnd(Vector((p.x, p.y, 0))).z
 q_door = Quaternion((1, 0, 0), rad(90)); q_roll = Matrix((dirv, Vector((0, 0, 1)), dirv.cross(Vector((0, 0, 1))))).transposed().to_quaternion(); q_flat = Quaternion((0, 0, 1), .6)
 for f in FR:
-    if f < 74: th = theta(f); sw = math.radians(16 * math.sin((f - SLAM) * 1.1) * math.exp(-(f - SLAM) / 7.)) if f > SLAM else 0; L_.append(ld[f] + Vector((math.sin(sw) * RR, -.02, 1.60 - math.cos(sw) * RR))); Q_.append(Quaternion((0, 0, 1), rad(abs(th))) @ q_door); continue
+    if f < 74: th = -abs(theta(f)); sw = math.radians(16 * math.sin((f - SLAM) * 1.1) * math.exp(-(f - SLAM) / 7.)) if f > SLAM else 0; nl = Vector((-math.sin(rad(-th)), -math.cos(rad(-th)), 0)); L_.append(ld[f] + nl * .02 + Vector((math.sin(sw) * RR, 0, 1.60 - math.cos(sw) * RR))); Q_.append(Quaternion((0, 0, 1), rad(th)) @ q_door); continue
     if f < 84: u = (f - 74) / 10.; p = start.lerp(drop, u); z1 = zr(drop) + RR + .02; z0 = 1.60 - RR; L_.append(Vector((p.x, p.y, max(z1, z0 - (z0 - z1) * (u * 1.25) ** 2) + (.07 * math.sin(math.pi * (u - .8) / .2) if u > .8 else 0)))); Q_.append(q_door.slerp(q_roll, min(1, u * 1.3))); continue
     u = max(0., min(1., (f - RF0) / (RF1 - RF0))); s_ = 1 - (1 - u) ** 1.7; p = way(s_); roll = -s_ * WL / (RR + .02); tg = (way(min(1., s_ + .02)) - way(max(0., s_ - .02))).normalized(); q_roll = Matrix((tg, Vector((0, 0, 1)), tg.cross(Vector((0, 0, 1))))).transposed().to_quaternion(); z = zr(p)
     tip = ease((f - RF1) / 5.) if f > RF1 else 0; wob = math.sin((f - RF1) * 1.7) * .25 * math.exp(-(f - RF1 - 4) / 5.) if f > RF1 + 4 else 0

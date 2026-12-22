@@ -11,9 +11,11 @@ s soldiers $R $T/2k.blend $J/act_soldiers.py $KIT $SF $T/3.blend ${COAST-$S/blen
 s monk $R $T/3.blend $J/act_monk.py $KIT $FC $T/4.blend
 s bubbles $R $T/4.blend $J/bubbles.py $W $T/5.blend $J/bubble_pops.json
 cp $T/3.sounds.json $J/sounds_v4.json; cp $T/5.blend $OUT
+s sleeves env SLV=${SLV:-$H/sleeves/sleeves.py} $R $OUT $J/sleeves_j1.py $T/s.blend; [ -s $T/s.blend ] && mv $T/s.blend $OUT
 s finish $R $OUT $J/finish_j1.py
 s leafhide $R $OUT $J/leafhide.py
 s shadowfix $PY $S/shadowfix.py $OUT $T/6.blend; [ -s $T/6.blend ] && mv $T/6.blend $OUT
+s bodyshade $R $OUT $J/bodyshade.py
 # trees and bushes last (rick-foliage, kqj95e): the camera, acting and shadowfix steps are many times slower with them in the file
 FOL=${FOL-$H/w/fol/rick-foliage/foliage_pass.py}; [ -n "$FOL" ] && { s foliage $PY $FOL $OUT $T/f.blend; [ -s $T/f.blend ] && mv $T/f.blend $OUT; }
 rm -rf $T; echo RUN_V4_DONE $OUT

@@ -51,12 +51,12 @@ YAW = track([(97, -120), (125, -120), (134, 0), (135, -30), (141, -30), (145, 30
     (272, 30), (320, 30), (376, 30), (381, 0), (403, 0), (406, -30), (408, -30), (411, 30), (414, 30), (417, 15), (429, 15), (431, 0), (459, 0), (463, 60, 'L'), (467, 60)])
 # hands. W -1 = his right (viewer's left; near side when he faces right), W 1 = the other. (x, z) in body space, elbow side sign
 HN = track([(97, (-.13, -.03)), (122, (-.13, -.02)), (131, (-.17, .06)), (137, (-.12, .02)), (152, (-.12, .0)),
-    (156, (-.03, .15), 'S'), (158, (-.055, .165)), (160, (-.03, .15)), (164, (-.075, .0)), (166, (-.10, .01)), (169, (-.0707, .055)), (172, (-.0707, .055)), (179, (-.30, .33), 'S'), (186, (-.305, .32)), (191, (-.305, .325)), (195, (-.20, .02)), (200, (-.19, -.0)),
+    (156, (-.03, .15), 'S'), (158, (-.055, .165)), (160, (-.03, .15)), (164, (-.075, .0)), (166, (-.10, .01)), (169, (-.0707, .055)), (172, (-.0707, .055)), (179, (-.30, .33), 'S'), (182, (-.305, .325)), (184, (-.275, .345), 'L'), (186, (-.325, .305), 'L'), (188, (-.28, .34), 'L'), (190, (-.31, .32), 'L'), (191, (-.305, .325)), (195, (-.20, .02)), (200, (-.19, -.0)),
     (210, (-.12, .08)), (222, (-.10, .11)), (240, (-.125, -.03)), (260, (-.12, -.05)), (261, (-.115, -.04), 'H'),
     (272, (-.10, -.05)), (278, (-.13, -.03)), (285, (-.005, .13), 'S'), (290, (.005, .14)), (296, (-.005, .13)), (298, (-.13, .11), 'S'), (304, (-.115, -.05)), (306, (-.118, -.045)),
     (311, (-.24, .40)), (315, (-.25, .43)), (320, (-.175, .335)), (322, (-.175, .33)), (324, (-.29, .20), 'S'), (328, (-.125, -.05)), 
     (331, (-.02, .16)), (333, (-.23, .06)), (334, (-.205, .08), 'L'), (335, (-.125, .14), 'L'), (336, (.01, .24), 'L'), (337, (.14, .35), 'L'), (338, (.215, .40), 'L'), (340, (.19, .47)), (344, (.02, .16)), (357, (.02, .155)),
-    (360, (-.15, .05), 'S'), (370, (-.17, .08)), (382, (-.28, .20)), (389, (-.325, .39)), (392, (-.238, .42), 'S'), (395, (-.325, .39)), (398, (-.238, .42), 'S'), (400, (-.325, .39)),
+    (360, (-.15, .05), 'S'), (370, (-.17, .08)), (382, (-.28, .20)), (389, (-.283, .395)), (392, (-.238, .42), 'S'), (395, (-.283, .395)), (398, (-.238, .42), 'S'), (400, (-.283, .395)),
     (402, (-.22, .24)), (404, (-.0707, .055)), (405, (-.0707, .055)), (408, (-.05, .10)), (411, (-.07, .12)), (413, (-.07, .12)), (417, (.0, .262)), (420, (.012, .272)), (424, (.03, .285)), (427, (-.185, .33), 'S'), (431, (-.085, .07)), (446, (-.085, .075)),
     (451, (-.045, .10), 'S'), (456, (-.045, .10)), (459, (.0, .27)), (461, (.0, .262)), (464, (-.12, .02)), (467, (-.19, -.02))])
 EB_N = track([(272, -1)])
@@ -287,10 +287,43 @@ for n in m.node_tree.nodes:
     if n.type == 'MAPPING':
         n.inputs['Scale'].default_value = (1, 1, 1); n.inputs['Location'].default_value = (0, 0, 0)
 if m.node_tree.animation_data: m.node_tree.animation_data_clear()
+STN = []
+def blot(name, cx_, cy_, r, wob, cols):
+    me = bpy.data.meshes.new(name); V, Fc, mi = [], [], []
+    for k_, (rr, c_) in enumerate(cols):
+        i0 = len(V); V += [(cx_ + r[0] * rr * (1 + wob * math.sin(3 * t_ + 1) + .6 * wob * math.sin(5 * t_)) * math.cos(t_), cy_ + r[1] * rr * (1 + wob * math.sin(3 * t_ + 1)) * math.sin(t_), .0015 + .0005 * k_) for t_ in [i * math.pi / 14 for i in range(28)]]; Fc.append(tuple(range(i0, i0 + 28))); mi.append(k_)
+    me.from_pydata(V, [], Fc)
+    for _, c_ in cols:
+        m_ = bpy.data.materials.new(name); m_.use_nodes = True; nt = m_.node_tree; nt.nodes.clear(); e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*c_, 1); u_ = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], u_.inputs[0]); me.materials.append(m_)
+    for pl, k_ in zip(me.polygons, mi): pl.material_index = k_
+    o = bpy.data.objects.new(name, me); link(o); o.parent = pg; o.visible_shadow = False; o.hide_render = True; STN.append(o)
+# used paper: a custard stain (upper right corner) and a floury thumbprint (lower left)
+blot('stain_custard', .058, -.062, (.024, .020), .13, [(1., (.62, .33, .06)), (.80, (.80, .50, .10))]); blot('stain_drop', .028, -.082, (.006, .006), .1, [(1., (.62, .33, .06))])
+blot('thumb_flour', -.070, .066, (.019, .024), .04, [(1., (.93, .90, .84)), (.72, (.70, .56, .34)), (.56, (.93, .90, .84)), (.36, (.70, .56, .34)), (.20, (.93, .90, .84))])
 us = track([(428, .25), (431, 1.14, 'S'), (433, .95), (435, 1.0), (455, 1.0), (458, .3)]); cx = track([(428, (.05, .07)), (433, (.085, .095)), (446, (.085, .095)), (451, (.045, .065)), (457, (.045, .05))]); tw = track([(428, 22), (431, -5, 'S'), (434, 5), (440, 3), (446, 6), (451, -9), (456, -7)])
 for f in FR_:
     u = us(f)[0]; c = cx(f); L_.append((P[f]['n'][0] + c[0], Y_PROP, P[f]['n'][1] + c[1] * (.4 + .6 * u))); R_.append((rad(90), rad(tw(f)[0]), 0)); S_.append((.78, 1.1 * u, 1))
-new_keys(pg, 'location', FR_, L_); new_keys(pg, 'rotation_euler', FR_, R_); new_keys(pg, 'scale', FR_, S_); vis(pg, set(range(429, 457)))
+new_keys(pg, 'location', FR_, L_); new_keys(pg, 'rotation_euler', FR_, R_); new_keys(pg, 'scale', FR_, S_); vis(pg, set(range(429, 457))); [vis(o_, set(range(429, 457))) for o_ in STN]
+# flour jumps out of his hair where the spoon taps it
+import random
+rf = random.Random(3)
+def disc(name, r, cols):
+    V, Fc, mi = [], [], []
+    for k_, (gr, _) in enumerate(cols):
+        for cx_, cz_, cr in ((0, 0, 1), (-.8, -.15, .7), (.85, -.1, .75), (-.35, .5, .65), (.4, .45, .7)) if r > .02 else ((0, 0, 1),): i0 = len(V); V += [(cx_ * r + (cr * r + gr) * math.cos(t_), -.0004 * len(Fc), cz_ * r + (cr * r + gr) * math.sin(t_)) for t_ in [i * math.pi / 9 for i in range(18)]]; Fc.append(tuple(range(i0, i0 + 18))); mi.append(k_)
+    me = bpy.data.meshes.new(name); me.from_pydata(V, [], Fc)
+    for _, c_ in cols: me.materials.append(MAT_[c_])
+    for pl, k_ in zip(me.polygons, mi): pl.material_index = k_
+    o = bpy.data.objects.new(name, me); link(o); o.parent = lean; o.visible_shadow = False; o.hide_render = True; return o
+MAT_ = {}
+for c_ in ((.88, .86, .80), (.45, .41, .36)):
+    m_ = bpy.data.materials.new('flour'); m_.use_nodes = True; nt = m_.node_tree; nt.nodes.clear(); e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*c_, 1); u_ = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], u_.inputs[0]); MAT_[c_] = m_
+for hit, amt in ((392, 1.), (398, .75)):
+    p = P[hit]; a_ = rad(p['s']); src = Vector((p['n'][0] + .17 * 1.2 * math.sin(a_), 0, p['n'][1] + .17 * 1.2 * math.cos(a_)))
+    for k in range(8):
+        big = k < 2; r = (rf.uniform(.034, .042) * (1 if k == 0 else .6) if big else rf.uniform(.006, .011)) * amt; o = disc(f'flour{hit}_{k}', r, [(.007 if big else .003, (.45, .41, .36)), (0., (.88, .86, .80))]); sx = 0 if big else (k - 4.5) * .035; Lk = 10 if big else 9; vx, vz = ((-.03, -.13)[k] if big else rf.uniform(-.14, .05)), rf.uniform(.05, .11) if big else rf.uniform(.10, .20); Fk = [f for f in range(hit, hit + Lk) if f < 409]
+        # keyed on every frame of the act so the card never shows anywhere else
+        ul = lambda f: max(0., min(1., (f - hit) / Lk)); new_keys(o, 'location', FR_, [(src.x + sx + vx * (1 - (1 - ul(f)) ** 2), -.075 - .004 * (2 - k if big else 0) + (0 if big else .004), src.z + vz * (1 - (1 - ul(f)) ** 2) - (0 if big else .30 * ul(f) ** 2)) for f in FR_]); new_keys(o, 'scale', FR_, [((.45 + .8 * min(1, 2 * ul(f))) * (1 - max(0, (ul(f) - .45) / .55) ** 1.5) + .001,) * 3 for f in FR_]); vis(o, set(Fk))
 # the finger on his lips
 fi = tube('finger_act', .0085, 2, 2); fi.parent = lean; fi.data.splines[0].points[0].co = (0, 0, 0, 1); fi.data.splines[0].points[1].co = (-.004, 0, .058, 1); fi.rotation_mode = 'XYZ'
 new_keys(fi, 'location', FR_, [(P[f]['r'][0], Y_HAND - .012, P[f]['r'][1]) for f in FR_]); vis(fi, set())

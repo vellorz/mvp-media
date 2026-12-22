@@ -21,4 +21,5 @@ bash code/look.sh $S/limb.blend $S/final.blend
 # hats and heads follow the movement: always the last step (track M)
 $R $S/final.blend $W/8no_n/mockrun/motion/worn.py $S/worn.json --contacts $S/limb.blend.contacts.json --fix $S/worn.blend 2>&1 | grep "WORN done"; [ -s $S/worn.blend ] && mv $S/worn.blend $S/final.blend
 [ $S = S23 ] && $R S23/final.blend code/armfront.py S23/af.blend S23_baker_n3-1:1722-1736:.05 S23_baker_n31:1756-1759:.05 2>/dev/null | grep _OK && $R S23/af.blend code/s23_shh.py S23/final.blend 2>/dev/null | grep _OK
+[ $S = S24 ] && cp S24/final.blend S24/_l.blend && $R S24/_l.blend code/s24_look.py S24/_m.blend 2>/dev/null | grep _OK && $R S24/_m.blend code/s24_arm.py S24/_n.blend 2>/dev/null | grep _OK && $R S24/_n.blend code/armfront.py S24/final.blend S24_baker2_n31:1843-1853:.10 2>/dev/null | grep _OK
 echo V2_DONE $S $(date +%T)

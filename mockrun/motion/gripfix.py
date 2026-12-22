@@ -101,7 +101,9 @@ if MODE != 'follow':
             if hidden: up[f] = (min(MAXUP, need + .006), p0, cp, m)
         if cov and not e.get('behind') and MODE == 'check': fault('COVERED', e, cov, 'the prop hides the mitten on %d frames' % len(cov))
         if no and e.get('kind') != 'push': fault('NOGRIP', e, no, 'the mitten is not on the prop on %d of %d frames' % (len(no), e['release'] - e['grab'] + 1))
-        if MODE == 'front' and up and not e.get('behind'):
+        big = max((sorted(x.dimensions)[1] for x in PR), default=0) > .5          # a door or a gate leaf: a hand behind it is really behind it, lifting would push it through
+        if big and MODE == 'front' and up: print('GRIPFIX left', e['char'], e['hand'], 'behind', e['prop'])
+        if MODE == 'front' and up and not big and not e.get('behind'):
             top = max(u[0] for u in up.values())
             for f in range(e['grab'], e['release'] + 1):          # one depth for the whole hold: no flicker
                 sc.frame_set(f); cp = shotcam(f, e).matrix_world.translation

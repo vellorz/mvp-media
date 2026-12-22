@@ -21,7 +21,7 @@ def painted(o):
     return X(xs.min()), X(xs.max()), Z(ys.min()), Z(ys.max())
 new, D, n = [], {}, 0
 for e in list(L):
-    if e.get('kind') != 'push' or e.get('hand') not in ('h31', 'h3-1'): continue
+    if e.get('kind') != 'push' or e.get('handle') or e.get('hand') not in ('h31', 'h3-1'): continue
     c = O[e['char']]; tgt = O[e['prop']]; g, r = e['grab'], e['release']; kids = list(c.children_recursive); cam = O.get('cam_' + e['shot']) or sc.camera
     parts = [m for m in [tgt] + list(tgt.children_recursive) if m.type == 'MESH' and not m.hide_render]
     face = next((o for o in kids if '_d_' in o.name and o.type == 'MESH' and '_SHW' not in o.name), None); HW = face.dimensions.x * 810 / 1024 if face else .43

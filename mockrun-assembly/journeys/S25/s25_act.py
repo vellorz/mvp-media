@@ -202,7 +202,7 @@ Sf = lambda f: (.045, .235)
 Hf = lambda f: (.030, .010)
 arm(SM, '1', BEHIND, Sf, lambda f: (.050, .12), Hf)
 Sm = lambda f: (.012, .262)
-Hm = path([(A, -.075, .165), (1911, -.075, .160), (1915, -.070, .175), (1916, -.085, .120), (1918, -.280, .060), (1921, -.225, .235), (1923, -.225, .215), (1925, -.225, .235), (1927, -.225, .220), (1928, -.225, .225), (1931, -.280, .070), (1934, -.070, .170), (B, -.075, .165)])
+Hm = path([(A, -.075, .165), (1911, -.075, .160), (1915, -.070, .175), (1915.9, -.080, .135), (1918, -.190, .110), (1921, -.225, .235), (1923, -.225, .215), (1925, -.225, .235), (1927, -.225, .220), (1928, -.225, .225), (1931, -.190, .110), (1934, -.070, .170), (B, -.075, .165)])
 arm(MK, '1', FRONT, Sm, elbow(Sm, Hm, -1), Hm)
 Sk = lambda f: (-.045, .235)
 arm(MK, '-1', BEHIND, Sk, lambda f: (-.050, .12), lambda f: (-.030, .010))
@@ -258,10 +258,18 @@ for n, c in (('S2_bounce', (1, .95, .88)), ('S2_PAY_beam_spot', (1, .85, .68)), 
 pl, hand, tart = O['S25_plate'], O[SM + '_h3-1'], O['S25_plate_tart']; pos = {}
 for f in range(A, B + 1):
     sc.frame_set(f); bpy.context.view_layer.update(); R = O[SM].matrix_world.to_3x3()
-    t = track([(1928, 0), (1933, 1)])(f)          # in the bow the lens looks down on the plate: he holds it by the rim, hand in front
-    pos[f] = hand.matrix_world.translation + R @ Vector((.062, -.035, .026)).lerp(Vector((.100, .012, .008)), t)
+    # he holds the plate by the rim, hand in front of it, so the hand always shows
+    pos[f] = hand.matrix_world.translation + R @ Vector((.100, .012, .008))
 for i in range(3): bake(pl, 'location', i, lambda f: pos[f][i])
 hop = lambda f: sum(.022 * math.sin(math.pi * (f - a) / 5.0) for a in (1907, 1913) if a < f < a + 5) + (.04 * math.sin(math.pi * (f - 1919) / 6.0) if 1919 < f < 1925 else 0)
+# the burnt top is the point of the story: plate tipped toward the lens (level again in the bow, seen from above), tart a fifth bigger, browner, larger scorch marks
+tip = track([(A, 20), (1931, 20), (1938, 0), (B, 0)]); pl.rotation_mode = 'XYZ'; bake(pl, 'rotation_euler', 0, lambda f: math.radians(tip(f)))
+tart.scale = [1.2 * x for x in tart.scale]; tart.location.z += .003
+O['tartspots_S25_plate_tart_top'].scale = [1.35 * x if i < 2 else x for i, x in enumerate(O['tartspots_S25_plate_tart_top'].scale)]
+bpy.data.materials['j8_custard_burnt'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.36, .15, .035, 1)
+# the set's scale has two pans and a post but no beam or chains, so the pans hang in the air: taken out
+for o in O:
+    if o.name.startswith('S2_scale_'): o.hide_render = o.hide_viewport = True
 z0 = tart.location.z; bake(tart, 'location', 2, lambda f: z0 + hop(f))
 json.dump([dict(shot='S25', char=SM, hand='h3-1', prop='S25_plate', grab=A, release=GONE - 1, kind='hold', present=True),
            dict(shot='S25', char=MK, hand='h31', prop='S25_spoon', grab=A, release=GONE - 1, kind='hold', present=True),

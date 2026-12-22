@@ -4,7 +4,7 @@
 # and SPOON = any blend that holds the object spoon_S01 (J1_out.blend, db4ph9).
 #   SPOON=.../J1_out.blend run_s25.sh WORKDIR
 set -e
-S=$(cd "$(dirname "$0")" && pwd); W=${W:-/home/user/w}; PY=${PY:-/home/user/bpyenv/bin/python}; M=$W/8no9kp/mockrun/motion; R="$PY $M/bpyrun.py --"; D=$1; mkdir -p "$D"; cd "$D"
+S=$(cd "$(dirname "$0")" && pwd); W=${W:-/home/user/w}; PY=${PY:-/home/user/bpyenv/bin/python}; M=$W/8no9kp/mockrun/motion; R="$PY $M/bpyrun.py --"; D=$1; mkdir -p "$D"; cd "$D"; rm -f [1-8].blend 2f.blend S25_v2.blend ct.json   # never carry on with a file from an older build
 KIT=$W/8lsacm/charfix/kit_lisbon; export BODYDIRS=$KIT/bodycards
 step() { [ -s "$1" ] || { echo "BROKE at $1"; exit 1; }; }
 $R $W/l2frpb/mockrun-assembly/journeys/J8/J8_draft.blend $S/s25_act.py 1.blend $KIT "$SPOON" ct.json || true; step 1.blend

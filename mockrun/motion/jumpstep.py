@@ -1,6 +1,7 @@
 """jumpstep.py -- OUT.json [--contacts C.json] : nobody jumps or changes place on stiff legs (issue row 69; owner Dec 22 21:31Z, people in the line, 0:40: "jumping around awkwardly.
 No walking or bent legs in the jumping movement makes it look awful"). Lengths in head widths (HW).
-  STIFFHOP   both shoes leave the ground (over .12) and no knee is bent (hip-knee-shoe under 160 degrees) in the 8 frames before, or in the 6 frames after the landing
+  STIFFHOP   both shoes leave the ground (over .12) and no knee is bent (hip-knee-shoe under 160 degrees) in the 4 frames before, or in the 3 frames after the landing
+             (Rick 10 f1342-1353: bent within 3 frames before, 3 frames in the air, bent within 2 after)
   NOSTEPS    somebody's feet travel over .5 and less than half of the moving frames show a step: one shoe stands (under .02 a frame) while the other moves
   STRETCH    the body rises or sinks while the shoes stay: the legs get over 12 % longer than when standing, or a painted leg without a knee gets over 12 % shorter
 Painted leg cards have no knee: a jump or a walk needs the walk legs (_wleg) or the acting legs (_actleg). Frames without a shoe in the picture are not tested.
@@ -41,7 +42,7 @@ def main():
             hops, stiff, whys = [], [], []
             for i in np.nonzero(up)[0]: (hops[-1].append(i) if hops and i <= hops[-1][-1] + 1 else hops.append([i]))
             for h in hops:
-                pre, post = ang[max(0, h[0] - 8):h[0] + 1].min(), ang[h[-1]:h[-1] + 7].min()
+                pre, post = ang[max(0, h[0] - 4):h[0] + 1].min(), ang[h[-1]:h[-1] + 4].min()
                 if (pre > KNEE and h[0] > 2) or (post > KNEE and h[-1] < m - 3): stiff += [r[i] for i in h]; whys.append('f%d-%d %.2f HW high, knee %.0f degrees before and %.0f after' % (r[h[0]], r[h[-1]], (z - base)[h].max() / hw, pre, post))
             if stiff: add('STIFFHOP', stiff, '%d jumps: ' % len(whys) + '; '.join(whys[:4]))
             v = np.linalg.norm(np.diff(P[:, :, 2, :2], axis=0), axis=2) / hw; go = v.mean(1) > .03; ep = []

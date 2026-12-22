@@ -9,11 +9,11 @@ Faults
   SLOWSTART  pop, toss: it is not at its fastest in the first 3 frames (under .8 of the top speed on the way up)
   STRAIGHT   a stretch of 6 frames or more in the air without falling faster (a straight line at one speed)
   GRAVITY    the pull downwards differs more than 1.8 times between two stretches of one flight: it floats
-  NOSPIN     it turns less than 90 degrees in the air         SPINSTOP  it turns at one speed and then stops, or snaps, within a frame (over 25 degrees)
+  NOSPIN     it turns less than 90 degrees in the air         SPINSTOP  it turns at one speed and then stops, or snaps, within a frame (over 45 degrees; Rick's helmet turns 24 a frame and may stop dead after its bounces)
   NOBOUNCE   it ends at rest without two bounces (soft things: "soft": true)          BOUNCE  a bounce is not at least 20 % lower than the one before
   UNSEEN     the flight is outside the picture for over 15 % of its frames, or the first two landings are          TINY  smaller than SMALL (.04) of the picture's width
   UNLISTED   note only: something falls freely and the table does not list it
-Limits are physics or set by eye on the button the owner turned down (it fails); no Rick clip was measured for them. Result line: PROPFLY OK / FAIL / NOT RUN."""
+Limits are physics, a few Rick clips read by eye (LEG_AND_LIMB_RULES.md section 5: full speed on frame 1, turns on every frame, two bounces, then still) and the button the owner turned down (it fails). Result line: PROPFLY OK / FAIL / NOT RUN."""
 import bpy, re, sys, os, json, math
 import numpy as np
 from mathutils import Vector
@@ -80,7 +80,7 @@ def main():
         if tot < 90 and x['ends'] != 'hand': say('NOSPIN', '%.0f degrees in the whole flight' % tot)
         if x['ends'] == 'rest':
             late = dq[max(up, e - 3):e + 2]; k = int(np.argmax(late)) if late else 0
-            if late and max(late) > 25 and (k + 1 >= len(late) or late[k + 1] < .5 * late[k]): say('SPINSTOP', 'f%d: %.0f degrees in one frame, then %.0f' % (F[max(up, e - 3) + k + 1 if max(up, e - 3) + k + 1 < len(F) else -1], late[k], late[k + 1] if k + 1 < len(late) else 0))
+            if late and max(late) > 45 and (k + 1 >= len(late) or late[k + 1] < .5 * late[k]): say('SPINSTOP', 'f%d: %.0f degrees in one frame, then %.0f' % (F[max(up, e - 3) + k + 1 if max(up, e - 3) + k + 1 < len(F) else -1], late[k], late[k + 1] if k + 1 < len(late) else 0))
             hop = [P[a_:b_ + 1, 2].max() - max(P[a_, 2], P[b_, 2]) for a_, b_ in zip(land, land[1:] + [min(e, len(P) - 1)]) if b_ - a_ > 1]
             if len([h for h in hop if h > .1 * big]) < 2 and not x.get('soft'): say('NOBOUNCE', '%d bounces' % len([h for h in hop if h > .1 * big]))
             for h, n in zip(hop, hop[1:]):

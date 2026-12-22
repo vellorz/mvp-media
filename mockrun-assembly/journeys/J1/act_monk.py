@@ -115,6 +115,13 @@ def link(o):
 def breathe(f): return .0045 * math.sin(f / 30 * 2 * math.pi * .55)
 P = {f: dict(b=BODY(f), h=HEAD(f), y=YAW(f)[0], n=HN(f), r=HF(f), s=SP(f)[0], fl=FL(f), fr=FR(f), t=TOE(f)[0]) for f in FR_}
 
+# two side steps to his right, out of the marching soldier's way (K: his head hid the walk-off), back in place under the cutaway
+SD, SL, SR = -.34, track([(187, (0, 0)), (190, (-.17, .06)), (193, (-.34, 0)), (261, (0, 0), 'H')]), track([(192, (0, 0)), (195, (-.17, .06)), (198, (-.34, 0)), (261, (0, 0), 'H')]); SB = track([(187, 0), (198, SD), (261, 0, 'H')])
+for f in FR_:
+    if 187 <= f < 261:
+        b_ = SB(f)[0]; P[f]['b'] = (P[f]['b'][0] + b_,) + tuple(P[f]['b'][1:])
+        for t_, k_ in (('fl', SL(f)), ('fr', SR(f))): P[f][t_] = (P[f][t_][0] + k_[0] - b_, P[f][t_][1] + k_[1])
+
 # body, head, whole man
 R = root.matrix_world.to_3x3(); base = root.location.copy()
 def right(f): sc.frame_set(f); m = root.matrix_world.to_3x3(); return m @ Vector((1, 0, 0))

@@ -6,7 +6,8 @@ IN=$(realpath "$1"); OUT=$(realpath -m "$2"); KIT=${KIT:-$H/kitJ1v2}; FC=${FC:-$
 s() { echo "== $1 $(date +%T)"; shift; "$@" 2>&1 | grep -aE "^[A-Z0-9]+(_[A-Z0-9]+)* |_OK|Error|assert" | cut -c1-230; }
 s camera $R $IN $J/j1cam.py $T/1.blend
 s travel $PY -I $J/travel_k.py $T/1.blend $J/camera_plan_v2.json $T/2.blend
-s soldiers $R $T/2.blend $J/act_soldiers.py $KIT $SF $T/3.blend ${COAST-$S/blends/coast_COAST.blend}
+s framing $PY -I $J/k_j1cam.py $T/2.blend $T/2k.blend
+s soldiers $R $T/2k.blend $J/act_soldiers.py $KIT $SF $T/3.blend ${COAST-$S/blends/coast_COAST.blend}
 s monk $R $T/3.blend $J/act_monk.py $KIT $FC $T/4.blend
 s bubbles $R $T/4.blend $J/bubbles.py $W $T/5.blend $J/bubble_pops.json
 cp $T/3.sounds.json $J/sounds_v4.json; cp $T/5.blend $OUT

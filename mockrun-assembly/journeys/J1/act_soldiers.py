@@ -18,9 +18,9 @@ if COAST:
     def setk(ac, path, i, f, v):
         fc = ac.fcurves.find(path, index=i); k = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .1), None) or fc.keyframe_points.insert(f, v); k.co[1] = v; k.interpolation = 'LINEAR'
     for f in range(C0, C1):
-        V = 5.45 * (1 - .03 * (f - C0) / (C1 - C0)); aim = Vector((-.50, -400.2, 1.36)); y_ = rad(15); D = 5.0; loc = aim + Vector((math.sin(y_), -math.cos(y_), 0)) * D
+        loc, y_ = Vector((.79, -405.03, 1.36)), rad(18.3)                    # K's view (camfollow/shots/j1cam.py @095c7fd): close on the soldier, 3 % push-in
         for i in range(3): setk(act, 'location', i, f, loc[i]); setk(act, 'rotation_euler', i, f, (rad(90), 0, y_)[i])
-        setk(dact, 'lens', 0, f, cd.sensor_width * D / V)
+        setk(dact, 'lens', 0, f, 45 * (1 + .03 * (f - C0) / (C1 - 1 - C0)))
 
 # ---- doors
 HINGE = {'R': Vector((1.6, 3.55, 0)), 'L': Vector((-1.6, 3.55, 0))}; LEAF = {'R': O['GATE_leafR'], 'L': O['GATE_leafL']}

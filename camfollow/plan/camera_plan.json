@@ -2,7 +2,7 @@
  "_doc": "make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.",
  "subjects": {
   "monk": "S06_monk",
-  "recipe": "recipe_S05",
+  "recipe": "recipe_act",
   "shop_door": "shop_doorR_hinge",
   "soldier": "S01_soldier",
   "shopman": "S06_shopman",
@@ -18,10 +18,11 @@
   "bowl": "S10_bowl",
   "oven_tray": "S2_oven_tray",
   "sweet": "tart_S21",
-  "spoon": "spoon_S01",
+  "spoon": "spoon_act",
   "passer1": "extra1",
   "poster": "S2_POSTER",
-  "tart": "tart_custard"
+  "tart": "tart_custard",
+  "soldier3": "S01_soldierL"
  },
  "framing": {
   "status": "MEASURED: P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames, labels INFERRED by calibrated agents)",
@@ -1190,23 +1191,38 @@
   },
   {
    "t0": 5.1,
-   "t1": 6.7,
+   "t1": 5.93,
    "f0": 153,
-   "f1": 201,
-   "words": "with nothing but a wooden spoon.",
-   "named": "prop",
-   "subject": "spoon",
+   "f1": 178,
+   "words": "with nothing but",
+   "named": "char",
+   "subject": "monk",
    "shot": "S02",
    "target": {
-    "prop_fill": 0.14
+    "char_h": 0.64,
+    "face_h": 0.24
    },
-   "hold_zoom": 0.08,
+   "hold_zoom": 0.066,
    "cut": true,
    "spec": {
     "yaw": 40,
     "side": 1,
     "down": -8
    }
+  },
+  {
+   "t0": 5.93,
+   "t1": 6.7,
+   "f0": 178,
+   "f1": 201,
+   "words": "a wooden spoon.",
+   "named": "prop",
+   "subject": "spoon",
+   "shot": "S02",
+   "target": {
+    "prop_fill": 0.14
+   },
+   "hold_zoom": 0.039
   },
   {
    "t0": 6.7,
@@ -1249,10 +1265,10 @@
    "subject": "monk",
    "shot": "S03",
    "target": {
-    "char_h": 0.64,
-    "face_h": 0.24
+    "char_h": 0.45,
+    "face_h": 0.14
    },
-   "hold_zoom": 0.096,
+   "hold_zoom": 0.028,
    "cut": true,
    "spec": {
     "yaw": 62,
@@ -1272,7 +1288,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.016,
+   "hold_zoom": 0.11,
    "spec": {
     "yaw": 62,
     "side": -1,
@@ -1289,10 +1305,10 @@
    "subject": "monk",
    "shot": "S03",
    "target": {
-    "char_h": 0.64,
-    "face_h": 0.24
+    "char_h": 0.45,
+    "face_h": 0.14
    },
-   "hold_zoom": 0.157,
+   "hold_zoom": 0.08,
    "spec": {
     "yaw": 62,
     "side": -1,
@@ -1309,10 +1325,10 @@
    "subject": "monk",
    "shot": "S04",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.64,
+    "face_h": 0.24
    },
-   "hold_zoom": 0.142,
+   "hold_zoom": 0.041,
    "cut": true,
    "spec": {
     "yaw": 35,
@@ -1321,9 +1337,9 @@
   },
   {
    "t0": 13.37,
-   "t1": 13.95,
+   "t1": 14.2,
    "f0": 401,
-   "f1": 418,
+   "f1": 426,
    "words": "a secret",
    "named": "char_action",
    "subject": "monk",
@@ -1332,13 +1348,13 @@
     "char_h": 0.58,
     "face_h": 0.21
    },
-   "hold_zoom": -0.025,
+   "hold_zoom": -0.036,
    "cut": true
   },
   {
-   "t0": 13.95,
+   "t0": 14.2,
    "t1": 14.97,
-   "f0": 418,
+   "f0": 426,
    "f1": 449,
    "words": "recipe only the",
    "named": "prop",
@@ -1347,7 +1363,7 @@
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": -0.011
+   "hold_zoom": -0.008
   },
   {
    "t0": 14.97,
@@ -1362,7 +1378,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.014
+   "hold_zoom": 0.094
   },
   {
    "t0": 15.6,
@@ -1421,7 +1437,7 @@
     "char_h": 0.6,
     "face_h": 0.22
    },
-   "hold_zoom": 0.11,
+   "hold_zoom": 0.056,
    "kind": "quote",
    "speaker": "monk"
   },
@@ -1477,7 +1493,7 @@
     "char_h": 0.6,
     "face_h": 0.22
    },
-   "hold_zoom": 0.052,
+   "hold_zoom": 0.015,
    "spec": {
     "hero_x": 0.36
    },
@@ -1497,7 +1513,7 @@
     "char_h": 0.55,
     "face_h": 0.18
    },
-   "hold_zoom": 0.021,
+   "hold_zoom": 0.141,
    "spec": {
     "hero_x": 0.62
    }
@@ -1515,7 +1531,7 @@
     "char_h": 0.6,
     "face_h": 0.22
    },
-   "hold_zoom": 0.181,
+   "hold_zoom": 0.092,
    "spec": {
     "hero_x": 0.36
    },
@@ -1634,7 +1650,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.176
+   "hold_zoom": 0.051
   },
   {
    "t0": 35.6,
@@ -1649,7 +1665,7 @@
     "char_h": 0.6,
     "face_h": 0.22
    },
-   "hold_zoom": 0.009,
+   "hold_zoom": 0.063,
    "kind": "quote",
    "speaker": "shopman"
   },
@@ -1752,7 +1768,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.267
+   "hold_zoom": 0.136
   },
   {
    "t0": 45.3,
@@ -1825,7 +1841,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.03
+   "hold_zoom": 0.009
   },
   {
    "t0": 48.77,
@@ -1854,7 +1870,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.044
+   "hold_zoom": 0.298
   },
   {
    "t0": 52.2,
@@ -1940,7 +1956,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.126
+   "hold_zoom": 0.064
   },
   {
    "t0": 60.0,
@@ -1984,7 +2000,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.192
+   "hold_zoom": 0.055
   },
   {
    "t0": 65.0,

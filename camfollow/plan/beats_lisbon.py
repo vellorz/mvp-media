@@ -8,15 +8,16 @@ B = [
  (1.1, 2.3, "soldiers slammed", "char_action", "soldier"),
  (2.3, 3.6, "the big monastery gate shut,", "prop", "gate_leaf"),
  (3.6, 5.1, "and a monk was left in the street", "char", "monk"),
- (5.1, 6.7, "with nothing but a wooden spoon.", "prop", "spoon"),
+ (5.1, 5.93, "with nothing but", "char", "monk"),
+ (5.93, 6.7, "a wooden spoon.", "prop", "spoon"),
  (6.7, 7.17, "The country", "place", None),              # the two soldiers walk off, in view until f215
  (7.17, 8.7, "had closed every monastery,", "char_action", "soldier3"),   # another monastery (sea, hill), one soldier nails a board across its door
  (8.7, 9.9, "so he had no home,", "char", "monk"),
  (9.9, 10.6, "no bed,", "char", "monk"),
  (10.6, 11.6, "and no soup.", "char", "monk"),
  (11.6, 13.37, "But he still had one thing in his head,", "char", "monk"),
- (13.37, 13.95, "a secret", "char_action", "monk"),       # hand in his collar: we see where the paper comes from
- (13.95, 14.97, "recipe only the", "prop", "recipe"),
+ (13.37, 14.2, "a secret", "char_action", "monk"),       # hand in his collar: we see where the paper comes from
+ (14.2, 14.97, "recipe only the", "prop", "recipe"),
  (14.97, 15.57, "monks knew.", "char", "monk"),
  (15.6, 16.4, "So he walked", "char_action", "monk"),
  (16.4, 17.6, "to the sugar shop by the river,", "place", None),
@@ -89,8 +90,8 @@ SPEC = {"Sweets?": {"hero_x": 0.36}, "Nobody will buy that.": {"hero_x": 0.36}, 
         # moves round the monk so wall, street, tower and sky take turns behind him
         "and a monk was left in the street": {"yaw": 62, "side": 1}, "so he had no home,": {"yaw": 62, "side": -1},
         "no bed,": {"yaw": 62, "side": -1, "hero_x": 0.3}, "and no soup.": {"yaw": 62, "side": -1, "hero_x": 0.3},
-        "But he still had one thing in his head,": {"yaw": 35, "side": 1}, "with nothing but a wooden spoon.": {"yaw": 40, "side": 1, "down": -8}}
-CUTS = ("soldiers slammed", "the big monastery gate shut,", "and a monk was left in the street", "with nothing but a wooden spoon.",
+        "But he still had one thing in his head,": {"yaw": 35, "side": 1}, "with nothing but": {"yaw": 40, "side": 1, "down": -8}}
+CUTS = ("soldiers slammed", "the big monastery gate shut,", "and a monk was left in the street", "with nothing but",
         "The country", "had closed every monastery,", "so he had no home,", "But he still had one thing in his head,", "a secret")
 # How one view gives way to the next (cutrate.py, xfade.py, travel.py; Rick's median is 0 plain cuts, 9 quick blends a minute):
 # inside one set the camera travels there; between two sets the clips blend over 4 frames when they are joined. No plain cut is left.
@@ -127,11 +128,14 @@ if __name__ == "__main__":
             b["target"] = dict(want); prev = want["char_h"]
         else: prev = None
     next(b for b in out if b["words"] == "From a monk?")["target"] = {"char_h": 0.55, "face_h": 0.18}
+    for b in out:      # the thought bubbles need the room above him, so he stays small there and grows on the next line
+        if b["shot"] == "S03": b["target"] = dict(FILL["char"])
+        if b["shot"] == "S04": b["target"] = dict(BIG["char"])
     next(b for b in out if b["words"] == "people walked right past,")["hold_zoom"] = 0.05   # hold still: each passer looks, turns away, leaves
     next(b for b in out if b["f0"] == POV[0]["f0"])["hold_zoom"] = POV[0]["push"]
     next(b for b in out if "spoon" in b["words"])["target"] = {"prop_fill": 0.14}   # held up beside his face, both in frame
     j["beats"] = out
-    j["subjects"].update(passer1="extra1", poster="S2_POSTER", tart="tart_custard", spoon="spoon_S01", gate_leaf="GATE_leafR", bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
+    j["subjects"].update(passer1="extra1", poster="S2_POSTER", tart="tart_custard", spoon="spoon_act", recipe="recipe_act", soldier3="S01_soldierL", gate_leaf="GATE_leafR", bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
     j["subjects_by_shot"] = {"S22": {"tart": "S2_counter_tray"}}
     j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "
                       "new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.")

@@ -139,7 +139,7 @@ def main():
     run = []
     for b, row in list(zip(plan["beats"], rows)) + [(None, None)]:
         h = row["char_h"] if row and row["named"] in ("char", "char_action") and row["match"] else 0
-        if run and h and b["f0"] - run[-1][0]["f1"] < 3 and max(h, run[-1][1]) / min(h, run[-1][1]) < 1.2: run.append((b, h)); continue
+        if run and h and b["f0"] - run[-1][0]["f1"] < 3 and max([h] + [x[1] for x in run]) / min([h] + [x[1] for x in run]) < 1.2: run.append((b, h)); continue
         if len(run) > 1:
             sec = (run[-1][0]["f1"] - run[0][0]["f0"]) / 30
             if sec > 4.5: fault(run[0][0], run[0][0]["f0"], run[-1][0]["f1"], "SAME", "%d beats in a row at one character size" % len(run), round(sec, 1))

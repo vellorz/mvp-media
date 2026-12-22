@@ -60,6 +60,9 @@ def solve(S, H, side, L=.18, low=False):
     return S + d * .5 + n * h * ((-1 if n.z > 0 else 1) if low or d.x * side < -.12 else (1 if n.x * side >= 0 else -1))
 
 
+def perp(d): return Vector((-d.z, 0, d.x)).normalized()
+
+
 def tube(name, bevel, n, order, mat, parent, like):
     d = bpy.data.curves.new(name, 'CURVE'); d.dimensions = '3D'; d.bevel_depth = bevel; d.bevel_resolution = 4; d.use_fill_caps = True; s = d.splines.new('NURBS'); s.points.add(n - 1); s.order_u = order; s.use_endpoint_u = True; s.resolution_u = 10
     o = bpy.data.objects.new(name, d); d.materials.append(mat); link(o, like); o.parent = parent; o.hide_render = True; return o
@@ -91,6 +94,7 @@ def ground(x, y, z=.6):
 
 
 class Actor:
+    cuts = (108, 153, 201, 215, 261)
     """P[f] = dict(pos world Vector, body (x, z, tilt), head (x, z, tilt), yaw, hand {-1: (x, z) | world Vector, 1: ...}, foot {-1: world Vector + lift, 1: ...}, face)"""
     def __init__(s, C, kind, cam, FR, KIT, faces, hats=None):
         s.C, s.kind, s.F, s.KIT, s.faces, s.hats = C, kind, FR, KIT, faces, hats; s.root = O[C]; s.lean, s.hp = O[C + '_lean'], O[C + '_hp']; s.btop = next(O[n] for n in (C + '_btop', C + '_btop_y+030', C + '_btop_y-030') if n in O)
@@ -106,7 +110,7 @@ class Actor:
         d = q - Vector((b[0], 0, s.LZ + b[1])); return Matrix.Rotation(-rad(b[2]), 3, 'Y') @ d
     def from_body(s, q, b): return Matrix.Rotation(rad(b[2]), 3, 'Y') @ Vector(q) + Vector((b[0], 0, s.LZ + b[1]))
     def world(s, f, p, q): X, Y = s.axes(f, p); return p + X * q.x + Y * q.y + Vector((0, 0, q.z))
-    def near(s, f): y = s.P[f]['yaw']; return -1 if y > 7 else 1 if y < -7 else 0
+    def near(s, f): y = s.P[f]['yaw']; return -1 if y > 16 else 1 if y < -16 else 0
     def torso(s, y, sfx):
         nm = s.C + '_btop' + ('' if y == 0 else '_y%+04d' % y) + sfx
         if nm in O: return O[nm]
@@ -150,14 +154,19 @@ class Actor:
         s.hands = {}; T = O[C + '_n31'].data.materials[0]
         for w in (-1, 1):
             E = [O[C + n % w] for n in ('_ap%d', '_b3%d', '_b3b%d', '_h3%d')]; K = [[], [], [], []]
+            RAW, EL = {}, {}
+            for f in F:
+                p = P[f]; h = p['hand'][w]; S = Vector((w * .062 * math.cos(rad(p['yaw'])), 0, .285)); q = s.to_body(s.local(f, p['pos'], Vector(h)), p['body']) if len(h) == 3 else Vector((h[0], 0, h[1])); H = Vector((q.x, 0, q.z)); RAW[f] = (solve(S, H, w, p.get('arm', .18), p.get('low', False)) - (S + H) / 2).dot(perp(H - S))
+            for f in F:                                          # elbow path without snaps, never across a cut
+                a_ = max([c for c in s.cuts if c <= f] or [F[0]]); b_ = min([c for c in s.cuts if c > f] or [F[-1] + 1]) - 1; W_ = [(g, 3 - abs(g - f)) for g in range(max(a_, f - 2), min(b_, f + 2) + 1)]; EL[f] = sum(RAW[g] * k for g, k in W_) / sum(k for _, k in W_)
             for f in F:
                 p = P[f]; nr = s.near(f); h = p['hand'][w]; S = Vector((w * .062 * math.cos(rad(p['yaw'])), 0, .285)); y = -.052 if nr in (w, 0) else .03
                 if len(h) == 3: q = s.to_body(s.local(f, p['pos'], Vector(h)), p['body']); yh = min(q.y, 9)
                 else: q = Vector((h[0], 0, h[1])); yh = y - .034 if nr in (w, 0) else y
-                H = Vector((q.x, 0, q.z)); e = solve(S, H, w, p.get('arm', .18), p.get('low', False)); s.hands[(f, w)] = Vector((H.x, yh, H.z))
+                H = Vector((q.x, 0, q.z)); e = (S + H) / 2 + perp(H - S) * EL[f]; s.hands[(f, w)] = Vector((H.x, yh, H.z))
                 if (H - S).length > 2 * p.get('arm', .18) + .01: print('REACH', C, f, w, round((H - S).length, 3))
                 ym = y if len(h) == 2 else (y + yh) / 2
-                for k, (v, yy) in enumerate(((S, -.022 if y < 0 else .02), (e + (S - e) * .22, ym), (e + (H - e) * .22, ym), (H, yh))): K[k].append((v.x, yy, v.z))
+                for k, (v, yy) in enumerate(((S, -.022 if y < 0 else .02), (e + (S - e) * .22, y), (e + (H - e) * .22, ym), (H, yh))): K[k].append((v.x, yy, v.z))
             for o, v in zip(E, K): keys(o, 'location', F, v)
             show = {f for f in F if s.near(f) in (0, w)} & on
             for n in ('_n3%d', '_h3%d_hand', '_n3cap%d', '_h3%d_hand_SHW'):

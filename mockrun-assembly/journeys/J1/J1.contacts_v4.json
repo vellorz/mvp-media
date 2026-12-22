@@ -1,0 +1,56 @@
+[
+ {
+  "shot": "S01",
+  "char": "S01_soldier",
+  "hand": "h31",
+  "prop": "GATE_leafR",
+  "grab": 0,
+  "release": 61,
+  "kind": "push"
+ },
+ {
+  "shot": "S01",
+  "char": "S01_soldierL",
+  "hand": "h3-1",
+  "prop": "GATE_leafL",
+  "grab": 0,
+  "release": 61,
+  "kind": "push"
+ },
+ {
+  "shot": "S01",
+  "char": "S01_soldier",
+  "hand": "h3-1",
+  "prop": "KEY2",
+  "grab": 74,
+  "release": 195,
+  "kind": "hold"
+ },
+ {
+  "shot": "S01",
+  "char": "S01_soldierL",
+  "hand": "h3-1",
+  "prop": "COAST_hammer",
+  "grab": 215,
+  "release": 260,
+  "kind": "hold"
+ },
+ {
+  "shot": "S01",
+  "char": "S01_monk",
+  "hand": "h3-1",
+  "prop": "spoon_act",
+  "grab": 179,
+  "release": 400,
+  "kind": "hold"
+ },
+ {
+  "shot": "S01",
+  "char": "S01_monk",
+  "hand": "h3-1",
+  "prop": "recipe_act",
+  "grab": 425,
+  "release": 461,
+  "kind": "hold"
+ }
+]

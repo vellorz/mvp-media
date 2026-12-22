@@ -51,23 +51,23 @@ YAW = track([(97, -120), (125, -120), (134, 0), (135, -30), (141, -30), (145, 30
     (272, 30), (320, 30), (376, 30), (381, 0), (399, 0), (401, -30, 'H'), (407, -30), (411, 30), (414, 30), (417, 15), (429, 15), (431, 0), (459, 0), (463, 60, 'L'), (467, 60)])
 # hands. W -1 = his right (viewer's left; near side when he faces right), W 1 = the other. (x, z) in body space, elbow side sign
 HN = track([(97, (-.13, -.03)), (122, (-.13, -.02)), (131, (-.17, .06)), (137, (-.12, .02)), (152, (-.12, .0)),
-    (153, (-.13, .02), 'H'), (156, (-.03, .15), 'S'), (158, (-.055, .165)), (160, (-.03, .15)), (164, (-.075, .0)), (166, (-.10, .01)), (169, (-.0707, -.05)), (172, (-.0707, -.05)), (179, (-.30, .33), 'S'), (186, (-.305, .32)), (191, (-.305, .325)), (195, (-.20, .02)), (200, (-.19, -.0)),
+    (153, (-.13, .02), 'H'), (156, (-.03, .15), 'S'), (158, (-.055, .165)), (160, (-.03, .15)), (164, (-.075, .0)), (166, (-.10, .01)), (169, (-.0707, .055)), (172, (-.0707, .055)), (179, (-.30, .33), 'S'), (186, (-.305, .32)), (191, (-.305, .325)), (195, (-.20, .02)), (200, (-.19, -.0)),
     (201, (-.12, .06), 'H'), (210, (-.12, .08)), (222, (-.10, .11)), (240, (-.125, -.03)), (260, (-.12, -.05)), (261, (-.115, -.04), 'H'),
     (272, (-.10, -.05)), (278, (-.13, -.03)), (285, (-.005, .13), 'S'), (290, (.005, .14)), (296, (-.005, .13)), (298, (-.13, .11), 'S'), (304, (-.115, -.05)), (306, (-.118, -.045)),
     (311, (-.24, .40)), (315, (-.25, .43)), (320, (-.175, .335)), (322, (-.175, .33)), (324, (-.29, .20), 'S'), (328, (-.125, -.05)), 
     (331, (-.02, .16)), (334, (-.23, .06)), (337, (.215, .40), 'S'), (340, (.19, .47)), (344, (.02, .16)), (357, (.02, .155)),
     (360, (-.15, .05), 'S'), (370, (-.17, .08)), (382, (-.28, .20)), (389, (-.325, .39)), (392, (-.238, .42), 'S'), (395, (-.325, .39)), (398, (-.238, .42), 'S'), (400, (-.325, .39)),
-    (401, (-.05, .10), 'H'), (407, (-.05, .10)), (411, (-.07, .12)), (413, (-.07, .12)), (417, (.0, .262)), (420, (.012, .272)), (424, (.03, .285)), (427, (.07, .40), 'S'), (431, (-.085, .07)), (446, (-.085, .075)),
+    (401, (-.05, .10), 'H'), (407, (-.05, .10)), (411, (-.07, .12)), (413, (-.07, .12)), (417, (.0, .262)), (420, (.012, .272)), (424, (.03, .285)), (427, (-.185, .33), 'S'), (431, (-.085, .07)), (446, (-.085, .075)),
     (451, (-.045, .10), 'S'), (456, (-.045, .10)), (459, (.0, .27)), (461, (.0, .262)), (464, (-.12, .02)), (467, (-.19, -.02))])
 EB_N = track([(272, -1)])
 HF = track([(97, (.12, -.02)), (122, (.12, .0)), (131, (.17, .06)), (137, (.05, .11)), (152, (.05, .11)), (153, (.13, .02), 'H'), (156, (.12, -.02), 'S'), (160, (.045, .04)), (163, (.075, .03)), (166, (.05, .03)), (172, (.13, .02)), (179, (.18, .07), 'S'), (191, (.16, .05)), (195, (.125, -.03)), (200, (.122, -.035)),
-    (376, (.12, .0)), (382, (.155, .015)), (400, (.155, .02)), (401, (.05, .12), 'H'), (407, (.05, .12)), (431, (.135, .0)), (446, (.14, .01)), (451, (.022, .395), 'S'), (457, (.022, .392)), (462, (.12, .0))])
+    (376, (.12, .0)), (382, (.155, .015)), (400, (.155, .02)), (401, (.05, .12), 'H'), (407, (.05, .12)), (431, (.135, .0)), (446, (.14, .01)), (451, (.075, .115), 'S'), (456, (.075, .11)), (462, (.12, .0))])
 # spoon: tilt in the hand (+ = bowl to the right), 0 = bowl straight up
 SP = track([(97, 0), (169, -14), (172, -14), (179, -5, 'S'), (186, 5), (191, 2), (195, 70), (200, 78), (201, 10, 'H'), (222, 14), (240, 140), (260, 150), (261, 150, 'H'),
-    (272, 150), (278, 120), (285, 6, 'S'), (296, 2), (298, -20, 'S'), (304, 196), (306, 190), (311, -14), (315, -20), (320, -5), (324, -60, 'S'), (328, -168), (331, -330), (334, -400), (337, -308, 'S'), (340, -335), (344, -318), (357, -316),
+    (272, 150), (278, 120), (285, 6, 'S'), (296, 2), (298, -20, 'S'), (304, 196), (306, 190), (311, -26), (315, -34), (320, -30), (324, -60, 'S'), (328, -168), (331, -330), (334, -400), (337, -308, 'S'), (340, -335), (344, -318), (357, -316),
     (360, -345), (370, -352), (382, -350), (389, -356), (392, -332, 'S'), (395, -356), (398, -332, 'S'), (400, -356)])
 FACE = [(97, 'sad'), (130, 'worried'), (135, 'peekL'), (143, 'peekR'), (153, 'startle'), (157, 'dazed'), (165, 'look_down'), (174, 'tada'), (184, 'wistful'), (192, 'flat'), (197, 'exhausted'), (201, 'worried'), (218, 'longing'), (240, 'sad'), (252, 'sigh'), (261, 'sigh'), (268, 'sad'), (272, 'sad'), (276, 'wistful'), (290, 'wistful'), (297, 'jolt'), (300, 'longing'), (307, 'yawn'), (317, 'doze'), (322, 'jolt'), (326, 'exhausted'), (329, 'lick'), (340, 'jolt'), (343, 'hungry1')] + \
-       [(f, 'hungry2' if (f - 346) // 2 % 2 == 0 else 'hungry1') for f in range(346, 358, 2)] + [(358, 'idea'), (370, 'sly'), (386, 'slygrin'), (401, 'peekL'), (408, 'peekR'), (414, 'sly'), (418, 'tug'), (425, 'tada'), (444, 'slygrin'), (449, 'shush'), (458, 'peekR'), (462, 'determined')]
+       [(f, 'hungry2' if (f - 346) // 2 % 2 == 0 else 'hungry1') for f in range(346, 358, 2)] + [(358, 'idea'), (370, 'sly'), (386, 'slygrin'), (401, 'peekL'), (408, 'peekR'), (414, 'sly'), (418, 'tug'), (425, 'tada'), (444, 'slygrin'), (449, 'peekL'), (454, 'peekR'), (459, 'sly')]
 FACE = sorted(dict(FACE).items())
 # feet: x of each foot, lift; [W -1, W 1]. Resting gap .30 head widths
 G = .062
@@ -145,6 +145,19 @@ for sfx in ('', '_SHW'):
     for o in [o for o in O if re.fullmatch(re.escape(C) + r'_btop(_y[+-]\d+)?' + sfx, o.name)]:
         m = re.search(r'_y([+-]\d+)', o.name); y = int(m.group(1)) if m else 0; vis(o, {f for f in FR_ if CARD[f] == y})
 
+# coats: no mirror. The base blend has the coat cards at scale x -1, which puts the knot on the wrong side (Q row 53); the lamp points move with it
+for o in [o for o in O if o.name.startswith(C + '_btop')]:
+    if o.scale.x < 0:
+        o.scale.x = -o.scale.x
+        for p_ in ('lc_lp', 'lc_lp_real'):
+            if p_ in o: v_ = list(o[p_]); v_[0] = -v_[0]; o[p_] = v_
+        if o.animation_data and o.animation_data.action:
+            o.animation_data.action = o.animation_data.action.copy()
+            for c in o.animation_data.action.fcurves:
+                if 'lc_lp' in c.data_path and c.array_index == 0:
+                    for k in c.keyframe_points: k.co[1] = -k.co[1]
+                    c.update()
+
 # faces
 def view(f): y = P[f]['y']; return 'F' if abs(y) < 22 else ('QR' if y > 0 else 'QL') if abs(y) < 75 else ('PR' if y > 0 else 'PL')
 def face(f): return [k for g, k in FACE if g <= f][-1]
@@ -163,15 +176,27 @@ for k, v in sorted(set(FV.values())):
 def solve(S, H, side, L=.18):
     d = H - S; D = min(max(d.length, 1e-4), 2 * L * .995); h = math.sqrt(max(0, L * L - D * D / 4)); n = Vector((-d.z, 0, d.x)).normalized(); up = d.x * side < -.12   # reaching across the body: elbow hangs down, never over the face
     return S + d * .5 + n * h * ((-1 if n.z > 0 else 1) if up else (1 if n.x * side >= 0 else -1))
-def near(f): return -1 if P[f]['y'] > 7 else 1 if P[f]['y'] < -7 else 0
+def near(f): return -1 if P[f]['y'] > 16 else 1 if P[f]['y'] < -16 else 0
+CUTS = [153, 201, 215, 261, 272, 348, 401]
+def perp(d): return Vector((-d.z, 0, d.x)).normalized()
+def calm(d, r=3):
+    """how far the elbow stands off the shoulder-hand line, without snaps: running average inside one view (never across a cut)"""
+    out = {}
+    for f in d:
+        a_ = max([c for c in CUTS if c <= f] or [A0]); b_ = min([c for c in CUTS if c > f] or [A1 + 1]) - 1; W_ = [(g, r + 1 - abs(g - f)) for g in range(max(a_, f - r), min(b_, f + r) + 1)]; out[f] = sum(d[g] * w_ for g, w_ in W_) / sum(w_ for _, w_ in W_)
+    return out
 AR = {-1: O[C + '_n3-1'].data.bevel_depth, 1: O[C + '_n31'].data.bevel_depth}
 LOG = []
 for w in (-1, 1):
-    ap, b1, b2, h3 = (O[C + n % w] for n in ('_ap%d', '_b3%d', '_b3b%d', '_h3%d')); K = {o: [] for o in (ap, b1, b2, h3)}
+    ap, b1, b2, h3 = (O[C + n % w] for n in ('_ap%d', '_b3%d', '_b3b%d', '_h3%d')); K = {o: [] for o in (ap, b1, b2, h3)}; EL = {}
+    for f in FR_:
+        q = P[f]['n'] if w == -1 else P[f]['r']; s_ = Vector((w * .062 * math.cos(rad(P[f]['y'])), 0, .285)); h_ = Vector((q[0], 0, q[1])); EL[f] = (solve(s_, h_, w) - (s_ + h_) / 2).dot(perp(h_ - s_))
+    EL = calm(EL)
     for f in FR_:
         nr = near(f); y = -.052 if nr == w or nr == 0 else .03; q = P[f]['n'] if w == -1 else P[f]['r']
-        S = Vector((w * .062 * math.cos(rad(P[f]['y'])), 0, .285)); H = Vector((q[0], 0, q[1])); E = solve(S, H, w)
-        if w == 1 and 446 <= f <= 460: E += Vector((.03, 0, -.085)) * min(1, (f - 446) / 4., (460 - f) / 3.)   # finger on his lips: elbow down, off his chin
+        S = Vector((w * .062 * math.cos(rad(P[f]['y'])), 0, .285)); H = Vector((q[0], 0, q[1])); E = (S + H) / 2 + perp(H - S) * EL[f]
+        if w == -1:                                                                                     # hand in the collar: elbow out to the side and low, clear of chest and chin
+            k_ = max(0., min(1., (f - 412) / 3., (427 - f) / 2.), min(1., (f - 456) / 2., (464 - f) / 2.)); E = E.lerp(S + Vector((-.125, 0, -.085)), k_)
         if (H - S).length > .343: LOG.append((f, w, round((H - S).length, 3)))
         yh = y - .034 if q[1] > .2 or nr == w or nr == 0 else y
         for o, v, yy in ((ap, S, -.022 if y < 0 else .02), (b1, E + (S - E) * .22, y), (b2, E + (H - E) * .22, y), (h3, H, yh)): K[o].append((v.x, yy, v.z))
@@ -202,9 +227,9 @@ def key_points(o, frames, pts):
 for w, tr in ((-1, 'fl'), (1, 'fr')):
     leg, foot = tube(f'{C}_actleg{w:+d}', .0137, 3, 3), tube(f'{C}_actfoot{w:+d}', HB, 3, 3); A, B = [], []
     for f in FR_:
-        p = P[f]; b = p['b']; y = p['y']; dep = -.03 * w * (1 if y < -7 else -1 if y > 7 else 0) ; fx, lift = p[tr]; turn = 1 if y > 7 else -1 if y < -7 else w; heel = .03 * p['t']
+        p = P[f]; b = p['b']; y = p['y']; dep = -(.065 + .07 * max(0., min(1., (f - 333) / 3., (360 - f) / 3.))) * w * (1 if y < -7 else -1 if y > 7 else 0) ; fx, lift = p[tr]; turn = 1 if y > 7 else -1 if y < -7 else w; heel = .03 * p['t']
         a_ = b[3]; hip = Vector((b[1] + w * .042 * (1 if abs(y) < 45 else .5) - math.sin(rad(a_)) * .07, .006, LZ + b[2] + breathe(f) - .07)); ank = Vector((fx, dep, HB + .012 + lift + heel)); toe = Vector((fx + turn * .098, dep - .012, HB + .7 * lift))
-        Lg = .282; d = ank - hip; D = min(d.length, 2 * Lg * .9995); h = math.sqrt(max(0, Lg * Lg - D * D / 4)); mid = (hip + ank) / 2 + Vector((turn * h * (1.15 if abs(y) > 7 else .5), 0, 0)); A.append((hip, mid, ank)); B.append((ank, ank.lerp(toe, .35), toe))
+        Lg = .282; d = ank - hip; D = min(d.length, 2 * Lg * .9995); h = math.sqrt(max(0, Lg * Lg - D * D / 4)); wide = 1.15 if w * turn < 0 else .45; mid = (hip + ank) / 2 + Vector((turn * h * (wide if abs(y) > 7 else .5 if w * b[1] <= 0 else .2), 0, 0)); A.append((hip, mid, ank)); B.append((ank, ank.lerp(toe, .35), toe))   # one knee gives, the other leg carries
     key_points(leg, FR_, A); key_points(foot, FR_, B); vis(leg, set(FR_)); vis(foot, set(FR_))
 # hem covers the hips: the torso card is in front of them (hips .006 behind)
 
@@ -217,8 +242,8 @@ Y_HAND, Y_PROP = -.086, -.068; SPS = 1.2; BELT = 401
 vis(O['spoon_S01'], set()); sp = body_child('spoon_act', O['spoon_S01']); sp.scale = (SPS,) * 3; L_, R_ = [], []
 for f in FR_:
     p = P[f]
-    if 172 <= f < BELT: y = .014 if 309 <= f < 324 else Y_PROP; L_.append((p['n'][0], y, p['n'][1])); R_.append((0, rad(p['s']), 0))   # behind his head while he dozes on his fist
-    else: L_.append((.1 * math.sin(rad(p['y'] - 45)), -.03, -.05)); R_.append((0, rad(-14 + 8 * math.sin(f * .8) * (f > 459)), 0))   # tucked under the rope belt
+    if 172 <= f < BELT: y = Y_PROP; L_.append((p['n'][0], y, p['n'][1])); R_.append((0, rad(p['s']), 0))
+    else: L_.append((max(-.0707, .1 * math.sin(rad(p['y'] - 45))), -.03, .055)); R_.append((0, rad(-14 + 8 * math.sin(f * .8) * (f > 459)), 0))   # tucked under the rope belt
 new_keys(sp, 'location', FR_, L_); new_keys(sp, 'rotation_euler', FR_, R_); vis(sp, set(FR_))
 
 def flat(name, col, polys):
@@ -231,6 +256,9 @@ def flat(name, col, polys):
     for pl, c in zip(me.polygons, mi): pl.material_index = c
     o = bpy.data.objects.new(name, me); link(o); o.parent = lean; o.rotation_mode = 'XYZ'; o.visible_shadow = False; o.hide_render = True; return o
 INKC, DARK, PAPER, PAPER2 = (.028, .017, .022), (.03, .01, .008), (.75, .58, .30), (.60, .43, .20)
+# belt loop: a band of the same rope over the handle, so the tucked spoon is held by something
+loop = flat('spoon_loop_act', (INKC, (.56, .36, .13)), [([(-.036, -.024), (.036, -.024), (.036, .024), (-.036, .024)], 0), ([(-.029, -.016), (.029, -.016), (.029, .016), (-.029, .016)], 1)])
+new_keys(loop, 'location', FR_, [(max(-.0707, .1 * math.sin(rad(P[f]['y'] - 45))) - .007, -.052, .081) for f in FR_]); vis(loop, set(FR_))
 # the open collar: a dark slit under the chin that his hand goes into
 Q = Vector((.0, 0, .262)); neck = flat('collar_act', (INKC, DARK), [([(-.062, .035), (.062, .035), (.0, -.075)], 0), ([(-.047, .03), (.047, .03), (.0, -.056)], 1)])
 op = track([(413, .05), (417, 1), (424, 1.25), (426, 1.0, 'S'), (429, .05), (456, .05), (459, 1.1), (461, 1.1), (464, .05)])
@@ -256,7 +284,7 @@ for f in FR_:
 new_keys(pg, 'location', FR_, L_); new_keys(pg, 'rotation_euler', FR_, R_); new_keys(pg, 'scale', FR_, S_); vis(pg, set(range(429, 457)))
 # the finger on his lips
 fi = tube('finger_act', .0085, 2, 2); fi.parent = lean; fi.data.splines[0].points[0].co = (0, 0, 0, 1); fi.data.splines[0].points[1].co = (-.004, 0, .058, 1); fi.rotation_mode = 'XYZ'
-new_keys(fi, 'location', FR_, [(P[f]['r'][0], Y_HAND - .012, P[f]['r'][1]) for f in FR_]); vis(fi, set(range(449, 457)))
+new_keys(fi, 'location', FR_, [(P[f]['r'][0], Y_HAND - .012, P[f]['r'][1]) for f in FR_]); vis(fi, set())
 
 for w in (-1, 1):   # arms as thick as the legs (owner), if limbfix.sh has not done it already
     c = O[C + '_n3%d' % w].data

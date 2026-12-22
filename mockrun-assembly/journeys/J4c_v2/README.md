@@ -4,3 +4,8 @@
 - `shard.py` cuts a few people with the props in their hands out of the street; limbfix.sh takes 1 minute that way and had not finished after 10 on the full street.
 - `limbcheck` reports `arm x0` on six people: those are the far arms the owner wants hidden. Nothing else is reported by it.
 - Needs the worktrees and kit folder named at the top of run_j4c.sh (branches 8no9kp, 8lsacm, nomqq7, occupu, rnzi6r) and embed_inputs.py from mvp-bridge mockrun-r-queue.
+- The shot is f1211-1356 (f1357 already belongs to the next scene).
+- Coat: `reoutfit.py` swaps the mustard coat for navy. `offstage.py` hides the eighth person, who stood exactly behind the seventh. `clothdab.py` keeps the shop man's cloth off his eye while he wipes his brow.
+- The saved `j4c_v2.blend` had coat, eighth person, bushes and cloth added after the light and shadow steps, in that order; `run_j4c.sh` now does cloth and bushes before the light, but that order has not been run from start to end yet.
+- Preview: `bpyrun.py -- j4c_v2.blend preview.py OUTDIR 1211 1357 1` (360x640, needs the PC render script pcrender_mock.py, path in pcstill_v2.py).
+- Known reports that are not faults on screen: limbcheck `arm x0` (hidden far arms), limbroot LEGORDER on the boy from f1244 (he is out of the picture by then), contactcheck SINK of the monk into J4_tray (it reads the tray he holds as ground).

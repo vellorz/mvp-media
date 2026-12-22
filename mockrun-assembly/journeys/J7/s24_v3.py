@@ -42,7 +42,7 @@ for n in ('S2_sugarcone', 'S2_sugarcone_wrap'): mv(O[n], (.06, 0, 0)); mv(O[n + 
 # --- tray: straight out over the sill, up over the table edge, then forward; both hands stay on its edge
 t = O['S24_tray']; old = {}
 for f in range(1839, 1877): sc.frame_set(f); old[f] = t.matrix_world.copy()
-K = {1841: (-2.01, 3.0, .945, 0), 1844: (-1.83, 3.0, .975, 0), 1847: (-1.62, 2.995, 1.02, .02), 1849: (-1.47, 2.97, 1.055, .04), 1851: (-1.45, 2.84, 1.058, .13), 1854: (-1.45, 2.68, 1.018, .27), 1858: (-1.45, 2.655, 1.012, .29), 1876: (-1.45, 2.65, 1.016, .30)}
+K = {1841: (-2.01, 3.0, .945, 0), 1844: (-1.83, 3.0, .958, 0), 1847: (-1.62, 2.985, .975, 0), 1848: (-1.55, 2.95, .968, .0), 1849: (-1.50, 2.90, .966, .03), 1851: (-1.45, 2.78, .985, .12), 1854: (-1.45, 2.68, 1.016, .27), 1858: (-1.45, 2.655, 1.012, .29), 1876: (-1.45, 2.65, 1.016, .30)}   # low, a small dip when the shelf no longer carries it
 for c in t.animation_data.action.fcurves:
     for k in [k for k in reversed(c.keyframe_points) if k.co.x > 1840]: c.keyframe_points.remove(k)
 for f, (x, y, z, r) in K.items():
@@ -53,6 +53,7 @@ for sd in ('1', '-1'):
     H = {}
     for f in old: sc.frame_set(f); H[f] = O['S24_baker2_h3' + sd].matrix_world.translation.copy()
     shift('S24_baker2', sd, lambda f: (new[f] @ old[f].inverted() @ H[f] - H[f]) if f > 1841 else (0, 0, 0), 1840, 1876)
+O['S24_baker1'].delta_location.z += .07      # he stands taller at the table, so his arms are seen above the tins
 # --- middle baker: one hand holds the tins from the side, the other presses the dough: it domes up, the hand flattens it and stops on it
 C = 'S24_baker1'; R = .030; TOP = .949
 def tin(i): q = box(O['S2_tin_cup' + ('.00%d' % i if i else '')]); return sum(q[0]) / 2, sum(q[1]) / 2
@@ -68,7 +69,7 @@ for sd in ('1', '-1'):
             for c in [c for c in o.animation_data.action.fcurves if c.data_path == 'delta_location']: assert max(abs(k.co.y) for k in c.keyframe_points) < 1e-4, o.name; o.animation_data.action.fcurves.remove(c)
 hx = box(O['S2_tin_cup'])[0][0]
 def pressarm(f):                                                                      # elbow out to his side and up: over the tins, never folded under his chin
-    s = O[C + '_ap1'].matrix_world.translation; h = Vector(press(f)); return h, s.lerp(h, .45) + Vector((.17, 0, .035))
+    s = O[C + '_ap1'].matrix_world.translation; h = Vector(press(f)); return h, s.lerp(h, .45) + Vector((.24, 0, .03))
 bend(C, '1', pressarm, W(1799, 0, 1876, 0)); pose(C, '-1', lambda f: (hx - R - .003, 2.595, .962), W(1799, 0, 1876, 0), -.13)
 DT = [O['S2_tin_dough_top' + ('.00%d' % i if i else '')] for i in range(8)]; HH = {}
 for f in range(1799, 1877): sc.frame_set(f); HH[f] = O[C + '_h31'].matrix_world.translation.copy()

@@ -210,6 +210,8 @@ def add_char(inst, kind, shot, loc, faces_used, walker=False, scale=1.0):
         o.animation_data_clear()
         if 'vis' in o: del o['vis']
         if o.type == 'MESH': retex(o, kind)
+        if o.type == 'MESH' and o.scale.x < 0: o.scale.x = -o.scale.x      # the rig mirrors its torso and leg cards: on a turned body coat and feet pointed away from the face
+        if o.name == inst + '_body_blegs': o.location.y = 0.02               # legs behind the torso, so no thigh shows on the coat when he leans
     root = objs[inst]; root.location = loc; root['chr'] = inst; root['kind'] = kind
     if scale != 1.0: root.scale = (scale, scale, scale)
     for c in root.constraints:
@@ -558,7 +560,7 @@ while f < f_stop - 2:
 kloc(ws, f_stop, s0 + 0.7 * Vector((0, 0, 0.03))); kloc(ws, f_stop + 6, s0)   # jolt upright on the face drop
 
 # ---- S13 insert (cam_S13), owner 0:35: he steps out on the pavement, bends to the tray, NEAR hand takes a tart in one arc, eye level, "Burnt." at arm's length ----
-shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.48, 0, 0)), FS, walker=True)
+shop13 = add_char('S13_shopman', 'shopman', 'S13', P_SHOP + Vector((-0.36, 0, 0)), FS, walker=True)
 monk13 = add_char('S13_monk', 'monk', 'S13', P_MONK, FM)
 sw13 = (a13 - 5, a13 + 13)      # already mid-step on the first frame
 show_char(shop13, [(a13, b13)], legs_ranges=legs_off([(a13, b13)], [sw13])); show_char(monk13, [(a13, b13)]); walk_cards(shop13, [sw13])
@@ -574,13 +576,13 @@ mh13 = both_hands(monk13, a13, b13)
 for h_, base in ((mh13, TRAY_R), (monk13['objs']['S13_monk_h3-1'], TRAY_L)):       # he pushes the tray towards him, then pulls it back
     for f_, d_ in ((a13, (0, 0, 0)), (f_look - 14, (0, 0, -.012)), (f_look - 5, (.11, -.02, .03)), (f_g13 + 2, (.11, -.02, .03)), (f_burnt + 1, (.05, 0, .015)), (f_burnt + 9, (-.02, 0, -.03)), (b13, (-.02, 0, -.03))): kloc(h_, f_, base + Vector(d_))
 wm13 = monk13['objs']['S13_monk_lean']; m13 = wm13.location.copy()
-for f_, dx, dz in ((a13, 0, 0), (f_look - 14, -.012, -.010), (f_look - 5, .040, .006), (f_g13 + 2, .036, 0), (f_burnt + 1, .034, .008), (f_burnt + 8, -.030, -.026), (b13, -.026, -.030)): kloc(wm13, f_, m13 + Vector((dx, 0, dz)))
+for f_, dx, dz in ((a13, 0, 0), (f_look - 14, -.012, -.010), (f_look - 5, .012, .010), (f_g13 + 2, .010, .004), (f_burnt + 1, .008, .012), (f_burnt + 8, -.030, -.026), (b13, -.026, -.030)): kloc(wm13, f_, m13 + Vector((dx, 0, dz)))
 tr13, T13 = tray('J4_tray_S13', col13); hold(tr13, mh13, TRAY_OFF)
 for o in [tr13] + list(tr13.children_recursive): key_hide(o, [(a13, b13)])
 CONTACTS.append({'shot': 'S13', 'char': 'S13_monk', 'hand': 'h31', 'prop': tr13.name, 'grab': a13, 'release': b13 - 1, 'kind': 'hold'})
 CONTACTS.append(dict(CONTACTS[-1], hand='h3-1'))
 wl13 = shop13['objs']['S13_shopman_lean']; w13 = wl13.location.copy()      # up a little first, then the bend from the hips with the reach, back up with the tart, chest back on the word
-for f_, dx, dz in ((a13, 0, 0), (a13 + 14, 0, 0), (a13 + 18, .018, .012), (f_look - 4, -.060, -.022), (f_g13 + 1, -.115, -.045), (f_g13 + 11, -.005, .010), (f_burnt - 4, -.012, .004), (f_burnt + 2, .034, .018), (f_burnt + 9, .026, 0), (b13, .030, -.004)): kloc(wl13, f_, w13 + Vector((dx, 0, dz)))
+for f_, dx, dz in ((a13, 0, 0), (a13 + 14, 0, 0), (a13 + 18, .018, .012), (f_look - 4, -.035, -.016), (f_g13 + 1, -.055, -.030), (f_g13 + 11, .004, .012), (f_burnt - 4, -.012, .004), (f_burnt + 2, .034, .018), (f_burnt + 9, .026, 0), (b13, .030, -.004)): kloc(wl13, f_, w13 + Vector((dx, 0, dz)))
 CAM13_A = dict(target=(P_MONK + P_SHOP) * 0.5 + Vector((0, 0, 1.05)), dist=2.2, yaw=-15)
 
 # ---- boy (J4 main): S14 walks up, tiptoe, takes a tart, bites; S16 runs off left, runs back with the family ----
@@ -604,10 +606,10 @@ face_seq(boy, [(a14, 'eager'), (bw1[1] - 2, 'surprise'), (bw1[1] + 4, 'look_up')
 # he takes a tart, holds it up to his eyes and says "Burnt." at it (Q93)
 hs13 = shop13['objs']['S13_shopman_h31']; hs0 = hs13.location.copy(); T13t = T13[2]      # h31 = the near arm while he is turned to the monk
 sc.frame_set(f_g13); bpy.context.view_layer.update()
-PS = (hs13.parent.matrix_world @ hs13.matrix_parent_inverse).inverted(); g13 = PS @ (T13t.matrix_world.translation + Vector((0, -0.02, 0.03))); up13 = Vector((-0.12, -0.15, 0.27))
+PS = (hs13.parent.matrix_world @ hs13.matrix_parent_inverse).inverted(); g13 = PS @ (T13t.matrix_world.translation + Vector((0, -0.02, 0.03))); up13 = Vector((-0.06, -0.16, 0.40))
 print('S13_REACH', [round(v, 3) for v in g13])
 kloc(hs13, a13, hs0); kloc(hs13, f_look - 6, hs0); kloc(hs13, f_look - 1, hs0 + Vector((.03, 0, -.02))); kloc(hs13, f_g13, g13); kloc(hs13, f_g13 + 2, g13); kloc(hs13, f_g13 + 11, up13); kloc(hs13, f_burnt - 3, up13)
-kloc(hs13, f_burnt + 4, Vector((0.24, -0.16, 0.24))); kloc(hs13, b13, Vector((0.25, -0.16, 0.22)))    # pushes it away on the word
+kloc(hs13, f_burnt + 4, Vector((0.34, -0.16, 0.34))); kloc(hs13, f_burnt + 9, Vector((0.33, -0.16, 0.30))); kloc(hs13, b13, Vector((0.34, -0.16, 0.31)))    # pushes it away on the word
 for o in [T13t] + list(T13t.children_recursive): key_hide(o, [(a13, f_g13)])
 ts13 = tart('J4_tart_shopman', col13); hold(ts13, hs13, (0.0, -0.02, 0.03))
 for o in [ts13] + list(ts13.children_recursive): key_hide(o, [(f_g13, b13)])
@@ -717,13 +719,14 @@ for i, (dx, dz) in enumerate(((.035, -.012), (.055, .010), (.045, -.030), (.030,
 sb = O['barrel']; cx, cy = sb.matrix_world.translation.x, sb.matrix_world.translation.y
 grp = [o for o in O if o.type == 'MESH' and re.match(r'(barrel|hoop)', o.name) and (o.matrix_world.translation.xy - Vector((cx, cy))).length < 0.12]
 pv = [o.matrix_world @ Vector(c) for o in grp for c in o.bound_box]; lo = Vector([min(q[k] for q in pv) for k in range(3)]); hi = Vector([max(q[k] for q in pv) for k in range(3)])
-BSC = 0.78; ctr = (lo + hi) / 2; RAD = max(hi.x - lo.x, hi.y - lo.y) / 2 * BSC; x0b, yb = -3.05, 1.24
+BSC = 0.78; ctr = (lo + hi) / 2; RAD = max(hi.x - lo.x, hi.y - lo.y) / 2 * BSC; x0b, yb = -3.42, 1.24
 brl = bpy.data.objects.new('J4_barrel_roll', None); setcol = sb.users_collection[0]; setcol.objects.link(brl)
 for o in grp:
     d = o.copy(); d.data = o.data; d.name = 'J4_barrelroll_' + o.name; d.parent = None; d.animation_data_clear(); setcol.objects.link(d)
     d.matrix_world = Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Scale(BSC, 4) @ Matrix.Translation(-ctr) @ o.matrix_world      # axis along y, centre on the empty
     mb = d.matrix_basis.copy(); d.parent = brl; d.matrix_parent_inverse = Matrix.Identity(4); d.matrix_basis = mb; key_hide(d, [(a16, b16)])
-mw_ = famplan[0]; f_hit = next(f for f in range(mw_[4][0], mw_[4][1] + 1) if mw_[3][0].x + (mw_[3][1].x - mw_[3][0].x) * (f - mw_[4][0]) / (mw_[4][1] - mw_[4][0]) > x0b - 0.12)
+mr_ = FAM[0]['root']; xc_ = next(c for c in mr_.animation_data.action.fcurves if c.data_path == 'location' and c.array_index == 0)
+f_hit = next(f for f in range(a16, b16) if xc_.evaluate(f) > x0b - 0.14)      # the frame her hip reaches it, read from her real path
 brl.location = (x0b, yb, RAD + ground(x0b, yb)); brl.rotation_euler = (0, 0, 0)
 for f in range(a16, b16 + 1):
     t = max(0, f - f_hit); dx = -(0.115 * t - 0.0010 * t * t); hop = 0.05 * math.sin(math.pi * t / 7) if 0 < t < 7 else (0.02 * math.sin(math.pi * (t - 7) / 5) if 7 < t < 12 else 0)

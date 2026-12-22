@@ -31,7 +31,7 @@ s attachfix $RUN $B $RP/attachcheck.py --fix --out $B
 s coplanar $RUN $B $RP/coplanar.py --min-area 0.002 --fix --ignore "$IG" --out $B
 s coplanargrow $RUN $B $RP/coplanar.py --min-area 0.002 --fix --grow --ignore "$IG" --out $B
 s whipfix $RUN $B $J/whipfix.py $B
-s legfix bash $MO/legfix.sh $B $WD/out.blend
+if [ -n "${LEGFIX_LATER:-}" ]; then cp $B $WD/out.blend; else s legfix bash $MO/legfix.sh $B $WD/out.blend; fi      # LEGFIX_LATER=1: finish2_j4.sh runs legfix and its checks on the newer blend
 s legmatch $RUN $WD/out.blend $MO/legmatch.py $WD/legmatch.json --fix $WD/out.blend
 s linkfix $RUN $WD/out.blend $H/linkfix.py $WD/out.blend --fix $WD/out.blend
 [ $p = b ] && s castfix $RUN $WD/out.blend $J/castfix.py S16=S12

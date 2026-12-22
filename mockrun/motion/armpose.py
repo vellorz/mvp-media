@@ -152,10 +152,11 @@ for S, (f0, f1) in sorted(shots.items()):
                 # a clear elbow: chord .4-.6 HW, elbow 53-117 deg (12 sailor, phone, drink, money; #22 drill), hand below the shoulder
                 sag_ = carr and not fixd and not pm_ and hx > .6 * halfw and -.33 < oy < .15 and math.hypot(ox, oy) > .42
                 cross = not 75 <= abs(yaw) <= 105 and not held and not pm_ and hx < .8 * halfw and -.95 * HW < (H - A).dot(U) < 0
+                crossf = not 75 <= abs(yaw) <= 105 and not held and not pm_ and hx < halfw + .08 * HW and -1.05 * HW < (H - A).dot(U) < 0    # fix zone is wider than the fault, so a hand near the limit does not flip in and out
                 xa = (A - tc).dot(RT) * sgn; near_ = not (22 <= abs(yaw) <= 105 and sd == ('1' if F > 0 else '-1')) and abs(yaw) <= 105; rfb = rootfix(sd, yaw, F, halfw, xa, hx, rowcap(tv[0], A, RT, sgn, HW, .08 if near_ else 0)); rf = rfb and rfb[0]; tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
                 eb = max((O['%s_%s%s' % (c.name, q_, sd)].matrix_world.translation for q_ in ('b3', 'b3b')), key=lambda p_: (p_ - A - nv * (p_ - A).dot(nv)).length)
                 PTS.append(dict(ch=c.name, side=sd, f=f, yaw=yaw, held=bool(held), hw=1.0, **{q_: [round((p_ - tc).dot(R) / HW, 3), round((p_ - tc).dot(U) / HW, 3)] for q_, p_ in (('shoulder', A), ('elbow', eb.copy()), ('hand', H), ('body', tc))}))
-                rows[f] = dict(RT=RT, mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, root=bool(rfb and rfb[1]), sag=bool(sag_), carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
+                rows[f] = dict(RT=RT, mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, crossf=crossf, root=bool(rfb and rfb[1]), sag=bool(sag_), carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
             for kind in ('back', 'rev', 'cross', 'root', 'sag'):
                 bad = sorted(f for f, x in rows.items() if x[kind])
                 if bad:
@@ -179,7 +180,7 @@ if FIX and work:
                 tgt[f] = x['R'] * (sg_ * .14 * HW - rel.dot(x['R'])) + x['U'] * (-.50 * HW - rel.dot(x['U'])); continue
             if x['held'] or x['mv'] == 1: continue
             side = x['F'] and 75 <= abs(x['yaw']) <= 105 and sd == ('1' if x['F'] > 0 else '-1')
-            if not x['cross'] and (not x['F'] or x['u'] >= -BACKLIM) and not side: continue
+            if not x['crossf'] and (not x['F'] or x['u'] >= -BACKLIM) and not side: continue
             # Rick's hang: chord .82 of the noodle (same reach rule as limbroot), at most BACKLIM behind, depth kept small
             C = .82 * (L - x['mitt']); AA = x['A'] + x['RT'] * (x['rf'] or 0); rel = x['H'] - AA; Dc = x['R'].cross(x['U']).normalized()
             ru, rv, rd = rel.dot(x['R']) * x['F'], rel.dot(x['U']), rel.dot(Dc)
@@ -188,7 +189,7 @@ if FIX and work:
                 # side view, FAR arm: behind the body, its hand hangs just past the FRONT outline so wrist+hand peek out
                 ru2 = min(.6 * C, (x['tc'] - x['A']).dot(x['R']) * x['F'] + x['halfw'] + .02 * HW)
             Fq = x['F']
-            if x['cross']:                           # the hand hangs past its own side of the body, never on the belly
+            if x['crossf']:                           # the hand hangs past its own side of the body, never on the belly
                 sg_ = outdir(sd, x['yaw'], x['F']); Fq = 1; ru = rel.dot(x['R'])
                 ru2 = (x['tc'] - AA).dot(x['R']) + sg_ * (x['halfw'] + .08 * HW); ru2 = max(-.75 * C, min(.75 * C, ru2))
             rd2 = max(-.3 * C, min(.3 * C, rd)); rv2 = -math.sqrt(max(0.0, C * C - ru2 * ru2 - rd2 * rd2))
@@ -207,6 +208,21 @@ if FIX and work:
             for g in range(f - 6, f + 7):
                 if g in okf: k = math.exp(-(g - f) ** 2 / (2 * 2.5 ** 2)); acc += tgt.get(g, Vector()) * k; ws += k
             sm[f] = acc / ws * wt(f)
+        # a resting hand HOLDS (Rick Q21: pose, fast move, hold without drift): inside one resting stretch in one view the hand keeps its place
+        # relative to its shoulder; slow leftovers of the old sway are taken out (sigma 12 f), eased 4 f at the ends of the stretch
+        def rel_(f): x = rows[f]; r = x['H'] + sm[f] - (x['A'] + x['RT'] * (x['rf'] or 0)); return Vector((r.dot(x['R']), r.dot(x['U']), r.dot(x['R'].cross(x['U']))))
+        run, runs = [], []
+        for f in fr:
+            ok = f in sm and rows[f]['crossf'] and not rows[f]['mv']
+            if ok and run and f == run[-1] + 1 and rows[f]['yaw'] == rows[run[-1]]['yaw']: run.append(f)
+            else: runs.append(run); run = [f] if ok else []
+        for run in runs + [run]:
+            if len(run) < 6: continue
+            q = {f: rel_(f) for f in run}
+            for f in run:
+                k_ = {g: math.exp(-(g - f) ** 2 / 288) for g in run if abs(g - f) <= 36}; m_ = sum((q[g] * k for g, k in k_.items()), Vector()) / sum(k_.values())
+                d_ = (m_ - q[f]) * min(1.0, (min(f - run[0], run[-1] - f) + 1) / 4); x = rows[f]
+                sm[f] = sm[f] + x['R'] * d_.x + x['U'] * d_.y + x['R'].cross(x['U']) * d_.z
         nfar = [0]
         nfold = sum(1 for f in sm if sm[f].length > 1e-4)
         for f in fr:

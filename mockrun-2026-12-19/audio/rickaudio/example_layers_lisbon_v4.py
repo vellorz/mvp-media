@@ -81,7 +81,7 @@ def plan4(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
     if 'S22' in V2:   # nobody walks: phone up, photo, phone down, tram comes in from the back
         d(SW,1591,-16); d('put_down_plate_wood_1',1600,-17,max_s=.3); d('det_chime_0',1613,-20,max_s=.5); d(SW,1631,-17); a('det_tram_0',1640,-9+det,max_s=1.9,align='start',fade=.7,keep=1); d('det_chime_2',1652,-18,max_s=.6); d(CL,1626,-18)
     if 'S18' in V2:
-        a('big_whoosh_1',1309,-15+det,max_s=.3,keep=1); d(CL,1338,-13); H('big_cloth_2',1350,-9,max_s=.35); d('pop_expression_3',1346,-16)
+        a('big_whoosh_1',1306,-15+det,max_s=.3,keep=1); d(CL,1338,-13); H('big_cloth_2',1350,-9,max_s=.35); d('pop_expression_3',1346,-16)
     if 'S23' in V2:
         a('door_open_wood_1',1714,-14+det,max_s=.6,keep=1); steps((1710,1717,1723),-18); H('big_door_2',1729,-6,max_s=.7); C('lay_iron_1',1730,-15); d('det_rattle_2',1734,-15,max_s=.2)
         steps((1737,1746),-17); d('grab_1',1762,-15); d('det_lock_3',1768,-13,max_s=.2); a('det_lock_2',1776,-9+det,max_s=.4,keep=1); d('pop_bubbly_2',1787,-17,max_s=.2)
@@ -92,8 +92,9 @@ def plan4(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         steps((1882,1890,1898,1906),-17); d('det_wobble_1',1909,-14,max_s=.4); d(CL,1918,-14); d('thud_book_1',1922,-10,max_s=.3); d(SW,1920,-15)
         d('det_chime_2',1938,-19,max_s=.8); d(CL,1933,-17); d('big_whoosh_2',1933,-15,max_s=.25)
         a(cut('v2_cough_3','cough_a',.5,.72),1925,-9+det,max_s=.25,keep=1); a(cut('v2_cough_3','cough_b',.70,1.0),1929,-11+det,max_s=.3,keep=1)
-    for f0 in (215,261):   # blends to the second monastery and back
-        if 'S02' in V2: a('big_whoosh_2',f0,-15+det,max_s=.25)
+    # whooshes only where the camera really whips (read from the joined version 2 cut); soft blends get none
+    for i,(sh_,f0) in enumerate((('S20',1399),('S23',1697),('S24',1799),('S25',1876))):
+        if sh_ in V2: a('big_whoosh_%d'%(1+i%3),f0+1.5,-13+det,max_s=.25)
     if space:
         keep=[]
         for l in sorted([l for l in L if l.get('det') and not l.get('keep')],key=lambda l:-l['db']):

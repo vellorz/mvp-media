@@ -44,7 +44,10 @@ def _mat(name, rgb, rough=.5, metal=0.0, vary=.10, scale=9.0, grain=None, bump=0
     if bump:
         bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = .002
         L.new(nz.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
-    if emit: L.new(r.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = emit
+    if emit:     # fire only glows: lit from outside it would wash out to cream
+        for k in list(p.inputs['Base Color'].links): L.remove(k)
+        p.inputs['Base Color'].default_value = (0, 0, 0, 1); p.inputs['Specular IOR Level'].default_value = 0
+        L.new(r.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = emit
     return m
 
 def brass():   return _mat('rp_brass', (.74, .43, .09), .34, .45, .08)
@@ -316,7 +319,7 @@ def spoon_case(M, parent=None, w=.34, h=.66):
     _plate('SPOONCASE_lip', [_rrect(-W + f - .002, W - f + .002, -H + f - .002, H - f + .002, .004), _rrect(-W + f + .006, W - f - .006, -H + f + .006, H - f - .006, .003)], -D + .008, -D + .020, brass(), r, .002)
     _box('SPOONCASE_felt', (-W + f - .003, -.012, -H + f - .003), (W - f + .003, -.002, H - f + .003), felt(), r, 0)
     # spoon: turned handle, flattened bowl hollowed on the front
-    sp = _empty('SPOONCASE_spoon', r, (0, -.036, .045), (0, R(9), 0)); L = .20
+    sp = _empty('SPOONCASE_spoon', r, (0, -.034, .050), (0, R(9), 0)); sp.scale = (1.32, 1.1, 1.22); L = .20
     _lathe('SPOON_handle', [(0, L), (.0095, L), (.0125, L - .008), (.0115, L - .03), (.0085, L - .12), (.0080, 0), (.0100, -.045), (.0130, -.075), (0, -.078)], spoonwood(), sp)
     bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=22, radius=1)
     for v in bm.verts:
@@ -366,6 +369,16 @@ def _show_like(objs, ref):
                 if c.data_path in ('hide_render', 'hide_viewport'):
                     for k in c.keyframe_points: k.interpolation = 'CONSTANT'
 
+def cuts(move, fixed, frames):
+    """finished shot check: frames where a mesh of `move` cuts into a mesh of `fixed` -> {frame: [(moving, fixed), ...]}"""
+    from mathutils.bvhtree import BVHTree; out = {}
+    tr = lambda o: BVHTree.FromPolygons([o.matrix_world @ v.co for v in o.data.vertices], [p.vertices[:] for p in o.data.polygons])
+    for f in frames:
+        bpy.context.scene.frame_set(f); A = [(o.name, tr(o)) for o in move if o.type == 'MESH' and not o.hide_render]; B = [(o.name, tr(o)) for o in fixed if o.type == 'MESH' and not o.hide_render]
+        h = [(a, b) for a, x in A for b, y in B if x.overlap(y)]
+        if h: out[f] = h
+    return out
+
 def _tree(o): return [o] + [x for c in o.children for x in _tree(c)]
 
 def install_gate(at=None):
@@ -396,9 +409,34 @@ def install_box():
     kill = [o.name for o in O if o.type == 'MESH' and (o.name.startswith('S2_ironbox') or o.name in ('S20_box_inside', 'S20_key', 'S20_key_bow', 'key_S20', 'keybow_S20'))]; _drop(*kill)
     p = strong_box(Matrix.Translation(c), tip, lid); _show_like([o for o in _tree(p['root']) + _tree(lid)[1:]], ref); _drop('old_box'); return p
 
-def install_oven(which=2):
-    """bakery or J5 blend: the oven's side-hinged door becomes the bottom-hinged one (new pivot S2_bigovenN_door_drop, closed)"""
-    n = 'S2_bigoven%d' % which; O = bpy.data.objects; bpy.context.view_layer.update(); fr = O[n + '_doorframe']; bb = [fr.matrix_world @ Vector(v) for v in fr.bound_box]
-    x = (min(v.x for v in bb) + max(v.x for v in bb)) / 2; y = min(v.y for v in bb); ref = O[n + '_body']
-    kill = [o.name for o in O if o.name.startswith((n + '_door', n + '_handle')) and o != fr]; _drop(*kill)
-    p = oven_door(Matrix.Translation((x, y - .014, min(v.z for v in bb) + .01)), O[n], (n + '_door_drop', n + '_door', n + '_handle')); _show_like(_tree(p['pivot'])[1:], ref); return p
+def _firebox(name, x, y, z0, z1, parent, w=.25, deep=.55):
+    """what you see with the door open: sooty walls, burning logs on a bed of embers"""
+    r = _root(name, Matrix.Translation((x, y, z0)), parent); h = z1 - z0; soot = _mat('rp_soot', (.045, .022, .015), .9, 0, .5, 9)
+    glow = _mat('rp_ember', (1.0, .16, .012), .8, 0, .75, 26, emit=2.6); log = _mat('rp_log', (.055, .022, .012), .9, 0, .5, 12)
+    for n, a, b in (('floor', (-w, 0, -.012), (w, deep, 0)), ('top', (-w, 0, h), (w, deep, h + .012)), ('back', (-w, deep, -.01), (w, deep + .012, h + .01)),
+                    ('l', (-w - .012, 0, -.01), (-w, deep, h + .01)), ('r', (w, 0, -.01), (w + .012, deep, h + .01))): _box(name + '_' + n, a, b, soot, r, 0)
+    _box(name + '_embers', (-w + .02, .10, 0), (w - .02, deep - .05, .028), glow, r, .012)
+    for i, (x0, yy, zz, a) in enumerate(((0, .20, .055, 6), (.03, .34, .060, -9), (-.02, .27, .118, 24))): _lathe(name + '_log%d' % i, [(0, -.17), (.030, -.17), (.034, -.16), (.034, .16), (.030, .17), (0, .17)], log, r, (x0, yy, zz), (0, R(90), R(a)), 14)
+    fl = [_mat('rp_flame%d' % i, c, .9, 0, .08, 5, emit=e) for i, (c, e) in enumerate((((1.0, .075, .003), .95), ((1.0, .28, .012), 1.0), ((1.0, .58, .08), 1.0)))]      # flat flames: red-orange, orange, yellow heart
+    for i, (fx, fy, s) in enumerate(((-.17, .30, .75), (-.095, .20, 1.05), (-.01, .33, 1.30), (.075, .22, .95), (.155, .31, 1.10))):
+        for k, (sc, m) in enumerate(zip((1, .66, .36), fl)):
+            bm = bmesh.new(); row = []
+            for j in range(15):
+                t = j / 14; hw = .056 * s * sc * math.sin(math.pi * min(1, t ** .62)) ** .9 + 1e-4; c = .020 * s * math.sin(4.2 * t + 1.7 * i) * t; zz = .022 + .235 * s * sc * t
+                row.append((bm.verts.new((c - hw, 0, zz)), bm.verts.new((c + hw, 0, zz))))
+            for p, q in zip(row, row[1:]): bm.faces.new((p[0], p[1], q[1], q[0]))
+            _obj(name + '_flame%d%d' % (i, k), bm, m, r, (fx, fy - .004 * k, 0)).visible_shadow = False
+    ld = bpy.data.lights.new(name + '_light', 'POINT'); ld.energy = 9; ld.color = (1, .42, .12); ld.shadow_soft_size = .08; _link(bpy.data.objects.new(name + '_light', ld), r, (0, .16, h * .62))
+    return r
+
+def install_oven(which=2, frame=None):
+    """bakery or J5 blend: the oven's side-hinged door becomes the bottom-hinged one (new pivot S2_bigovenN_door_drop, closed), and the
+    solid block behind it gets a real opening with a fire in it. frame = one where the oven is visible (S19 starts at 1357)."""
+    n = 'S2_bigoven%d' % which; O = bpy.data.objects; sc = bpy.context.scene
+    if frame is not None: sc.frame_set(frame)
+    bpy.context.view_layer.update(); fr = O[n + '_doorframe']; bb = [fr.matrix_world @ Vector(v) for v in fr.bound_box]
+    x = (min(v.x for v in bb) + max(v.x for v in bb)) / 2; y = min(v.y for v in bb); z0, z1 = min(v.z for v in bb), max(v.z for v in bb); body = O[n + '_body']
+    _drop(*[o.name for o in O if o.name.startswith((n + '_door', n + '_handle', n + '_mouthglow', n + '_seamglow')) and o != fr])
+    for o in (body, fr): _cut(o, _box('cut', (x - .25, y - .1, z0 + .05), (x + .25, y + .62, z1 - .05), iron(), None, 0))
+    f = _firebox(n + '_firebox', x, y + .004, z0 + .05, z1 - .05, O[n], .249)
+    p = oven_door(Matrix.Translation((x, y - .014, z0 + .01)), O[n], (n + '_door_drop', n + '_door', n + '_handle')); _show_like(_tree(p['pivot'])[1:] + _tree(f)[1:], body); return p

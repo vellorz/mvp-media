@@ -35,7 +35,8 @@ CT=$T/3.blend.contacts.json
 F=$D/final.blend; cp $T/3.blend $F
 s hipsocket $RUN $F $J/hipsocket.py $T/hs.blend; [ -s $T/hs.blend ] && cp $T/hs.blend $F      # leg tops always behind the coat (owner 20:47Z)
 [ $p = b ] && { s palm $RUN $F $J/palm.py $T/pm.blend J4_tart_boy=S12_boy:h3-1 J4_tart_boy_bitten=S12_boy:h3-1 J4_tart_S15=S13_boy:h31 J4_ladle_mum=S12_family1:h3-1:grip; [ -s $T/pm.blend ] && cp $T/pm.blend $F; }      # the tart lies in the painted hand
-[ $p = a ] && { s palm $RUN $F $J/palm.py $T/pm.blend J4_tart_shopman=S13_shopman:h31 J4_basket_S12=S12_extra1:h31:hang=.215; [ -s $T/pm.blend ] && cp $T/pm.blend $F; }
+[ $p = a ] && { s taketart13 $RUN $F $J/taketart13.py $T/t13.blend $CT; [ -s $T/t13.blend ] && cp $T/t13.blend $F      # one arm takes, tastes and puts back; same dress; legs on the first frame (verifier)
+s palm $RUN $F $J/palm.py $T/pm.blend J4_tart_shopman=S13_shopman:h3-1 J4_basket_S12=S12_extra1:h31:hang=.215; [ -s $T/pm.blend ] && cp $T/pm.blend $F; s tiltin $RUN $F $J/tiltin.py $T/ti.blend J4_tart_shopman:J4_tray_S13_tart1:1046:1071; [ -s $T/ti.blend ] && cp $T/ti.blend $F; }
 s sleeves $RUN $F ${SLV:-$C/sleeves.py} $T/slv.blend --roll 1; [ -s $T/slv.blend ] && cp $T/slv.blend $F; s sleevecheck $RUN $F ${SLV:-$C/sleeves.py} x --check --roll 1      # rolled band above the elbow (C, owner 0:25, plan A1)
 s details $RUN $F $J/details.py $F $p      # crumbs, sugar, custard, napkin
 FO=${FOL:-/home/user/w/foliage}; s foliage $RUN $F $FO/foliage_pass.py $T/fol.blend; [ -s $T/fol.blend ] && cp $T/fol.blend $F      # real leaves instead of green balls (owner, row 54)
@@ -59,8 +60,9 @@ s shadowcheck $RUN $F $SH $F check
 [ $p = b ] && s custard $RUN $F $J/details.py $F c      # custard on both cheeks after the bite, stays in S16
 s worn $RUN $F $M/worn.py $T/worn.json --contacts $CT --fix $T/w.blend ${POPS:+--pop $POPS}; [ -s $T/w.blend ] && cp $T/w.blend $F      # heads bounce on steps, hats and hanging things spring back (M)
 s orphan $RUN $F $J/orphancheck.py --fix $T/or.blend; [ -s $T/or.blend ] && cp $T/or.blend $F      # rims of a hidden tray stayed in the picture (M)
-s laststep $RUN $F $J/laststep.py $T/ls.blend $([ $p = a ] && echo S13_shopman:-1:1038-1051); [ -s $T/ls.blend ] && cp $T/ls.blend $F      # knee snapped straight in one frame at the end of a walk; free hand comes out later
-[ $p = b ] && s taketart $RUN $F $J/taketart.py $T/tt.blend $CT && $RUN $T/tt.blend $J/palm.py $F J4_tart_boy=S12_boy:h31 J4_tart_boy_bitten=S12_boy:h31 > $T/palm2.log 2>&1      # the boy really takes the tart off the tray
+s laststep $RUN $F $J/laststep.py $T/ls.blend; [ -s $T/ls.blend ] && cp $T/ls.blend $F      # knee snapped straight in one frame at the end of a walk
+[ $p = b ] && s taketart $RUN $F $J/taketart.py $T/tt.blend $CT && { $RUN $T/tt.blend $J/palm.py $T/tt2.blend J4_tart_boy=S12_boy:h31 J4_tart_boy_bitten=S12_boy:h31; $RUN $T/tt2.blend $J/tiltin.py $F J4_tart_boy:J4_tray_S12_tart1:1110; } > $T/palm2.log 2>&1      # the boy really takes the tart off the tray
+[ $p = b ] && s overfeet $RUN $F $J/overfeet.py $T/of.blend 1203 1209 S12_boy,S12_family2 && [ -s $T/of.blend ] && cp $T/of.blend $F      # boy and father come to rest over their own feet
 s standsocket $RUN $F $J/standsocket.py $T/ss.blend; [ -s $T/ss.blend ] && cp $T/ss.blend $F      # tops of STANDING legs behind the coat (black dots in the shirt that came and went)
 s fxclean $RUN $F $J/fxclean.py $F
 s hemclean $PY $J/hem_clean.py $F $T/hc.blend; [ -s $T/hc.blend ] && cp $T/hc.blend $F      # leg stubs painted into the coats (Q)

@@ -55,12 +55,17 @@ if A[1] == 'a':
         for t, dx, g in [(k_ / 22 * per, random.Random(k_).gauss(0, .007), random.Random(k_ + 50).uniform(.0035, .0075)) for k_ in range(22)]:
             z_ = -(i * per + t); b = len(V); V += [(dx - g, 0, z_), (dx + g, 0, z_), (dx, 0, z_ + g * 2.6), (dx, -g, z_ + g * .6)]; F += [(b, b + 1, b + 3), (b + 1, b + 2, b + 3), (b + 2, b, b + 3)]
     st = mesh('J4_sugarstream', V, F, sug, c12); R3 = O['S12_extra3']
+    SX = {}
     for f in range(931, 1002):
         sc.frame_set(f); bb = [S.matrix_world @ Vector(q) for q in S.bound_box]; lo = min(bb, key=lambda q: q.z); p = sum(bb, Vector()) / 8
-        st.location = Vector((p.x * .7 + lo.x * .3, p.y, lo.z + .06 + per - (f * .085) % per)); st.keyframe_insert('location', frame=f)
+        st.location = Vector((p.x * .7 + lo.x * .3, p.y, lo.z + .06 + per - (f * .085) % per)); st.keyframe_insert('location', frame=f); SX[f] = st.location.x
     for c in st.animation_data.action.fcurves:
         for k_ in c.keyframe_points: k_.interpolation = 'CONSTANT'
     vis(st, 931, 1002)
+    for o in [o for o in O if re.fullmatch(r'J4_sugar\d+', o.name)]:      # a spot lies there only once the hole has passed it (verifier: spots lay ahead of the stream)
+        x = min((o.matrix_world @ v.co).x for v in o.data.vertices); fs = [f for f in SX if SX[f] <= x + .02]; o.animation_data_clear() if o.animation_data else None
+        if fs: vis(o, min(fs), 1078)
+        else: o.hide_render = True
 if A[1] == 'c':
     # custard: painted on the face drawings, both sides of the mouth
     import cv2

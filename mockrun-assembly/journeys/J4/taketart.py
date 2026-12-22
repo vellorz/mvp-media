@@ -52,7 +52,7 @@ for o in O:
 for n, a, b in (('J4_tart_boy', OFF, BITE - 1), ('J4_tart_boy_bitten', BITE, END)):
     for c in O[n].constraints:
         if c.type == 'CHILD_OF': c.target = far['h3']
-    for o in [O[n]] + [c for c in O[n].children_recursive if not c.name.endswith('_bitecut')]: show(o, set(range(a, b + 1)))
+    for o in [O[n]] + [c for c in O[n].children_recursive if not c.name.endswith('_bitecut')]: show(o, set(range(a, b + 1)) | (set(range(1151, 1181)) if 'bitten' in n else set()))      # he runs home with the bitten tart; after the turn that hand is behind him
 co = O['J4_coin']; X = O['J4_tray_S12_tart1_top'].matrix_world.translation; dx = .12; c = co.animation_data.action.fcurves.find('location', index=0); f0 = min(k.co.x for k in c.keyframe_points)      # the coin lands where the tart was: one place further
 for k in c.keyframe_points: k.co.y += dx * min(1, (k.co.x - f0) / 5)
 c.update()

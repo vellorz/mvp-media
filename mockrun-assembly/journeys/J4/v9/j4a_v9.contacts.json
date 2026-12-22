@@ -57,17 +57,7 @@
   "shot": "S13",
   "char": "S13_shopman",
   "hand": "h3-1",
-  "prop": "J4_tart_shopman",
-  "grab": 1055,
-  "release": 1058,
-  "kind": "tap",
-  "far": true
- },
- {
-  "shot": "S13",
-  "char": "S13_shopman",
-  "hand": "h31",
-  "prop": "J4_tray_S13_tart2",
+  "prop": "J4_tray_S13_tart1",
   "grab": 1046,
   "release": 1046,
   "kind": "grab"
@@ -75,19 +65,19 @@
  {
   "shot": "S13",
   "char": "S13_shopman",
-  "hand": "h31",
+  "hand": "h3-1",
   "prop": "J4_tart_shopman",
   "grab": 1046,
-  "release": 1073,
+  "release": 1071,
   "kind": "hold"
  },
  {
   "shot": "S13",
   "char": "S13_shopman",
-  "hand": "h31",
-  "prop": "J4_tray_S13_tart2",
-  "grab": 1074,
-  "release": 1074,
+  "hand": "h3-1",
+  "prop": "J4_tray_S13_tart1",
+  "grab": 1072,
+  "release": 1072,
   "kind": "grab"
  },
  {

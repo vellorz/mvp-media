@@ -11,6 +11,7 @@ STEP = {"do": .., "obj": REGEX of object names, "what": "words for the report", 
           "within": N     starts at most N frames after the step before it started (a reaction)     "overlap": true   may start before the step before it has ended
           "slot": true    key: whenever it slides in or out of the hole its bit lies along the slot (20 degrees)      "unseen": true   the step may be hidden, the report says so
 Faults: SKIPPED the step never happens (the most that was measured is shown)     ORDER it happens, but before the step that must come first     NOHAND nobody does it     LATE the reaction comes too late
+  COVERED  a painted hand or body hides more than 40 % of a thing while it turns (Q, Dec 22: S23_v4, the hand lay over the key, 46 %; S23_v5 22 %; all other turns 15 % or less)
   UNSEEN  it happens out of the picture, behind something, or smaller than .4 % of the picture's width      ACROSS  the key slides with its bit across the slot
   UNLISTED  a key, lock, lid, door, hasp or lever moves in this scene and no action in the table lists it          NOTE other moving props without an action
 It proves the steps, not that they look good. It needs the 3D scene, so it can't run on a Rick video. Result line: STEPCHECK OK / FAIL / NOT RUN."""
@@ -48,6 +49,12 @@ def main():
         """how far the painted hand is from the thing as the camera sees it (a mitten is drawn up to 25 cm in front of what it holds)"""
         P = np.concatenate([rr.Card(h).points(7) if rr.alpha(h) is not None else pts(h) for h in H]); Q = np.concatenate([pts(g) for g in G]); c = np.array(cam.matrix_world.translation); v = Q.mean(0) - c; v /= np.linalg.norm(v); D = P[:, None] - Q[None]; a = D @ v
         return float(np.where(np.abs(a) < .25, np.linalg.norm(D - a[..., None] * v, axis=2), 9.).min())
+    def under(L, cam):
+        """share of the thing that a painted hand or body hides"""
+        P = np.concatenate([pts(o) for o in L]); P = P[rr.inframe(P, cam)]; C = np.array(cam.matrix_world.translation); h = np.zeros(len(P), bool)
+        for o in SKIN:
+            if len(P) and rr.shown(o) and o not in L: p, back = rr.Card(o).hit(C, P); h |= p & (back < -.002)
+        return float(h.mean()) if len(P) else 0.
     def seen(L, cam):
         """share of the thing's points the camera sees (painted people don't count as cover: a hand may hold it), and their places in the picture (1 = the picture's width)"""
         P = np.concatenate([(lambda v: v[::max(1, len(v) // 12)])(pts(o)) for o in L]) if L else np.zeros((0, 3))
@@ -73,7 +80,7 @@ def main():
             if o.animation_data or o.constraints or o.data and getattr(o.data, 'animation_data', None) or o.parent_type == 'BONE': return True
             o = o.parent
         return False
-    COVERS = {o.name for o in O if o.type == 'MESH' and o.visible_camera and rr.ever(o) and not body(o) and not QUIET.search(o.name) and not re.search('glass|hand|arm|finger|leaves|blades|grass|tuft', o.name)}; OFF = {o.name: o.hide_viewport for o in O}; rows, tested, log = [], 0, []
+    COVERS = {o.name for o in O if o.type == 'MESH' and o.visible_camera and rr.ever(o) and not body(o) and not QUIET.search(o.name) and not re.search('glass|hand|arm|finger|leaves|blades|grass|tuft', o.name)}; SKIN = [o for o in O if o.type == 'MESH' and '_SHW' not in o.name and body(o) and rr.ever(o) and rr.alpha(o) is not None]; OFF = {o.name: o.hide_viewport for o in O}; rows, tested, log = [], 0, []
     for A in ACT:
         ST = [dict(s) for s in A['steps']]; FR = list(range(A['f0'], A['f1'] + 1)); D = [{} for _ in ST]
         for s in ST:
@@ -130,6 +137,11 @@ def main():
                 if X: fault('ACROSS', '%s, bit %.0f degrees off the slot' % (rr.spans(X), max(d[k - 1]['slot'] for k in X)))
             K = [k for k in range(w[0], min(w[1], FR[-1]) + 1)]; K = K if len(K) < 13 else [K[int(x)] for x in np.linspace(0, len(K) - 1, 12)]; z = []; COVER.clear()
             for k in K: sc.frame_set(k); z.append(seen([o for o in s['O'] if o.type != 'EMPTY' and rr.shown(o)] or [o for o in s['O'][0].children_recursive if o.type == 'MESH' and rr.shown(o)], sc.camera))
+            if do == 'turn' and not s.get('unseen'):
+                only(None); hid = []
+                for k in K: sc.frame_set(k); hid.append(under([o for o in s['O'] if o.type != 'EMPTY' and rr.shown(o)] or [o for o in s['O'][0].children_recursive if o.type == 'MESH' and rr.shown(o)], sc.camera))
+                only(COVERS | use); log.append(('NOTE cover', A['shot'], name, 'hands and bodies hide %.0f %% of it' % (100 * np.median(hid))))
+                if np.median(hid) > .4: fault('COVERED', 'f%d-%d, a hand or body hides %.0f %% of it while it turns' % (w + (100 * np.median(hid),)))
             sh = [x[0] for x in z]; xy = [x[1] for x in z if x[1] is not None]; size = max([float(np.ptp(x, axis=0).max()) for x in xy] or [0.]); shift = max([float(np.linalg.norm((x - x.mean(0)) - (xy[0] - xy[0].mean(0)), axis=1).max() + np.linalg.norm(x.mean(0) - xy[0].mean(0))) for x in xy if x.shape == xy[0].shape] or [0.])
             if np.mean([x >= .2 for x in sh] or [0]) < .5 or size < SEEPX or do in ('turn', 'move') and shift < SEEPX:
                 txt = 'f%d-%d, %.0f %% of it in view, %.1f %% of the picture wide, changes by %.1f %%' % (w + (100 * max(sh or [0]), 100 * size, 100 * shift)) + (', behind ' + max(COVER, key=COVER.get) if COVER and max(sh or [0]) < .5 else ''); (log.append(('NOTE hidden step, allowed', A['shot'], name, txt)) if s.get('unseen') else fault('UNSEEN', txt))

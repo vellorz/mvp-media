@@ -13,7 +13,7 @@ bad = {}; new = {}
 P = {}
 for r in [o for o in O if o.get('chr') == o.name]:
     T = [(o, hid(o)) for o in O if re.fullmatch(re.escape(r.name) + r'_btop(_y[+-]\d+)?', o.name)]
-    W = [(o, hid(o)) for o in O if o.type == 'CURVE' and re.match(re.escape(r.name) + r'_wleg[+-]1(\.\d+)?$', o.name)]; C = [(o, hid(o)) for o in O if re.fullmatch(re.escape(r.name) + r'_body_blegs(_st\d+)?', o.name)]
+    W = [(o, hid(o)) for o in O if o.type == 'CURVE' and re.match(re.escape(r.name) + r'_(?:wleg|actleg)[+-]1(\.\d+)?$', o.name)]; C = [(o, hid(o)) for o in O if re.fullmatch(re.escape(r.name) + r'_body_blegs(_st\d+)?', o.name)]
     if T and (W or C): P[r.name] = (T, W, C)
 for f in range(sc.frame_start, sc.frame_end + 1):
     sc.frame_set(f); cam = sc.camera.matrix_world.translation; dg = bpy.context.evaluated_depsgraph_get()

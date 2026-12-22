@@ -94,8 +94,8 @@ COST = {
 }
 CAST = {
     'OLD': [('crowd1', 'mustardcoat', ['planted', 'chin', 'chin']), ('customer', 'winedress', ['attention', 'crossed', 'crossed']),
-            ('crowd3', 'bluebraces', ['hipshot', 'hip', 'down']), ('crowd4', 'apron', ['plain', 'wave', 'down']),
-            ('crowd5', 'greycoat', ['easy', 'down', 'hold']), ('hatman', 'brick', ['bowed', 'hold', 'hold']),
+            ('hatman', 'bluebraces', ['hipshot', 'hip', 'down']), ('crowd4', 'apron', ['plain', 'wave', 'down']),
+            ('crowd5', 'greycoat', ['easy', 'down', 'hold']), ('crowd6', 'brick', ['bowed', 'hold', 'hold']),
             ('extra1', 'plumcape', ['close', 'behind', 'behind']), ('crowd2', 'redcheck', ['plain', 'hip', 'hip']),
             ('crowd3', 'navy', ['crossed', 'front', 'front']), ('crowd4', 'ochrevest', ['tired', 'down', 'down'])],
     'NOW': [('crowd1', 'redhoodie', ['hipshot', 'front', 'front']), ('rainman', 'raincoat', ['easy', 'hold', 'down']),

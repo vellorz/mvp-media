@@ -48,7 +48,7 @@ def twin(src, name, p):
             s.material = s.material.copy()
             for nd in s.material.node_tree.nodes:
                 if nd.type == 'TEX_IMAGE' and nd.image: nd.image = im
-    if len(t.data.vertices) == 4:                                                    # tall heads grow upwards, never squashed
+    if len(t.data.vertices) == 4 and "_d_" in name:                                                    # tall heads grow upwards, never squashed
         z = [v.co.z for v in t.data.vertices]; x = [v.co.x for v in t.data.vertices]; top = min(z) + (max(x) - min(x)) * im.size[1] / im.size[0]
         for v in t.data.vertices:
             if v.co.z > min(z) + 1e-4: v.co.z = top

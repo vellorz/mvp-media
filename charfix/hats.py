@@ -1,7 +1,7 @@
 """hats.py: hats for people who had none, painted on every card and cut out again as layers for track M's worn.py (owner Dec 22: hats react to
 movement). A hat is one drawing per view, in the same place on every expression, above the highest raised brow, inside the old card size.
   baker1 = baker's hat, dad = flat cap (painted in the kit, so they wear them in every scene)
-  hatman = crowd6 + straw hat (old queue, brick shirt), rainman = crowd4 + rain hat (today's queue, raincoat): new head kinds, only the queue's faces
+  hatman = crowd3 + straw hat (old queue, striped shirt with braces, third in line), rainman = crowd4 + rain hat (today's queue, raincoat): new head kinds, only the queue's faces
 usage: python3 hats.py KITDIR [--sheet OUT.png]        once; marks <kind>_hat.json. Layers go to hatlayers/<kind>/<view>_{mask,hat,under}.png"""
 import os, sys, re, glob, json, shutil
 from multiprocessing import Pool
@@ -9,7 +9,7 @@ import numpy as np, cv2
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); INK = (50, 28, 42); S, LINE, EDGE = 3, 10, -275
 QUEUE = 'neutral smile happy surprise skeptical hmm_curly laugh look_up look_down content sleepy annoyed'.split()
-WEAR = {'baker1': ('baker1', 'toque'), 'dad': ('dad', 'flatcap'), 'hatman': ('crowd6', 'straw'), 'rainman': ('crowd4', 'rainhat')}
+WEAR = {'baker1': ('baker1', 'toque'), 'dad': ('dad', 'flatcap'), 'hatman': ('crowd3', 'straw'), 'rainman': ('crowd4', 'rainhat')}
 
 
 class Hat:

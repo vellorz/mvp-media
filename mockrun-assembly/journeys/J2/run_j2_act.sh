@@ -10,7 +10,7 @@ ev[:]=[e for e in ev if not (e.get('prop')=='S06_monk_spoon')]
 for e in ev:
     if e.get('kind')=='push' and e['char']=='S06_shopman': e['kind']='hold'
     if e.get('kind')=='knock' and e['char']=='S06_monk': e['hand']='h3-1'      # near arm knocks, the far one stays hidden
-    e.setdefault('release',e.get('grab'))
+    e['release']=e.get('release',e.get('f1',e.get('grab')))
 ev.append(dict(shot='S07',char='S06_monk',hand='h3-1',prop='S06_monk_spoon',grab=562,release=748,kind='hold',present=True))
 json.dump(d,open(sys.argv[2],'w'))
 P

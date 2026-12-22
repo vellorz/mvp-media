@@ -7,7 +7,7 @@ camera swings around that person at an even distance instead of cutting the corn
 Use it LAST, on the finished journey (after place_beats / apply_plan / the builder's own cameras), then save. Not for joins where
 the set or cast is swapped on the join frame: those take a quick blend (xfade.py).
 
-plan: "travels": [{"f": 153, "n": 18, "about": "S01_monk"}, ...]
+plan: "travels": [{"f": 153, "n": 18, "about": "S01_monk"}, ...]  "calms": [{"f0": 266, "f1": 338, "sigma": 4}, ...] (after the travels)
 usage: python -I travel.py IN.blend camera_plan.json OUT.blend [--only 108,153]"""
 import json, math, sys
 import bpy
@@ -106,6 +106,27 @@ def find_cut(f, reach=15):
     return best[1] if best and best[0] > 0.45 else None
 
 
+def calm(f0, f1, sigma=4.0):
+    """Spread the camera's snaps inside f0..f1 over more frames (gaussian over the path), so a small punch-in stays but no longer
+    counts as a fast zoom (over 2.5 % a frame). The window must not contain a cut; its first and last frames stay as they are."""
+    fr = list(range(max(f0, _sc().frame_start), min(f1, _sc().frame_end) + 1)); cam = _cam_at(fr[0]); P = [_pose(cam, t) for t in fr]
+    cams = [c for c in bpy.data.objects if c.type == "CAMERA" and all((_pose(c, fr[i])[0] - P[i][0]).length < 1e-3 for i in (0, len(fr) // 2, -1))]
+    props = _yaw_props([(fr[0], _yaw(P[0][1])), (fr[-1], _yaw(P[-1][1]))]); e = max(3, int(1.5 * sigma)); out = []
+    for i in range(len(fr)):
+        w = [math.exp(-0.5 * ((i - j) / sigma) ** 2) for j in range(len(fr))]; n = sum(w)
+        loc = sum((p[0] * a for p, a in zip(P, w)), Vector()) / n; lens = math.exp(sum(math.log(p[2]) * a for p, a in zip(P, w)) / n)
+        q = P[i][1]; v = [0.0] * 4
+        for p, a in zip(P, w):
+            k = 1 if q.dot(p[1]) >= 0 else -1
+            for d in range(4): v[d] += k * p[1][d] * a
+        qs = type(q)(v).normalized(); u = min(1.0, min(i, len(fr) - 1 - i) / e); u = u * u * (3 - 2 * u)
+        out.append((P[i][0].lerp(loc, u), q.slerp(qs, u), math.exp(math.log(P[i][2]) * (1 - u) + math.log(lens) * u)) + tuple(sum(p[d] * a for p, a in zip(P, w)) / n * u + P[i][d] * (1 - u) for d in (3, 4)))
+    for t, r in zip(fr, out):
+        for c in cams or [cam]: _put(c, t, *r)
+        for o, fc in props: old = fc.evaluate(t); y = _yaw(r[1]); fc.keyframe_points.insert(t, old + (y - old + math.pi) % (2 * math.pi) - math.pi, options={"REPLACE"}).interpolation = "LINEAR"
+    return {"calm": [fr[0], fr[-1]], "sigma": sigma}
+
+
 def apply(plan, only=None):
     sc = _sc(); r = []
     for t in plan.get("travels", []):
@@ -113,6 +134,9 @@ def apply(plan, only=None):
         f = find_cut(t["f"])
         if f is None: print("TRAVEL f%d: no cut within 15 frames, skipped" % t["f"]); continue
         r.append(travel(f, t.get("n", 18), t["about"] if t.get("about") and t["about"] in bpy.data.objects else None))
+    for c in plan.get("calms", []):
+        if (only and c["f0"] not in only) or c["f1"] <= sc.frame_start or c["f0"] >= sc.frame_end: continue
+        r.append(calm(c["f0"], c["f1"], c.get("sigma", 4.0)))
     return r
 
 

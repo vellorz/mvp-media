@@ -1210,17 +1210,33 @@
   },
   {
    "t0": 6.7,
-   "t1": 8.7,
+   "t1": 7.17,
    "f0": 201,
-   "f1": 261,
-   "words": "The country had closed every monastery,",
+   "f1": 215,
+   "words": "The country",
    "named": "place",
    "subject": null,
    "shot": "S02",
    "target": {
     "char_h": 0.1
    },
-   "hold_zoom": 0.022,
+   "hold_zoom": 0.005,
+   "cut": true
+  },
+  {
+   "t0": 7.17,
+   "t1": 8.7,
+   "f0": 215,
+   "f1": 261,
+   "words": "had closed every monastery,",
+   "named": "char_action",
+   "subject": "soldier3",
+   "shot": "S02",
+   "target": {
+    "char_h": 0.4,
+    "face_h": 0.1
+   },
+   "hold_zoom": 0.029,
    "cut": true
   },
   {
@@ -1233,8 +1249,8 @@
    "subject": "monk",
    "shot": "S03",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.64,
+    "face_h": 0.24
    },
    "hold_zoom": 0.096,
    "cut": true,
@@ -1253,8 +1269,8 @@
    "subject": "monk",
    "shot": "S03",
    "target": {
-    "char_h": 0.64,
-    "face_h": 0.24
+    "char_h": 0.45,
+    "face_h": 0.14
    },
    "hold_zoom": 0.016,
    "spec": {
@@ -1273,8 +1289,8 @@
    "subject": "monk",
    "shot": "S03",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.64,
+    "face_h": 0.24
    },
    "hold_zoom": 0.157,
    "spec": {
@@ -1285,18 +1301,18 @@
   },
   {
    "t0": 11.6,
-   "t1": 13.75,
+   "t1": 13.37,
    "f0": 348,
-   "f1": 412,
+   "f1": 401,
    "words": "But he still had one thing in his head,",
    "named": "char",
    "subject": "monk",
    "shot": "S04",
    "target": {
-    "char_h": 0.64,
-    "face_h": 0.24
+    "char_h": 0.45,
+    "face_h": 0.14
    },
-   "hold_zoom": 0.172,
+   "hold_zoom": 0.142,
    "cut": true,
    "spec": {
     "yaw": 35,
@@ -1304,19 +1320,49 @@
    }
   },
   {
-   "t0": 13.75,
-   "t1": 15.2,
-   "f0": 412,
-   "f1": 456,
-   "words": "a secret recipe only the monks knew.",
+   "t0": 13.37,
+   "t1": 13.95,
+   "f0": 401,
+   "f1": 418,
+   "words": "a secret",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S05",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.21
+   },
+   "hold_zoom": -0.025,
+   "cut": true
+  },
+  {
+   "t0": 13.95,
+   "t1": 14.97,
+   "f0": 418,
+   "f1": 449,
+   "words": "recipe only the",
    "named": "prop",
    "subject": "recipe",
    "shot": "S05",
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": -0.016,
-   "cut": true
+   "hold_zoom": -0.011
+  },
+  {
+   "t0": 14.97,
+   "t1": 15.57,
+   "f0": 449,
+   "f1": 467,
+   "words": "monks knew.",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S05",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.014
   },
   {
    "t0": 15.6,
@@ -1328,10 +1374,10 @@
    "subject": "monk",
    "shot": "S06",
    "target": {
-    "char_h": 0.4,
-    "face_h": 0.1
+    "char_h": 0.58,
+    "face_h": 0.21
    },
-   "hold_zoom": 0.015
+   "hold_zoom": 0.047
   },
   {
    "t0": 16.4,
@@ -1360,7 +1406,7 @@
     "char_h": 0.4,
     "face_h": 0.1
    },
-   "hold_zoom": -0.052
+   "hold_zoom": 0.023
   },
   {
    "t0": 18.8,
@@ -1375,7 +1421,7 @@
     "char_h": 0.6,
     "face_h": 0.22
    },
-   "hold_zoom": 0.016,
+   "hold_zoom": 0.11,
    "kind": "quote",
    "speaker": "monk"
   },
@@ -1431,7 +1477,7 @@
     "char_h": 0.6,
     "face_h": 0.22
    },
-   "hold_zoom": 0.102,
+   "hold_zoom": 0.052,
    "spec": {
     "hero_x": 0.36
    },
@@ -1451,7 +1497,7 @@
     "char_h": 0.55,
     "face_h": 0.18
    },
-   "hold_zoom": 0.072,
+   "hold_zoom": 0.021,
    "spec": {
     "hero_x": 0.62
    }
@@ -1469,7 +1515,7 @@
     "char_h": 0.6,
     "face_h": 0.22
    },
-   "hold_zoom": 0.026,
+   "hold_zoom": 0.181,
    "spec": {
     "hero_x": 0.36
    },
@@ -1489,7 +1535,7 @@
     "char_h": 0.4,
     "face_h": 0.1
    },
-   "hold_zoom": 0.019
+   "hold_zoom": 0.059
   },
   {
    "t0": 26.1,
@@ -1573,7 +1619,7 @@
    "target": {
     "char_h": 0.35
    },
-   "hold_zoom": 0.249
+   "hold_zoom": 0.05
   },
   {
    "t0": 33.4,
@@ -1588,7 +1634,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.3
+   "hold_zoom": 0.176
   },
   {
    "t0": 35.6,
@@ -1603,7 +1649,7 @@
     "char_h": 0.6,
     "face_h": 0.22
    },
-   "hold_zoom": 0.032,
+   "hold_zoom": 0.009,
    "kind": "quote",
    "speaker": "shopman"
   },
@@ -1634,7 +1680,7 @@
     "char_h": 0.4,
     "face_h": 0.1
    },
-   "hold_zoom": -0.06
+   "hold_zoom": 0.027
   },
   {
    "t0": 38.3,
@@ -1649,7 +1695,7 @@
     "char_h": 0.58,
     "face_h": 0.21
    },
-   "hold_zoom": 0.065
+   "hold_zoom": -0.047
   },
   {
    "t0": 39.4,
@@ -1706,40 +1752,70 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.039
+   "hold_zoom": 0.267
   },
   {
    "t0": 45.3,
-   "t1": 46.7,
+   "t1": 46.2,
    "f0": 1359,
-   "f1": 1401,
-   "words": "He built big hot ovens",
+   "f1": 1386,
+   "words": "He built big",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S19",
+   "target": {
+    "char_h": 0.58,
+    "face_h": 0.21
+   },
+   "hold_zoom": 0.053
+  },
+  {
+   "t0": 46.2,
+   "t1": 46.63,
+   "f0": 1386,
+   "f1": 1399,
+   "words": "hot ovens",
    "named": "prop",
    "subject": "S2_bigoven1",
    "shot": "S19",
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": 0.07
+   "hold_zoom": 0.021
   },
   {
-   "t0": 46.7,
-   "t1": 48.4,
-   "f0": 1401,
-   "f1": 1452,
-   "words": "and hid the recipe in a locked room",
+   "t0": 46.63,
+   "t1": 46.93,
+   "f0": 1399,
+   "f1": 1408,
+   "words": "and hid",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S20",
+   "target": {
+    "char_h": 0.4,
+    "face_h": 0.1
+   },
+   "hold_zoom": 0.006
+  },
+  {
+   "t0": 46.93,
+   "t1": 48.53,
+   "f0": 1408,
+   "f1": 1456,
+   "words": "the recipe in a locked room",
    "named": "prop",
    "subject": "S2_ironbox",
    "shot": "S20",
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": -0.019
+   "hold_zoom": 0.12
   },
   {
-   "t0": 48.4,
+   "t0": 48.53,
    "t1": 50.3,
-   "f0": 1452,
+   "f0": 1456,
    "f1": 1509,
    "words": "where only a few bakers were allowed.",
    "named": "crowd",
@@ -1748,7 +1824,7 @@
    "target": {
     "char_h": 0.35
    },
-   "hold_zoom": 0.3
+   "hold_zoom": 0.294
   },
   {
    "t0": 50.3,
@@ -1763,7 +1839,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.298
+   "hold_zoom": 0.152
   },
   {
    "t0": 52.2,
@@ -1813,27 +1889,43 @@
    "f0": 1695,
    "f1": 1746,
    "words": "Almost 200 years later,",
-   "named": "place",
-   "subject": null,
+   "named": "char_action",
+   "subject": "baker",
    "shot": "S23",
    "target": {
-    "char_h": 0.1
+    "char_h": 0.4,
+    "face_h": 0.1
    },
-   "hold_zoom": 0.228
+   "hold_zoom": -0.073
   },
   {
    "t0": 58.2,
-   "t1": 60.0,
+   "t1": 59.2,
    "f0": 1746,
-   "f1": 1800,
-   "words": "the recipe is still a secret,",
+   "f1": 1776,
+   "words": "the recipe is",
    "named": "prop",
    "subject": "private_door",
    "shot": "S23",
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": -0.02
+   "hold_zoom": -0.011
+  },
+  {
+   "t0": 59.2,
+   "t1": 60.0,
+   "f0": 1776,
+   "f1": 1800,
+   "words": "still a secret,",
+   "named": "char",
+   "subject": "baker",
+   "shot": "S23",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.018
   },
   {
    "t0": 60.0,
@@ -1845,10 +1937,10 @@
    "subject": "baker",
    "shot": "S24",
    "target": {
-    "char_h": 0.4,
-    "face_h": 0.1
+    "char_h": 0.58,
+    "face_h": 0.21
    },
-   "hold_zoom": 0.019
+   "hold_zoom": 0.059
   },
   {
    "t0": 61.0,
@@ -1877,7 +1969,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.192
+   "hold_zoom": 0.3
   },
   {
    "t0": 65.0,
@@ -1903,11 +1995,11 @@
  "travels": [
   {
    "f": 108,
-   "n": 24
+   "n": 30
   },
   {
    "f": 153,
-   "n": 16,
+   "n": 28,
    "about": "S01_monk"
   },
   {
@@ -1921,7 +2013,7 @@
   },
   {
    "f": 401,
-   "n": 18,
+   "n": 26,
    "about": "S01_monk"
   },
   {
@@ -1930,6 +2022,7 @@
   }
  ],
  "fades": [
+  215,
   261,
   749,
   888,
@@ -1939,6 +2032,8 @@
   1121,
   1211,
   1357,
+  1408,
+  1456,
   1509,
   1585
  ],
@@ -2043,6 +2138,58 @@
    "bottom": 0.16,
    "max_zoom": 1.15,
    "min_zoom": 1.0
+  }
+ ],
+ "calms": [
+  {
+   "f0": 140,
+   "f1": 175,
+   "sigma": 4
+  },
+  {
+   "f0": 266,
+   "f1": 337,
+   "sigma": 5
+  },
+  {
+   "f0": 352,
+   "f1": 392,
+   "sigma": 11
+  }
+ ],
+ "scenes": [
+  0,
+  215,
+  261,
+  467,
+  749,
+  888,
+  931,
+  1002,
+  1078,
+  1151,
+  1211,
+  1307,
+  1357,
+  1399,
+  1509,
+  1585,
+  1697,
+  1799,
+  1876
+ ],
+ "frames": 1975,
+ "pov": [
+  {
+   "shot": "S20",
+   "f0": 1408,
+   "f1": 1456,
+   "who": "monk",
+   "show": [
+    "S20_pov_*"
+   ],
+   "look_at": "S2_ironbox",
+   "push": 0.12
   }
  ]
 }

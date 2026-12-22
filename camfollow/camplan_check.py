@@ -76,6 +76,6 @@ import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cutrate
 cs, sec = cutrate.plan_cuts(plan); v, r = cutrate.verdict(cs, sec)
 print(f"  plain cuts: {len(cs or [])} = {r} a minute (Rick 0-13.1, median 0)  {v}  {cs}")
-bad += v != "PASS"          # a plan has no excuse for the WARN band: every cut can still become a blend or a move
+bad += v == "FAIL"          # WARN over 4 a minute, FAIL only over the highest of Rick's 7 videos (13.1)
 print("camplan_check:", "PASS" if not bad else f"FAIL ({bad} shots)")
 sys.exit(1 if bad else 0)

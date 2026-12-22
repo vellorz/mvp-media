@@ -9,12 +9,15 @@ B = [
  (2.3, 3.6, "the big monastery gate shut,", "prop", "gate_leaf"),
  (3.6, 5.1, "and a monk was left in the street", "char", "monk"),
  (5.1, 6.7, "with nothing but a wooden spoon.", "prop", "spoon"),
- (6.7, 8.7, "The country had closed every monastery,", "place", None),
+ (6.7, 7.17, "The country", "place", None),              # the two soldiers walk off, in view until f215
+ (7.17, 8.7, "had closed every monastery,", "char_action", "soldier3"),   # another monastery (sea, hill), one soldier nails a board across its door
  (8.7, 9.9, "so he had no home,", "char", "monk"),
  (9.9, 10.6, "no bed,", "char", "monk"),
  (10.6, 11.6, "and no soup.", "char", "monk"),
- (11.6, 13.75, "But he still had one thing in his head,", "char", "monk"),
- (13.75, 15.2, "a secret recipe only the monks knew.", "prop", "recipe"),
+ (11.6, 13.37, "But he still had one thing in his head,", "char", "monk"),
+ (13.37, 13.95, "a secret", "char_action", "monk"),       # hand in his collar: we see where the paper comes from
+ (13.95, 14.97, "recipe only the", "prop", "recipe"),
+ (14.97, 15.57, "monks knew.", "char", "monk"),
  (15.6, 16.4, "So he walked", "char_action", "monk"),
  (16.4, 17.6, "to the sugar shop by the river,", "place", None),
  (17.6, 18.8, "knocked, and said,", "char_action", "monk"),
@@ -39,15 +42,18 @@ B = [
  (40.4, 41.3, "On the third day,", "place", None),
  (41.3, 43.6, "the line went out the door and down the street,", "crowd", "queue_tracker"),
  (43.6, 45.3, "and the shop man stopped laughing.", "char", "shopman"),
- (45.3, 46.7, "He built big hot ovens", "prop", "S2_bigoven1"),
- (46.7, 48.4, "and hid the recipe in a locked room", "prop", "S2_ironbox"),
- (48.4, 50.3, "where only a few bakers were allowed.", "crowd", "baker1"),
+ (45.3, 46.2, "He built big", "char_action", "monk"),       # hand on the handle and door edge in one picture for the whole pull
+ (46.2, 46.63, "hot ovens", "prop", "S2_bigoven1"),
+ (46.63, 46.93, "and hid", "char_action", "monk"),
+ (46.93, 48.53, "the recipe in a locked room", "prop", "S2_ironbox"),   # first person: his own view, hands only
+ (48.53, 50.3, "where only a few bakers were allowed.", "crowd", "baker1"),
  (50.3, 52.2, "You see, the monk was never just selling", "char", "monk"),
  (52.2, 52.9, "sweets,", "prop", "sweet"),
  (52.9, 54.3, "he was selling the custard tart", "prop", "tart"),
  (54.3, 56.5, "that Lisbon still lines up for today.", "crowd", "crowd"),
- (56.5, 58.2, "Almost 200 years later,", "place", None),
- (58.2, 60.0, "the recipe is still a secret,", "prop", "private_door"),
+ (56.5, 58.2, "Almost 200 years later,", "char_action", "baker"),   # whole body and feet: he walks the door shut
+ (58.2, 59.2, "the recipe is", "prop", "private_door"),
+ (59.2, 60.0, "still a secret,", "char", "baker"),
  (60.0, 61.0, "still made by hand,", "char_action", "baker"),
  (61.0, 62.6, "and still burnt on top.", "prop", "tray"),
  (62.6, 65.0, "And the shop man never laughed at a monk again.", "char", "shopman"),
@@ -84,12 +90,19 @@ SPEC = {"Sweets?": {"hero_x": 0.36}, "Nobody will buy that.": {"hero_x": 0.36}, 
         "no bed,": {"yaw": 62, "side": -1, "hero_x": 0.3}, "and no soup.": {"yaw": 62, "side": -1, "hero_x": 0.3},
         "But he still had one thing in his head,": {"yaw": 35, "side": 1}, "with nothing but a wooden spoon.": {"yaw": 40, "side": 1, "down": -8}}
 CUTS = ("soldiers slammed", "the big monastery gate shut,", "and a monk was left in the street", "with nothing but a wooden spoon.",
-        "The country had closed every monastery,", "so he had no home,", "But he still had one thing in his head,", "a secret recipe only the monks knew.")
+        "The country", "had closed every monastery,", "so he had no home,", "But he still had one thing in his head,", "a secret")
 # How one view gives way to the next (cutrate.py, xfade.py, travel.py; Rick's median is 0 plain cuts, 9 quick blends a minute):
 # inside one set the camera travels there; between two sets the clips blend over 4 frames when they are joined. No plain cut is left.
-TRAVELS = [{"f": 108, "n": 24}, {"f": 153, "n": 16, "about": "S01_monk"}, {"f": 201, "n": 28},
-           {"f": 348, "n": 20, "about": "S01_monk"}, {"f": 401, "n": 18, "about": "S01_monk"}, {"f": 1307, "n": 20}]
-FADES = [261, 749, 888, 931, 1002, 1078, 1121, 1211, 1357, 1509, 1585]
+TRAVELS = [{"f": 108, "n": 30}, {"f": 153, "n": 28, "about": "S01_monk"}, {"f": 201, "n": 28},
+           {"f": 348, "n": 20, "about": "S01_monk"}, {"f": 401, "n": 26, "about": "S01_monk"}, {"f": 1307, "n": 20}]
+# Small snaps spread out, so fast zooms stay under Rick's p90 of 26.9 a minute: the three "no" punch-ins, the S04 push, two settles
+CALMS = [{"f0": 140, "f1": 175, "sigma": 4}, {"f0": 266, "f1": 337, "sigma": 5}, {"f0": 352, "f1": 392, "sigma": 11}]
+FADES = [215, 261, 749, 888, 931, 1002, 1078, 1121, 1211, 1357, 1408, 1456, 1509, 1585]
+# One entry per scene (one place, continuous time), for scenepace.py
+SCENES = [0, 215, 261, 467, 749, 888, 931, 1002, 1078, 1151, 1211, 1307, 1357, 1399, 1509, 1585, 1697, 1799, 1876]
+# First-person shots, Rick (7 videos, 7 shots in style_notes_dec22): person first, blend in, hold 2-4 s, blend out to the face reacting; nothing
+# of the person but the forearms, eye height, level horizon, prop in the middle third, slow push. One per video at most here.
+POV = [{"shot": "S20", "f0": 1408, "f1": 1456, "who": "monk", "show": ["S20_pov_*"], "look_at": "S2_ironbox", "push": 0.12}]
 # Heads whole, less bare table and floor (faults 7, 10 and L22); shares of the frame height, 0 = bottom edge
 REFRAMES = json.loads(open(__file__.replace("beats_lisbon.py", "reframes_lisbon.json")).read())
 if __name__ == "__main__":
@@ -113,13 +126,16 @@ if __name__ == "__main__":
             b["target"] = dict(want); prev = want["char_h"]
         else: prev = None
     next(b for b in out if b["words"] == "From a monk?")["target"] = {"char_h": 0.55, "face_h": 0.18}
+    next(b for b in out if b["words"] == "people walked right past,")["hold_zoom"] = 0.05   # hold still: each passer looks, turns away, leaves
+    next(b for b in out if b["f0"] == POV[0]["f0"])["hold_zoom"] = POV[0]["push"]
     next(b for b in out if "spoon" in b["words"])["target"] = {"prop_fill": 0.14}   # held up beside his face, both in frame
     j["beats"] = out
     j["subjects"].update(passer1="extra1", poster="S2_POSTER", tart="tart_custard", spoon="spoon_S01", gate_leaf="GATE_leafR", bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
     j["subjects_by_shot"] = {"S22": {"tart": "S2_counter_tray"}}
     j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "
                       "new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.")
-    j["travels"], j["fades"], j["reframes"] = TRAVELS, FADES, REFRAMES
+    j["scenes"], j["frames"], j["pov"] = SCENES, 1975, POV
+    j["travels"], j["calms"], j["fades"], j["reframes"] = TRAVELS, CALMS, FADES, REFRAMES
     json.dump(j, open(p, "w"), indent=1)
     from collections import Counter
     print(len(out), "beats", Counter(b["named"] for b in out), "median len", sorted(b["t1"] - b["t0"] for b in out)[len(out) // 2])

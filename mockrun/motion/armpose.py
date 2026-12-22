@@ -9,6 +9,9 @@ world spot, so the 'out to the side' hand became 'held out behind', and limbroot
 on a side view is forward for one arm (reversed elbow).
 Per frame, visible character, turned torso card (|yaw| >= 22), free hand (no assembly contact +-4 f, no carried prop):
   BACKREACH  hand behind the shoulder by > BACK of the arm length and higher than DROP below it (arm held out behind).
+  IDLEOUT    a free hand parked out near shoulder height for more than 45 f with no contact and no planned move (Rick holds a gesture 18-42 f).
+             Fixed only for arms named in --idleout CHAR:SIDE,...; else either add the missing contact or name the arm.
+  HOLDSAG    a carried prop held out on a long sagging arm.  HANDCROSS idle hand on the belly.  ROOTMERGE root not at the shoulder edge.
   REVELBOW   the noodle's elbow controls bow FORWARD of the shoulder->hand chord by > BOW of the arm length (reversed elbow).
 Fix (--fix): hand folded to Rick's hang (behind-limit BACKLIM, hanging on a 0.85-length chord), eased 4 f at span ends and
 Gaussian-smoothed so the old sway survives; elbows re-arced so the noodle keeps its band length (1.19 HW incl. mitten) and bows
@@ -22,7 +25,7 @@ import bpy, sys, os, re, json, math
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
-SHOTS = set(filter(None, (arg('--shots', '') or '').split(','))); FIX = arg('--fix'); CJ = arg('--contacts')
+SHOTS = set(filter(None, (arg('--shots', '') or '').split(','))); IDLE = (arg('--idleout', '') or '').split(','); FIX = arg('--fix'); CJ = arg('--contacts')
 E = os.environ.get
 BACK, DROP, BOW, BACKLIM = float(E('BACK', .40)), float(E('DROP', .70)), float(E('BOW', .04)), float(E('BACKLIM', .12))
 ARML = 1.19; DZ = float(E('DZ', .01))
@@ -156,11 +159,20 @@ for S, (f0, f1) in sorted(shots.items()):
                 xa = (A - tc).dot(RT) * sgn; near_ = not (22 <= abs(yaw) <= 105 and sd == ('1' if F > 0 else '-1')) and abs(yaw) <= 105; rfb = rootfix(sd, yaw, F, halfw, xa, hx, rowcap(tv[0], A, RT, sgn, HW, .08 if near_ else 0)); rf = rfb and rfb[0]; tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
                 eb = max((O['%s_%s%s' % (c.name, q_, sd)].matrix_world.translation for q_ in ('b3', 'b3b')), key=lambda p_: (p_ - A - nv * (p_ - A).dot(nv)).length)
                 PTS.append(dict(ch=c.name, side=sd, f=f, yaw=yaw, held=bool(held), hw=1.0, **{q_: [round((p_ - tc).dot(R) / HW, 3), round((p_ - tc).dot(U) / HW, 3)] for q_, p_ in (('shoulder', A), ('elbow', eb.copy()), ('hand', H), ('body', tc))}))
-                rows[f] = dict(RT=RT, mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, crossf=crossf, root=bool(rfb and rfb[1]), sag=bool(sag_), carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
-            for kind in ('back', 'rev', 'cross', 'root', 'sag'):
+                rows[f] = dict(RT=RT, mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, crossf=crossf, root=bool(rfb and rfb[1]), sag=bool(sag_), idle=False, up_=not held and not pm_ and not carr and ox > .3 and oy > -.45, carr=carr and not fixd, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
+            run = []                                 # IDLEOUT: a free hand left hanging out near shoulder height with no job (Rick holds a gesture 18-42 f, T009)
+            for f in sorted(rows) + [10 ** 9]:
+                if f in rows and rows[f]['up_'] and (not run or f == run[-1] + 1): run.append(f); continue
+                if len(run) > 45:
+                    for g in run:
+                        rows[g]['idle'] = True
+                        # folded down only when the builder names the arm: a hand can be on a prop the contacts file forgot (J5 key f1443-1508)
+                        if '%s:%s' % (c.name, sd) in IDLE and not 75 <= abs(rows[g]['yaw']) <= 105: rows[g]['crossf'] = True
+                run = [f] if f in rows and rows[f]['up_'] else []
+            for kind in ('back', 'rev', 'cross', 'root', 'sag', 'idle'):
                 bad = sorted(f for f, x in rows.items() if x[kind])
                 if bad:
-                    res['faults'].append(dict(kind=dict(back='BACKREACH', rev='REVELBOW', cross='HANDCROSS', root='ROOTMERGE', sag='HOLDSAG')[kind], ch=c.name, sd=sd, n=len(bad), first=bad[0], last=bad[-1]))
+                    res['faults'].append(dict(kind=dict(back='BACKREACH', rev='REVELBOW', cross='HANDCROSS', root='ROOTMERGE', sag='HOLDSAG', idle='IDLEOUT')[kind], ch=c.name, sd=sd, n=len(bad), first=bad[0], last=bad[-1]))
             res['rows']['%s %s' % (c.name, sd)] = dict(frames=len(rows), turned=sum(1 for x in rows.values() if x['F']))
             if rows: work.append((c, sd, HW, L, rows, (ap, b3, b3b, h3)))
 kinds = {}

@@ -14,11 +14,14 @@
   "oven1": "S19_oven1",
   "private_door": "S23_private_door",
   "tray": "J4_tray_S12",
-  "gate_leaf": "gate_leaf",
+  "gate_leaf": "GATE_leafR",
   "bowl": "S10_bowl",
   "oven_tray": "S2_oven_tray",
   "sweet": "tart_S21",
+  "spoon": "spoon_S01",
   "passer1": "S12_extra1",
+  "poster": "S2_POSTER",
+  "tart": "tart_custard",
   "family": "S12_family1",
   "queue_tracker": "queue_tracker"
  },
@@ -250,7 +253,7 @@
     "char_h": 0.4,
     "face_h": 0.1
    },
-   "hold_zoom": -0.06
+   "hold_zoom": 0.027
   },
   {
    "t0": 36.9,
@@ -265,7 +268,7 @@
     "char_h": 0.4,
     "face_h": 0.1
    },
-   "hold_zoom": -0.06
+   "hold_zoom": 0.027
   },
   {
    "t0": 38.3,
@@ -277,10 +280,10 @@
    "subject": "boy",
    "shot": "S16",
    "target": {
-    "char_h": 0.4,
-    "face_h": 0.1
+    "char_h": 0.58,
+    "face_h": 0.21
    },
-   "hold_zoom": 0.065
+   "hold_zoom": -0.047
   },
   {
    "t0": 39.4,
@@ -298,5 +301,210 @@
   }
  ],
  "beats_doc": "Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.",
+ "subjects_by_shot": {
+  "S22": {
+   "tart": "S2_counter_tray"
+  }
+ },
+ "travels": [
+  {
+   "f": 108,
+   "n": 30
+  },
+  {
+   "f": 153,
+   "n": 28,
+   "about": "S01_monk"
+  },
+  {
+   "f": 201,
+   "n": 28
+  },
+  {
+   "f": 348,
+   "n": 20,
+   "about": "S01_monk"
+  },
+  {
+   "f": 401,
+   "n": 26,
+   "about": "S01_monk"
+  },
+  {
+   "f": 1307,
+   "n": 20
+  }
+ ],
+ "fades": [
+  215,
+  261,
+  749,
+  888,
+  931,
+  1002,
+  1078,
+  1121,
+  1211,
+  1357,
+  1408,
+  1452,
+  1509,
+  1585
+ ],
+ "reframes": [
+  {
+   "shot": "S10",
+   "f0": 749,
+   "f1": 780,
+   "objects": [
+    "S10_monk_head",
+    "S10_bowl"
+   ],
+   "top": 0.66,
+   "bottom": 0.22,
+   "max_zoom": 1.25,
+   "min_zoom": 1.0,
+   "soft_out": 18
+  },
+  {
+   "shot": "S10",
+   "f0": 797,
+   "f1": 845,
+   "objects": [
+    "S10_monk_head",
+    "S10_monk_d_*",
+    "S10_tray"
+   ],
+   "top": 0.96,
+   "bottom": 0.24,
+   "max_zoom": 1.0,
+   "min_zoom": 0.72,
+   "soft_in": 5,
+   "keep_x": [
+    "S10_monk_head",
+    "S10_monk_d_*"
+   ]
+  },
+  {
+   "shot": "S10",
+   "f0": 845,
+   "f1": 888,
+   "objects": [
+    "S10_monk_head",
+    "S10_monk_d_*",
+    "S10_bowl"
+   ],
+   "top": 0.96,
+   "bottom": 0.24,
+   "max_zoom": 1.0,
+   "min_zoom": 0.72,
+   "keep_x": [
+    "S10_monk_head",
+    "S10_monk_d_*"
+   ]
+  },
+  {
+   "shot": "S12",
+   "f0": 931,
+   "f1": 1002,
+   "objects": [
+    "S12_monk"
+   ],
+   "top": 0.48,
+   "bottom": 0.16,
+   "max_zoom": 1.4,
+   "min_zoom": 1.0,
+   "soft_out": 36
+  },
+  {
+   "shot": "S19",
+   "f0": 1357,
+   "f1": 1399,
+   "objects": [
+    "S19_shopman"
+   ],
+   "top": 0.53,
+   "bottom": 0.14,
+   "max_zoom": 1.2,
+   "min_zoom": 1.0
+  },
+  {
+   "shot": "S20",
+   "f0": 1455,
+   "f1": 1509,
+   "objects": [
+    "S20_shopman"
+   ],
+   "top": 0.57,
+   "bottom": 0.14,
+   "max_zoom": 1.12,
+   "min_zoom": 1.0
+  },
+  {
+   "shot": "S24",
+   "f0": 1799,
+   "f1": 1838,
+   "objects": [
+    "S24_baker1",
+    "S2_bowl"
+   ],
+   "top": 0.62,
+   "bottom": 0.16,
+   "max_zoom": 1.15,
+   "min_zoom": 1.0
+  }
+ ],
+ "calms": [
+  {
+   "f0": 140,
+   "f1": 175,
+   "sigma": 4
+  },
+  {
+   "f0": 266,
+   "f1": 337,
+   "sigma": 5
+  },
+  {
+   "f0": 352,
+   "f1": 392,
+   "sigma": 11
+  }
+ ],
+ "scenes": [
+  0,
+  215,
+  261,
+  467,
+  749,
+  888,
+  931,
+  1002,
+  1078,
+  1151,
+  1211,
+  1307,
+  1357,
+  1399,
+  1509,
+  1585,
+  1697,
+  1799,
+  1876
+ ],
+ "frames": 1975,
+ "pov": [
+  {
+   "shot": "S20",
+   "f0": 1408,
+   "f1": 1452,
+   "who": "shopman",
+   "show": [
+    "S20_pov_*"
+   ],
+   "look_at": "S2_ironbox",
+   "push": 0.12
+  }
+ ],
  "beat_mode": true
 }

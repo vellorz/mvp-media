@@ -17,7 +17,7 @@ def arc(c, pts):                                   # hand on a circle round the 
     return {f: (c[0] + q[1] * math.cos(math.radians(q[0])), c[1] + q[1] * math.sin(math.radians(q[0]))) for f, q in path(pts).items()}
 M, S = 'S06_monk', 'S06_shopman'; TOUCH = 744
 NEW = {(M, '-1'): {**path([(479, .0, -.05), (482, .10, .02), (486, .35, .26), (504, .35, .25), (511, .02, -.02)]), **path([(733, .06, .11), (739, .27, .15), (744, .28, .15), (747, .05, .14), (748, .05, .14)])},   # points while the camera is still close; holds the spoon out, pulls it back
-       (S, '1'): {**path([(545, .10, .04), (550, .12, .06), (553, .35, .26)]),                                              # nothing comes through the closed leaf; from f551 the hand goes to the edge
+       (S, '1'): {**path([(545, .10, .04), (550, .12, .06), (553, .42, .27), (555, .42, .26), (558, .42, .12), (565, .17, .07)]),                                              # nothing comes through the closed leaf; from f551 the hand goes to the edge
                   **arc((.06, .30), [(717, 215, .30), (721, 190, .36), (723, 192, .36), (731, 365, .365), (736, 362, .365)]),       # "Nobody": wide sweep from in front of the green door, low past the apron, out to the right
                   **path([(736, .425, .31), (740, .02, .16), (744, -.30, .20), (745, -.30, .20), (748, -.10, .10)])}}
 SIDE = {(S, '1'): [(545, 1), (552, -1), (558, 1), (650, -1), (687, 1), (731, -1), (736, 1)]}                              # elbow side, changed only on frames where the arm is stretched
@@ -44,7 +44,7 @@ for ch, sd, a, b in (('S06_monk', '-1', 479, 511), ('S06_monk', '-1', 528, 748),
     for f in range(a, b + 1):
         s = (C['ap'][0].evaluate(f), C['ap'][2].evaluate(f)); h = (C['h3'][0].evaluate(f), C['h3'][2].evaluate(f)); p = plan.get((ch, sd, f))
         if p: w = p[2]; h = (h[0] + (p[0] - h[0]) * w, h[1] + (p[1] - h[1]) * w)
-        r = math.dist(s, h); top = ARM * .985
+        r = math.dist(s, h); top = ARM * .999
         if r > top: h = tuple(s[i] + (h[i] - s[i]) * top / r for i in (0, 1)); r = top
         k = want(s, h, int(sd)); t = 1 if k > 0 else -1
         if (ch, sd) in SIDE: side = [v for x, v in SIDE[ch, sd] if x <= f][-1]
@@ -57,6 +57,10 @@ for ch, sd, a, b in (('S06_monk', '-1', 479, 511), ('S06_monk', '-1', 528, 748),
         for i, q in ((0, 0), (2, 1)):
             for f, v in new.items(): C[n][i].keyframe_points.insert(f, v[j][q], options={'FAST'}).interpolation = 'LINEAR'
             C[n][i].update()
+    if ch == M and b == 748:                        # after the last knock his hand comes back in front of his body, not through it
+        c = C['h3'][1]; y0 = c.evaluate(548)
+        for f in range(549, 749): c.keyframe_points.insert(f, y0 + (-.055 - y0) * min(1, (f - 548) / 2), options={'FAST'}).interpolation = 'LINEAR'
+        c.update()
     print('ARMFINAL_OK', ch, sd, a, b, 'elbow waits for a straight arm on', len(late), 'frames', late[:12])
 def show(ch, view, spans):                         # only cards that are already in the file
     cards = [o for o in O if o.name.startswith(ch + '_d_') and not o.name.endswith('_SHW') and o.animation_data and o.animation_data.action]

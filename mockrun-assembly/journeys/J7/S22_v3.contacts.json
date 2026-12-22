@@ -1,0 +1,38 @@
+[
+ {
+  "shot": "S22",
+  "char": "S22_crowd_2",
+  "hand": "h31",
+  "prop": "S22_tartbox_2",
+  "grab": 1585,
+  "release": 1696,
+  "kind": "hold"
+ },
+ {
+  "shot": "S22",
+  "char": "S22_crowd_5",
+  "hand": "h31",
+  "prop": "S22_tartbox_5",
+  "grab": 1585,
+  "release": 1696,
+  "kind": "hold"
+ },
+ {
+  "shot": "S22",
+  "char": "S22_crowd_8",
+  "hand": "h31",
+  "prop": "S22_tartbox_8",
+  "grab": 1585,
+  "release": 1696,
+  "kind": "hold"
+ },
+ {
+  "shot": "S22",
+  "char": "S22_crowd_11",
+  "hand": "h31",
+  "prop": "S22_tartbox_11",
+  "grab": 1585,
+  "release": 1696,
+  "kind": "hold"
+ }
+]

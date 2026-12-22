@@ -1,7 +1,7 @@
 """propbirth.py: nothing pops into the picture or out of it (owner issue row 31: "the letter appears from nowhere").   bpyrun.py -- X.blend propbirth.py -- OUT.json
 Looks at every frame where an object is switched on or off, grows from or shrinks to nothing, or jumps more than half a metre, away from a camera cut.
 FAULT when it is in the picture, large enough to notice and not covered by something else on the frame where it shows. A whole person popping in counts too.
-Coming from behind a body, a hand, a door or the picture edge is fine. Drawn effects (dust, sweat, tears, smoke, bubbles) may start in view and are listed as EFFECT."""
+Coming from behind a body, a hand, a door or the picture edge is fine, and so is a drawing swapped for another of the same thing on the same frame and spot (hat front for hat side, folded letter for open letter). Drawn effects (dust, sweat, tears, smoke, bubbles) may start in view and are listed as EFFECT."""
 import bpy, json, re, sys, collections
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as W
@@ -57,6 +57,16 @@ def seen(o, f):                                     # share of the picture heigh
             if shown(r[4].original) and not r[4].name.endswith(('_SHW', '_SFH')): break
             at = r[1] + d * .002
     return size if tot and hit / tot > .25 else 0
+def spot(o, f):
+    sc.frame_set(f); P = [W(sc, sc.camera, o.matrix_world @ Vector(v)) for v in o.bound_box]; return sum(p.x for p in P) / 8, sum(p.y for p in P) / 8
+def swapped(o, f, what):                            # another card of the same thing takes over on this frame, on the same spot
+    stem = re.sub(r'\.\d+$', '', o.name).split('~')[0].split('_')
+    for p, w in moves[f]:
+        if p is o or ('vanishes' in w) == ('vanishes' in what) or 'jumps' in w + what: continue
+        q = re.sub(r'\.\d+$', '', p.name).split('~')[0].split('_'); same = stem == q if '~' in o.name else stem[0] == q[0]
+        if same:
+            a, b = spot(o, f - 1 if 'vanishes' in what else f), spot(p, f - 1 if 'vanishes' in w else f)
+            if abs(a[0] - b[0]) < .2 and abs(a[1] - b[1]) < .2: return True
 faults, effects, tested = {}, collections.Counter(), 0
 for f in sorted(moves):
     if f in starts or cut(f): continue
@@ -64,6 +74,7 @@ for f in sorted(moves):
         tested += 1; s = seen(o, f - 1 if 'vanishes' in what else f)
         if s < MINSIZE: continue
         if EFFECT.search(o.name): effects[re.sub(r'\.\d+$', '', o.name)] += 1; continue
+        if swapped(o, f, what): continue
         k = (re.sub(r'\.\d+$', '', o.name), f, what); faults[k] = max(faults.get(k, 0), s)
 rows = [dict(object=k[0], frame=k[1], what=k[2], size=round(s, 3)) for k, s in sorted(faults.items(), key=lambda x: x[0][1])]
 if len(sys.argv) > 1 and sys.argv[-1].endswith('.json'): json.dump(dict(faults=rows, effects=effects, tested=tested), open(sys.argv[-1], 'w'), indent=1)

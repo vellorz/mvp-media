@@ -1,0 +1,10 @@
+S25 version 2 (f1876-1975), checks on S25_v2.blend
+PASS: coplanar, attachcheck, limbcount, armpose, shouldergap, limbroot, hipjoin, propground, blcollide, handjitter, passthrough, stancevary
+FAIL, on purpose or false alarm:
+ limbcheck  136 = the two far arms are switched off while the men are angled (farhide.py, owner Dec 22)
+ contactcheck 111 = the sunbeam mesh, a light volume
+ legjoin FEET floating 3 f, footlock TRAVEL = the startled hop f1918-1922, both feet in the air
+ legjoin STUB = hairline costume tabs .009 HW under the torso drawings (kit)
+FAIL, small and open: legjoin WALKFEET f1881 (1 f), screencheck LEGFUSE f1911 (1 f, feet pass each other as he stops),
+ screencheck HEADLAP f1925 (.18) and f1943 (out of frame), LEGLEN 15 character-frames (mostly the camera pull), camprobe flags f1882 f1888 f1942
+Owned arms: do not run armpose, shouldergap --fix or legjoin --fix after s25_act.py.

@@ -9,3 +9,9 @@ FAIL, small and open: legjoin WALKFEET f1881 (1 f), screencheck LEGFUSE f1911 (1
  screencheck HEADLAP f1925 (.18) and f1943 (out of frame), LEGLEN 15 character-frames (mostly the camera pull), camprobe flags f1882 f1888 f1942
 Owned arms: do not run armpose, shouldergap --fix or legjoin --fix after s25_act.py.
 Plate hand visible in the bow: looked at f1932 f1935 f1938 (hand on the rim, in front). screencheck and camprobe last run before s25_feet.py and the rim grip.
+
+ROUND 2 (row 53 coats and toes, push-in on the laugh, spoon kept off the shop man's face), all checks rerun on this file:
+PASS: facedir (125 person-frames), bl_facedir --check, limbchecks.sh (armlayer, armjump, movecheck, gripcheck, twohand), coplanar, attachcheck, limbcount, armpose, shouldergap, limbroot, hipjoin, propground, blcollide
+beatcheck: laugh fills 53 % of the height, face 20 % (Rick 40 / 15). FAIL 1 = shop man leaves the screen (.13 of the line): the planned pull to the poster
+FAIL as before: limbcheck 136, contactcheck 111, legjoin STUB 5 / WALKFEET 1 / FEET 2 (hop), screencheck 19 (HEADLAP f1925 f1943, LEGFUSE f1911-1912, LEGLEN 15)
+The spoon passes in front of the monk's chin at f1917-1918 and f1932 (on the way up and down).

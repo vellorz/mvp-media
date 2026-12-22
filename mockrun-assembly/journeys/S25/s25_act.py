@@ -163,7 +163,7 @@ body(MK, [(1908, -3), (1911, -7), (1914, 4), (1916, 5), (1920, -7), (1922, -4), 
      [(1908, 0), (1912, -5), (1916, 6), (1921, -5), (1923, 1), (1925, -6), (1927, 1), (1932, 6), (1935, -4), (1938, 2), (B, 2)], 1908, .650)
 # the startle is a real hop: both feet leave the floor and land 13 cm further back
 root, wh = O[SM], O[SM + '_whole']; x0 = root.location.x
-bake(root, 'location', 0, track([(A, x0), (1918, x0), (1922, x0 - .13), (B, x0 - .13)]))
+bake(root, 'location', 0, track([(A, x0), (1918, x0), (1922, x0 - .19), (B, x0 - .19)]))
 for i in (1, 2): bake(root, 'location', i, lambda f, v=root.location[i]: v)
 bake(wh, 'location', 2, lambda f: .06 * math.sin(math.pi * (f - 1918) / 4.0) if 1918 < f < 1922 else 0.0)
 sq = track([(A, 1), (1916, 1), (1918, .955), (1920, 1.03), (1922, .94), (1925, 1.01), (1927, 1), (B, 1)])
@@ -202,7 +202,7 @@ Sf = lambda f: (.045, .235)
 Hf = lambda f: (.030, .010)
 arm(SM, '1', BEHIND, Sf, lambda f: (.050, .12), Hf)
 Sm = lambda f: (.012, .262)
-Hm = path([(A, -.075, .165), (1911, -.075, .160), (1915, -.070, .175), (1916, -.070, .165), (1918, -.150, .110), (1921, -.215, .290), (1923, -.215, .275), (1925, -.215, .295), (1927, -.215, .280), (1928, -.215, .285), (1931, -.165, .100), (1934, -.070, .170), (B, -.075, .165)])
+Hm = path([(A, -.075, .165), (1911, -.075, .160), (1915, -.070, .175), (1916, -.085, .120), (1918, -.280, .060), (1921, -.225, .235), (1923, -.225, .215), (1925, -.225, .235), (1927, -.225, .220), (1928, -.225, .225), (1931, -.280, .070), (1934, -.070, .170), (B, -.075, .165)])
 arm(MK, '1', FRONT, Sm, elbow(Sm, Hm, -1), Hm)
 Sk = lambda f: (-.045, .235)
 arm(MK, '-1', BEHIND, Sk, lambda f: (-.050, .12), lambda f: (-.030, .010))
@@ -217,7 +217,7 @@ up = 1 if wide(hi - .03) > wide(lo + .03) else -1       # which end is the bowl
 LEN = .36; k = LEN / (hi - lo); butt = lo if up > 0 else hi
 sp.data = sp.data.copy(); sp.data.transform(Matrix.Rotation(0 if up > 0 else math.pi, 4, 'X') @ Matrix.Scale(k, 4) @ Matrix.Translation((0, 0, -butt - up * .06 / k)))  # held 6 cm above the end
 sp.parent = O[MK + '_lean']; sp.matrix_parent_inverse = Matrix(); sp.rotation_mode = 'XYZ'; sp.scale = (1, 1, 1); sp.delta_location = (0, 0, 0)
-ang = track([(A, 42), (1911, 40), (1915, 44), (1916, 40), (1918, 78), (1920, 114), (1921, 118), (1923, 100), (1925, 120), (1927, 101), (1928, 106), (1931, 96), (1934, 40), (B, 42)])
+ang = track([(A, 42), (1911, 40), (1915, 44), (1916, 40), (1917, 42), (1918, 72), (1920, 108), (1921, 112), (1923, 96), (1925, 108), (1927, 96), (1928, 101), (1931, 86), (1932, 48), (1934, 40), (B, 42)])
 for i, g in ((0, lambda f: Hm(f)[0]), (1, lambda f: FRONT + .012), (2, lambda f: Hm(f)[1])): bake(sp, 'location', i, g)
 for i, g in ((0, ZERO), (1, lambda f: math.radians(90 - ang(f))), (2, ZERO)): bake(sp, 'rotation_euler', i, g)
 visible(sp, lambda f: f < GONE)
@@ -237,6 +237,16 @@ bake(cd, 'lens', 0, lambda f: L0 + (LE - L0) * u(f), 1928); bake(cd, 'shift_x', 
 # aim a little further left while the monk is still walking in, so the shop man is whole from the start of his line
 old = {f: value(cd, 'shift_x', 0, f) for f in range(A, B + 1)}
 bake(cd, 'shift_x', 0, lambda f: old[f] - .075 * ease((f - 1874) / 6.0) * (1 - ease((f - 1886) / 16.0)))
+# the laugh is this scene's big reaction (Rick: the person fills 40 % or more of the height): push in on both men, back out for the bow
+zoom = track([(1903, 1), (1909, 1.34), (1918, 1.46), (1923, 1.44), (1930, 1), (B, 1)])
+base = {f: (value(cd, 'lens', 0, f), value(cd, 'shift_x', 0, f), value(cd, 'shift_y', 0, f)) for f in range(1903, 1931)}; new = {}
+from bpy_extras.object_utils import world_to_camera_view
+for f, (ln, sx, sy) in base.items():
+    sc.frame_set(f); bpy.context.view_layer.update(); z = zoom(f); w = (z - 1) / .46
+    q = world_to_camera_view(sc, cam, Vector((1.10, 3.93, .66))); a = sc.render.resolution_x / sc.render.resolution_y       # middle of the two men
+    px, py = (q.x - .5) * a, q.y - .5                       # in picture heights, the unit of the lens shift
+    new[f] = ln * z, z * (px + sx) - (px + (-.005 - px) * w), z * (py + sy) - (py + (-.045 - py) * w)
+for p, i in (('lens', 0), ('shift_x', 1), ('shift_y', 2)): bake(cd, p, 0, lambda f, i=i: new[f][i], 1903, 1930)
 # the sky behind the window burnt out white in the whip and lit a hard edge on the wall
 for m in {s.material for n in ('S2_PAY_skycard', 'S2_PAY_oppfacade') for s in O[n].material_slots}:
     for n in m.node_tree.nodes:

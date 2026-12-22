@@ -503,10 +503,10 @@ bk = basket('J4_basket_S12', col12); hold(bk, e1['objs']['S12_extra1_h31'], (0.0
 for o in [bk] + list(bk.children): key_hide(o, [(a12, b12)])
 CONTACTS.append({'shot': 'S12', 'char': 'S12_extra1', 'hand': 'h31', 'prop': 'J4_basket_S12_handle', 'grab': a12, 'release': b12 - 1, 'kind': 'hold'})
 # 2 hands behind his back, strolls on without slowing, one glance at the tray on the way
-e2 = passer(2, 'extra2', 0.46, [(3.35, -0.45, a12, E_)], [(a12, -90), (a12 + 36, -90), (a12 + 39, -60), (a12 + 54, -60), (a12 + 57, -90), (E_, -90)],
-    [(a12, 'content'), (a12 + 38, 'side_eye'), (a12 + 48, 'queasy'), (a12 + 57, 'content')], [(a12, 0, 0)])
+e2 = passer(2, 'extra2', 0.46, [(2.80, -0.88, a12, E_)], [(a12, -90), (a12 + 40, -90), (a12 + 43, -60), (a12 + 58, -60), (a12 + 61, -90), (E_, -90)],
+    [(a12, 'content'), (a12 + 42, 'side_eye'), (a12 + 51, 'queasy'), (a12 + 61, 'content')], [(a12, 0, 0)])
 # 3 bent under a sack, a step slower; peers up, sniffs, the weight pulls him on
-e3 = passer(3, 'extra3', 0.92, [(3.55, 0.75, a12, E_)], [(a12, -90), (a12 + 44, -90), (a12 + 47, -60), (a12 + 62, -60), (a12 + 65, -90), (E_, -90)],
+e3 = passer(3, 'extra3', 0.92, [(3.40, 0.35, a12, E_)], [(a12, -90), (a12 + 44, -90), (a12 + 47, -60), (a12 + 62, -60), (a12 + 65, -90), (E_, -90)],
     [(a12, 'sigh'), (a12 + 46, 'look_up'), (a12 + 54, 'surprise'), (a12 + 62, 'sigh')], [(a12, -.045, -.030)] + [(a12 + k, -.045 - .010 * (k // 7 % 2), -.030 + .012 * (k // 7 % 2)) for k in range(7, 70, 7)])
 src_ = O.get('sack.001') or O.get('sack')
 sk = src_.copy(); sk.data = src_.data.copy(); sk.name = 'J4_sack_S12'; sk.animation_data_clear(); sk.parent = None; sk.constraints.clear(); col12.objects.link(sk)

@@ -24,7 +24,7 @@ B=$WD/m.blend
 { s merge $RUN $WD/b.blend $J/charshard.py merge $B ${LST#,}
 s talk $RUN $B $MO/talk.py $CUES $L/vo/take2_final.words.json $B --report $WD/talk.json
 s propground $RUN $B $MO/propground.py $WD/propground1.json --fix $B
-s legjoin2 $RUN $B $MO/legjoin.py $WD/legjoin1.json --fix $B
+[ -n "${LEGFIX_LATER:-}" ] || s legjoin2 $RUN $B $MO/legjoin.py $WD/legjoin1.json --fix $B      # finish2_j4.sh joins the legs again on the final cards, so not twice
 s despike $RUN $B $H/despike.py $B
 s attachfix $RUN $B $RP/attachcheck.py --fix --out $B
 # contactfix left out: on J4 every finding is the monk's own tray read as ground (438 skips, 0 fixes, 4-20 min); gates_j4.sh still checks it

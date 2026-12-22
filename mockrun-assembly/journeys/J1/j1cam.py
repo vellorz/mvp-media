@@ -32,8 +32,8 @@ KEYS = [
  # S04: house side, creep to the head, snap on the spoon tap
  (348, W(.98, -38), 2.7, -38, 'cut'), (369, W(1.0, -37), 2.5, -37, 'io'), (375, W(mf.z - m.z, -37, mf.x - m.x), 2.05, -37, 'out'), (400, W(mf.z - m.z - .03, -35, mf.x - m.x), 1.98, -35, 'io'),
  # S05: town side: dive to the recipe, hold on it, ease up to face + chest for the tuck-back
- (401, W(.98, 54), 1.75, 54, 'cut'), (417, W(.98, 53), 1.55, 53, 'io'), (430, W(rec.z - m.z + .19, 52, rec.x - m.x + .05), 1.25, 52, 'io'), (447, W(rec.z - m.z + .19, 50, rec.x - m.x + .05), 1.16, 50, 'io'),
- (454, W(1.08, 49), 1.45, 49, 'io'), (467, W(1.05, 48, .06), 1.6, 48, 'io')]
+ (401, W(.98, 54), 1.75, 54, 'cut'), (417, W(.98, 53, -.02), 1.55, 53, 'io'), (430, W(rec.z - m.z + .19, 52, rec.x - m.x - .06), 1.25, 52, 'io'), (447, W(rec.z - m.z + .19, 50, rec.x - m.x - .06), 1.18, 50, 'io'),
+ (454, W(1.08, 49, -.05), 1.45, 49, 'io'), (467, W(1.05, 48, .06), 1.6, 48, 'io')]
 def eio(u): return u * u * (3 - 2 * u)
 def eout(u): return 1 - (1 - u) ** 3
 for idb in (cam, cd): idb.animation_data_clear()

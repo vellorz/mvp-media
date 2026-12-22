@@ -5,7 +5,7 @@
 # kneefix (no rubber legs) > legmatch (arms as thick as legs) > walkbody (braced push, arms swing on walks) > actbody (body goes with the arm, nobody frozen; --act for a planned big action) > walkjoin (no snap walk/stand, leg tops behind the torso) > gripfix --follow (hand stays on a handle or lid while it moves) > pushpose (the near hand reaches out onto what is pushed) > knockswing >
 # handpath (one smooth reach, only with --hand) > shouldergap > armpose twice > armsmooth twice (no arm that snaps or changes length within a frame) > gripfix --front (mitten in front of what it holds) > farhide > checks. IN.blend is never written. The contacts to use from
 # now on (a push gets its second hand) are OUT.blend.contacts.json. Exit 1 if a step broke; check results are printed, read them.
-set -u
+{ set -u      # read as one block, so updating this file while it runs is safe
 M="$(cd "$(dirname "$0")" && pwd)"; PY="${BPY:-/home/user/bpyenv/bin/python}"; R="$PY $M/bpyrun.py --"
 IN="$1"; C="$2"; OUT="$3"; shift 3; HAND=""; ACTS=""; IDLE=(); ARMS=0
 while [ $# -gt 0 ]; do case "$1" in --hand) HAND="$2"; shift 2;; --act) ACTS="$2"; shift 2;; --arms-only) ARMS=1; shift;; --idleout) IDLE=(--idleout "$2"); shift 2;; *) echo "unknown $1"; exit 2;; esac; done
@@ -40,3 +40,4 @@ chk grip "$M/gripfix.py" "$T/c.json" "$T/q11.json" & wait
 grep -hE "^ +(TOOFAR|NOGRIP|COVERED|OFFHANDLE)" "$T/c_grip.log" 
 RUN="$R" bash "$M/limbchecks.sh" "$OUT" "$T/c.json" "$T/lc" 2>/dev/null | grep -v Segm
 echo "logs in $T"
+exit 0; }

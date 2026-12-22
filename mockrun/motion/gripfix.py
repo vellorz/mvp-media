@@ -6,13 +6,13 @@ Two jobs, run separately because armpose sits between them:
   --front   the mitten is drawn in front of what it holds, so the shaft runs behind the fist. Only the mitten card moves, along its own sight line, and only as far as needed (MAXUP)
             Run after armpose. "behind": true in a contact leaves that one alone
 Check (no flag): COVERED = the prop hides more than a third of the mitten; NOGRIP = the mitten is not over the prop at all (> GAP mitten radii away on screen); OFFHANDLE, TOOFAR
-  python bpyrun.py -- X.blend gripfix.py CONTACTS.json OUT.json [--follow OUT.blend OUT_CONTACTS.json | --front OUT.blend]     env MAXARM 1.35 MAXUP .12 GAP .8
+  python bpyrun.py -- X.blend gripfix.py CONTACTS.json OUT.json [--follow OUT.blend OUT_CONTACTS.json | --front OUT.blend]     env MAXARM 1.35 MAXUP .3 GAP .8
 """
 import bpy, sys, os, re, json, math
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import beancard, numpy as np
 a = sys.argv[sys.argv.index('--') + 1:]; CJ, OUTJ = a[:2]; MODE = 'follow' if '--follow' in a else 'front' if '--front' in a else 'check'
-MAXARM, MAXUP, GAP = (float(os.environ.get(k, d)) for k, d in (('MAXARM', 1.35), ('MAXUP', .12), ('GAP', .8)))
+MAXARM, MAXUP, GAP = (float(os.environ.get(k, d)) for k, d in (('MAXARM', 1.35), ('MAXUP', .3), ('GAP', .8)))
 O = bpy.data.objects; sc = bpy.context.scene; ev = json.load(open(CJ)); L = ev.get('events', ev) if isinstance(ev, dict) else ev
 sh = sc.get('shots'); sh = json.loads(sh) if isinstance(sh, str) else {k: list(v) for k, v in dict(sh or {}).items()}
 HREG = re.compile(r'handle|hasp|knob|ringpull', re.I); BODY = re.compile(r'_btop|_head|_d_|_hp$'); _PB = {}; faults = []; D = {}

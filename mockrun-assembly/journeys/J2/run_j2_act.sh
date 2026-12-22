@@ -19,4 +19,4 @@ export BODYDIRS=/home/user/w/8lsacm/charfix/kit_lisbon/bodycards; B $N $W/8lsacm
 rm -f $L; bash $MO/limbfix.sh $N $PWD/c8.json $L 2>&1 | grep -v Segm
 CT=$L.contacts.json; B $L $J/j2_armfinal.py; B $L $MM/onelegset.py; B $L $MM/footdown.py; B $L $J/j2_spoon.py; B $L $J/j2_armfinal.py flick; B $L $W/8lsacm/charfix/bl_headseat.py $L; B $L $MM/linkfix.py --fix $L
 (cat $S/lightonchar_pass.py; echo; echo "bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath)") > $PWD/loc_save.py; B $L $PWD/loc_save.py
-B $L $S/shadowfix.py $L "$2"; B "$2" $W/8lsacm/charfix/bl_facedir.py x --check; B "$2" $W/8lsacm/charfix/bl_headseat.py x --check; B "$2" ${CHECKS:-/home/user/q/checks}/embed_inputs.py $CT $J/camplan_j2.json; echo ACT_DONE; ls -la "$2"
+B $L $S/shadowfix.py $L "$2"; B "$2" $W/8lsacm/charfix/bl_facedir.py x --check; B "$2" $W/8lsacm/charfix/bl_headseat.py x --check; B "$2" ${CHECKS:-/home/user/q/checks}/embed_inputs.py $CT $J/camplan_j2.json; B "$2" $J/j2_behinddoor.py; echo ACT_DONE; ls -la "$2"

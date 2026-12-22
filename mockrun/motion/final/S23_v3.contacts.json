@@ -1,0 +1,109 @@
+[
+ {
+  "shot": "S23",
+  "char": "S23_baker",
+  "hand": "h3-1",
+  "prop": "S23_private_door",
+  "grab": 1705,
+  "release": 1730,
+  "kind": "push",
+  "hw": [
+   {
+    "f0": 1705,
+    "f1": 1730,
+    "prop": "S23_private_door",
+    "off": [
+     0.085,
+     0.3,
+     -0.2
+    ]
+   }
+  ]
+ },
+ {
+  "shot": "S23",
+  "char": "S23_baker",
+  "hand": "h3-1",
+  "prop": "S23_baker_lean",
+  "grab": 1733,
+  "release": 1747,
+  "kind": "hold",
+  "present": true,
+  "hw": [
+   {
+    "f0": 1733,
+    "f1": 1737,
+    "prop": "S23_baker_lean",
+    "off": [
+     0.13,
+     -0.1,
+     0.0
+    ]
+   },
+   {
+    "f0": 1742,
+    "f1": 1747,
+    "prop": "S23_baker_lean",
+    "off": [
+     -0.12,
+     -0.1,
+     -0.03
+    ]
+   }
+  ],
+  "world": true
+ },
+ {
+  "shot": "S23",
+  "char": "S23_baker",
+  "hand": "h31",
+  "prop": "S23_key_bow",
+  "grab": 1762,
+  "release": 1788,
+  "kind": "hold",
+  "world": true
+ },
+ {
+  "shot": "S23",
+  "char": "S23_baker",
+  "hand": "h3-1",
+  "prop": "S23_private_door",
+  "grab": 1706,
+  "release": 1724,
+  "kind": "push",
+  "hw": [
+   {
+    "f0": 1706,
+    "f1": 1724,
+    "prop": "S23_private_door",
+    "off": [
+     0.085,
+     0.36,
+     -0.08
+    ]
+   }
+  ]
+ },
+ {
+  "shot": "S23",
+  "char": "S23_baker",
+  "world": true,
+  "hand": "h31",
+  "prop": "S23_baker_lean",
+  "grab": 1794,
+  "release": 1798,
+  "kind": "hold",
+  "present": true
+ },
+ {
+  "shot": "S23",
+  "char": "S23_baker",
+  "world": true,
+  "hand": "h3-1",
+  "prop": "S23_private_door",
+  "grab": 1786,
+  "release": 1798,
+  "kind": "pat",
+  "present": true
+ }
+]

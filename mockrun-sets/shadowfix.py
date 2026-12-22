@@ -18,9 +18,11 @@ The shade on the card (lightonchar_pass.py) is then set to come from the same la
 even where walls block it, and slid between lamps mid-shot, so face and floor shadow could disagree by 175 degrees (S19).
 Last, the card steps LIFT metres back along the line to its lamp and shrinks to match, which leaves the shadow the same. The paving
 darkens near any geometry (Ambient Occlusion nodes, which ignore alpha), so a turned card standing on it drew a hard dark line (S13).
-'check' only reports and exits 1 if a twin has no target. Safe to run twice. Run it LAST, after lightonchar_pass.py.
+The twin is tied part by part to the real card, and the legs stand on their own root (<char>_SHWL) that hardly turns, so the shadow
+has the body's own stance and its feet meet the real feet (owner note 28).
+'check' only reports and exits 1 if a twin has no target, the step is missing, or a shadow foot is over 5 cm off the real foot. Safe to run twice. Run it LAST, after lightonchar_pass.py.
 """
-import bpy, sys, os, math
+import bpy, bmesh, sys, os, math
 from collections import Counter, defaultdict
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
@@ -35,11 +37,82 @@ track = lambda o: next(c for c in o.constraints if c.type == 'LOCKED_TRACK')
 print('SHADOWFIX', len(roots), 'twins,', sum(track(o).target is None for o in roots), 'without a light target')
 if CHECK:
     bad = [o.name for o in roots if track(o).target is None]
+    worst = {}                                                                       # shadowfeet (owner note 28): follow each leg from the lamp past its twin
+    for f in (range(sc.frame_start, sc.frame_end + 1, max(1, (sc.frame_end - sc.frame_start) // 12)) if sc.get('shadowfix') else ()):
+        sc.frame_set(f)
+        for r in roots:
+            e = track(r).target; real = bpy.data.objects.get(r.name[:-4])
+            if e is None or real is None: continue
+            for t in [o for o in bpy.data.objects if o.parent and o.parent.name == r.name + 'L' and 'blegs' in o.name and o.type == 'MESH' and not o.hide_render]:
+                o = bpy.data.objects.get(t.name[:-4])
+                if o is None or o.hide_render: continue
+                for b in sorted(o.bound_box, key=lambda b: (o.matrix_world @ Vector(b)).z)[:4]:   # the shadow's foot against the real foot, on the floor
+                    a, p = t.matrix_world @ Vector(b), o.matrix_world @ Vector(b); u = a - e.matrix_world.translation
+                    if u.z > -1e-6: continue
+                    q = a + u * ((p.z - a.z) / u.z); worst[r.name] = max(worst.get(r.name, (0, 0)), ((q - p).length, f))
+    off = {k: v for k, v in worst.items() if v[0] > 0.05}
+    print('SHADOWFEET', len(worst), 'people measured, worst %.3f m' % max([v[0] for v in worst.values()], default=0), {k: (round(v[0], 3), v[1]) for k, v in off.items()})
+    if off: bad += list(off)
+    if not sc.get('shadowfix'): bad.append('step not applied')
     print('SHADOWFIX_CHECK', 'FAIL' if bad else 'PASS', bad[:12]); sys.stdout.flush(); sys.exit(1 if bad else 0)
 if sc.get('shadowfix'): print('SHADOWFIX already applied, nothing to do'); sys.stdout.flush(); sys.exit(0)
 
 def kids(o): return [o] + [k for c in o.children for k in kids(c)]
-twins = [o for r in roots for o in kids(r) if o.type in ('MESH', 'CURVE')]
+def parts(r): return kids(r) + (kids(legroot[r]) if r in legroot else [])
+# Fresh twin parts, tied to the real ones. The rig's own copies kept the keys they were born with, so every later pass (stance, squash,
+# arms, faces) left the shadow behind: other legs than the body, no head, no arms (owner note 28, S03).
+def follow(n, o, root, real):
+    """n stands to the twin root exactly as o stands to the real root, on every frame."""
+    n.constraints.clear(); c = n.constraints.new('COPY_TRANSFORMS'); c.name = 'SF_same'; c.target = o
+    c.target_space = 'CUSTOM'; c.space_object = real; n.parent = root; n.matrix_parent_inverse.identity(); c.owner_space = 'LOCAL'
+LEGS = lambda o: 'blegs' in o.name
+fat = next((m for m in bpy.data.materials if '_legsh' in m.name and m.use_nodes), None); fats = {}; deep = {}
+def thick(n):
+    """legs are so thin that the soft sun washes their shadow out: draw them wider, as the rig's own shadow legs do (rule 410)."""
+    for k, slot in enumerate(n.material_slots):
+        m = slot.material; img = next((x.image for x in m.node_tree.nodes if x.type == 'TEX_IMAGE' and x.image and x.outputs['Alpha'].links), None) if m and m.use_nodes else None
+        if not fat or not img: print('SHADOWFIX WARN thin leg shadow on', n.name); continue
+        if img not in fats:
+            fats[img] = c = fat.copy(); c.name = img.name.split('.')[0] + '_legsh_sf'
+            for x in c.node_tree.nodes:
+                if x.type == 'TEX_IMAGE': x.image = img
+        slot.link = 'OBJECT'; slot.material = fats[img]
+    me = n.data                                                                      # and as deep as they are wide: a flat pair of legs nearly in line with the sun
+    if me.shape_keys or not me.polygons: return                                      # throws a hairline that washes out (S13, S15)
+    key = me.name
+    if key not in deep:
+        lo = [min(v.co[i] for v in me.vertices) for i in range(3)]; hi = [max(v.co[i] for v in me.vertices) for i in range(3)]
+        ax = min(range(3), key=lambda i: hi[i] - lo[i]); bm = bmesh.new(); bm.from_mesh(me); src = list(bm.verts) + list(bm.edges) + list(bm.faces)
+        for d in (-0.02, -0.01, 0.01, 0.02):
+            new = bmesh.ops.duplicate(bm, geom=src)['geom']; v = Vector(); v[ax] = d; bmesh.ops.translate(bm, vec=v, verts=[x for x in new if isinstance(x, bmesh.types.BMVert)])
+        deep[key] = c = me.copy(); c.name = me.name + '_deep'; bm.to_mesh(c); bm.free()
+    mats = [q.material for q in n.material_slots]; n.data = deep[key]
+    for q, m in zip(n.material_slots, mats): q.link = 'OBJECT'; q.material = m
+legroot = {}; made = arms = 0
+for r in roots:
+    real = bpy.data.objects.get(r.name[:-4])
+    if real is None: continue
+    for o in kids(r)[1:]:
+        if o.type in ('MESH', 'CURVE'): bpy.data.objects.remove(o)
+    lr = bpy.data.objects.new(r.name + 'L', None); legroot[r] = lr; lr.hide_render = True
+    for c in r.users_collection: c.objects.link(lr)
+    for o in kids(real):
+        if o.type not in ('MESH', 'CURVE') or o.visible_shadow or not o.visible_camera or o.name.endswith('_shadow'): continue
+        n = o.copy(); n.name = o.name + '_SHW'; made += 1                  # shares mesh, material and keys: same swaps, same frames
+        for c in r.users_collection: c.objects.link(n)
+        n.visible_camera = n.visible_diffuse = n.visible_glossy = n.visible_transmission = n.visible_volume_scatter = False; n.visible_shadow = True
+        for m in n.modifiers:                                                        # arm curves bend by hooks: the twin needs its own
+            if m.type != 'HOOK' or not m.object: continue
+            h = bpy.data.objects.get(m.object.name + '_SFH')
+            if h is None:
+                h = bpy.data.objects.new(m.object.name + '_SFH', None); arms += 1
+                for c in r.users_collection: c.objects.link(h)
+                follow(h, m.object, r, real)
+            inv = m.matrix_inverse.copy(); m.object = h; m.matrix_inverse = inv
+        if LEGS(o): thick(n)
+        follow(n, o, lr if LEGS(o) else r, real)
+print('SHADOWFIX', made, 'shadow parts tied to the real ones,', arms, 'arm hooks')
+twins = [o for r in roots for o in parts(r) if o.type in ('MESH', 'CURVE')]
 tset = set(twins)
 cards = [o for c in bpy.data.collections if c.name.startswith('CHR_') for o in c.all_objects if o.type in ('MESH', 'CURVE') and o not in tset]
 cards = list(dict.fromkeys(cards)); cset = set(cards)
@@ -100,7 +173,7 @@ why = Counter(); score = defaultdict(Counter); total = Counter(); soft = Counter
 for f in range(sc.frame_start, sc.frame_end + 1, max(1, (sc.frame_end - sc.frame_start) // 24)):
     sc.frame_set(f)
     for r in roots:
-        vis = [o for o in kids(r) if o.type == 'MESH' and not o.hide_render]
+        vis = [o for o in parts(r) if o.type == 'MESH' and not o.hide_render]
         if not vis: continue   # the root empty's own hide key is stale and hides nothing
         z = [(o.matrix_world @ Vector(b)).z for o in vis for b in o.bound_box]; p = r.matrix_world.translation.copy(); p.z = (min(z) + max(z)) / 2
         foot = Vector((p.x, p.y, min(z))); shown = feet_seen(foot)
@@ -173,7 +246,7 @@ for shot in weak:
     d = bpy.data.lights.new('SF_key_' + shot, 'SPOT'); d.color = L.data.color; d.spot_size = 2 * half; d.spot_blend = 0.9; d.shadow_soft_size = 0.05
     d.energy = need * 4 * math.pi * dist * dist
     n = bpy.data.objects.new('SF_key_' + shot, d); sc.collection.objects.link(n); n.location = at; n.rotation_mode = 'QUATERNION'; n.rotation_quaternion = ax.to_track_quat('-Z', 'Y')
-    n.light_linking.receiver_collection = make('SF_set_key_' + shot, cards, 'EXCLUDE'); n.light_linking.blocker_collection = make('SF_twins_key_' + shot, [t for q in rs for t in kids(q) if t in tset], 'INCLUDE')
+    n.light_linking.receiver_collection = make('SF_set_key_' + shot, cards, 'EXCLUDE'); n.light_linking.blocker_collection = make('SF_twins_key_' + shot, [t for q in rs for t in parts(q) if t in tset], 'INCLUDE')
     a = min(span[q.name][0] for q in seenfeet); b = max(span[q.name][1] for q in seenfeet); step = max(1, (sc.frame_end - sc.frame_start) // 24)
     cut = [m.frame for m in sorted(sc.timeline_markers, key=lambda m: m.frame)]                # lit for its own shot only
     a = max([c for c in cut if c <= a], default=sc.frame_start); b = min([c for c in cut if c > b], default=sc.frame_end + 1)
@@ -204,8 +277,38 @@ for r, cs in lc.items():
         for k in ('["lc_lp"]', '["lc_lp_real"]'):
             act = o.animation_data.action if o.animation_data else None
             for fc in [x for x in (act.fcurves if act else []) if x.data_path == k]: act.fcurves.remove(fc)
+for r, lr in legroot.items():                                                        # the legs stand on their own root: same place and step, but hardly turned, so
+    for c in r.constraints:                                                          # the shadow's feet meet the real feet (a turned pair of legs has another gap)
+        n = lr.constraints.new(c.type)
+        for p in ('target', 'track_axis', 'lock_axis'):
+            if hasattr(c, p): setattr(n, p, getattr(c, p))
+    b = lr.constraints.new('LOCKED_TRACK'); b.name = 'SF_back'; b.target = track(r).target; b.track_axis = 'TRACK_Y'; b.lock_axis = track(r).lock_axis; b.influence = 0.0
+    span[lr.name] = span.get(r.name, (sc.frame_start, sc.frame_end))
+turners = roots + [lr for r, lr in legroot.items() if track(r).target]
+real_of = {r: bpy.data.objects.get(r.name[:-4]) for r in roots}; real_of.update({lr: real_of[r] for r, lr in legroot.items()})
+side = {}; legset = set(legroot.values())
+for r in turners:                                                                      # turn from the real card, not from the rig's rest pose
+    real = real_of[r]; c = track(r)
+    if real is None or c.target is None: continue
+    b = r.constraints.new('COPY_ROTATION'); b.name = 'SF_real'; b.target = real; r.constraints.move(len(r.constraints) - 1, list(r.constraints).index(c))
+def turn(r):
+    """degrees between the front of the real card and its lamp, seen from above."""
+    a = real_of[r].matrix_world.to_quaternion() @ Vector((0, -1, 0)); b = track(r).target.matrix_world.translation - r.matrix_world.translation
+    a.z = b.z = 0; return math.degrees(a.angle(b, 0.0))
+mids = defaultdict(list)
+for r in turners:
+    if any(k.name == 'SF_real' for k in r.constraints): mids[min(frames, key=lambda f: abs(f - sum(span.get(r.name, (frames[0], frames[-1]))) / 2))].append(r)
+for f, rs in mids.items():                                                           # nearer face of the card, fixed for the shot: a half turn swaps the feet
+    sc.frame_set(f)
+    for r in rs: side[r] = turn(r) > 90 and r not in legset; track(r).track_axis = 'TRACK_Y' if side[r] else 'TRACK_NEGATIVE_Y'
+low = {}
 for f in frames:
     sc.frame_set(f)
+    for r, back in side.items():                                                     # no further than a full shadow needs (lamp 45 degrees off the card), or the
+        y = turn(r); c = track(r); cap = 84 if r in legset else 45                   # shadow's feet swing off the real feet; keyed, as cards follow a moving camera
+        now = [(c, 180 - y if back else y)]
+        if r in legset: b = r.constraints['SF_back']; now = [(c, y if y <= 90 else 0.0), (b, 180 - y if y > 90 else 0.0)]   # two thin legs may use either face
+        for c, y in now: c.influence = max(0.0, 1 - cap / y) if y > 1 else 0.0; c.keyframe_insert('influence', frame=f); low[r] = max(low.get(r, 0), y * c.influence)
     for r, cs in lc.items():
         heads = [o for o in cs if '_d_' in o.name and not o.hide_render] or [o for o in cs if '_d_' in o.name] or cs
         if not cs: continue
@@ -213,23 +316,14 @@ for f in frames:
         for o in cs:
             o['lc_lp'] = list(lp); o['lc_lp_real'] = list(real)
             o.keyframe_insert('["lc_lp"]', frame=f); o.keyframe_insert('["lc_lp_real"]', frame=f)
+for r, v in low.items(): print('SHADOWFIX', r.name, 'turned at most %.0f' % v)
 print('SHADOWFIX card shade set to the same lamp on', sum(map(len, lc.values())), 'cards')
-for r in roots:                                                                      # step the twin back towards its lamp
+for r in turners:                                                                    # step the twin back towards its lamp
     e = track(r).target
     if not e: continue
     r_at = r.matrix_world.translation; k = min(0.35, LIFT / max((e.matrix_world.translation - r_at).length, 0.1))
     e.scale = (1e-4,) * 3                                                            # location and scale both slide k of the way to the lamp: same shadow
     for t in ('COPY_LOCATION', 'COPY_SCALE'): c = r.constraints.new(t); c.name = 'SF_step'; c.target = e; c.influence = k
-for r in roots:
-    c = track(r); real = bpy.data.objects.get(r.name[:-4])
-    if c.target is None or real is None or not span.get(r.name): continue
-    sc.frame_set(sum(span[r.name]) // 2); bpy.context.view_layer.update(); ax = Vector((0, 1, 0)); rq = real.matrix_world.to_quaternion() @ ax
-    if (r.matrix_world.to_quaternion() @ ax).dot(rq) < 0: c.track_axis = 'TRACK_Y'; bpy.context.view_layer.update()   # nearer face: a half turn swaps the feet
-    # turn no further than a full shadow needs (lamp 45 degrees off the card): every degree swings the shadow's feet off the real feet
-    q = r.matrix_world.to_quaternion() @ ax; q.z = 0; rq.z = 0; yaw = math.degrees(q.angle(rq, 0.0)); c.influence = max(0.0, 1 - 45 / yaw) if yaw > 1 else 0.0
-    b = r.constraints.new('COPY_ROTATION'); b.name = 'SF_real'; b.target = real; r.constraints.move(len(r.constraints) - 1, list(r.constraints).index(c))   # turn from the real card, not from the rig's rest pose
-    sc.frame_set(sc.frame_current); bpy.context.view_layer.update(); q = r.matrix_world.to_quaternion() @ ax; q.z = 0
-    print('SHADOWFIX', r.name, 'full turn %.0f' % yaw, 'turned %.0f' % math.degrees(q.angle(rq, 0.0)))
 sc.cycles.use_light_tree = False   # Cycles 4.2: with the light tree on, a lamp's blocker list is ignored and the SF_key shadow is missing (seen Dec 22)
 sc['shadowfix'] = 1
 print('SHADOWFIX_OK', len(pick), 'of', len(roots), 'twins aimed; split', split, 'cards', len(cards), 'twins', len(twins))

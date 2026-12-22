@@ -182,6 +182,13 @@ def cloth(ch):                                # the robe's own material, one pla
             if n.type == 'MIX_SHADER':        # the robe is dark enough for its ink rule to bite: cloth is never ink here
                 l = n.inputs[0].links[0] if n.inputs[0].links else None
                 if l and l.from_node.type == 'MAP_RANGE' and l.from_node.inputs[0].links and l.from_node.inputs[0].links[0].from_node.type == 'RGBTOBW': pr = [s.links[0].from_node.type if s.links else '' for s in n.inputs[1:]]; nt.links.remove(l); n.inputs[0].default_value = float(pr[1] != 'EMISSION')
+        for n in [n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image]:    # stay inside the plain patch: it repeats mirrored, so the weave can be as fine as the robe's
+            sp, cb = nt.nodes.new('ShaderNodeSeparateXYZ'), nt.nodes.new('ShaderNodeCombineXYZ'); l = n.inputs['Vector'].links; uvn = nt.nodes.new('ShaderNodeUVMap'); src = l[0].from_socket if l else uvn.outputs[0]; nt.links.new(src, sp.inputs[0])
+            for q, (o0, d) in enumerate(((x / w, 50 / w), (y / h, 70 / h))):
+                s_, p_, a_ = (nt.nodes.new('ShaderNodeMath') for _ in range(3)); s_.operation, p_.operation, a_.operation = 'SUBTRACT', 'PINGPONG', 'ADD'
+                s_.inputs[1].default_value = a_.inputs[1].default_value = o0; p_.inputs[1].default_value = d
+                nt.links.new(sp.outputs[q], s_.inputs[0]); nt.links.new(s_.outputs[0], p_.inputs[0]); nt.links.new(p_.outputs[0], a_.inputs[0]); nt.links.new(a_.outputs[0], cb.inputs[q])
+            nt.links.new(cb.outputs[0], n.inputs['Vector'])
         ms.append(k)
     return t, ms, (x / w, y / h, 50 / w, 70 / h)
 def join(c, o, t):
@@ -221,11 +228,12 @@ for ch in PEOPLE:
         me = bpy.data.meshes.new(f'{ch}_sleeve{sd}'); me.from_pydata(keys[0].tolist(), [], [c for c, _ in FC]); o = bpy.data.objects.new(f'{ch}_sleeve{sd}', me)
         ink = arm.material_slots[0].material if arm.material_slots else None
         for m in (mats[0], ink, mats[1], mats[2]): me.materials.append(m)
-        uv = me.uv_layers.new(name='UVMap')
+        uv = me.uv_layers.new(name='UVMap'); g = np.array(keys[0])[:2 * N].reshape(N, 2, 3); W_ = np.linalg.norm(g[:, 1] - g[:, 0], axis=1).mean(); L_ = np.linalg.norm(np.diff(g.mean(1), axis=0), axis=1).sum()
+        tv = np.array([v.co[:] for v in torso.data.vertices]) * np.array(torso.matrix_world.to_scale()); ext = np.sort(np.ptp(tv, 0)); kx, ky = W_ / ext[1] / (du * .8), L_ / ext[2] / (dv * .9)    # same threads per centimetre as the robe
         for poly, (_, slot) in zip(me.polygons, FC):
             poly.material_index = slot
             for li in poly.loop_indices:
-                i = me.loops[li].vertex_index; k, side = (divmod(i, 2) if i < 2 * N else (i % 7, i % 2)); uv.data[li].uv = (u0 + du * (side * .8 + .1), v0 + dv * (.05 + .9 * k / N))
+                i = me.loops[li].vertex_index; k, side = (divmod(i, 2) if i < 2 * N else (i % 7, i % 2)); uv.data[li].uv = (u0 + du * kx * (side * .8 + .1), v0 + dv * ky * (.05 + .9 * k / N))
         for c in torso.users_collection: join(c, torso, o)
         for k, v in torso.items():
             if isinstance(v, (int, float)) or hasattr(v, 'to_list'):

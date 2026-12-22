@@ -35,11 +35,12 @@ def puffs(cam, a, b):
 @seg('p04a', A0, CUT)
 def p04a(a, b):
     """he counts the days on the calendar and hits the ringed one"""
-    attic(); cal = pic('calendar', .62, .76, None, (-.52, 2.36, 1.42)); t2 = T.at(3, 'twenty'); td = T.at(3, 'days'); cam = Cam().shot(a, b, [(a, (.25, -1.05, 1.18), (-.12, 2.2, 1.18), 35), (t2, (.15, -.85, 1.18), (-.14, 2.2, 1.20), 35), (b, (.02, -.35, 1.22), (-.12, 2.2, 1.24), 36)])
-    s = Actor('sci', 'crowd1', 'extra3'); s.hat('tophat', .62, .26); p2, p22 = Vector((-.665, 2.33, 1.575)), Vector((-.755, 2.33, 1.20))      # taps the days with his spyglass
-    s.set(x=[(a, .36), (td, .30), (td + 14, .22)], y=[(a, 1.85)], yaw=[(a, -45), (td + 10, 0)], face=[(a, 'determined'), (t2 + 2, 'stunned'), (td + 9, 'panic')], lean=[(a, -4), (t2, -2), (td, -9, 'over'), (td + 12, 2)], hip=[(td - 5, 0), (td - 1, .03), (td + 4, -.05, 'out'), (td + 12, 0)], head=[(a, (0, 0, -3)), (td, (0, -.01, -6), 'over'), (td + 12, (0, .02, 3))])
-    s.arm = {1: [(a, ('at', -.24, .30)), (t2, ('at', -.24, .28)), (td, ('at', -.27, .20), 7), (td + 14, ('at', .24, .34), 9)], -1: [(a, ('hip',)), (td + 14, ('at', -.24, .34), 9)]}; s.bake(a, b, cam.pos); sp = spyglass(); hit = lambda f: p2.lerp(p22, sm((f - t2 - 2) / (td - t2 - 2.))) + Vector((0, -.09 * abs(math.sin((f - a) * .45)) if f < t2 else 0, 0))
-    hold(sp, a, b, lambda f: aim(s.HW[1][f] + (s.HW[1][f] - hit(f)).normalized() * .06 + Vector((0, -.03, 0)), hit(f) if f < td + 6 else hit(td).lerp(s.HW[1][f] + Vector((.2, -.1, .4)), sm((f - td - 6) / 8.)))); cam.bake()
+    attic(); cal = pic('calendar', .62, .76, None, (-.60, 2.36, 1.32)); t2 = T.at(3, 'twenty'); td = T.at(3, 'days'); cam = Cam().shot(a, b, [(a, (.25, -1.05, 1.18), (-.12, 2.2, 1.18), 35), (t2, (.15, -.85, 1.18), (-.14, 2.2, 1.20), 35), (b, (.02, -.35, 1.22), (-.12, 2.2, 1.24), 36)])
+    s = Actor('sci', 'crowd1', 'extra3'); s.hat('tophat', .62, .26); p2, p22 = Vector((-.748, 2.33, 1.479)), Vector((-.822, 2.33, 1.158))      # taps the days with his spyglass
+    hit = lambda f: p2.lerp(p22, sm((f - t2 - 2) / (td - t2 - 2.))) + Vector((0, -.09 * abs(math.sin((f - a) * .45)) if f < t2 else 0, 0)); TH = lambda f: (lambda q, sh: q + (sh - q).normalized() * .41)(hit(f), s.M[f] @ Vector((-.085, .03, .272)))
+    s.set(x=[(a, .0), (td, -.06), (td + 14, .06)], y=[(a, 2.10)], yaw=[(a, -45), (td + 10, 0)], face=[(a, 'determined'), (t2 + 2, 'stunned'), (td + 9, 'panic')], lean=[(a, -4), (t2, -2), (td, -9, 'over'), (td + 12, 2)], hip=[(td - 5, 0), (td - 1, .03), (td + 4, -.05, 'out'), (td + 12, 0)], head=[(a, (0, 0, -3)), (td, (0, -.01, -6), 'over'), (td + 12, (0, .02, 3))])
+    s.arm = {-1: [(a, ('w', TH)), (td + 14, ('at', -.24, .34), 9)], 1: [(a, ('hip',)), (td + 14, ('at', .24, .34), 9)]}; s.far = [(-1, a, b)]; s.bake(a, b, cam.pos); sp = spyglass()
+    hold(sp, a, b, lambda f: aim(s.HW[-1][f] + (s.HW[-1][f] - hit(f)).normalized() * .06 + Vector((0, -.03, 0)), hit(f) if f < td + 6 else hit(td).lerp(s.HW[-1][f] + Vector((.2, -.1, .4)), sm((f - td - 6) / 8.)))); cam.bake()
 
 
 @seg('p04b', CUT, A1)

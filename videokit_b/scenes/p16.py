@@ -47,13 +47,13 @@ def p16b(a, b):
     lt = Actor('lone', 'kid1', 'kid1', size=.62); lt.set(x=[(a, .0)], y=[(a, 2.5)], face=[(a, 'content'), (stop + 5, 'oh'), (hr, 'laugh')]); lt.arm = {1: [(a, ('at', .20, .30))], -1: [(a, ('at', -.20, .30))]}; tri = empty('TRI'); tube([(-.09, 0, 0), (.09, 0, 0), (0, 0, .15)], .009, iron(), tri, order=2, closed=True); lt.bake(a, b, cam.pos); hold(tri, a, b, lambda f: Matrix.Translation(lt.HW[1][f] + Vector((0, -.04, -.13))) @ Matrix.Rotation(math.radians(12 * math.sin(f * .7) * (1 if f < stop + 20 else .2)), 4, 'Y')); cam.bake()
 
 
-def hall(a, b, cam, jump, faces, throw=None, rows=((1.95, 0, .0), (2.75, 4, .28)), skip=()):
-    """the room seen from the stage: rows of people; jump(f, i) metres; hats fly from the word on"""
+def hall(a, b, cam, jump, faces, hopt=None, rows=((1.95, 0, .0), (2.75, 4, .28)), skip=()):
+    """the room seen from the stage: rows of people; jump(i) = that person's hops; hats fly from the word on"""
     A = []; hats = ('tophat', 'cap', 'tophat', 'bicorne')
     for r, (y, k0, dz) in enumerate(rows):
         for i in range(5):
             if (r, i) in skip: continue
-            n, h, bd, sz = AUD[(i + k0) % 8]; x = -1.24 + .62 * i + .20 * (r % 2); s = Actor(f'{n}_{r}{i}', h, bd, size=sz); s.set(x=[(a, x)], y=[(a, y)], z=[(f, dz + jump(f, i + 2 * r)) for f in range(a, b)], face=faces(h, i + r), lean=[(f, 6 * math.sin(f * .42 + i * 1.7)) for f in range(a, b)]); s.rel = (lambda s_, x_, y_: (lambda f: Matrix.Identity(4)))(s, x, y); w = (i + r) % 2; s.arm = {k: [(a + 5 * j + (i % 3), ('at', k * (.24 if (j + (k > 0) + i) % 2 else .30), .62 if (j + i) % 2 else .46), 5) for j in range((b - a) // 5 + 2)] for k in (1, -1)}; s.bake(a, b, cam.pos); A.append(s)
+            n, h, bd, sz = AUD[(i + k0) % 8]; x = -1.24 + .62 * i + .20 * (r % 2); s = Actor(f'{n}_{r}{i}', h, bd, size=sz); s.set(x=[(a, x)], y=[(a, y)], z=[(a, dz)], face=faces(h, i + r), lean=[(f, 6 * math.sin(f * .42 + i * 1.7)) for f in range(a, b)]); s.hops = jump(i + 2 * r); s.hopt = hopt; s.rel = (lambda s_, x_, y_: (lambda f: Matrix.Identity(4)))(s, x, y); w = (i + r) % 2; s.arm = {k: [(a + 5 * j + (i % 3), ('at', k * (.24 if (j + (k > 0) + i) % 2 else .30), .62 if (j + i) % 2 else .46), 5) for j in range((b - a) // 5 + 2)] for k in (1, -1)}; s.bake(a, b, cam.pos); A.append(s)
     return A
 
 
@@ -70,11 +70,15 @@ def p17a(a, b):
 def p17b(a, b):
     """what he sees: the whole room is in the air, hats and handkerchiefs everywhere, an old lady stands on her chair with two of them"""
     warm(); hallside(3.6); ground((14, 6), mats.planks('h_board', (.34, .18, .08), .17, 'Y'), (0, 1.2, 0)); jp = T.at(17, 'jumping'); hv = T.at(17, 'hats'); cam = Cam().shot(a, b, [(a, (.0, -2.2, 1.45), (.0, 2.2, 1.28), 30), (jp, (.0, -1.75, 1.45), (.0, 2.2, 1.34), 30), (b, (.0, -1.45, 1.45), (.0, 2.2, 1.42), 30)])
-    J = lambda f, i: .20 * abs(math.sin((f - a) * .24 + i * 1.3)) * SM(f, a - 6, 8); hall(a, b, cam, J, lambda h, i: [(a, 'happy' if h == 'customer' else ('laugh', 'beam_open', 'shout', 'cry_laugh', 'happy')[i % 5]) if h != 'mum' else (a, 'happy')])
+    J = lambda i: [(a - 5 + (i * 7) % 19 + n * (27 + (i * 5) % 6), .15 + .03 * (i % 4), 13) for n in range(-1, 4)]; hall(a, b, cam, J, lambda h, i: [(a, 'happy' if h == 'customer' else ('laugh', 'beam_open', 'shout', 'cry_laugh', 'happy')[i % 5]) if h != 'mum' else (a, 'happy')])
     for z, k0 in ((1.75, 2), (3.15, 5)):
-        for i in range(6): n, h, bd, sz = AUD[(i + k0) % 8]; o = Actor(f'bk{k0}{i}', h, bd, size=.62); o.set(x=[(a, -2.0 + .80 * i)], y=[(a, 3.77)], z=[(f, z + .03 + .4 * J(f, i * 2)) for f in range(a, b)], face=[(a, 'happy')]); o.nolegs = [(a, b)]; o.arm = {k: [(a + 6 * j + i % 3, ('at', k * .26, .60 if (j + i) % 2 else .40), 5) for j in range(14)] for k in (1, -1)}; o.bake(a, b, cam.pos)
+        for i in range(6): n, h, bd, sz = AUD[(i + k0) % 8]; o = Actor(f'bk{k0}{i}', h, bd, size=.62); o.set(x=[(a, -2.0 + .80 * i)], y=[(a, 3.77)], z=[(a, z + .03)], face=[(a, 'happy')]); o.hops = [(t, h * .6, 11) for t, h, _ in J(i * 2)]; o.nolegs = [(a, b)]; o.arm = {k: [(a + 6 * j + i % 3, ('at', k * .26, .60 if (j + i) % 2 else .40), 5) for j in range(14)] for k in (1, -1)}; o.bake(a, b, cam.pos)
     R = random.Random(6); names = ('tophat', 'cap', 'bicorne', 'tophat', 'matelot'); W = (.50, .46, .52, .50, .44)
     for i in range(16):
-        nm = names[i % 5]; p = [q for q in (os.path.join(k, 'hats', nm + '.png') for k in KITS) if os.path.exists(q)][0]; im = bpy.data.images.load(p, check_existing=True); w = W[i % 5] * .62; h = quad('hat%d' % i, w, w * im.size[1] / im.size[0], cardmat(p, 0, 1, (0, 0, .2, .2)), coll('CAST')); f0 = a + 3 + int(i * 3.6); x, y = -1.05 + 2.1 * ((i * 7) % 16) / 15., 1.5 + .06 * i; vz, vx, sp = R.uniform(.075, .10), R.uniform(-.012, .012), R.uniform(-9, 9)
-        hold(h, a, b, lambda f, f0=f0, x=x, y=y, vz=vz, vx=vx, sp=sp: Matrix.Translation((x + vx * (f - f0), y, 1.40 + vz * (f - f0) - .0024 * (f - f0) ** 2)) @ Matrix.Rotation(math.radians(sp * (f - f0)), 4, 'Y')); show(h, {f for f in range(f0, b) if 1.40 + vz * (f - f0) - .0024 * (f - f0) ** 2 > .6}, a, b)
+        nm = names[i % 5]; p = [q for q in (os.path.join(k, 'hats', nm + '.png') for k in KITS) if os.path.exists(q)][0]; im = bpy.data.images.load(p, check_existing=True); w = W[i % 5] * .62; h = quad('hat%d' % i, w, w * im.size[1] / im.size[0], cardmat(p, 0, 1, (0, 0, .2, .2)), coll('CAST')); f0 = a + 3 + int(i * 3.6); x, y = -1.24 + .62 * ((i * 3 + 1) % 5), 2.12 + .02 * i;      # thrown from behind that person's head, comes down behind it
+        vz, vx, sp = R.uniform(.088, .108), R.uniform(-.012, .012), R.uniform(-9, 9)
+        td = (vz + math.sqrt(vz * vz + 4 * .0024 * 1.03)) / .0048      # it comes down on the floor behind them, tips over and stays there
+        def HP(f, f0=f0, x=x, y=y, vz=vz, vx=vx, sp=sp, td=td):
+            t = max(0, f - f0); u = min(t, td); e = max(0, t - td); r = sp * u; r += (round(r / 180.) * 180 - r) * sm(e / 5.); return Matrix.Translation((x + vx * u, y, 1.12 + vz * u - .0024 * u * u + (.05 * math.sin(math.pi * e / 6.) if e < 6 else 0))) @ Matrix.Rotation(math.radians(r), 4, 'Y') @ Matrix.Scale(max(.02, sm((t + 1) / 3.)), 4)
+        hold(h, a, b, HP); show(h, set(range(f0, b)), a, b)
     cam.bake()

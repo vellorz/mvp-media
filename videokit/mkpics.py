@@ -5,8 +5,8 @@ def page(w, h, bg, r=16, b=10): im = Image.new('RGBA', (w, h)); d = ImageDraw.Dr
 def ctext(d, x, y, s, f, c=INK): d.text((x, y), s, font=f, fill=c, anchor='mm')
 im, d = page(420, 560, (196, 60, 48)); d.rectangle((44, 44, 376, 516), outline=(240, 214, 150), width=6); ctext(d, 210, 110, 'HOW TO', ft('DejaVuSerif-Bold', 62), (250, 232, 180)); ctext(d, 210, 180, 'FLY', ft('DejaVuSerif-Bold', 78), (250, 232, 180)); d.ellipse((130, 240, 290, 400), fill=(250, 232, 180), outline=INK, width=7); d.arc((165, 240, 255, 400), 0, 360, fill=INK, width=5); d.line((175, 390, 190, 440), fill=INK, width=5); d.line((245, 390, 230, 440), fill=INK, width=5); d.rectangle((186, 438, 234, 472), fill=(150, 92, 40), outline=INK, width=5); im.rotate(180).save(H + '/cards/pics/book_upside.png'); im.save(H + '/cards/pics/book.png')
 im, d = page(520, 640, (250, 242, 220)); d.rectangle((10, 10, 510, 120), fill=(190, 46, 44)); ctext(d, 260, 66, 'DÉCEMBRE', ft('DejaVuSans-Bold', 62), (255, 246, 226))
-for i in range(28):
-    x, y = 46 + i % 7 * 62, 170 + i // 7 * 108; ctext(d, x + 28, y + 26, str(i + 1), ft('DejaVuSans-Bold', 32))
+for i in range(31):
+    x, y = 46 + i % 7 * 62, 158 + i // 7 * 92; ctext(d, x + 28, y + 26, str(i + 1), ft('DejaVuSans-Bold', 32))
     if i == 1: d.ellipse((x - 4, y - 6, x + 60, y + 58), outline=(40, 90, 180), width=7)
     if i == 21: d.ellipse((x - 8, y - 10, x + 64, y + 62), fill=(250, 196, 40), outline=INK, width=6); d.ellipse((x + 6, y - 4, x + 64, y + 54), fill=INK)
 im.save(H + '/cards/pics/calendar.png')

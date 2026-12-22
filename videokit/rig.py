@@ -183,6 +183,18 @@ class Actor:
 
     def set(s, **k): s.T.update(k); return s
 
+    hops, hopt = (), None
+
+    def hopat(s, f):
+        """hops = [(take-off frame, height, frames in the air)]: crouch, push-off, knees tucked in the air, soft landing. Returns lift, hip change, foot tuck"""
+        dz = dh = tk = 0.0; f = s.hopt(f) if s.hopt else f
+        for t, h, n in s.hops:
+            d = .035 + .30 * h; u = (f - t) / float(n)
+            if t - 7 <= f < t: dh = min(dh, -d * (sm((f - t + 7) / 4.) if f < t - 2 else 1 - .55 * (f - t + 3) / 3.))
+            elif 0 <= u < 1: dz = 4 * h * u * (1 - u); dh = .02 * (1 - u) * (u > 0); tk = (.05 + .28 * h) * math.sin(math.pi * u) ** 1.3
+            elif t + n <= f < t + n + 9: v = f - t - n; dh = min(dh, -d * (sm((v + 1.2) / 3.) if v < 3 else 1 - sm((v - 3) / 6.)))
+        return dz, dh, tk
+
     def walk(s, f0, f1, per=8, lead=1, end=None): s.walks.append((f0, f1, per, lead, end or {})); return s
 
     def talk(s, words, base, shapes='DOLTPDTO', every=4):
@@ -246,19 +258,48 @@ class Actor:
         if dist > mx: s.warn.append((f, 'arm', k, round(dist, 2))); H = S + D * (mx / dist); H.y = S.y + D.y; D = H - S; dist = mx
         fr = yaw in (0, 180); nr = 0 if fr else (-1 if yaw > 0 else 1); out = Vector((k if fr else (-1 if yaw > 0 else 1) * .5, 0, -.9)); pr = Vector((-D.z, 0, D.x)).normalized() if dist > 1e-4 else Vector((k, 0, 0))
         if nr and k == nr and D.z > -.12: out = Vector((0, 0, -1))
-        if pr.dot(out) < 0: pr = -pr
+        s.elb = pr.dot(out.normalized()); return s.elbow(S, D, H, pr, 1.0 if s.elb >= 0 else -1.0)
+
+    def elbow(s, S, D, H, pr, side):
         sag = 0.0
         for _ in range(90):
             q1, q2 = S + D * .33 + pr * sag, S + D * .70 + pr * sag * .85
             if (q1 - S).length + (q2 - q1).length + (H - q2).length >= ARM: break
             sag += .003
-        return S, q1, q2, H
+        return S, S + D * .33 + pr * sag * side, S + D * .70 + pr * sag * .85 * side, H
+
+    def sides(s, E):
+        """E = {frame: (how clearly the elbow points out, direction facing)}: one steady side per pose; a real change of side takes 7 frames, short flickers are dropped"""
+        out = {}; F = sorted(E); segs = []
+        for f in F:
+            if segs and segs[-1][-1] == f - 1 and E[f][1] == E[f - 1][1]: segs[-1].append(f)
+            else: segs.append([f])
+        for g in segs:
+            v = []; c = 1 if sum(E[f][0] for f in g[:8]) >= 0 else -1
+            for f in g:
+                if E[f][0] * c < -.35: c = -c
+                v.append(c)
+            R = []
+            for i, x in enumerate(v):
+                if R and R[-1][0] == x: R[-1][2] = i
+                else: R.append([x, i, i])
+            while len(R) > 1:
+                j = min(range(len(R)), key=lambda q: R[q][2] - R[q][1])
+                if R[j][2] - R[j][1] >= 13: break
+                n = R[j - 1] if j and (j == len(R) - 1 or R[j - 1][2] - R[j - 1][1] >= R[j + 1][2] - R[j + 1][1]) else R[j + 1]; R[j][0] = n[0]; Q = []
+                for r in R:
+                    if Q and Q[-1][0] == r[0]: Q[-1][2] = r[2]
+                    else: Q.append(r)
+                R = Q
+            w = [r[0] for r in R for _ in range(r[1], r[2] + 1)]
+            for i, f in enumerate(g): z = w[max(0, i - 3):i + 4]; out[f] = sum(z) / len(z)
+        return out
 
     # bake -------------------------------------------------------------------------------------------------------------------------------------
     def bake(s, a, b, cam):
         """cam(f) -> world position of the lens on frame f"""
         T = s.T; fr = range(a, b); s.a, s.b = a, b; s.plan_feet(a); R = s.rnd; p1, p2, w1, w2 = R.uniform(0, 6.28), R.uniform(0, 6.28), R.uniform(24, 31), R.uniform(37, 49); on = {f for f in fr if s.span is None or any(x <= f < y for x, y in s.span)}
-        rt, rr, ll, lr, hl, hr = {}, {}, {}, {}, {}, {}; H = {1: {}, -1: {}}; HA = {1: {}, -1: {}}; arms = {1: {}, -1: {}}; legs = {1: {}, -1: {}}; armon = {1: set(), -1: set()}; s.M = {}; s.HM = {}; s.HW = {1: Hand(), -1: Hand()}; prev = None
+        rt, rr, ll, lr, hl, hr = {}, {}, {}, {}, {}, {}; H = {1: {}, -1: {}}; HA = {1: {}, -1: {}}; arms = {1: {}, -1: {}}; legs = {1: {}, -1: {}}; armon = {1: set(), -1: set()}; s.M = {}; s.HM = {}; s.HW = {1: Hand(), -1: Hand()}; prev = None; tuck = {}; RAW = {1: {}, -1: {}}
         for k in (1, -1): s.HW[k].on, s.HW[k].tag = armon[k], (s.n if hasattr(s, 'n') else '?', k)
         for f in fr:
             C = Vector(cam(f)); x, y, z = track(T['x'], f), track(T['y'], f), track(T['z'], f); pos = Vector((x, y, z))
@@ -268,12 +309,12 @@ class Actor:
             prev = ang; bob = 0.0; yaw = step(T['yaw'], f)
             for (w0, wE, per, lead, end) in s.walks:
                 if w0 <= f <= wE: bob += -.024 * math.cos(2 * math.pi * (f - w0) / float(per)) * min(1, (wE - f) / 4.) - .010
-            hz = track(T['hip'], f) + s.breath * .004 * math.sin(6.283 * f / w1 + p1) + bob; le = track(T['lean'], f) + s.breath * .9 * math.sin(6.283 * f / w2 + p2); hd = track(T['head'], f)
+            dz_, dh_, tuck[f] = s.hopat(f); pos.z += dz_; hz = track(T['hip'], f) + dh_ + s.breath * .004 * math.sin(6.283 * f / w1 + p1) + bob; le = track(T['lean'], f) + s.breath * .9 * math.sin(6.283 * f / w2 + p2); hd = track(T['head'], f)
             rt[f] = tuple(pos); rr[f] = (0, 0, ang); ll[f] = (track(T['hx'], f), 0, PIV + hz); lr[f] = (0, math.radians(le), 0); hl[f] = (hd[0], 0, NECK + hd[1]); hr[f] = (0, math.radians(hd[2]), 0)
             RM = Matrix.Translation(pos) @ Matrix.Rotation(ang, 4, 'Z') @ Matrix.Scale(s.size, 4) @ Matrix.Rotation(math.radians(track(T['turn'], f)), 4, 'Y'); W = RM @ Matrix.Translation(ll[f]) @ Matrix.Rotation(lr[f][1], 4, 'Y'); s.M[f] = W; s.HM[f] = W @ Matrix.Translation(hl[f]) @ Matrix.Rotation(hr[f][1], 4, 'Y')
             nr = 0 if yaw in (0, 180) else (-1 if yaw > 0 else 1)
             for k in (1, -1):
-                S, q1, q2, h = s.armpts(k, f, yaw, W, C); arms[k][f] = [W @ p for p in (S, q1, q2, h)]; H[k][f] = tuple(h); s.HW[k][f] = W @ h; e = h - q2; HA[k][f] = (0, math.atan2(-e.x, -e.z), 0)
+                S, q1, q2, h = s.armpts(k, f, yaw, W, C); RAW[k][f] = (S, h, s.elb, yaw); H[k][f] = tuple(h); s.HW[k][f] = W @ h
                 if nr == 0 or k == nr or any(q == k and x0 <= f < x1 for q, x0, x1 in s.far): armon[k].add(f)
             fwd = 0 if yaw in (0, 180) else (1 if yaw > 0 else -1); X = (RM.to_3x3() @ Vector((1, 0, 0))).normalized(); Yb = (RM.to_3x3() @ Vector((0, 1, 0))).normalized(); up = Vector((0, 0, 1)); g0 = pos.z + .016
             lp = next((p for p in s.legpose if p[0] <= f < p[1]), None)
@@ -285,9 +326,15 @@ class Actor:
                     if s.rel: fx = pos + X * (k * .055 * s.size); fx, fy, h, u = fx.x, fx.y, 0.0, None
                     else: fx, fy, h, u = s.foot(k, f)
                     tx = fwd or k * .55; ank = Vector((fx, fy, g0 + h)) + Yb * (.040 if k != nr else .032); t = ank + X * tx * .085 * s.size + up * (-.03 * math.sin(math.pi * u) if u and u < .6 else .02 * math.sin(math.pi * u) if u else 0); t.z = max(t.z, g0)
-                    d = ank - hipP; dl = d.length; LG = LG0 if fwd else min(LG0, dl * 1.012); bend = .5 * math.sqrt(max(0.0, LG * LG - dl * dl)) if dl < LG else 0.0; sd = X * (fwd or k * .8); dn = d.normalized(); kn = hipP.lerp(ank, .5) + (sd - dn * sd.dot(dn)).normalized() * min(bend, .34)
+                    if tuck[f]: ank.z += tuck[f] * s.size; t = ank + X * tx * .07 * s.size - up * .05 * s.size * min(1, tuck[f] * 12)      # toes hang in the air
+                    elif u is None and ank.z < g0 + .001 and (hipP - ank).length > LG0 * 1.015: ank.z += min(.075 * s.size, (hipP - ank).length - LG0 * 1.015)      # up on the toes, not a longer leg
+                    d = ank - hipP; dl = d.length; LG = LG0 if fwd else min(LG0, dl * 1.012 + max(0.0, LG0 - dl - .015 * s.size) * .8); bend = .5 * math.sqrt(max(0.0, LG * LG - dl * dl)) if dl < LG else 0.0; sd = X * (fwd or k * .8); dn = d.normalized(); kn = hipP.lerp(ank, .5) + (sd - dn * sd.dot(dn)).normalized() * min(bend, .34)
                     if dl > LG0 * 1.10: s.warn.append((f, 'leg', k, round(dl / LG0, 2)))
                 legs[k][f] = (hipP, hipP.lerp(kn, .72), kn, kn.lerp(ank, .28), ank, t)
+        for k in (1, -1):
+            sd = s.sides({f: v[2:] for f, v in RAW[k].items()})
+            for f, (S, h, _, _) in RAW[k].items():
+                D = h - S; pr = Vector((-D.z, 0, D.x)); pr = pr.normalized() if pr.length > 1e-4 else Vector((k, 0, 0)); S, q1, q2, h = s.elbow(S, D, h, pr, sd[f]); arms[k][f] = [s.M[f] @ p for p in (S, q1, q2, h)]; e = h - q2; HA[k][f] = (0, math.atan2(-e.x, -e.z), 0)
         keyxyz(s.root, 'location', rt); keyxyz(s.root, 'rotation_euler', rr); s.root.scale = (s.size,) * 3; keyxyz(s.lean, 'location', ll); keyxyz(s.lean, 'rotation_euler', lr); keyxyz(s.hp, 'location', hl); keyxyz(s.hp, 'rotation_euler', hr)
         if len(T['turn']) > 1 or T['turn'][0][1]: keyxyz(s.root, 'rotation_euler', {f: (0, 0, rr[f][2]) for f in fr}); s.root.rotation_mode = 'YXZ'; put(fcs(s.root, 'rotation_euler', 3)[1], {f: math.radians(track(T['turn'], f)) for f in fr})
         s.AP, s.LP, s.AON, s.on = arms, legs, armon, on; ACT.append(s)

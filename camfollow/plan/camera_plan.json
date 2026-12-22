@@ -1812,10 +1812,10 @@
   },
   {
    "t0": 46.93,
-   "t1": 48.4,
+   "t1": 48.73,
    "f0": 1408,
-   "f1": 1452,
-   "words": "the recipe in a locked room",
+   "f1": 1462,
+   "words": "the recipe in a locked room where only",
    "named": "prop",
    "subject": "S2_ironbox",
    "shot": "S20",
@@ -1825,24 +1825,9 @@
    "hold_zoom": 0.12
   },
   {
-   "t0": 48.4,
-   "t1": 48.77,
-   "f0": 1452,
-   "f1": 1463,
-   "words": "where only",
-   "named": "char",
-   "subject": "shopman",
-   "shot": "S20",
-   "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
-   },
-   "hold_zoom": 0.009
-  },
-  {
-   "t0": 48.77,
+   "t0": 48.73,
    "t1": 50.3,
-   "f0": 1463,
+   "f0": 1462,
    "f1": 1509,
    "words": "a few bakers were allowed.",
    "named": "crowd",
@@ -1851,7 +1836,7 @@
    "target": {
     "char_h": 0.35
    },
-   "hold_zoom": 0.254
+   "hold_zoom": 0.261
   },
   {
    "t0": 50.3,
@@ -1866,7 +1851,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.298
+   "hold_zoom": 0.044
   },
   {
    "t0": 52.2,
@@ -1952,7 +1937,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.064
+   "hold_zoom": 0.126
   },
   {
    "t0": 60.0,
@@ -1996,7 +1981,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.055
+   "hold_zoom": 0.192
   },
   {
    "t0": 65.0,
@@ -2064,7 +2049,7 @@
   1211,
   1357,
   1408,
-  1452,
+  1462,
   1509,
   1585
  ],
@@ -2214,7 +2199,7 @@
   {
    "shot": "S20",
    "f0": 1408,
-   "f1": 1452,
+   "f1": 1462,
    "who": "shopman",
    "show": [
     "S20_pov_*"

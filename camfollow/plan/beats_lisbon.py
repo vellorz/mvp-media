@@ -46,9 +46,8 @@ B = [
  (45.3, 46.2, "He built big", "char_action", "shopman"),       # hand on the handle and door edge in one picture for the whole pull
  (46.2, 46.63, "hot ovens", "prop", "S2_bigoven1"),
  (46.63, 46.93, "and hid", "char_action", "shopman"),
- (46.93, 48.4, "the recipe in a locked room", "prop", "S2_ironbox"),   # first person: his own view, hands only
- (48.4, 48.77, "where only", "char", "shopman"),
- (48.77, 50.3, "a few bakers were allowed.", "crowd", "baker1"),
+ (46.93, 48.73, "the recipe in a locked room where only", "prop", "S2_ironbox"),   # first person: his own view, hands only
+ (48.73, 50.3, "a few bakers were allowed.", "crowd", "baker1"),
  (50.3, 52.2, "You see, the monk was never just selling", "char", "monk"),
  (52.2, 52.9, "sweets,", "prop", "sweet"),
  (52.9, 54.3, "he was selling the custard tart", "prop", "tart"),
@@ -99,12 +98,12 @@ TRAVELS = [{"f": 108, "n": 30}, {"f": 153, "n": 28, "about": "S01_monk"}, {"f": 
            {"f": 348, "n": 20, "about": "S01_monk"}, {"f": 401, "n": 26, "about": "S01_monk"}, {"f": 1151, "n": 18}, {"f": 1307, "n": 20}]
 # Small snaps spread out, so fast zooms stay under Rick's p90 of 26.9 a minute: the three "no" punch-ins, the S04 push, two settles
 CALMS = [{"f0": 140, "f1": 175, "sigma": 4}, {"f0": 266, "f1": 337, "sigma": 5}, {"f0": 352, "f1": 392, "sigma": 11}]
-FADES = [215, 261, 749, 888, 931, 1002, 1078, 1121, 1211, 1357, 1408, 1452, 1509, 1585]
+FADES = [215, 261, 749, 888, 931, 1002, 1078, 1121, 1211, 1357, 1408, 1462, 1509, 1585]
 # One entry per scene (one place, continuous time), for scenepace.py
 SCENES = [0, 215, 261, 467, 749, 888, 931, 1002, 1078, 1151, 1211, 1307, 1357, 1399, 1509, 1585, 1697, 1799, 1876]
 # First-person shots, Rick (7 videos, 7 shots in style_notes_dec22): person first, blend in, hold 2-4 s, blend out to the face reacting; nothing
 # of the person but the forearms, eye height, level horizon, prop in the middle third, slow push. One per video at most here.
-POV = [{"shot": "S20", "f0": 1408, "f1": 1452, "who": "shopman", "show": ["S20_pov_*"], "look_at": "S2_ironbox", "push": 0.12}]
+POV = [{"shot": "S20", "f0": 1408, "f1": 1462, "who": "shopman", "show": ["S20_pov_*"], "look_at": "S2_ironbox", "push": 0.12}]
 # Heads whole, less bare table and floor (faults 7, 10 and L22); shares of the frame height, 0 = bottom edge
 REFRAMES = json.loads(open(__file__.replace("beats_lisbon.py", "reframes_lisbon.json")).read())
 if __name__ == "__main__":

@@ -4,12 +4,12 @@ Judged by what the camera sees, not by a scale: each painted card has a directio
 A flip that another flip makes up for is therefore no fault. Walk legs: from heel to toe on screen.
   COATFLIP  the coat front points the other way than the face      TOESFLIP  the toes point the other way than the face, or than the coat when the face looks at us
 A side-view coat (75 degrees or more) whose drawing is nearly its own mirror image shows no direction: counted under NOTE plain coat, never a fault. Feet that point outward or at us are neutral.
-Needs MINRUN (4) frames in a row, so the frame where a body turns is free. A planned look over the shoulder: contacts event {"kind": "lookback", "char": .., "f0": .., "f1": ..}.
+Needs MINRUN (2) frames in a row, so the frame where a body turns is free. A planned look over the shoulder: contacts event {"kind": "lookback", "char": .., "f0": .., "f1": ..}.
 Limits set by eye on J1 and J4c; it cannot run on a Rick video (needs the 3D scene). Result line: FACEDIR OK / FAIL / NOT RUN."""
 import bpy, re, sys, os, json
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rigread as rr, beancard
-MINRUN = int(os.environ.get('MINRUN', 4)); EDGE, PLAIN, _ART, _ASYM = .25, .1, {}, {}
+MINRUN = int(os.environ.get('MINRUN', 2)); EDGE, PLAIN, _ART, _ASYM = .25, .1, {}, {}
 def facing(name):
     m = re.search(r'@([A-Z]+)', name); t = m.group(1) if m else 'F'; return 1 if t.endswith('R') else -1 if t.endswith('L') else 0
 def coat(name):

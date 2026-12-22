@@ -4,7 +4,7 @@ Looks at both drawn arms on EVERY frame as the camera sees them: 12 points from 
   JUMP    a part of the arm moves > .4 HW in one frame with no frames before or after that lead into it (Rick's fast hands always have in-betweens)
   MORPH   in one frame the drawn arm gets > 18 % longer or shorter, > 30 % thicker or thinner, or its bend flips to the other side
   BLINK   the arm is gone for 1-4 frames, or shows for 1-4 frames, while the person stays on screen
-  SAMEWAY both arms reach out past the same side of a body that is not in profile, bent the same way, for > 12 frames, and at most one of them has a job
+  SAMEWAY on a body that is not in profile both elbows stick out to the same side (> .12 HW each), or both hands reach out past the same side, for > 12 frames, and at most one of them has a job
 A frame on which the body card turns is a legal cut for JUMP and MORPH, not for BLIP and BLINK.
 Limits by eye; a fast Rick gesture steps up to about .5 HW per frame with in-betweens (Q18).
   python bpyrun.py -- X.blend armjump.py OUT.json [--contacts C.json] [--shots S01,...]
@@ -38,7 +38,7 @@ for S, (f0, f1) in sorted(R.shots().items()):
                 ax = t.mean(1); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ax, axis=0), axis=1))]; ix = [int(np.argmin(abs(d - q))) for q in np.linspace(0, d[-1], 12)]
                 p = (scr(ax[ix]) - mid) @ B.T * k; e = [(scr(t[i]) @ np.array([-(v := scr(ax[[max(i - 1, 0), min(i + 1, len(ax) - 1)]]))[1, 1] + v[0, 1], v[1, 0] - v[0, 0]]) / (np.linalg.norm(v[1] - v[0]) + 1e-9)) for i in ix[4:8]]
                 ch = p[-1] - p[0]; q = p - p[0]; bow = float((ch[0] * q[:, 1] - ch[1] * q[:, 0])[np.argmax(abs(ch[0] * q[:, 1] - ch[1] * q[:, 0]))] / (ch @ ch + 1e-9))
-                row[s] = dict(p=p, len=float(np.linalg.norm(np.diff(p, axis=0), axis=1).sum()), thick=float(np.median([np.ptp(x) for x in e])) * k, bow=bow, ch=float(np.linalg.norm(ch)))
+                row[s] = dict(p=p, len=float(np.linalg.norm(np.diff(p, axis=0), axis=1).sum()), thick=float(np.median([np.ptp(x) for x in e])) * k, bow=bow, side=float((lambda v: v[np.argmax(np.linalg.norm(v, axis=1))][0])(q - np.outer(q @ ch, ch) / (ch @ ch + 1e-9))), ch=float(np.linalg.norm(ch)))
 F = []
 def bad(k, who, fr, what): F.append(dict(kind=k, who=who, frames=[int(x) for x in fr], what=what))
 for c, rows in T.items():
@@ -70,8 +70,9 @@ for c, rows in T.items():
         r = rows[f]
         if r.get('1') and r.get('-1') and not 75 <= abs(r['yaw']) <= 105 and not (job(c, '1', f) and job(c, '-1', f)):
             u, v = r['1'], r['-1']; hx = [q['p'][-1][0] for q in (u, v)]
-            if hx[0] * hx[1] > 0 and min(abs(x) for x in hx) > .6 * r['half'] and max(abs(x) for x in hx) > r['half'] and (u['bow'] * v['bow'] > 0 or min(abs(u['bow']), abs(v['bow'])) < .05): z.append(f)
-    if len(z) > 12: bad('SAMEWAY', c, z, 'both hands on his screen-%s side' % ('right' if rows[z[0]]['1']['p'][-1][0] > 0 else 'left'))
+            if u['side'] * v['side'] > 0 and min(abs(u['side']), abs(v['side'])) > .12: z.append(f)      # both elbows stick out to the same side of the picture
+            elif hx[0] * hx[1] > 0 and min(abs(x) for x in hx) > .6 * r['half'] and max(abs(x) for x in hx) > r['half'] and (u['bow'] * v['bow'] > 0 or min(abs(u['bow']), abs(v['bow'])) < .05): z.append(f)
+    if len(z) > 12: bad('SAMEWAY', c, z, 'both arms go to the %s of the picture' % ('right' if (rows[z[0]]['1']['side'] if rows[z[0]]['1']['side'] * rows[z[0]]['-1']['side'] > 0 else rows[z[0]]['1']['p'][-1][0]) > 0 else 'left'))
 st = R.finish('ARMJUMP', F, seen, '%d people, %d person-frames, %d faults' % (len(T), seen, len(F)))
 for x in sorted(F, key=lambda x: (x['who'], x['frames'][0])): print('  ', x['kind'], x['who'], R.spans(x['frames'], 6), x['what'])
 json.dump(dict(state=st, faults=F), open(OUTJ, 'w')); sys.stdout.flush(); os._exit(0)      # pip bpy crashes while shutting down after reading curve meshes

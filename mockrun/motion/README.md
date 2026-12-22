@@ -12,3 +12,12 @@ Pipeline (cloud: pip bpy==4.2.0 on python3.11; PC: Blender 4.2 -b X.blend -P scr
 4. `contactevents.py PROBE.json contacts.json OUT.json` -> track A audio events (step/grab/release).
 5. `stillstrip.py` before/after stills (FOLLOW=char gives a labelled CHECK camera).
 Thresholds marked INFERRED are replaced by track Q's Rick bands (Q3, Q5, Q9a/b) before they gate.
+
+## Limb and movement checks (owner's notes of Dec 22 02:31Z), one command: `limbchecks.sh X.blend CONTACTS.json [OUTDIR]`
+- `armlayer.py` far arm behind the body, near arm in front, nothing half in and half out; `armjump.py` one-frame jumps, morphs, blinks, both arms bent the same way.
+- `movecheck.py` wholebody, armswing, selfmove, bracecheck, gripcheck, footlevel, walkbounce, looseparts (one read of the blend; `--only a,b`).
+- `insertcheck.py` key in keyhole: position, turn, size, shape; `twohandcheck.py` one hand per job.
+- They read the evaluated scene through the camera (`rigread.py`). They cannot run on a Rick video: limits come from his measured numbers where the header says so, the rest are set by eye.
+- Contacts they need: every hand that holds, pushes or pulls something is an event {shot, char, hand, prop, grab, release, kind}. Extras: `"far": true` (a far arm that must show in a push),
+  `"light": true` (a push without body weight), `"into": name` (a hand working inside something), kind `"pull"` (the hand must be on the handle).
+- FAIL = seen on screen. NOT RUN = nothing of that kind in the blend, or a person the checks could not read. Neither is a pass.

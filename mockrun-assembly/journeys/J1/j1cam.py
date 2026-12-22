@@ -26,9 +26,9 @@ KEYS = [
  (153, Z(m, .95, .10), 3.7, -4, 'cut'), (158, Z(m, .95, .08), 3.6, -4, 'io'), (162, Z(m, .97, .0), 3.2, -2, 'io'), (174, Z(m, mf.z - m.z - .02, -.09), 1.85, -1, 'out'), (199, Z(m, mf.z - m.z - .02, -.09), 1.75, 0, 'io'),   # the spoon; both soldiers guard the gate behind him, faces to us
  (201, Vector((.85, 1.6, 2.7)), 8.6, 6, 'cut'), (260, Vector((1.05, 1.6, 2.5)), 7.8, 9, 'io'),   # 'closed every monastery': wide, sky over the wall, the soldiers march out
  # S03: No / No / No = three snap punch-ins from the town side (gate set d2a1abd7: hill town and sky); room top right for the thought bubbles
- (261, W(1.12, 62, .32), 2.9, 62, 'cut'), (272, W(1.12, 62, .30), 2.75, 62, 'io'),
- (276, W(1.14, 62, .24), 2.05, 62, 'out'), (300, W(1.16, 62, .28), 2.65, 62, 'io'), (305, W(1.14, 62, .22), 1.95, 62, 'out'), (323, W(1.18, 61, .28), 2.65, 61, 'io'),
- (328, W(1.14, 61, .22), 1.95, 61, 'out'), (347, W(1.13, 60, .22), 1.88, 60, 'io'),
+ (261, W(1.12, 62, .24), 2.9, 62, 'cut'), (272, W(1.12, 62, .22), 2.75, 62, 'io'),
+ (276, W(1.14, 62, .15), 2.05, 62, 'out'), (300, W(1.16, 62, .16), 2.65, 62, 'io'), (305, W(1.14, 62, .12), 1.95, 62, 'out'), (323, W(1.18, 61, .08), 2.65, 61, 'io'),
+ (328, W(1.14, 61, .14), 1.95, 61, 'out'), (347, W(1.13, 60, .14), 1.88, 60, 'io'),
  # S04: house side, creep to the head, snap on the spoon tap
  (348, W(.98, -38), 2.7, -38, 'cut'), (369, W(1.0, -37), 2.5, -37, 'io'), (375, W(mf.z - m.z, -37, mf.x - m.x), 2.05, -37, 'out'), (400, W(mf.z - m.z - .03, -35, mf.x - m.x), 1.98, -35, 'io'),
  # S05: town side: dive to the recipe, hold on it, ease up to face + chest for the tuck-back

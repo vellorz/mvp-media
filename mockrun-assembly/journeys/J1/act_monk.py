@@ -206,6 +206,7 @@ for w in (-1, 1):
             k_ = max(0., min(1., (f - 412) / 3., (427 - f) / 2.), min(1., (f - 456) / 2., (464 - f) / 2.)); E = E.lerp(S + Vector((-.125, 0, -.085)), k_)
         if (H - S).length > .343: LOG.append((f, w, round((H - S).length, 3)))
         yh = y - .034 if q[1] > .2 or nr == w or nr == 0 else y
+        if 429 <= f <= 457: yh = min(yh, -.086) - .022                                                      # mittens clear of the paper they hold
         for o, v, yy in ((ap, S, -.022 if y < 0 else .02), (b1, E + (S - E) * .22, y), (b2, E + (H - E) * .22, y), (h3, H, yh)): K[o].append((v.x, yy, v.z))
     for o, v in K.items(): new_keys(o, 'location', FR_, v)
     show = {f for f in FR_ if near(f) in (0, w)}

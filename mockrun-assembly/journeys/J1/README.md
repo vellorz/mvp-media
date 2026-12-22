@@ -1,3 +1,9 @@
+# J1 v4 (Dec 22, owner notes of 02:31Z)
+All acting is posed by hand on the finished v3 blend. `run_v4.sh BASE OUT` builds it in about 2 minutes: camera (j1cam, travel_k, K's k_j1cam), act_soldiers.py (doors, key, iron ring, second monastery f215-260), act_monk.py (f97-467), bubbles, shadowfix, foliage last. `FOL=""` leaves the trees out: same acting, previews much faster.
+Inputs outside git: BASE = output of J1_chain.sh, FC = monkfaces.py output, SF = bareheads.py output.
+Don't run limbfix/armpose on it. Names: legs `_actleg/_actfoot`, spoon `spoon_act`, key `KEY2`, paper `recipe_act`, ring `J1_gate_ring`. Contacts: J1.contacts.json. Sound frames: sounds_v4.json.
+Checks (Dec 22): facedir OK, headseat PASS, coplanar PASS, linkfix PASS, propground OK, wholebody OK; armlayer 6 single frames in quick turns; armjump lists quick swings M judged fine; attachcheck gave no result line. Not run yet: seamcheck, setmatch, lightonchar, viewcheck.
+
 # J1: gate shots S01-S05 (f0-466), one camera journey on cam_S01
 - `J1_out.blend` packed, ready to render. cam_S02..S05 and CHR_/SHC_S02..S05 are aliases of the S01 ones for the per-shot PC driver.
 - `J1.contacts.json` contacts (gate push f18-40, key f63-101, spoon taps f374 + f380, belly pat, recipe). Gate slam = f46.

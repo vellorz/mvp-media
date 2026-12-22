@@ -21,7 +21,7 @@ for g in filter(None, (arg('--act', '') or '').split(',')): q = g.split(':'); GI
 def ease(q): q = max(0., min(1., q)); return q * q * (3 - 2 * q)
 def act(f, h0, h1, rel):
     """lean factor over time: hand starts h0, arrives h1, is done at rel (1 = ACT degrees toward the target)"""
-    s = h0 - 3; p = PREP / ACT
+    s = h0 - 3; p = PREP / max(ACT, .01)
     if f < s - 4 or f > rel + 10: return 0.
     if f < s: return -p * ease((f - s + 4) / 4)
     if f <= h1: return -p + (1.18 + p) * ease((f - s) / max(3, h1 - s))

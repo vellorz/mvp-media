@@ -18,7 +18,7 @@ def W(z, yaw, off=0.0): y = math.radians(yaw); return Vector((m.x + math.cos(y) 
 sR = pos('S01_soldier', 262)
 KEYS = [
  # S01: both leaves and both soldiers, push with the swing, crash on the slam, then the key insert
- (0,   Vector((0.0, 2.5, 1.55)), 6.0, 4, 'io'), (38, Vector((0.0, 2.7, 1.42)), 5.6, 5, 'io'), (59, Vector((0.02, 2.8, 1.12)), 4.2, 5, 'io'),
+ (0,   Vector((0.0, 2.5, 1.38)), 5.3, 4, 'io'), (38, Vector((0.0, 2.7, 1.28)), 5.0, 5, 'io'), (59, Vector((0.02, 2.8, 1.12)), 4.2, 5, 'io'),
  (64, Vector((0.05, 2.8, 1.02)), 3.3, 5, 'out'), (69, Vector((0.08, 2.8, 1.02)), 3.2, 6, 'io'),
  (80, Vector((lock.x - .20, 3.2, lock.z + .06)), 1.55, 35, 'io'), (96, Vector((lock.x - .18, 3.2, lock.z + .06)), 1.35, 36, 'io'), (107, Vector((lock.x - .28, 3.1, lock.z + .08)), 1.8, 24, 'io'),      # the key goes in, turns; back off so his face turns to us
  # Owner 22:30Z: 15 s must not stay on one gate view. Hard cuts round the monk (track K, Rick: 6-11 backgrounds in the first 16 s, none > 7.25 s)

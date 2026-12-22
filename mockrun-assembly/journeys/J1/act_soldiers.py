@@ -10,6 +10,17 @@ sys.path.insert(0, os.environ.get('J1DIR', HERE)); from actlib import *
 a = [x for x in sys.argv[1:] if x != '--']; KIT, FD, OUT = a[:3]
 F0, F1, END = 0, 467, 261; FR = list(range(F0, F1 + 1)); cam = O['cam_S01']; ease = lambda u: (lambda u: u * u * (3 - 2 * u))(max(0., min(1., u)))
 P38, SLAM = 38, 60
+# ---- S02 f215-260: another monastery by the sea is boarded up (set: track S, coast.py). The left soldier's rig plays that soldier
+COAST = a[3] if len(a) > 3 else None; C0, C1 = 215, 261
+if COAST:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(COAST)))); import coast
+    coast.install(os.path.abspath(COAST), at=(0, -400, 0), frames=(C0, C1 - 1)); bpy.context.view_layer.update(); cd = cam.data; act, dact = cam.animation_data.action, cd.animation_data.action
+    def setk(ac, path, i, f, v):
+        fc = ac.fcurves.find(path, index=i); k = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .1), None) or fc.keyframe_points.insert(f, v); k.co[1] = v; k.interpolation = 'LINEAR'
+    for f in range(C0, C1):
+        V = 5.5 * (1 - .03 * (f - C0) / (C1 - C0)); aim = Vector((-.74, -400.2, 1.42)); y_ = rad(15); D = 5.0; loc = aim + Vector((math.sin(y_), -math.cos(y_), 0)) * D
+        for i in range(3): setk(act, 'location', i, f, loc[i]); setk(act, 'rotation_euler', i, f, (rad(90), 0, y_)[i])
+        setk(dact, 'lens', 0, f, cd.sensor_width * D / V)
 
 # ---- doors
 HINGE = {'R': Vector((1.6, 3.55, 0)), 'L': Vector((-1.6, 3.55, 0))}; LEAF = {'R': O['GATE_leafR'], 'L': O['GATE_leafL']}
@@ -67,7 +78,7 @@ kroot = bpy.data.objects.new('KEY2', None); link(kroot, bodylike); kroot.rotatio
 for o in kp: o.parent = kroot; vis(o, set(range(0, END)))
 
 # ---- roots
-RP = 1.10; Z = {}
+RP = 1.28; Z = {}
 def gnd(p, step=.02):
     k = (round(p.x / step), round(p.y / step))
     if k not in Z: Z[k] = ground(p.x, p.y)
@@ -214,7 +225,30 @@ for f in FR:
     if prev and prev.dot(q) < 0: q.negate()
     qs.append(tuple(q)); prev = q
 keys(kroot, 'location', FR, [tuple(KK[f]) for f in FR]); keys(kroot, 'rotation_quaternion', FR, qs)
-ACT['R'].build(PR, range(0, END)); ACT['L'].build(PLl, range(0, END))
+if COAST:
+    B, ham = ACT['L'], O['COAST_hammer']; N0 = Vector((-.731, -400.19, 1.141)); HL_ = .265; HITS = (223, 232, 241, 249)
+    p0 = gnd(Vector((-1.27, -400.42, 0))); FB = {-1: gnd(Vector((-1.45, -400.50, 0))), 1: gnd(Vector((-1.06, -400.36, 0)))}          # one foot up on the step
+    def blow(f):
+        """0 = hammer on the nail, 1 = drawn back over the shoulder"""
+        if f >= HITS[-1]: return 0.
+        n = next(h for h in HITS if h > f or h == f); u = (f - (n - 9)) / 9.
+        return 0. if f == n else ease(min(1, max(0, u) / .62)) if u < .66 else 1 - ((u - .66) / .34) ** 2
+    HQ, HK = [], []; dirh = lambda x, z: Vector((x, 0, z)).normalized()
+    def hq(shaft, face): z = shaft.normalized(); y = (face - z * face.dot(z)).normalized(); return Matrix((y.cross(z), y, z)).transposed().to_quaternion()
+    q_hit, q_up = hq(Vector((.92, .0, .38)), Vector((0, 1, 0))), hq(Vector((-.80, -.25, .45)), Vector((.4, -.9, .1))); q_mid, q_rest = hq(Vector((.25, -.92, .12)), Vector((.9, .3, 0))), hq(Vector((.25, -.05, -.97)), Vector((.9, .3, 0))); ghit = N0 - Vector((.92, 0, .38)).normalized() * HL_ + Vector((0, -.035, 0))
+    for f in range(C0, C1):
+        k = blow(f); hit = any(0 <= f - h < 3 for h in HITS); last = f > HITS[-1] + 2; b = (.02 - .06 * k, -.045 + .035 * k - (.02 if hit else 0), 9 - 17 * k); h = (.02 - .02 * k, -.02 + .025 * k, 2 + 7 * k)
+        d = dict(PLl[f]); d.update(pos=p0, body=b, yaw=60 if not last or f < HITS[-1] + 5 else 30, foot=FB, lift={-1: (0., .03 * (1 - k)), 1: (0., 0.)}, arm=.21, low=k < .5, face='smug_grin' if last else 'effort' if hit else 'determined')
+        if last: e_ = ease((f - HITS[-1] - 2) / 5.); b = (.02 - .03 * e_, -.04 + .03 * e_, 9 - 12 * e_); h = (.0, .01 * e_, 2 - 8 * e_)
+        d['body'], d['head'] = b, h; ups = B.world(f, p0, B.from_body(Vector((-.27, -.12, .15)), b)); g_ = ghit.lerp(ups, k) + Vector((0, -.12 * math.sin(math.pi * k), -.05 * math.sin(math.pi * k))); q_ = q_hit.slerp(q_mid, k * 2) if k < .5 else q_mid.slerp(q_up, k * 2 - 1)      # a flat swing from the side, so hand and hammer never pass his face
+        if last: e2 = ease((f - HITS[-1] - 2) / 6.); g_ = ghit.lerp(B.world(f, p0, B.from_body(Vector((-.12, -.09, -.03)), b)), e2); q_ = q_hit.slerp(q_mid, e2 * 2) if e2 < .5 else q_mid.slerp(q_rest, e2 * 2 - 1)
+        since = min([f - h_ for h_ in HITS if f >= h_] or [99]); hop = .06 * math.sin(math.pi * min(1, since / 6.)) if since < 6 else 0; d['hat'] = (0., hop, -6 - 9 * (hop / .06))
+        X, Y = B.axes(f, p0); d['hand'] = {-1: tuple(g_ - Y * .03), 1: (.12, -.02)}; PLl[f] = d; HK.append(tuple(g_)); HQ.append(tuple(q_))
+    ham.parent = None; ham.rotation_mode = 'QUATERNION'; ham.scale = (1.15,) * 3; keys(ham, 'location', list(range(C0, C1)), HK); keys(ham, 'rotation_quaternion', list(range(C0, C1)), HQ)
+    nail = O['COAST_nail_0']; mw = nail.matrix_world.copy(); nail.parent = None; nail.matrix_world = mw; outby = lambda f: .042 * (1 - sum(f >= h_ for h_ in HITS) / 4.); keys(nail, 'location', list(range(C0, C1)), [tuple(mw.translation + Vector((0, -outby(f), 0))) for f in range(C0, C1)])
+SHOWR = [f for f in range(0, END) if not (COAST and C0 <= f < C1)]
+for o in kp: vis(o, set(SHOWR))
+ACT['R'].build(PR, SHOWR); ACT['L'].build(PLl, range(0, END))
 hr = O['S01_soldier_h3-1_hand']
 
 # ---- slam dust: soft cream puffs in the cast's flat style, along the foot of the doors and the seam (the old dust cards smeared black)
@@ -247,5 +281,5 @@ for q in Q_:
     if prev and prev.dot(q) < 0: q = -q
     qs.append(tuple(q)); prev = q
 keys(ring, 'location', FR, [tuple(p) for p in L_]); keys(ring, 'rotation_quaternion', FR, qs)
-json.dump({'slam': SLAM, 'cap_land': 68, 'ring_drop': 82, 'ring_flat': RF1 + 5, 'key_in': 84, 'key_turn': 91, 'key_out': 102, 'key_toss': 186, 'key_catch': 195, 'claps': [167, 170, 175]}, open(os.path.splitext(OUT)[0] + '.sounds.json', 'w'))
+json.dump({'slam': SLAM, 'cap_land': 68, 'ring_drop': 82, 'ring_flat': RF1 + 5, 'key_in': 84, 'key_turn': 91, 'key_out': 102, 'key_toss': 186, 'key_catch': 195, 'claps': [167, 170, 175], 'hammer': list(HITS) if COAST else []}, open(os.path.splitext(OUT)[0] + '.sounds.json', 'w'))
 bpy.context.view_layer.update(); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('ACT_SOLDIERS_OK', OUT)

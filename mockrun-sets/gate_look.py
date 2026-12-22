@@ -37,7 +37,7 @@ def ashlar(m):
     comb = N.new('ShaderNodeCombineXYZ')  # wall runs along X, up Z -> brick UV = (x, z)
     L.new(sep.outputs['X'], comb.inputs['X']); L.new(sep.outputs['Z'], comb.inputs['Y'])
     br = N.new('ShaderNodeTexBrick'); br.offset = 0.5
-    br.inputs['Color1'].default_value = (0.50, 0.43, 0.33, 1); br.inputs['Color2'].default_value = (0.37, 0.32, 0.25, 1)   # S: softer, warmer (0.47 grey read as a cold brick wall)
+    br.inputs['Color1'].default_value = (0.407, 0.438, 0.508, 1); br.inputs['Color2'].default_value = (0.303, 0.326, 0.378, 1)   # S: same lightness, cool grey: Rick's shaded stone is Lab b -3, the warm stone gave +15 (set-look, Dec 21)
     br.inputs['Mortar'].default_value = (0.016, 0.015, 0.014, 1); br.inputs['Scale'].default_value = 1.0
     br.inputs['Mortar Size'].default_value = 0.02; br.inputs['Mortar Smooth'].default_value = 0.3
     br.inputs['Bias'].default_value = 0.0; br.inputs['Brick Width'].default_value = 0.85; br.inputs['Row Height'].default_value = 0.40   # S: monastery ashlar, not brick

@@ -81,6 +81,51 @@ def meadow_mat():
     L.new(nz.outputs['Fac'], r.inputs['Fac']); L.new(r.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.95
     return m
 
+def courtyard(limew, lime, roof):
+    """cloister behind the gate, seen while the leaves stand open (S01 f0-45). The old floor began 4 m behind the wall and
+    floated over nothing, with the hill's cut edge beside it (draft fault R6)."""
+    CY = WY + 14.6                                             # face of the arcade across the court
+    S.box('gt_court', (3.0, (WY + 0.66 + CY + 4) / 2, -0.05), (28, CY + 4 - WY - 0.66, 0.1), rick_paving.slabs(bpy.data.materials.new('gt_courtflags')))
+    # two lawns with stone kerbs either side of the middle path, a stone well with a wooden frame in line with the gate
+    for sx in (-1, 1):
+        S.box('gt_lawn', (sx * 3.0, WY + 9.6, 0.04), (3.2, 5.6, 0.10), bpy.data.materials['gt_meadow'])
+        for ky in (-1, 1): S.box('gt_lawnkerb', (sx * 3.0, WY + 9.6 + ky * 2.88, 0.06), (3.56, 0.17, 0.16), lime, 0.02)
+        for kx in (-1, 1): S.box('gt_lawnkerb2', (sx * 3.0 + kx * 1.69, WY + 9.6, 0.0595), (0.17, 5.58, 0.157), lime, 0.02)
+    WX, Wy = 0.0, WY + 9.6
+    w_ = S.lathe('gt_well', [(0.74, 0.0), (0.74, 0.12), (0.62, 0.14), (0.62, 0.72), (0.72, 0.76), (0.72, 0.88), (0.50, 0.88), (0.50, 0.40), (0.002, 0.38)], (WX, Wy, 0.0), lime, 32)
+    wd = M.planks('gt_wellwood', (0.30, 0.17, 0.08), axis='Z'); iron_ = M.flat('gt_iron', (0.07, 0.075, 0.075), 0.45, 0.7)
+    wk = [S.box('gt_well_post', (WX + sx * 0.61, Wy, 1.62), (0.10, 0.10, 1.50), wd, 0.008) for sx in (-1, 1)]
+    wk += [S.box('gt_well_beam', (WX, Wy, 2.42), (1.52, 0.13, 0.13), wd, 0.008), S.cyl('gt_well_rope', (WX, Wy, 1.95), 0.012, 0.86, M.cloth('st_rope', (0.50, 0.38, 0.22)), 8),
+           S.cyl('gt_well_bucket', (WX, Wy, 1.39), 0.13, 0.27, wd, 16, r2=0.16), S.cyl('gt_well_hoop', (WX, Wy, 1.47), 0.162, 0.03, iron_, 20)]
+    S.adopt(w_, *wk)
+    # arcade: wall with five round arches on a low plinth, dark walk behind, storey with windows, tiled roof
+    wall = S.box('gt_cloister', (1.0, CY + 0.25, 3.0), (18.0, 0.5, 6.0), limew); r_ = 0.95; sp_ = 2.05
+    for q in range(5):
+        ax = (q - 2) * 3.0
+        me = bpy.data.meshes.new('gt_cloistercut'); bm = bmesh.new(); pts = [(-r_, -0.2), (r_, -0.2)] + [(r_ * math.cos(math.pi * t / 20), sp_ + r_ * math.sin(math.pi * t / 20)) for t in range(21)]
+        f = [bm.verts.new((ax + x, CY - 0.4, z)) for x, z in pts]; b = [bm.verts.new((ax + x, CY + 0.9, z)) for x, z in pts]; n = len(pts)
+        bm.faces.new(f); bm.faces.new(list(reversed(b)))
+        for t in range(n): bm.faces.new((f[t], b[t], b[(t + 1) % n], f[(t + 1) % n]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('gt_cloistercut', me); S.link(o); o.hide_render = True; o.hide_viewport = True
+        md = wall.modifiers.new('arch', 'BOOLEAN'); md.object = o; md.operation = 'DIFFERENCE'; md.solver = 'EXACT'
+        for t in range(9):   # arch ring stones, 3 cm proud
+            a0, a1 = math.pi * t / 9 + 0.008, math.pi * (t + 1) / 9 - 0.008; me = bpy.data.meshes.new('gt_cloisterring')
+            vs = [(ax - rr * math.cos(a), y, sp_ + rr * math.sin(a)) for y in (CY - 0.03, CY + 0.10) for a, rr in ((a0, r_ - 0.015), (a1, r_ - 0.015), (a1, r_ + 0.24), (a0, r_ + 0.24))]
+            me.from_pydata(vs, [], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]); me.materials.append(lime); S.link(bpy.data.objects.new('gt_cloisterring', me))
+    fr = M.flat('gt_cloisterframe', (0.80, 0.77, 0.68), 0.8); gl = M.flat('gt_cloisterglass', (0.12, 0.16, 0.20), 0.25); sh = M.planks('gt_cloistershut', (0.06, 0.20, 0.12), board=0.09)
+    for q in range(5):
+        x = (q - 2) * 3.0; g = S.box('gt_cwin', (x, CY - 0.012, 4.55), (0.80, 0.030, 1.10), gl); gk = [S.box('gt_cwin_bar', (x, CY - 0.034, 4.55), (0.05, 0.022, 1.10), fr), S.box('gt_cwin_bar2', (x, CY - 0.0335, 4.62), (0.80, 0.020, 0.05), fr)]
+        for sx in (-1, 1):
+            gk.append(S.box('gt_cwin_side', (x + sx * 0.45, CY - 0.03, 4.55), (0.11, 0.07, 1.12), fr, 0.006)); gk.append(S.box('gt_cwin_shutter', (x + sx * 0.76, CY - 0.024, 4.55), (0.46, 0.045, 1.12), sh, 0.004))
+        gk.append(S.box('gt_cwin_head', (x, CY - 0.032, 5.17), (1.06, 0.075, 0.12), fr, 0.006)); gk.append(S.box('gt_cwin_sill', (x, CY - 0.06, 3.93), (1.10, 0.13, 0.11), fr, 0.006)); S.adopt(g, *gk)
+    S.box('gt_cloisterband', (1.0, CY - 0.04, 3.45), (18.0, 0.10, 0.14), lime, 0.01); S.box('gt_cloistercorn', (1.0, CY + 0.18, 6.08), (18.2, 0.86, 0.18), lime, 0.02)
+    S.box('gt_cloisterback', (1.0, CY + 3.2, 1.7), (18.0, 0.2, 3.4), M.plaster('gt_cloisterin', (0.46, 0.33, 0.20))); S.box('gt_cloisterceil', (1.0, CY + 1.85, 3.42), (18.0, 2.6, 0.12), M.flat('gt_cloisterbeam', (0.16, 0.10, 0.06), 0.9))
+    me = bpy.data.meshes.new('gt_cloisterroof'); me.from_pydata([(-8.2, -0.35, 0), (10.2, -0.35, 0), (10.2, 4.2, 1.9), (-8.2, 4.2, 1.9)], [], [(0, 1, 2, 3)]); me.materials.append(roof)
+    o = bpy.data.objects.new('gt_cloisterroof', me); o.location = (0, CY, 6.22); S.link(o); o.modifiers.new('sol', 'SOLIDIFY').thickness = 0.06
+    # left side of the court: the gate block's end wall runs on to the arcade
+    S.box('gt_courtside', (-6.6, (WY + 6.0 + CY) / 2, 3.0), (0.6, CY - WY - 6.0 + 0.2, 6.0), limew); S.box('gt_courtsidecap', (-6.6, (WY + 6.0 + CY) / 2, 6.06), (0.8, CY - WY - 6.0 - 0.6, 0.14), lime, 0.02)
+    S.box('gt_courtreturn', (-5.6, WY + 5.95, 3.0), (1.5, 0.5, 5.98), limew)
+
 def open_side(limew, lime, roof):
     """left of the gate block the high wall stops at a low parapet: town on a green hill and sky behind it, so a
     three-quarter camera has depth behind the monk instead of 12 s of gate wood (draft fault L5)."""
@@ -104,7 +149,7 @@ def open_side(limew, lime, roof):
         for (a, za), (b, zb) in zip(prof, prof[1:]):
             if d <= b: t = max(0.0, (d - a) / (b - a)); return za + (zb - za) * t
         return prof[-1][1]
-    A0, A1 = 8, 112; vs, fs = [], []; n = A1 - A0 + 1
+    A0, A1 = 27, 112; vs, fs = [], []; n = A1 - A0 + 1
     def pt(a, d): r_ = math.radians(a); return (-math.sin(r_) * d, WY + math.cos(r_) * d)
     ds = [9, 16, 25, 32, 40, 48, 55, 63, 72, 82, 92, 106, 120, 150]
     for d in ds:
@@ -119,7 +164,7 @@ def open_side(limew, lime, roof):
     rf = M.flat('gt_townroof', (0.56, 0.17, 0.06), 0.8); tr = M.flat('gt_towntree', (0.08, 0.20, 0.07), 0.9)
     rt = random.Random(21)
     for d in (46, 59, 73, 88, 104):
-        a = 14.0 + rt.uniform(0, 4)
+        a = 30.0 + rt.uniform(0, 4)
         while a < 106:
             w = rt.uniform(5.5, 9); h = rt.uniform(5, 9.5); da = math.degrees(w / d); dd = d + rt.uniform(-2, 2); x, y = pt(a + da / 2, dd); z = hz(dd) - 0.9
             rz = math.radians(a + da / 2)
@@ -164,7 +209,7 @@ def build():
     S.box('gt_threshold', (0, WY - 0.35 + RC / 2, 0.06), (GW + 1.4, 0.9 + RC, 0.12), lime, 0.02)
     # behind the gate: an open sunny courtyard (Rick #22: every opening shows something behind it); the leaf gap is
     # covered by the right leaf's batten, and the leaves can swing inward without hitting a back plate
-    S.box('gt_court', (0, WY + 13.0, -0.06), (40, 18, 0.1), setts)
+    courtyard(limew, lime, roof)
     gp = S.box('gt_sillgap', (0, WY + RC - 0.075, 0.125), (GW - 0.1, 0.03, 0.012), M.flat('gt_gapdark', (0.02, 0.018, 0.015), 0.9)); gp['crevice'] = True   # dark line where the leaves meet the sill
     # monastery wall with the arch cut, crenel-less coping, buttresses
     wall = S.box('gt_wall', (7.5, WY + 0.6, 3.1), (25, 1.2, 6.2), limew)   # 6.2 m (was 8): far mountains show over it (Rick #22)
@@ -421,6 +466,9 @@ def build():
     fd = bpy.data.lights.new('GT_fill', 'AREA'); fd.energy = 480; fd.color = (0.62, 0.74, 1.0); fd.size = 30
     fo = bpy.data.objects.new('GT_fill', fd); fo.location = (6, -25, 14); fo.rotation_euler = (math.radians(65), 0, math.radians(10)); S.link(fo, S.coll('LIGHTS'))
     t = so.copy(); t.data = so.data.copy(); t.name = 'GT_sun_CHR'; S.link(t, S.coll('LIGHTS')); t.hide_render = True; so['chr_twin'] = t.name
+    # the low sun would leave the whole courtyard in the shade of parts that are never in frame with it: tower, roof, right house
+    for o in SET.objects:
+        if o.name.startswith(('gt_tower', 'gt_spire', 'gt_belfry', 'gt_roof', 'gt_house')) or (o.name.startswith('gt_cypress') and o.location.x > 0): o.visible_shadow = False
     # ---- FX
     # leaves and dust stay behind the actors (y > 0.9): one near the lens read as a kite in the sky, a white lump (Q62) and a leaf on
     # the monk's face (Q72)

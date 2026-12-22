@@ -12,4 +12,5 @@ $R 1.blend $W/8lsacm/charfix/bl_stance.py 2.blend $S/stance.json || true; step 2
 # legs only. No legjoin (it cancels the hop), no armpose / shouldergap --fix (s25_act.py owns the arms)
 n=2; for g in hipjoin legmatch kneefix walkjoin; do k=$((n+1)); $R $n.blend $M/$g.py $g.json --fix $k.blend || true; [ -s $k.blend ] || cp $n.blend $k.blend; n=$k; done
 $R $n.blend $M/farhide.py farhide.json --contacts ct.json --fix 7.blend || true; step 7.blend
-$PY $W/occupu/mockrun-sets/shadowfix.py 7.blend S25_v2.blend || true; step S25_v2.blend; echo RUN_S25_OK
+$R 7.blend $S/s25_feet.py 8.blend || true; step 8.blend
+$PY $W/occupu/mockrun-sets/shadowfix.py 8.blend S25_v2.blend || true; step S25_v2.blend; echo RUN_S25_OK

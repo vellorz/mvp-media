@@ -655,7 +655,7 @@ for k, f in enumerate(range(a15 + 2, f_eyes - 1, 4)): chew.append((f, 'squeeze' 
 chew += [(f_eyes - 1, 'surprise'), (f_eyes, 'starstruck')]
 face_seq(boy15, chew, b15)
 bh15 = boy15['objs']['S13_boy_h31']; b150 = bh15.location.copy(); up = b150 + Vector((-0.02, -0.11, 0.42))
-kloc(bh15, a15, up); kloc(bh15, f_eyes - 2, up); kloc(bh15, f_eyes + 3, up + Vector((0, 0, 0.05))); kloc(bh15, b15, up + Vector((0, 0, 0.03)))
+for f_, d_ in ((0, (0, 0, 0)), (4, (0, 0, .005)), (10, (.07, 0, -.20)), (16, (.08, 0, -.19)), (20, (.09, 0, -.12)), (25, (.08, 0, -.15)), (29, (.08, 0, -.15))): kloc(bh15, a15 + f_, up + Vector(d_))      # the tart comes down after the bite: chewing mouth and big eyes stay uncovered (Q)
 t15 = tart('J4_tart_S15', col13, bitten=True); hold(t15, bh15, (0.0, -0.012, 0.018 / BOYS))
 for o in [t15] + [c for c in t15.children_recursive if not c.name.endswith('_bitecut')]: key_hide(o, [(a15, b15)])
 CONTACTS.append({'shot': 'S15', 'char': 'S13_boy', 'hand': 'h31', 'prop': t15.name, 'grab': a15, 'release': b15 - 1, 'kind': 'hold'})

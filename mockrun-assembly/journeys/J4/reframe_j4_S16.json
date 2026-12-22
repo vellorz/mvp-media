@@ -1,0 +1,23 @@
+{
+ "reframes": [
+  {
+   "shot": "S16",
+   "f0": 1186,
+   "f1": 1211,
+   "objects": [
+    "S12_boy*"
+   ],
+   "keep_x": [
+    "S12_boy_d_*",
+    "S12_family3_d_*"
+   ],
+   "top": 0.6,
+   "bottom": 0.2,
+   "max_zoom": 1.0,
+   "min_zoom": 1.0,
+   "soft_in": 8,
+   "soft_out": 0,
+   "margin": 0.09
+  }
+ ]
+}

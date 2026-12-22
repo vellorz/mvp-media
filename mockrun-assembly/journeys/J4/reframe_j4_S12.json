@@ -2,7 +2,7 @@
  "reframes": [
   {
    "shot": "S12",
-   "f0": 955,
+   "f0": 966,
    "f1": 1002,
    "objects": [
     "S12_extra1*"
@@ -13,10 +13,11 @@
    "min_zoom": 1.0,
    "soft_out": 0,
    "keep_x": [
-    "S12_extra1_head",
-    "S12_extra2_head"
+    "S12_extra1_d_*",
+    "S12_extra2_d_*"
    ],
-   "soft_in": 8
+   "soft_in": 12,
+   "margin": 0.03
   }
  ]
 }

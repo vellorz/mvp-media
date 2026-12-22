@@ -14,7 +14,7 @@
   "hand": "h3-1",
   "prop": "spoon_S10",
   "grab": 845,
-  "release": 874,
+  "release": 875,
   "kind": "hold"
  },
  {
@@ -22,7 +22,7 @@
   "char": "S10_monk",
   "hand": "h3-1",
   "prop": "spoon_S10",
-  "grab": 874,
+  "grab": 875,
   "release": 888,
   "kind": "hold",
   "present": true

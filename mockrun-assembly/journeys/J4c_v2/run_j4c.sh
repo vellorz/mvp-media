@@ -35,5 +35,6 @@ s legpool1 $PY $S/legpool.py $D/tr.blend $D/lp1.blend S17; s legpool2 $PY $S/leg
 s light $RUN $D/lp2.blend $J/lightpass.py $S/lightonchar_pass.py $D/li.blend
 s shadow $PY $S/shadowfix.py $D/li.blend $D/sh.blend
 s pass $RUN $D/sh.blend $J/passlimit.py $D/final.blend
+$RUN $D/final.blend $CF/bl_facedir.py x --check 2>&1 | grep -aE 'FACEDIR' | tail -1
 s embed $RUN $D/final.blend $W/bq/checks/embed_inputs.py $D/act.contacts.json $N/camplan_j4c.json; fi
 echo RUN_DONE

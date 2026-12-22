@@ -456,12 +456,12 @@ for nm, (cx, cz, sx, sz) in {'top': (0, .43, 1.10, .07), 'bot': (0, -.43, 1.10, 
 CONTACTS.append({'shot': 'S12', 'char': 'S12_monk', 'hand': 'h31', 'prop': tr12.name, 'grab': F0, 'release': F1 - 1, 'kind': 'hold'})
 CONTACTS.append(dict(CONTACTS[-1], hand='h3-1'))
 # ---- shop man: S17 counts the line, S18 stops laughing ----
-shop = add_char('S12_shopman', 'shopman', 'S12', P_SHOP + Vector((0, 0, 0.018)), ['laugh', 'smug_laugh', 'talk_o', 'talk_D', 'surprise', 'grin', 'grin_closed_teeth', 'nervous', 'oh', 'stunned', 'blink', 'look_up', 'worried', 'neutral'])
+shop = add_char('S12_shopman', 'shopman', 'S12', P_SHOP + Vector((0, 0, 0.018)), ['laugh', 'smug_laugh', 'talk_o', 'talk_D', 'surprise', 'grin', 'grin_closed_teeth', 'stuck_grin', 'laugh_gone', 'nervous', 'oh', 'stunned', 'blink', 'look_up', 'worried', 'neutral'])
 show_char(shop, [(a17, b18)])
 turn_keys(shop, [(a17, 40), (1285, 40), (1295, 0), (1343, 0), (1349, -35), (b18, -35)], 'B')
 face_seq(shop, [(a17, 'laugh'), (1222, 'talk_o'), (1228, 'smug_laugh'), (1236, 'talk_D'), (1242, 'smug_laugh'), (1250, 'talk_o'), (1256, 'laugh'),
-                (1264, 'talk_D'), (1270, 'surprise'), (1282, 'blink'), (1285, 'grin'), (1312, 'grin_closed_teeth'), (1322, 'nervous'),
-                (f_stop, 'oh'), (1339, 'stunned'), (1346, 'blink'), (1349, 'worried')], F1)
+                (1264, 'talk_D'), (1270, 'surprise'), (1282, 'blink'), (1285, 'grin'), (1312, 'grin_closed_teeth'), (1322, 'stuck_grin'),
+                (f_stop, 'oh'), (1339, 'laugh_gone'), (1346, 'blink'), (1349, 'worried')], F1)
 bpy.ops.mesh.primitive_grid_add(x_subdivisions=8, y_subdivisions=8, size=0.16); cloth = bpy.context.object; cloth.name = 'J4_cloth_S18'
 cm = mat('J4_cloth', (0.92, 0.90, 0.84), 0.8); cloth.data.materials.append(cm)
 n_ = cm.node_tree.nodes; ck = n_.new('ShaderNodeTexChecker'); ck.inputs['Scale'].default_value = 6.0
@@ -473,23 +473,23 @@ CONTACTS.append({'shot': 'S18', 'char': 'S12_shopman', 'hand': 'h31', 'prop': cl
 
 # ---- boy: third day, he is back for more ----
 BOYS = 0.80
-boy = add_char('S12_boy', 'boyL', 'S12', G(P_MONK.x - 0.85, 1.30), ['happy', 'content', 'squeeze', 'starstruck', 'grin', 'blink'], scale=BOYS)
+boy = add_char('S12_boy', 'boyL', 'S12', G(P_MONK.x - 0.85, 1.30), ['happy', 'content', 'squeeze', 'best_ever', 'grin', 'blink'], scale=BOYS)
 show_char(boy, [(a17, b18)]); turn_keys(boy, [(a17, 30), (b18, 30)], 'A')
-face_seq(boy, [(a17, 'content'), (1217, 'squeeze'), (1221, 'content'), (1225, 'squeeze'), (1229, 'happy'), (1258, 'content'), (1264, 'squeeze'), (1270, 'starstruck')], F1)
+face_seq(boy, [(a17, 'content'), (1217, 'squeeze'), (1221, 'content'), (1225, 'squeeze'), (1229, 'happy'), (1258, 'content'), (1264, 'squeeze'), (1270, 'best_ever')], F1)
 bh = boy['objs']['S12_boy_h3-1']
 tbb = tart('J4_tart_boy_bitten', col12, bitten=True); hold(tbb, bh, (0.0, -0.012, 0.035 / BOYS))
 for o in [tbb] + [c for c in tbb.children_recursive if not c.name.endswith('_bitecut')]: key_hide(o, [(a17, b18)])
 CONTACTS.append({'shot': 'S17', 'char': 'S12_boy', 'hand': 'h3-1', 'prop': tbb.name, 'grab': a17, 'release': b18 - 1, 'kind': 'hold'})
 
 # ---- the line. One row per person: place, [(frame, yaw)], [(frame, face)]. Outfit and head come from queuecast.CAST (bl_queue.py) ----
-#   yaw < 0 looks to the door (screen left), > 0 down the street, 180 = his back to us. Only 1 and 3 look towards the monk.
+#   yaw < 0 looks to the door (screen left), > 0 down the street, 180 = his back to us. Only the first one looks at the monk (owner).
 QUEUE = [
  ((0.90, 1.20), [(a17, -40)], [(a17, 'eager'), (1234, 'happy'), (1262, 'eager'), (1284, 'happy')]),
  ((1.68, 1.45), [(a17, 10), (1262, 10), (1268, -10)], [(a17, 'neutral'), (1220, 'hmm_curly'), (1232, 'blink'), (1235, 'neutral'), (1262, 'skeptical'), (1278, 'blink'), (1281, 'neutral')]),
- ((2.46, 1.45), [(a17, -50), (1258, -50), (1266, 0)], [(a17, 'look_up'), (1230, 'surprise'), (1244, 'look_up'), (1266, 'sigh'), (1284, 'annoyed')]),
+ ((2.46, 1.45), [(a17, 15)], [(a17, 'look_up'), (1229, 'surprise'), (1242, 'look_up'), (1262, 'sigh'), (1284, 'annoyed')]),
  ((3.24, 1.45), [(a17, 45)], [(a17, 'talk_D'), (1216, 'talk_o'), (1220, 'happy'), (1226, 'talk_D'), (1231, 'talk_teeth'), (1236, 'talk_o'), (1241, 'happy'), (1250, 'talk_D'), (1255, 'talk_o'), (1259, 'laugh'), (1276, 'talk_D'), (1281, 'talk_o'), (1286, 'happy')]),
  ((4.02, 1.20), [(a17, -45)], [(a17, 'content'), (1222, 'closed_O'), (1240, 'happy'), (1258, 'laugh_squeeze'), (1284, 'content')]),
- ((4.80, 1.20), [(a17, 15)], [(a17, 'look_down'), (1236, 'hmm_curly'), (1244, 'look_down'), (1270, 'worried'), (1282, 'look_down')]),
+ ((4.80, 1.20), [(a17, 15)], [(a17, 'look_down'), (1236, 'hmm_curly'), (1244, 'look_down'), (1270, 'annoyed'), (1282, 'look_down')]),
  ((5.70, 1.20), [(a17, 180)], [(a17, 'neutral')]),
  ((6.55, 1.45), [(a17, 60)], [(a17, 'neutral'), (1240, 'blink'), (1243, 'neutral')])]
 KINDS = ['crowd1', 'crowd2', 'crowd3', 'crowd4', 'crowd5', 'crowd6', 'crowd1', 'crowd2']   # body cards; bl_queue.py swaps head and outfit

@@ -1,0 +1,74 @@
+[
+ {
+  "shot": "S12",
+  "char": "S12_monk",
+  "hand": "h31",
+  "prop": "J4_tray_S12",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S12",
+  "char": "S12_monk",
+  "hand": "h3-1",
+  "prop": "J4_tray_S12",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S18",
+  "char": "S12_shopman",
+  "hand": "h31",
+  "prop": "J4_cloth_S18",
+  "grab": 1297,
+  "release": 1337,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_boy",
+  "hand": "h3-1",
+  "prop": "J4_tart_boy_bitten",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_crowd6",
+  "hand": "h3-1",
+  "prop": "J4_coin0",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_crowd6",
+  "hand": "h3-1",
+  "prop": "J4_coin1",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_crowd6",
+  "hand": "h3-1",
+  "prop": "J4_coin2",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S18",
+  "char": "S12_shopman",
+  "prop": "J4_cloth_S18",
+  "kind": "drop",
+  "f0": 1338,
+  "land": 1352,
+  "surface": "stone"
+ }
+]

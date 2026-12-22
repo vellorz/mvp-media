@@ -61,7 +61,7 @@ def plan4(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         steps((1359,1363),-17); d('grab_1',1366,-13); a('door_open_wood_1',1375,-15+det,max_s=.5,keep=1); H('big_oven_1',1382,-8,max_s=.5); H('big_fire_3',1383,-3,max_s=1.,fade=.5); C('lay_fire_1',1384,-14); steps((1391,),-17); d(SW,1395,-17)
     if 'S20' in V2:
         a('paper_slide_3',1415,-13+det,max_s=.5,keep=1); H('big_door_2',1425,-4,max_s=.7,fade=.4); a('lay_boom_3',1424,-9+hero,max_s=.35,lp=700); C('lay_iron_1',1426,-13)
-        d('door_latch_2',1429,-11); d('det_rattle_0',1432,-14,max_s=.2); H('v2_padlock_3',1434,-6,max_s=.4); d('det_lock_3',1440,-11,max_s=.25); a('det_lock_2',1444,-9+det,max_s=.3,keep=1); d('det_rattle_2',1449.5,-13,max_s=.3); d('det_coins_1',1459,-15,max_s=.3)
+        d('door_latch_2',1429,-11); d('det_rattle_0',1432,-14,max_s=.2); H('v2_padlock_3',1434,-6,max_s=.4); d('det_lock_3',1439,-11,max_s=.12); a('det_lock_2',1442,-9+det,max_s=.3,keep=1); a('det_rattle_2',1449,-13+det,max_s=.07,keep=1); a('det_rattle_0',1451,-12+det,max_s=.2,keep=1); d('det_coins_1',1459,-15,max_s=.3)
         steps((1455,1461,1467,1473),-16); steps((1470,1476,1482,1488),-18); steps((1483,1494),-20); 
         for i,f in enumerate((1471,1485,1497)): d('pop_expression_%d'%(1+i),f,-16,max_s=.2)
     if 'S21' in V2:

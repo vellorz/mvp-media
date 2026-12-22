@@ -12,7 +12,7 @@ N=dict(S01=[(60,'impact','gate','impact_gate_wood','wood',dict(hero=True)),(88,'
  S10=[(778,'contact','egg tap','put_down_wood','wood',dict(gain_db=-6)),(787,'impact','egg crack','impact_crack','',dict(hero=True)),(809,'press','dough','press_dough_metal','metal',{}),(817,'press','dough 2','press_dough_metal','metal',dict(gain_db=-4)),(825,'press','dough 3','press_dough_metal','metal',dict(gain_db=-4)),(845,'press','whisk','press_whisk_metal','metal',{})],
  S11=[(904,'put_down','tray','put_down_tray_metal','metal',{})],
  S19=[(1366,'grab','oven bar','grab','',{}),(1382,'door','oven door','door_door_metal','metal',{})],
- S20=[(1425,'door','box lid','thud_crate','wood',dict(hero=True)),(1434,'press','lock snaps','press_key_metal','metal',dict(gain_db=2.)),(1444,'press','key turns','press_key_metal','metal',{})],
+ S20=[(1425,'door','box lid','thud_crate','wood',dict(hero=True)),(1434,'press','lock snaps','press_key_metal','metal',dict(gain_db=2.)),(1442,'press','key turns','press_key_metal','metal',{})],
  S21=[(1516,'grab','tart','grab','',{})],
  S25=[(1922,'impact','landing','thud_book','wood',dict(gain_db=-5))])
 e=[x for x in e if x['shot'] not in V2]

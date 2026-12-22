@@ -5,7 +5,7 @@ O = bpy.data.objects; sc = bpy.context.scene; s = O['S06_monk_spoon']; h = O['S0
 fc = [next(c for c in h.animation_data.action.fcurves if c.data_path == 'location' and c.array_index == i) for i in range(3)]
 A, B = 560, 748; bl, br = (.053, -.034, -.073), .32   # tucked in the belt (fixed numbers, so the step can run twice)
 sz = s.scale.z
-ROT = [(560, br), (567, .10), (570, .16), (602, .12), (607, -.10), (618, .35), (640, -.55), (694, -.70), (712, -.50), (743, -.55), (745, -.95), (748, -.80)]   # radians, + = bowl to screen right
+ROT = [(560, br), (567, .10), (570, .16), (602, .12), (607, -.10), (618, .35), (640, -.55), (694, -.70), (712, -.50), (733, -.55), (739, 1.0), (744, 1.0), (746, -.75), (748, .25)]   # radians, + = bowl to screen right
 def ease(u): u = min(1, max(0, u)); return u * u * (3 - 2 * u)
 def env(f, p):
     if f <= p[0][0]: return p[0][1]

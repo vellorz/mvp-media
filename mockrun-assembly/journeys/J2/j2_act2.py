@@ -47,14 +47,14 @@ for f in range(603, 668):
 for c, v in out: put(c, v)
 # S06: he sees the sign (f484-487), a little dip, up on his toes and the near arm points at it (f489-511), carried through the wide view with the sign in it
 L_, H_ = O[M + '_lean'], O[M + '_hp']
-for o, p, i, pts, g in ((L_, 'rotation_euler', 1, [(483, 0), (488, 5), (492, -7), (497, -4), (508, -3), (514, 0)], math.radians), (L_, 'location', 2, [(483, 0), (487, -.022), (491, .034), (495, 0), (514, 0)], float),
+for o, p, i, pts, g in ((L_, 'rotation_euler', 1, [(483, 0), (488, 5), (492, -7), (497, -4), (508, -3), (514, 0)], math.radians), (L_, 'location', 2, [(483, 0), (487, -.022), (491, .022), (495, 0), (514, 0)], float),
                         (H_, 'rotation_euler', 1, [(483, 0), (488, 4), (493, -7), (508, -5), (514, 0)], math.radians)):
     c = need(o, p, i); put(c, {f: v + g(env(f, pts)) for f, v in [(f, c.evaluate(f)) for f in range(483, 515)]})
 # ---------------------------------------------------------------- near arms (x, z in the torso's own space)
 HANDS = {
- (M, '-1'): [(549, -.02, .06), (554, -.15, .03), (559, .072, .005), (562, .072, .000), (567, .20, .27), (570, .21, .24), (584, .20, .25),
+ (M, '-1'): [(549, -.02, .06), (554, .02, .05), (559, .072, .005), (562, .072, .000), (567, .20, .27), (570, .21, .24), (584, .20, .25),
              (602, .20, .23), (607, .16, .26), (618, .18, .19), (640, .08, .10), (666, .06, .09), (694, .04, .13), (712, .05, .10), (736, .06, .11), (748, .05, .10)],
- (S, '1'): [(558, .16, .05), (563, .17, .07), (571, .085, .165), (597, .095, .17), (601, .15, .12), (607, .015, .02), (647, .02, .025), (650, .20, .24), 'SLAP', (673, .15, .45), (676, .06, .425), (679, .15, .46), (682, .07, .43), (687, .28, .22), (693, .15, .03), (709, .155, .02), (717, -.06, .15), (720, -.08, .17), (730, .35, .30), (735, .31, .24), (740, .03, .17), (744, -.30, .20), (746, -.27, .17), (748, -.29, .20)],
+ (S, '1'): [(558, .36, .12), (565, .17, .07), (571, .085, .165), (597, .095, .17), (601, .15, .12), (607, .015, .02), (645, .02, .025), (649, .34, .07), 'SLAP', (673, .15, .45), (676, .06, .425), (679, .15, .46), (682, .07, .43), (687, .39, .16), (694, .15, .03), (709, .155, .02), (717, -.06, .15), (720, -.08, .17), (730, .35, .30), (735, .31, .24), (740, .03, .17), (744, -.30, .20), (746, -.27, .17), (748, -.29, .20)],
 }
 POINT = {(M, '-1'): (485, 513, [(485, .05, -.10), (488, .02, -.02), (492, .34, .27), (497, .35, .24), (508, .35, .25), (513, .20, .02)])}      # S06 pointing arm, eased in and out of the walk swing
 ARM = .372
@@ -88,12 +88,14 @@ def elbows(s, h, sd, prev):
     for _ in range(24):
         m = (lo + hi) / 2; p = pts(m); l = sum(math.dist(a, b) for a, b in zip(p, p[1:])); lo, hi = (m, hi) if l < ARM else (lo, m)
     q = lambda t: (s[0] + dx * t + side * nx * lo * 4 * t * (1 - t), s[1] + dz * t + side * nz * lo * 4 * t * (1 - t)); return q(.36), q(.70), side
+keep = []
 for (ch, sd), a, b, P in [(k, P[0][0], 748, P) for k, P in HANDS.items()] + [(k, *v) for k, v in POINT.items()]:
     keys = {n: [{}, {}, {}] for n in ('h3', 'b3', 'b3b', 'ap')}; prev = 0; ap = O[f'{ch}_ap{sd}']; old = {n: [need(O[f'{ch}_{n}{sd}'], 'location', i) for i in range(3)] for n in keys}
     for f in range(a, b + 1):
         s = (old['ap'][0].evaluate(f), old['ap'][2].evaluate(f)); h = hand(P, f); w = ease((f - a) / 4) * (ease((b - f) / 5) if b < 748 else 1)
         r = math.dist(s, h)
         if r > ARM * .985: h = tuple(s[i] + (h[i] - s[i]) * ARM * .985 / r for i in (0, 1))
+        keep.append((ch, sd, f, h[0], h[1], w))
         e1, e2, prev = elbows(s, h, int(sd), prev)
         for n, v, y in (('h3', h, -.055), ('b3', e1, -.036), ('b3b', e2, -.045), ('ap', s, -.030)):
             for i, x in ((0, v[0]), (1, y), (2, v[1])): o = old[n][i].evaluate(f); keys[n][i][f] = o + (x - o) * w
@@ -145,14 +147,15 @@ def face(ch, view, spans):
             else: runs.append([f, f])
         if 'vis' in o: o['vis'] = json.dumps(runs)
 face(M, 'PR', [(486, 495, 'starstruck')])
-face(M, 'QR', [(577, 602, 'hope'), (549, 555, 'startle'), (607, 621, 'nervous'), (622, 641, 'worried'), (642, 672, 'sad'), (694, 709, 'annoyed'), (710, 722, 'sad_tilt'), (723, 748, 'annoyed')])
+face(M, 'QR', [(577, 606, 'hope'), (549, 555, 'startle'), (607, 621, 'nervous'), (622, 641, 'worried'), (642, 672, 'sad'), (694, 709, 'annoyed'), (710, 722, 'sad_tilt'), (723, 748, 'annoyed')])
 # ---------------------------------------------------------------- framing (Q, gate v10): nobody is cut by the picture edge. Lens shift, so no figure turns
 C_ = sc.camera; W2S = sc.render.resolution_x / sc.render.resolution_y; lc = next(c for c in C_.data.animation_data.action.fcurves if c.data_path == 'lens')
 SHIFT = [(602, 0), (608, .225), (641, .225), (648, -.15), (685, -.15), (692, .235), (701, .235), (707, 0), (718, 0), (726, .215), (748, .215)]     # + = the picture content moves right, in widths: two-shot, slap on the frame, two-shot, monk, two-shot
-LENS = [(602, 0), (608, 19.2), (641, 20.2), (648, 22.6), (685, 24), (692, 19.2), (701, 19.8), (707, 0), (718, 0), (726, 19.3), (748, 20)]          # 0 = the planned lens
+LENS = [(602, 0), (608, 19.2), (641, 20.2), (648, 25.5), (685, 27.5), (692, 19.2), (701, 19.8), (707, 0), (718, 0), (726, 19.3), (748, 20)]          # 0 = the planned lens
 lens = {}
 for f in range(602, 749):
     own = lc.evaluate(f); q = [(a, v or lc.evaluate(a)) for a, v in LENS]; lens[f] = own if 707 <= f <= 718 or f == 602 else env(f, q)
     C_.data.shift_x = -env(f, SHIFT) * W2S; C_.data.keyframe_insert('shift_x', frame=f)
 C_.data.shift_x = 0; C_.data.keyframe_insert('shift_x', frame=467); put(lc, lens)
+sc['j2_hands'] = json.dumps([[c, d, f, round(x, 4), round(z, 4), round(w, 3)] for c, d, f, x, z, w in keep])      # j2_armfinal.py puts these paths back after the limb step
 print('ACT2_OK'); bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath)

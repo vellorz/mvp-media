@@ -80,8 +80,9 @@
   "hand": "h31",
   "prop": "shop_doorR",
   "grab": 547,
-  "release": 556,
+  "release": 552,
   "kind": "hold",
+  "f1": 552,
   "world": true
  },
  {

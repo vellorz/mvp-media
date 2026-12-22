@@ -245,7 +245,14 @@ def run():
     # LOC_TWIN_SCALE scales every *_CHR twin light (character-only lights) so the lit side stays under clip
     ts = float(os.environ.get('LOC_TWIN_SCALE', '1.0'))
     if ts != 1.0 and not bpy.context.scene.get('lightonchar_twin_scaled'):
-        for l in lights: l.data.energy *= ts
+        for l in lights:
+            l.data.energy *= ts
+            act = l.data.animation_data and l.data.animation_data.action   # flickering lamps are keyed: scale the keys too, or nothing changes
+            for fc in (act.fcurves if act else ()):
+                if fc.data_path != 'energy': continue
+                for kp in fc.keyframe_points: kp.co.y *= ts; kp.handle_left.y *= ts; kp.handle_right.y *= ts
+                for md in fc.modifiers:
+                    if md.type == 'NOISE': md.strength *= ts
         bpy.context.scene['lightonchar_twin_scaled'] = ts
     keys = {}
     sc = bpy.context.scene

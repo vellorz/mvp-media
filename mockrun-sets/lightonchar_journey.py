@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # lightonchar_journey.py (track S, Dec 21) -- run the rule 723 checker on a FINISHED journey blend, several shots in one file.
 # usage: python(bpy) lightonchar_journey.py BLEND OUTDIR [frames=60,150,...] [px=540] [spp=16]
-#   No frames: three per shot marker (20 / 50 / 80 % of the shot).
+#   No frames: three per shot marker (20 / 50 / 80 % of the shot; n=2: 30 / 75 %).
 # Renders each frame three times (as is, card shade off, character shadows hidden), probes the characters and prints one line
 # per shot. The blend is never saved. Exit code 1 if a shot fails or no character could be measured in it.
 import json, os, subprocess, sys
@@ -31,8 +31,10 @@ bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend))
 sc = bpy.context.scene
 marks = sorted((m for m in sc.timeline_markers if m.camera), key=lambda m: m.frame)
 spans = [(m.name, m.frame, (marks[i + 1].frame - 1 if i + 1 < len(marks) else sc.frame_end), m.camera) for i, m in enumerate(marks)]
+if not spans:   # single-shot file without camera markers
+    n = next((c.name[4:] for c in bpy.data.collections if c.name.startswith('CHR_')), 'S00'); spans = [(n, sc.frame_start, sc.frame_end, sc.camera)]
 if 'frames' in kv: frames = [int(x) for x in kv['frames'].split(',')]
-else: frames = [int(a + (b - a) * t) for _, a, b, _ in spans for t in (.2, .5, .8)]
+else: frames = [int(a + (b - a) * t) for _, a, b, _ in spans for t in ((.2, .5, .8) if kv.get('n', '3') == '3' else (.3, .75))]
 ratio = sc.render.resolution_y / sc.render.resolution_x
 sc.render.resolution_x = int(kv.get('px', 540)); sc.render.resolution_y = int(sc.render.resolution_x * ratio)
 sc.render.resolution_percentage = 100
@@ -64,11 +66,18 @@ for shot, a, b, cam in spans:
         for o in twins: o.visible_shadow = False
         bpy.context.view_layer.update(); shoot(f'f_{f:04d}_noshw.png')
         for o in twins: o.visible_shadow = True
-    # characters of this shot: its own CHR_ collection, or an earlier one when the journey reuses it
-    names = [n for n, x, _, _ in reversed(spans) if x <= a]
-    col = next((n for n in names if bpy.data.collections.get('CHR_' + n)), None)
-    if col is None: print(f'LIGHTONCHAR {shot} FAIL no CHR_ collection'); bad += 1; continue
-    pr = lc.probe(col, fs, os.path.join(out, f'probe_{shot}.json'))
+    # characters of this shot: every CHR_ collection that renders (journeys reuse the cast of an earlier shot, also under the
+    # name of a shot that is not in this file); hidden cards are dropped by the probe, the same root is measured once
+    cols = [c.name[4:] for c in bpy.data.collections if c.name.startswith('CHR_')]
+    pr = None; seen = {}
+    for cn in ([shot] if shot in cols else []) + [c for c in cols if c != shot]:
+        p = lc.probe(cn, fs, os.path.join(out, f'probe_{shot}.json'))
+        if pr is None: pr = {**p, 'frames': {f: [] for f in p['frames']}}
+        for f, ents in p['frames'].items():
+            for e in ents:
+                if e['char'] not in seen.setdefault(f, set()): seen[f].add(e['char']); pr['frames'][f].append(e)
+    if pr is None: print(f'LIGHTONCHAR {shot} FAIL no CHR_ collection'); bad += 1; continue
+    pr['shot'] = shot; json.dump(pr, open(os.path.join(out, f'probe_{shot}.json'), 'w'), indent=1)
     json.dump(dict(shot=shot, frames=fs), open(os.path.join(out, f'shot_{shot}.json'), 'w'))
     # the image half needs numpy + PIL, which Blender's python lacks: run it with the system python
     sys.stdout.flush(); bad += bool(subprocess.run([os.environ.get('PYEXE', 'python3'), os.path.abspath(__file__), 'MEASURE', out, shot]).returncode)

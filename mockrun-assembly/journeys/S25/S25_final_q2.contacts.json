@@ -1,0 +1,39 @@
+[
+ {
+  "shot": "S25",
+  "char": "S25_shopman",
+  "hand": "h3-1",
+  "prop": "S25_plate",
+  "grab": 1876,
+  "release": 1930,
+  "kind": "hold",
+  "present": true
+ },
+ {
+  "shot": "S25",
+  "char": "S25_shopman",
+  "hand": "h3-1",
+  "prop": "S25_plate",
+  "grab": 1936,
+  "release": 1943,
+  "kind": "hold",
+  "present": true
+ },
+ {
+  "shot": "S25",
+  "char": "S25_monk",
+  "hand": "h31",
+  "prop": "S25_spoon",
+  "grab": 1876,
+  "release": 1943,
+  "kind": "hold",
+  "present": true
+ },
+ {
+  "shot": "S25",
+  "char": "S25_shopman",
+  "kind": "bow",
+  "f0": 1931,
+  "f1": 1943
+ }
+]

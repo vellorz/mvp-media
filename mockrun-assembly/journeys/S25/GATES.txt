@@ -29,3 +29,6 @@ FAIL lines, each looked at in the every-frame preview by the S25 builder (Claude
  screencheck LEGFUSE f1911-1912: feet pass each other as he stops. HEADLAP f1943: both men are out of the picture
  screencheck LEGLEN 15 (1.12-1.22, limit 1.12): f1934-1943 is the camera pull; f1890-1905 the shop man lifts his chin and swallows the laugh; f1920-1921 the hop. Legs look normal in the preview
  beatcheck LOST .13: the planned pull to the poster
+
+S25_final_q2.blend (Dec 22, verifier's notes) = Q's mvp-bridge 12bc3800 final_q/S25_final_q.blend (bent-leg hop) + s25_toss.py: plate flicked up and caught (f1928-1937), small closed smile f1930-1943.
+Rerun: limbchecks.sh @kbeb2u 1cad6001 (all pass once the detail is named in the blend; planneeds rerun alone OK), stiffhop OK, hemcheck PASS, sleeves PASS, gates.sh: same lines as above, legjoin now STUB 2 WALKFEET 1 FEET 1.

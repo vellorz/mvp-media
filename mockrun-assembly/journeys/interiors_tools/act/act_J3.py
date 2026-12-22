@@ -56,7 +56,8 @@ GO = .60; gz = .945 + .050 + (GO - 1.03) * math.tan(math.radians(SL)); ZS = .24
 st = O['woodstep'].copy(); st.data = O['woodstep'].data.copy(); st.animation_data_clear(); st.name = 'S11_step'; P.objects.link(st); st.scale = (st.scale[0] * .84 / .62, st.scale[1], st.scale[2] * ZS / .35); st.location = (-1.09, 3.19, ZS / 2); vis(st, [(C11, F1)], F0, F1); vis(O['woodstep'], [(F0, C11)], F0, F1)
 gl = bpy.data.lights.new('S11_glow', 'POINT'); gl.color = (1, .50, .20); gl.shadow_soft_size = .15; go = O.new('S11_glow', gl); P.objects.link(go); go.location = (-1.60, 2.80, 1.22)
 for f, e in ((C11 - 1, 0), (C11, 9), (896, 9), (904, 5), (F1, 5)): gl.energy = e; gl.keyframe_insert('energy', frame=f)
-def GRIP(f, M): return M.inverted() @ Vector((TX0 + PULL(f) + GO, 2.948, gz + .004))
+SLIDE = Track([(888, .13), (897, .13), (904, 0.), (F1, 0.)])   # he stands clear of the brick arch, so he starts further back on the handle
+def GRIP(f, M): return M.inverted() @ Vector((TX0 + PULL(f) + GO + SLIDE(f), 2.948, gz + .004 + SLIDE(f) * math.tan(math.radians(SL))))
 lf = O['S2_oven_fire_CHR'].data; dr = [d for d in (lf.animation_data.drivers if lf.animation_data else []) if d.data_path == 'energy']   # burnt out the dough and the table edge once the camera looks that way
 if dr: dr[0].driver.expression = '(0.55 if frame < %d else 1.0)*(%s)' % (C11, dr[0].driver.expression); print('FIRE', dr[0].driver.expression)
 else: print('FIRE no driver', lf.energy, lf.animation_data)
@@ -70,7 +71,7 @@ z = Track([(749, 0.), (767, 0.), (770, .025), (773, 0.), (800, 0.), (803, .025),
            (895, 0.), (897, .02), (899, 0.), (901, .02), (903, 0.), (910, 0.), (912, .05), (915, 0.), (917, 0.), (919, .015), (921, 0.)])
 x = Track([(749, 0.), (766, -.012), (773, .10), (799, .10), (806, -.12), (811, -.12), (817, -.08), (825, -.04), (837, -.05), (844, .11), (873, .11), (880, .0), (F1, .0)])
 whole = lambda f: Vector((x(f), 0, z(f)))
-RT = Track([(888, -1.33), (894, -1.33), (899, -1.22), (904, -.99), (910, -1.01), (914, -.98), (F1, -.96)])
+RT = Track([(888, -1.15), (894, -1.145), (899, -1.10), (904, -.99), (910, -1.01), (914, -.98), (F1, -.96)])
 root = lambda f: R0 if f < C11 else Vector((RT(f), 3.16, ZS))
 def stir(f):   # one turn of the spoon in 9 f, hips go the other way
     u = max(0, min(1, (f - 849) / 5.0)) * max(0, min(1, (874 - f) / 4.0)); a = 2 * math.pi * (f - 849) / 9.0; return u * math.cos(a), u * math.sin(a)
@@ -88,7 +89,7 @@ head = T((749, (0, 0, 0)), (GR, (.02, 0, -.02)), (775, (0, 0, 0)), (T1, (.03, 0,
 ht = Track([(749, -3.), (758, -6.), (763, 6.), (768, 0.), (GR, 6.), (T2, 5.), (CR + 1, -4.), (SH, 5.), (802, 0.), (811, -6.), (820, -3.), (832, 7.), (838, 0.), (850, 5.), (862, -3.), (873, 6.), (882, -6.), (887.4, -5.), (887.6, -5.), (896, -6.), (900, 3.), (907, -6.), (913, 5., 'L'), (917, -8.), (921, 0.), (925, 11.), (F1, 10.)])
 # ---- hands ----
 eg = EGt + Vector((0, .035, .022)); tap = Vector((BW.x - .100, BW.y + .05, RIM + .050)); over = Vector((BW.x - .02, BW.y + .035, RIM + .100)); shell = EGt + Vector((0, .01, .015)); up = Vector((0, 0, .06))
-REL, RER = B(-.105, -.115, .055), B(.150, -.09, .0); HIP = B(.155, -.05, .015); PICK = W(sr.location + Vector((0, .022, 0)))   # near hand on the rope belt, the other one hangs: never two mirrored arms
+REL, RER = B(-.105, -.115, .055), B(.128, -.075, -.085); HIP = B(.155, -.05, .015); PICK = W(sr.location + Vector((0, .022, 0)))   # near hand on the rope belt, the other one hangs: never two mirrored arms
 def stirp(f, M):
     c, s = stir(f); t = Vector((BW.x + .012 + .036 * c, BW.y + .012 + .026 * s, CREAM + .010)); return M.inverted() @ (t + Vector((-.145 * math.sin(math.radians(14)), .022, .145 * math.cos(math.radians(14)))))
 left = between((749, REL), (753, B(-.015, -.17, .10)), (760, B(-.03, -.17, .12)), (762, B(.05, -.20, .12)), (767, B(.17, -.20, .20)), (770, W(eg + up)), (GR, W(eg)), (775, W(tap + up)), (T1, W(tap), 'L'), (780, W(tap + up)), (T2, W(tap), 'L'), (CR, W(over)), (794, W(over)),
@@ -107,5 +108,18 @@ sc['mt_contacts'] = json.dumps(C); json.dump(C, open('/home/user/j/J3/J3_act.con
 cam = O['cam_S10']; b = Vector((-.422, .756, 0)); d = (R0 - b); d.z = 0; d.normalize(); cp = lambda fw, h: Vector((b.x, b.y, h)) + d * fw
 A.camera(cam, F0, F1, [(749, cp(.35, 1.48), (-.78, 2.9, 1.36), 1.00), (765, cp(.42, 1.50), (-.78, 2.9, 1.35), .95), (774, cp(.62, 1.58), (-.65, 2.8, 1.33), .80), (799, cp(.68, 1.60), (-.64, 2.8, 1.33), .77), (807, cp(.62, 1.62), (-.94, 2.8, 1.32), .82), (837, cp(.70, 1.62), (-.90, 2.8, 1.33), .77),
                           (845, cp(.62, 1.60), (-.63, 2.8, 1.33), .80), (873, cp(.72, 1.60), (-.63, 2.8, 1.33), .76), (881, cp(.72, 1.52), (-.78, 2.9, 1.42), .80), (C11 - 1, cp(.76, 1.52), (-.78, 2.9, 1.43), .78),
-                          (C11, Vector((-.30, 1.35, 1.50)), (-1.46, 3.05, 1.24), 1.10), (894, Vector((-.32, 1.38, 1.50)), (-1.46, 3.05, 1.24), 1.08), (899, Vector((-.32, 1.38, 1.50)), (-1.27, 3.05, 1.22), 1.14), (903, Vector((-.36, 1.42, 1.54)), (-1.20, 3.05, 1.20), 1.12), (907, Vector((-.42, 1.55, 1.60)), (-1.32, 3.05, 1.14), .84), (910, Vector((-.43, 1.57, 1.60)), (-1.33, 3.05, 1.14), .82), (914, Vector((-.38, 1.40, 1.52)), (-1.12, 3.05, 1.24), 1.12), (F1, Vector((-.42, 1.42, 1.52)), (-1.02, 3.05, 1.25), 1.12)])
+                          (C11, Vector((-.30, 1.35, 1.50)), (-1.46, 3.05, 1.24), 1.10), (894, Vector((-.32, 1.38, 1.50)), (-1.46, 3.05, 1.24), 1.08), (899, Vector((-.32, 1.38, 1.50)), (-1.18, 3.05, 1.22), 1.16), (903, Vector((-.36, 1.42, 1.54)), (-1.15, 3.05, 1.20), 1.12), (907, Vector((-.42, 1.55, 1.60)), (-1.32, 3.05, 1.14), .84), (910, Vector((-.43, 1.57, 1.60)), (-1.33, 3.05, 1.14), .82), (912, Vector((-.40, 1.47, 1.56)), (-1.13, 3.05, 1.22), 1.08), (914, Vector((-.38, 1.40, 1.52)), (-1.02, 3.05, 1.24), 1.14), (F1, Vector((-.42, 1.42, 1.52)), (-1.02, 3.05, 1.25), 1.12)])
+for n in ('S10_monk_body_blegs', 'S10_monk_body_blegs_SHW'):   # the old base swapped to walk legs at 888; he stands here now, so keep his legs on
+    o = O[n]; [o.animation_data.action.fcurves.remove(fc) for fc in list(o.animation_data.action.fcurves) if fc.data_path == 'hide_render']; o.hide_render = False
+# deep lean at the oven: the bean swings about its middle, so carry the legs with its hem (the feet are behind the table)
+w_, l_ = O['S10_monk_whole'], O['S10_monk_lean']; sc_ = bpy.context.scene; sc_.frame_set(921)
+hem = l_.matrix_world.inverted() @ (w_.matrix_world @ Vector((0, 0, w_.matrix_world.inverted().__matmul__(Vector((*w_.matrix_world.translation.xy, .87))).z)))
+rest = w_.matrix_world.inverted() @ (l_.matrix_world @ hem); print('hem', hem, rest); D = {}
+for f in range(C11, F1 + 1):
+    sc_.frame_set(f); d = (w_.matrix_world.inverted() @ (l_.matrix_world @ hem)) - rest; D[f] = (d.x, d.z)
+for n in ('S10_monk_body_blegs', 'S10_monk_body_blegs_SHW'):
+    o = O[n]; b_ = o.location.copy(); act_ = o.animation_data.action
+    for f in (C11 - 1, *range(C11, F1 + 1)):
+        dx, dz = D.get(f, (0, 0)); o.location = b_ + Vector((dx, 0, max(dz, 0))); o.keyframe_insert('location', frame=f)
+print('legs follow', {f: tuple(round(v, 3) for v in D[f]) for f in (888, 894, 901, 908, 913)})
 bpy.ops.wm.save_as_mainfile(filepath='/tmp/act/J3.blend'); print('ACT_J3 OK')

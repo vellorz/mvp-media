@@ -3,7 +3,7 @@ env V2 = comma list of shots built as version 2 (default: all known here)."""
 import os,glob,subprocess,numpy as np,librosa,soundfile as sf
 import plan3 as P3
 D,K=P3.D,P3.K; F=P3.F; STEP,CL,SW=P3.STEP,P3.CL,P3.SW
-RANGE=dict(S01=(0,108),S02=(108,261),S03=(261,348),S04=(348,401),S05=(401,467),S10=(749,888),S11=(888,931),S19=(1357,1399),S20=(1399,1509),S21=(1509,1585),S25=(1876,1975))
+RANGE=dict(S01=(0,108),S02=(108,261),S03=(261,348),S04=(348,401),S05=(401,467),J2=(0,0),S10=(749,888),S11=(888,931),S19=(1357,1399),S20=(1399,1509),S21=(1509,1585),S25=(1876,1975))
 V2=[s for s in os.environ.get('V2',','.join(RANGE)).split(',') if s]
 def cut(f,name,t0,t1):   # a piece of a take as its own file
     o=f'sharp/{name}.wav'
@@ -47,6 +47,10 @@ def plan4(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
         d(SW,366,-13); H('big_bonk_2',392,-5,max_s=.7); C('lay_clatter_1',393.5,-15); d('impact_head_wood_1',398,-9,max_s=.3); d('det_chime_3',388,-19,max_s=.6)
     if 'S05' in V2:
         steps((404,410),-19); d(CL,414,-15); d('det_swipe_1',420,-17); H('big_scroll_3',425,-11,max_s=.5); d('page_1',429.5,-14); d('det_chime_0',436,-20,max_s=.6); d(CL,459,-15); steps((462,466),-18)
+    if 'J2' in V2:   # S06-S09 version 2: plan3 stays, the new hits replace what sat near them
+        L[:]=[l for l in L if not (l.get('det') and any(a0<=l['t']*30<=b0 for a0,b0 in ((556,569),(648,684),(738,749))))]
+        a(SW,563,-14+det,max_s=.3,keep=1); H('thud_deep_1',653,-9,max_s=.3); C('lay_whip_1',652.3,-16); H('thud_deep_2',660,-6,max_s=.35); C('lay_whip_2',659.3,-13)
+        a(CL,677,-15+det,max_s=.3,keep=1); a('det_swipe_1',744,-15+det,max_s=.25,keep=1)
     if 'S10' in V2:
         d(CL,753,-16); d(CL,762,-17); d('put_down_wood_7',778,-13); d('put_down_wood_3',783,-11); H('big_egg_2',787,-9,max_s=.6); d('det_bubble_2',793,-13)
         H('big_dough_1',809,-8,max_s=.4); H('big_dough_0',817,-9,max_s=.4); H('big_dough_2',825,-9,max_s=.4)

@@ -8,6 +8,7 @@ N=dict(S01=[(60,'impact','gate','impact_gate_wood','wood',dict(hero=True)),(88,'
  S03=[(340,'impact','soup bubble','pop_bubbly','',dict(gain_db=-4))],
  S04=[(392,'impact','spoon on head','impact_head_wood','wood',dict(hero=True))],
  S05=[(425,'paper','recipe out','paper','paper',{}),(458,'grab','recipe away','grab','',{})],
+ J2=[(653,'impact','palm on door frame','thud_book','wood',dict(gain_db=-4)),(660,'impact','palm on door frame 2','thud_book','wood',{})],
  S10=[(778,'contact','egg tap','put_down_wood','wood',dict(gain_db=-6)),(787,'impact','egg crack','impact_crack','',dict(hero=True)),(809,'press','dough','press_dough_metal','metal',{}),(817,'press','dough 2','press_dough_metal','metal',dict(gain_db=-4)),(825,'press','dough 3','press_dough_metal','metal',dict(gain_db=-4)),(845,'press','whisk','press_whisk_metal','metal',{})],
  S11=[(904,'put_down','tray','put_down_tray_metal','metal',{})],
  S19=[(1366,'grab','oven bar','grab','',{}),(1382,'door','oven door','door_door_metal','metal',{})],

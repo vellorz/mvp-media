@@ -16,6 +16,8 @@ A turned twin would draw a hard line on its own character, so no lamp that light
 The render script must leave cycles.use_light_tree off, or the added spot throws no character shadow.
 The shade on the card (lightonchar_pass.py) is then set to come from the same lamp for the whole shot. That pass took a window sun
 even where walls block it, and slid between lamps mid-shot, so face and floor shadow could disagree by 175 degrees (S19).
+Last, the card steps LIFT metres back along the line to its lamp and shrinks to match, which leaves the shadow the same. The paving
+darkens near any geometry (Ambient Occlusion nodes, which ignore alpha), so a turned card standing on it drew a hard dark line (S13).
 'check' only reports and exits 1 if a twin has no target. Safe to run twice. Run it LAST, after lightonchar_pass.py.
 """
 import bpy, sys, os, math
@@ -24,7 +26,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 args = [a for a in sys.argv[1:] if a != '--']
-SHARE = 0.35; FILL = float(os.environ.get('SF_FILL', '0.35')); BOOST = float(os.environ.get('SF_BOOST', '1.0'))
+SHARE = 0.35; FILL = float(os.environ.get('SF_FILL', '0.35')); LIFT = float(os.environ.get('SF_LIFT', '1.0')); BOOST = float(os.environ.get('SF_BOOST', '1.0'))
 SRC = args[0]; CHECK = 'check' in args[1:]; OUT = None if CHECK else args[1]
 bpy.ops.wm.open_mainfile(filepath=SRC)
 sc = bpy.context.scene
@@ -150,7 +152,8 @@ for L in lights:
             me = bpy.data.meshes.new('SF_nothing'); me.from_pydata([(0, 0, 0), (.01, 0, 0), (0, .01, 0)], [], [(0, 1, 2)])
             o = bpy.data.objects.new('SF_nothing', me); o.location = (0, 0, -500); sc.collection.objects.link(o); noblock = make('SF_block_nothing', [o], 'INCLUDE')
         ll.blocker_collection = noblock
-    elif L.get('chr_twin') and L['chr_twin'] in bpy.data.objects: pass               # set lamp of a pair: twins block it, cards skip it
+    elif L.get('chr_twin') and L['chr_twin'] in bpy.data.objects:                    # set lamp of a pair: cards skip it already, twins block it only if it is a key
+        if L.name not in keys and ll.blocker_collection is None: ll.blocker_collection = ignore   # else a turned card is edge-on to it: a hard dark line (S13 f1050)
     elif only_cards(L) or L.name not in keys:
         if ll.blocker_collection is None: ll.blocker_collection = ignore
     else:
@@ -211,6 +214,12 @@ for f in frames:
             o['lc_lp'] = list(lp); o['lc_lp_real'] = list(real)
             o.keyframe_insert('["lc_lp"]', frame=f); o.keyframe_insert('["lc_lp_real"]', frame=f)
 print('SHADOWFIX card shade set to the same lamp on', sum(map(len, lc.values())), 'cards')
+for r in roots:                                                                      # step the twin back towards its lamp
+    e = track(r).target
+    if not e: continue
+    r_at = r.matrix_world.translation; k = min(0.35, LIFT / max((e.matrix_world.translation - r_at).length, 0.1))
+    e.scale = (1e-4,) * 3                                                            # location and scale both slide k of the way to the lamp: same shadow
+    for t in ('COPY_LOCATION', 'COPY_SCALE'): c = r.constraints.new(t); c.name = 'SF_step'; c.target = e; c.influence = k
 for r in roots:                                                                      # show the light the nearer face of the twin: a half turn would swap the feet
     c = track(r); real = bpy.data.objects.get(r.name[:-4])
     if c.target is None or real is None or not span.get(r.name): continue

@@ -515,6 +515,7 @@ if __name__ == '__main__':
     outb = a[0]; build()
     import gate_look; gate_look.apply('SET_GATE')   # Rick set look (ashlar, varied stone, banners, verges, AO, rickify)
     dress_lawns()
+    import rick_props; rick_props.install_gate()   # lock, keyhole and key as one matched part (set-look thread, owner note 26)
     import setcheck; setcheck.all_sets('SET_GATE')   # coplanar, floating props, black slabs, light sources (owner Dec 20)
     try: bpy.ops.file.pack_all()
     except Exception as e: print('PACK_WARN', e)

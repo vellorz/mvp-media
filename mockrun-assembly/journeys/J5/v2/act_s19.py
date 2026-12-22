@@ -54,7 +54,7 @@ def run(door):
     bd = mesh('S19_sign_board', [flat('v2_signwood', (.42, .22, .09)), flat('v2_signface', (.93, .84, .62))], lambda bm: (box(bm, .56, .022, .235, bev=.006), box(bm, .52, .008, .195, Matrix.Translation((0, -.013, 0)), 1))); bd.location = (2.40, 2.325, 1.36); vis(bd, (A, B))
     tx = text('S19_sign_text', 'BURNT\nON PURPOSE', .084, flat('v2_signink', (.10, .035, .02)), Matrix.Translation((2.40, 2.305, 1.352)) @ Matrix.Rotation(math.pi / 2, 4, 'X')); vis(tx, (A, B))
     # heat: soft puffs roll out of the opening past his face and thin out
-    puff(A, B, [(1381 + i * 1.6, Vector((2.34 + .17 * math.sin(i * 2.3), 1.95, .90)), Vector((-.36 - .12 * math.sin(i * 1.7), -.05, .34 + .12 * math.cos(i * 2.9))), .060 + .022 * math.sin(i * 1.3), 12) for i in range(8)], cam)
+    puff(A, B, [(1381 + i * 1.6, Vector((2.34 + .17 * math.sin(i * 2.3), 1.95, .90)), Vector((-.20 - .07 * math.sin(i * 1.7), .02, .42 + .12 * math.cos(i * 2.9))), .060 + .022 * math.sin(i * 1.3), 12) for i in range(8)], cam)
 def puff(a, b, jobs, cam):
     O = bpy.data.objects; m = bpy.data.materials.get('v2_steam')
     if not m:

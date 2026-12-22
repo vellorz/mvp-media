@@ -29,7 +29,7 @@ if not sc.get('j2_feet'):
     import json
     o = O['sack.002']; o.scale = o.scale * .8; bpy.context.view_layer.update(); b = [o.matrix_world @ Vector(c) for c in o.bound_box]; ctr = [(min(p[i] for p in b) + max(p[i] for p in b)) / 2 for i in range(3)]
     d = Vector((-2.55 - ctr[0], 1.99 - ctr[1], .08 - min(p.z for p in b))); o.location += (o.parent.matrix_world @ o.matrix_parent_inverse).inverted().to_3x3() @ d if o.parent else d
-    sc['clip_ok'] = json.dumps([dict(a='S06_shopman_h31', b='shop_doorR', who='track B', frames='f550-551', why='he holds the free edge of the leaf while he pulls it open; stills f550-552 looked at, mitten is behind the leaf'),
+    sc['clip_ok'] = json.dumps([dict(a='S06_shopman_h31(_.*)?', b='shop_doorR', who='track B', frames='f550-551', why='he holds the free edge of the leaf while he pulls it open; stills f550-552 looked at, mitten is behind the leaf'),
         dict(a='shop_doorR', b='bld5_base', who='track B', frames='f546-550', why='the edge of the leaf turns inside its own rebate behind the stone jamb; stills f546-552 looked at, nothing shows')])
     # f552-563: the shop man's near hand went on through the open leaf and the wall; it comes to his side instead
     import math

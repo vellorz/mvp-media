@@ -1761,7 +1761,7 @@
    "f1": 1386,
    "words": "He built big",
    "named": "char_action",
-   "subject": "monk",
+   "subject": "shopman",
    "shot": "S19",
    "target": {
     "char_h": 0.58,
@@ -1790,7 +1790,7 @@
    "f1": 1408,
    "words": "and hid",
    "named": "char_action",
-   "subject": "monk",
+   "subject": "shopman",
    "shot": "S20",
    "target": {
     "char_h": 0.4,
@@ -2184,7 +2184,7 @@
    "shot": "S20",
    "f0": 1408,
    "f1": 1456,
-   "who": "monk",
+   "who": "shopman",
    "show": [
     "S20_pov_*"
    ],

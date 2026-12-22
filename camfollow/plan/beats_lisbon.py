@@ -42,9 +42,9 @@ B = [
  (40.4, 41.3, "On the third day,", "place", None),
  (41.3, 43.6, "the line went out the door and down the street,", "crowd", "queue_tracker"),
  (43.6, 45.3, "and the shop man stopped laughing.", "char", "shopman"),
- (45.3, 46.2, "He built big", "char_action", "monk"),       # hand on the handle and door edge in one picture for the whole pull
+ (45.3, 46.2, "He built big", "char_action", "shopman"),       # hand on the handle and door edge in one picture for the whole pull
  (46.2, 46.63, "hot ovens", "prop", "S2_bigoven1"),
- (46.63, 46.93, "and hid", "char_action", "monk"),
+ (46.63, 46.93, "and hid", "char_action", "shopman"),
  (46.93, 48.53, "the recipe in a locked room", "prop", "S2_ironbox"),   # first person: his own view, hands only
  (48.53, 50.3, "where only a few bakers were allowed.", "crowd", "baker1"),
  (50.3, 52.2, "You see, the monk was never just selling", "char", "monk"),
@@ -102,7 +102,7 @@ FADES = [215, 261, 749, 888, 931, 1002, 1078, 1121, 1211, 1357, 1408, 1456, 1509
 SCENES = [0, 215, 261, 467, 749, 888, 931, 1002, 1078, 1151, 1211, 1307, 1357, 1399, 1509, 1585, 1697, 1799, 1876]
 # First-person shots, Rick (7 videos, 7 shots in style_notes_dec22): person first, blend in, hold 2-4 s, blend out to the face reacting; nothing
 # of the person but the forearms, eye height, level horizon, prop in the middle third, slow push. One per video at most here.
-POV = [{"shot": "S20", "f0": 1408, "f1": 1456, "who": "monk", "show": ["S20_pov_*"], "look_at": "S2_ironbox", "push": 0.12}]
+POV = [{"shot": "S20", "f0": 1408, "f1": 1456, "who": "shopman", "show": ["S20_pov_*"], "look_at": "S2_ironbox", "push": 0.12}]
 # Heads whole, less bare table and floor (faults 7, 10 and L22); shares of the frame height, 0 = bottom edge
 REFRAMES = json.loads(open(__file__.replace("beats_lisbon.py", "reframes_lisbon.json")).read())
 if __name__ == "__main__":

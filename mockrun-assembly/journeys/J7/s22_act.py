@@ -19,6 +19,7 @@ ACT = {   # f -> (x, z, tilt deg)
  11: lambda f: (.01 * S(P * f / 50 + 3), .008 * S(P * f / 25), -2.5 * S(P * f / 50 + 3)),
  12: lambda f: (.018 * S(P * f / 44 + 2), 0, 3 * S(P * f / 44 + 2))}
 n = 0
+for i in range(2, 13, 2): O['S22_crowd_%d' % i].location.y -= .15       # whole shoes on the street, not on the side of the curb (y 1.51)
 for i, fn in ACT.items():
     o = O.get('S22_crowd_%d_lean' % i)
     if not o: print('NO', i); continue

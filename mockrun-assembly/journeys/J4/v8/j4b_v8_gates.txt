@@ -1,0 +1,52 @@
+limbcheck_mw: LIMBCHECK FAIL characters 8 bad character-frames 403 (step 1)
+coplanar: COPLANAR PASS pairs 0
+limbcheck: LIMBCHECK FAIL characters 8 bad character-frames 402 (step 1)
+propground: PROPGROUND OK 7 props | faults {}
+legmatch: LEGMATCH OK 0 faults
+hipjoin: HIPJOIN FAIL 8 characters | faults 1
+contact_notray: CONTACTCHECK FAIL character-frames 111
+blcollide: CONTACTS_OK 134 frames
+facedir: FACEDIR OK 357 person-frames, 303 turned, 0 faults 
+orphan: ORPHANS OK 0 parts 
+headseat: HEADSEAT PASS 8 people 536 person-frames; 
+handjoin: HANDJOIN OK 16 hands
+camprobe: CAMPROBE flags 3
+attach: ATTACHCHECK PASS 0
+beatcheck: BEATCHECK PASS 0 faults, 6 beats
+screencheck: SCREENCHECK FAIL faults 270 frames 1078 1210 characters measured 8
+limbcount_1: LIMBCOUNT FAIL 3/4 characters clean | 1 bad character-frames of 306
+shoulder_1: SHOULDERGAP FAIL 4/8 arm tracks attached in every frame | faults {'GAP': 4}
+limbroot_1: LIMBROOT FAIL 4 characters | faults {'ARMLEN': 4}
+armjump_1: ARMJUMP OK 4 people, 205 person-frames, 0 faults 
+farhide_1: FARHIDE FAIL 3 characters angled on 200 frames
+walkbody_1:    {'walk': 'S12_family1', 'f': [1177, 1210], 'swing-1': 0.44, 'STIFFARM-1': 'OK'}
+footlock_1: FOOTLOCK OK 4 planted spans | faults {}
+walkstance_1: WALKSTANCE FAIL 4 walkers | faults 4
+armpose_1: ARMPOSE FAIL 8 arms | faults {'ROOTMERGE': 10, 'HANDCROSS': 10}
+turnsync_1: TURNSYNC PASS frames 0 fail 0
+facealive_1: FACEALIVE PASS MAXRUN 139
+handjitter_1: HANDJITTER OK 8 arms | faults 0
+lipflap_1: LIPFLAP PASS
+talkcheck_1: TALKCHECK OK 0 quotes in range | faults 0
+walkphase_1: WALKPHASE OK 0/0 walks pass
+limbcount_2: LIMBCOUNT OK 4/4 characters clean | 0 bad character-frames of 244
+limbroot_2: LIMBROOT FAIL 4 characters | faults {'ARMLEN': 3}
+headgap_1: headgap PASS 296 char-frames, worst {'boy': (1156, np.float64(-0.098)), 'monk': (1097, np.float64(-0.097)), 'family1': (1209, np.float64(-0.151))} fails 0
+armjump_2: ARMJUMP FAIL 4 people, 119 person-frames, 1 faults 
+shoulder_2: SHOULDERGAP FAIL 2/8 arm tracks attached in every frame | faults {'GAP': 6}
+farhide_2: FARHIDE OK 4 characters angled on 244 frames
+walkbody_2:    {'walk': 'S12_family5', 'f': [1181, 1210], 'swing-1': 0.33, 'STIFFARM-1': 'OK'}
+footlock_2: FOOTLOCK OK 4 planted spans | faults {}
+foliage: FOLIAGECHECK PASS
+walkstance_2: WALKSTANCE FAIL 4 walkers | faults 4
+turnsync_2: TURNSYNC PASS frames 0 fail 0
+facealive_2: FACEALIVE PASS MAXRUN 139
+armpose_2: ARMPOSE FAIL 8 arms | faults {'HANDCROSS': 20, 'REVELBOW': 6, 'ROOTMERGE': 24}
+lipflap_2: LIPFLAP PASS
+talkcheck_2: TALKCHECK OK 0 quotes in range | faults 0
+walkphase_2: WALKPHASE OK 0/0 walks pass
+handjitter_2: HANDJITTER FAIL 8 arms | faults 1
+headgap_2: headgap PASS 240 char-frames, worst {'family2': (1207, np.float64(-0.152)), 'family3': (1208, np.float64(-0.102)), 'family4': (1209, np.float64(-0.176)), 'family5': (1210, np.float64(-0.202))} fails 0
+legjoin: LEGJOIN FAIL 24 characters | faults {'WALKFEET': 9, 'FEET': 2}
+handprop: HANDPROP FAIL {'POP': 1, 'SLIP': 1, 'SLIDE': 1, 'SNAPRATE': 1}
+GATES_DONE

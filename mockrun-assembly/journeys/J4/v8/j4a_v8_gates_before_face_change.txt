@@ -1,0 +1,70 @@
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 9:  3015 Segmentation fault      $RUN $B $J/charshard.py cut $O/s$n.blend $c > $O/cut$n.log 2>&1
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 9:  3016 Segmentation fault      $RUN $B $J/charshard.py cut $O/s$n.blend $c > $O/cut$n.log 2>&1
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 9:  3017 Segmentation fault      $RUN $B $J/notray.py $O/notray.blend > $O/notray.log 2>&1
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  3225 Segmentation fault      "$@" > $O/$n.log 2>&1
+limbcheck: LIMBCHECK FAIL characters 6 bad character-frames 289 (step 1)
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  3482 Segmentation fault      "$@" > $O/$n.log 2>&1
+limbcheck_mw: LIMBCHECK FAIL characters 6 bad character-frames 289 (step 1)
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  3221 Segmentation fault      "$@" > $O/$n.log 2>&1
+coplanar: COPLANAR PASS pairs 0
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  3821 Segmentation fault      "$@" > $O/$n.log 2>&1
+attach: ATTACHCHECK PASS 0
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  3792 Segmentation fault      "$@" > $O/$n.log 2>&1
+contact_notray: CONTACTCHECK FAIL character-frames 38
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  4868 Segmentation fault      "$@" > $O/$n.log 2>&1
+propground: PROPGROUND OK 8 props | faults {}
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  4946 Segmentation fault      "$@" > $O/$n.log 2>&1
+legmatch: LEGMATCH OK 0 faults
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  5006 Segmentation fault      "$@" > $O/$n.log 2>&1
+hipjoin: HIPJOIN FAIL 6 characters | faults 1
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  8470 Segmentation fault      "$@" > $O/$n.log 2>&1
+blcollide: CONTACTS_OK 148 frames
+facedir: FACEDIR OK 345 person-frames, 317 turned, 0 faults 
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  9050 Segmentation fault      "$@" > $O/$n.log 2>&1
+foliage: RuntimeError: Error: Cannot read file "/home/user/--": No such file or directory
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  9195 Segmentation fault      "$@" > $O/$n.log 2>&1
+headseat: HEADSEAT PASS 6 people 436 person-frames; 
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  9499 Segmentation fault      "$@" > $O/$n.log 2>&1
+handjoin: HANDJOIN OK 12 hands
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  9760 Segmentation fault      "$@" > $O/$n.log 2>&1
+camprobe: CAMPROBE flags 4
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  4862 Segmentation fault      "$@" > $O/$n.log 2>&1
+legjoin: LEGJOIN FAIL 16 characters | faults {'WALKFEET': 3}
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7:  9834 Segmentation fault      "$@" > $O/$n.log 2>&1
+beatcheck: BEATCHECK PASS 0 faults, 4 beats
+limbcount_1: LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 232
+mvp-media/mockrun-assembly/journeys/J4/gates_j4.sh: line 7: 10459 Segmentation fault      "$@" > $O/$n.log 2>&1
+screencheck: SCREENCHECK FAIL faults 98 frames 931 1077 characters measured 6
+limbroot_1: LIMBROOT OK 3 characters | faults {}
+armjump_1: ARMJUMP OK 3 people, 156 person-frames, 0 faults 
+walkbody_1:    {'walk': 'S12_extra2', 'f': [932, 1010], 'swing1': 0.56, 'STIFFARM1': 'OK'}
+shoulder_1: SHOULDERGAP FAIL 5/6 arm tracks attached in every frame | faults {'GAP': 1}
+farhide_1: FARHIDE FAIL 3 characters angled on 193 frames
+footlock_1: FOOTLOCK OK 6 planted spans | faults {}
+walkstance_1: WALKSTANCE FAIL 3 walkers | faults 4
+armpose_1: ARMPOSE OK 6 arms | faults {}
+turnsync_1: TURNSYNC FAIL frames 214 fail 1
+handjitter_1: HANDJITTER OK 6 arms | faults 0
+facealive_1: FACEALIVE PASS MAXRUN 139
+lipflap_1: LIPFLAP PASS
+talkcheck_1: TALKCHECK FAIL 1 quotes in range | faults 1
+walkphase_1: WALKPHASE OK 2/2 walks pass
+limbcount_2: LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 232
+limbroot_2: LIMBROOT OK 3 characters | faults {}
+headgap_1: headgap PASS 213 char-frames, worst {'extra1': (1000, np.float64(-0.101)), 'extra2': (1001, np.float64(-0.121)), 'monk': (980, np.float64(-0.117))} fails 0
+armjump_2: ARMJUMP FAIL 3 people, 173 person-frames, 1 faults 
+shoulder_2: SHOULDERGAP FAIL 5/6 arm tracks attached in every frame | faults {'GAP': 1}
+farhide_2: FARHIDE FAIL 3 characters angled on 215 frames
+walkbody_2:    {'walk': 'S13_shopman', 'f': [1003, 1024], 'swing1': 0.08, 'STIFFARM1': 'FAIL'}
+footlock_2: FOOTLOCK OK 5 planted spans | faults {}
+walkstance_2: WALKSTANCE FAIL 2 walkers | faults 1
+armpose_2: ARMPOSE FAIL 6 arms | faults {'HANDCROSS': 2}
+turnsync_2: TURNSYNC FAIL frames 223 fail 1
+handjitter_2: HANDJITTER FAIL 6 arms | faults 1
+facealive_2: FACEALIVE PASS MAXRUN 139
+lipflap_2: LIPFLAP FAIL
+talkcheck_2: TALKCHECK FAIL 1 quotes in range | faults 1
+walkphase_2: WALKPHASE OK 2/2 walks pass
+headgap_2: headgap PASS 223 char-frames, worst {'extra3': (1001, np.float64(-0.143)), 'monk': (1002, np.float64(-0.097)), 'shopman': (1033, np.float64(-0.095))} fails 0
+handprop: HANDPROP FAIL {'THROUGH': 83, 'POP': 3, 'SLIP': 3, 'SLIDE': 1}
+GATES_DONE

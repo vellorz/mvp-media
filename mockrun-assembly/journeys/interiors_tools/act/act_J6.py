@@ -11,7 +11,7 @@ base = cam.matrix_world.translation.copy(); mk = O['S21_monk'].matrix_world.tran
 base = Vector((1.0, 2.78, 1.45)); d = mk - base; d.z = 0; dist = d.length; d.normalize(); r = Vector((d.y, -d.x, 0))   # picture right
 m = A.Actor('S21_monk', 'monk', F0, F1)
 A1, A2, B1, B2, UP = 1516, 1524, 1529, 1538, 1552   # throw, catch, throw back, catch, up in the light
-m.marks = [(F0, 'crumb')]
+# the crumb at the mouth read as a lip ring (lead, Dec 22 21:14Z): out
 m.turns([(F0, 0), (1549, 15), (1551, 30)])
 m.faces([(F0, 'happy@F'), (1514, 'eager@F'), (1517, 'eager+lookR@F'), (1524, 'grin@F'), (1530, 'eager+lookL@F'), (1538, 'ouch@F'), (1541, 'talk_pursed+lookR@F'), (1547, 'happy@F'), (1549, 'innocent@QR'), (1552, 'hope@QR'), (1560, 'smile@QR'), (1571, 'quiet_pride@F')], blinks=(1512, 1526, 1566))
 z = Track([(F0, 0.), (1518, 0.), (1521, .016), (1524, 0.), (1531, 0.), (1534, .018), (1537, 0.), (1541, 0.), (1544, .02), (1547, 0.), (F1, 0.)])

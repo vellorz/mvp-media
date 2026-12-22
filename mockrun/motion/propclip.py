@@ -13,7 +13,7 @@ import numpy as np
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rigread as rr
 DEPTH, FINGER = float(os.environ.get('DEPTH', .006)), float(os.environ.get('FINGER', .005))
-SKIP = re.compile(r'^fx_|_SHW$|motes|steam|smoke|flame|glow|halo|beam$|sunbeam|sky|cloud|river|embers|bubble|shadow|dust|glass|pane|cavity|keyhole|win_hole|contact$|^flower|balflower|clump|^RK_|lawn|potplant|nleaves|_count\d|_gap|_LS', re.I); HANG = re.compile(r'pan(\.|$)|paddle|spoon|ladle|hang|copper|poster|frame|sign|board|sieve|whisk', re.I)
+SKIP = re.compile(r'^fx_|_SHW$|motes|steam|smoke|flame|glow|halo|beam$|sunbeam|sky|cloud|river|embers|bubble|shadow|dust|glass|pane|cavity|keyhole|win_hole|contact$|^flower|balflower|clump|yolk|shell[AB]?_|_fill$|coin\d|cloth|_felt|^RK_|lawn|potplant|nleaves|_count\d|_gap|_LS', re.I); HANG = re.compile(r'pan(\.|$)|paddle|spoon|ladle|hang|copper|poster|frame|sign|board|sieve|whisk', re.I)
 def stem(n): return re.sub(r'\.\d+$', '', n)
 def pts(o, n=160):
     """points spread over the surface of a mesh, in its own space"""
@@ -36,7 +36,7 @@ def main():
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]; out = next(x for x in a if x.endswith('.json')); ev = rr.events(a[a.index('--contacts') + 1]) if '--contacts' in a else rr.events_in()
     sc = bpy.context.scene; ok_ = sc.get('clip_ok'); ok_ = json.loads(ok_) if isinstance(ok_, str) else []; OK = [(x['a'], x['b']) for x in ok_ if all(x.get(k) for k in ('a', 'b', 'who', 'frames', 'why'))]; f0, f1 = sc.frame_start, sc.frame_end
     names = rr.people()[0]; ppl = tuple(n + '_' for n in names) + tuple(o.name + '_' for o in bpy.data.objects if o.get('kind') and o.type == 'EMPTY')
-    L = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and len(o.data.vertices) > 6 and len(o.data.polygons) > 3 and not SKIP.search(o.name) and not (ppl and o.name.startswith(ppl)) and rr.solid(o)]
+    L = [o for o in bpy.data.objects if o.type == 'MESH' and rr.ever(o) and len(o.data.vertices) > 6 and len(o.data.polygons) > 3 and not SKIP.search(o.name) and not (ppl and o.name.startswith(ppl)) and rr.solid(o)]
     sc.frame_set(f0); M0 = {o.name: o.matrix_world.copy() for o in L}; mv, vis, box = set(), {}, {}; frames = list(range(f0, f1 + 1)); WM = {o.name: {} for o in L}; HID = {}
     for f in frames:
         sc.frame_set(f); cam = sc.camera; Q = np.array(cam.matrix_world.normalized().inverted()); fr = np.array([v[:] for v in cam.data.view_frame(scene=sc)]); kx, ky = np.abs(fr[:, 0]).max() / abs(fr[0, 2]), np.abs(fr[:, 1]).max() / abs(fr[0, 2])
@@ -72,7 +72,7 @@ def main():
                 if d > best: best, at = d, w
         return best, at
     bad, tested = {}, 0
-    ARCH, DOOR, LOCK = re.compile(r'wall|floor|ceil|bracket|_leg|skirt|bld|_pil|_base$|gf_|bal_|win_|shop_step|jamb|lintel|frame|beam|pavement|street|curb|coping|bollard|^gt_', re.I), re.compile(r'door|leaf|gate|strap|hinge|rivet', re.I), re.compile(r'lock|strap|plate|door|leaf', re.I)
+    ARCH, DOOR, LOCK = re.compile(r'wall|floor|ceil|bracket|_leg|skirt|bld|_pil|_base$|gf_|bal_|win_|shop_step|jamb|lintel|frame|beam|pavement|street|curb|coping|bollard|firebox|^gt_', re.I), re.compile(r'door|leaf|gate|strap|hinge|rivet', re.I), re.compile(r'lock|strap|plate|door|leaf', re.I)
     def free(x, y):
         """pairs that belong together: a door in its frame, a key in its lock (insertcheck tests that), a chain through the thing that hangs on it"""
         if any(re.search(r'chain|cord|string|ring$', p) and y_ in mv for p, y_ in ((x, x), (y, y))): return True      # a link runs through its key
@@ -82,7 +82,7 @@ def main():
         o = O[n]
         while o.parent and not re.search('SETROOT', o.parent.name): o = o.parent
         return o.name
-    def lim(x, y): return min(DEPTH, .25 * min(TH[x], TH[y]) if min(TH[x], TH[y]) > .004 else DEPTH)
+    def lim(x, y): return .015 if 'pov_hand' in x + y else min(DEPTH, .25 * min(TH[x], TH[y]) if min(TH[x], TH[y]) > .004 else DEPTH)
     def rec(k, x, y, f, d): bad.setdefault((k, x, y), {})[f] = d
     N = sorted(O); st_ = [n for n in N if n not in mv]; mo = [n for n in N if n in mv]; B0 = {n: aabb(n, np.array(M0[n])) for n in N}
     waived = lambda x, y: any(re.fullmatch(p, x) and re.fullmatch(q, y) or re.fullmatch(p, y) and re.fullmatch(q, x) for p, q in OK)

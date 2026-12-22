@@ -42,21 +42,21 @@ def footpts(c):
 def main():
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]; out = next(x for x in a if x.endswith('.json')); ev = rr.events(a[a.index('--contacts') + 1]) if '--contacts' in a else rr.events_in()
     sc = bpy.context.scene; sc.frame_set(sc.frame_start); S = rr.shots(); names = rr.people()[0]; bad, seen, up = {}, 0, {(e['char'], f) for e in ev if e.get('kind') == 'stepup' for f in range(e['f0'], e['f1'] + 1)}
-    G = [(o, o.matrix_world.inverted()) for o in bpy.data.objects if o.type == 'MESH' and rr.shown(o) and GR.search(o.name) and not re.match(r'fx_|S\d\d_', o.name) and not o.name.endswith('_SHW') and rr.solid(o)]; G = [(o, I, *(lambda b: (b.min(0), b.max(0)))(np.array([list(o.matrix_world @ Vector(c)) for c in o.bound_box]))) for o, I in G]
+    G = [(o, o.matrix_world.inverted()) for o in bpy.data.objects if o.type == 'MESH' and rr.ever(o) and GR.search(o.name) and not re.match(r'fx_|S\d\d_', o.name) and not o.name.endswith('_SHW') and rr.solid(o)]; G = [(o, I, *(lambda b: (b.min(0), b.max(0)))(np.array([list(o.matrix_world @ Vector(c)) for c in o.bound_box]))) for o, I in G]
     def top(p):
         """height of the highest ground whose top is at most 30 cm above the point, and its name"""
         best = (-9., '')
         for o, I, lo, hi in G:
-            if lo[0] <= p[0] <= hi[0] and lo[1] <= p[1] <= hi[1] and lo[2] < p[2] + .3:
+            if lo[0] <= p[0] <= hi[0] and lo[1] <= p[1] <= hi[1] and lo[2] < p[2] + .3 and rr.shown(o):
                 s = I @ Vector((p[0], p[1], p[2] + .3)); h = rr.solid(o).ray_cast(s, (I.to_3x3() @ Vector((0, 0, -1))).normalized())[0]
                 if h is not None: best = max(best, ((o.matrix_world @ h).z, o.name))
         return best
-    R = [o for o in bpy.data.objects if o.type == 'MESH' and len(o.data.vertices) > 4 and rr.shown(o) and not GR.search(o.name) and not re.match(r'fx_|S\d\d_', o.name) and not o.name.endswith('_SHW')]; RB = np.array([[(np.array(o.matrix_world) @ np.r_[c, 1])[:3] for c in o.bound_box] for o in R]).reshape(len(R), 8, 3); RB = np.stack([RB.min(1), RB.max(1)]) if R else np.zeros((2, 0, 3))
+    R = [o for o in bpy.data.objects if o.type == 'MESH' and len(o.data.vertices) > 4 and rr.ever(o) and not GR.search(o.name) and not re.match(r'fx_|S\d\d_', o.name) and not o.name.endswith('_SHW')]; RB = np.array([[(np.array(o.matrix_world) @ np.r_[c, 1])[:3] for c in o.bound_box] for o in R]).reshape(len(R), 8, 3); RB = np.stack([RB.min(1), RB.max(1)]) if R else np.zeros((2, 0, 3))
     def cut(eye, P, near):
         """which points the ground beside the foot hides; a point that a table or another prop hides as well is no fault of the ground"""
         c = rr.blocks(eye, P, near, .01)
         if c.mean() <= CUT: return c
-        d = P.mean(0) - eye; d = np.where(abs(d) < 1e-9, 1e-9, d); t = (RB - eye) / d; lo, hi = t.min(0).max(1), t.max(0).min(1); L = [o for o, l, h in zip(R, lo, hi) if l <= h and h > 0 and l < .98]
+        d = P.mean(0) - eye; d = np.where(abs(d) < 1e-9, 1e-9, d); t = (RB - eye) / d; lo, hi = t.min(0).max(1), t.max(0).min(1); L = [o for o, l, h in zip(R, lo, hi) if l <= h and h > 0 and l < .98 and rr.shown(o)]
         return c & ~rr.blocks(eye, P, [o for o in L if rr.solid(o)], .01)
     def hit(k, n, f, v, w=''): F = bad.setdefault((k, n), {}); F[f] = max(F.get(f, (0, '')), (v, w))
     for f in range(sc.frame_start, sc.frame_end + 1):
@@ -71,7 +71,7 @@ def main():
                 if not rr.inframe(P, cam).any(): continue
                 T = [top(p) for p in P]; d = [t[0] - p[2] for t, p in zip(T, P)]; k = int(np.argmax(d)); z = [t[0] for t in T[:7] if t[0] > -9]
                 if d[k] > SINK: hit('FOOTSUNK', n, f, d[k], T[k][1])
-                P2 = P + (0, 0, .004); near = [x for x in G if (x[2] - .08 < P2.max(0)).all() and (x[3] + .08 > P2.min(0)).all()]; c = cut(eye, P2, [x[0] for x in near]) if near else np.zeros(1)
+                P2 = P + (0, 0, .004); near = [x for x in G if rr.shown(x[0]) and (x[2] - .08 < P2.max(0)).all() and (x[3] + .08 > P2.min(0)).all()]; c = cut(eye, P2, [x[0] for x in near]) if near else np.zeros(1)
                 if c.mean() > CUT: hit('FOOTCUT', n, f, float(c.mean()), ' '.join(x[0].name for x in near)[:40])
                 if z:
                     lev.append(float(np.median(z)))

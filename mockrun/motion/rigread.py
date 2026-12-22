@@ -78,6 +78,9 @@ def inframe(P, cam):
     M = np.array(cam.matrix_world.normalized().inverted()); p = P @ M[:3, :3].T + M[:3, 3]; fr = np.array([v[:] for v in cam.data.view_frame(scene=bpy.context.scene)]); z = -p[:, 2]; k = np.abs(fr[:, :2]).max(0) / abs(fr[0, 2])
     return (z > 0) & (np.abs(p[:, 0]) < k[0] * z) & (np.abs(p[:, 1]) < k[1] * z)
 _BV = {}
+def ever(o):
+    """the thing may be in the picture at some time: not hidden now, or its hiding is animated (the frame a blend was saved on says nothing)"""
+    a = o.animation_data; return not o.hide_render or bool(a and (a.drivers.find('hide_render') or a.action and a.action.fcurves.find('hide_render')))
 def solid(o):
     """search tree of a mesh in its own space, built once (props and sets do not change shape)"""
     if o.name not in _BV:

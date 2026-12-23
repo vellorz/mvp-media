@@ -7,16 +7,16 @@ Which arm is far: the visible torso card is _btop or _btop_y+NNN / _y-NNN; yaw >
 import bpy, re, json, os, sys
 import numpy as np
 from mathutils import Vector
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import beancard
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import beancard, kitrig; kitrig.adopt()
 O = bpy.data.objects; TORSO = re.compile(r'_btop(_y([+-]\d+))?$'); _AL, _UV, _PT = {}, {}, {}
 def shots():
     s = bpy.context.scene.get('shots'); return {k: tuple(v) for k, v in (json.loads(s) if isinstance(s, str) else dict(s or {})).items()}
 def events(path):
     if not path or not os.path.exists(path): return []
-    e = json.load(open(path)); return e.get('events', e) if isinstance(e, dict) else e
+    e = json.load(open(path)); return kitrig.full(e.get('events', e) if isinstance(e, dict) else e)
 def events_in():
     """the contacts written into the blend by embed_inputs.py"""
-    t = bpy.context.scene.get('gate_contacts'); e = json.loads(t) if isinstance(t, str) else []; return e.get('events', e) if isinstance(e, dict) else e
+    t = bpy.context.scene.get('gate_contacts'); e = json.loads(t) if isinstance(t, str) else []; return kitrig.full(e.get('events', e) if isinstance(e, dict) else e)
 def jobs(ev):
     """(char, side) -> [(first, last, kind, event)]: frames where a hand has something to do"""
     J = {}

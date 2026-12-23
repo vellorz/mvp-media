@@ -37,13 +37,14 @@ Setup, once per machine: `playbook/getkit.sh` must end with **KIT READY**. Then 
 | # | Do | Command or file | Must pass | Who |
 |---|---|---|---|---|
 | 11 | Copy `$PB/videokit`, replace `script.txt`, `words.json`, `parts.json`, `places.py`, `scenes/` | once: `$P mkcards.py`, `$P mkpics.py`; then `$P run.py PART save` | no FLOATING PROP, no BAD IMAGE | BUILDER |
-| 12 | Checks on the scene file | `$R blend S01 out/PART/PART.blend --builder NAME`, then `$R run ID S01 -- $P ID.py ...` for `check` (takes PART), `hopcheck`, `popcheck`, `socketcheck` (take the blend) | each PASS, or each line signed: `$R waive` | BUILDER |
+| 12 | Checks on the scene file | `$R blend S01 out/PART/PART.blend --builder NAME`, then `$R run ID S01 -- $P ID.py ...` for `check` (takes PART), `hopcheck`, `popcheck`, `socketcheck` (take the blend); then `$R run limbchecks S01 -- $PB/own/limb.sh out/PART/PART.blend needs.json steps.json`: 17 checks, 40 s to 2 min | each PASS, or each line signed: `$R waive` | BUILDER |
 | 13 | Moving preview, every frame, with the voice; close crops of hands, feet and small props at 1440 | `$P prev.py PART 1`; `PCT=133 $P run.py PART still F F` | | BUILDER |
 | 14 | First review: plan, owner's notes, real steps in order, reasons | [VIEWER.md](VIEWER.md) | `$R look S01 first --verdict PASS ...` | CHECKER |
 | 15 | Second review, fresh eyes | [VIEWER.md](VIEWER.md) | `$R look S01 second --verdict PASS ...` | VIEWER |
 
 A changed scene file cancels its checks and both reviews. The owner sees no preview before 14 and 15 say PASS.
-Scenes built in the older Lisbon rig use `$R run limbchecks S01 -- env NEEDS=needs.json STEPS=steps.json RUN="$P $PB/motion/bpyrun.py --" bash $PB/motion/limbchecks.sh X.blend CONTACTS.json` instead of step 12, with this video's own two tables (models `needs_lisbon.json`, `steps_lisbon.json`).
+`needs.json` and `steps.json` are this video's own tables, written with the scene plan (step 8): what each action needs, and its real steps in order (models `$PB/motion/needs_lisbon.json`, `steps_lisbon.json`). No rows for a scene = NOT RUN.
+Scenes built with the older Lisbon people: `$R blend ... --oldrig`, then only `limb.sh` with a contacts file as its fourth word.
 
 ## D. Render, sound, film
 **Split rule (owner, Dec 23): use PC and cloud at the same time, whichever split finishes everything soonest; when one side is idle or backed up, move waiting scenes over at once, without asking.** Hours left = frames x seconds / helpers / 3600; give the next scene to the side that would finish it first; look again after every finished scene; a scene is never rendered twice. One video = one size and one sample count on both sides (PC reachable: 1440x2560, else 1080x1920); compare one frame from each side before mixing.

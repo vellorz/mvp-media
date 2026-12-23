@@ -1,7 +1,7 @@
 # OPEN: what the kit still lacks (Dec 23 2026). Close a line by building it, then delete the line
 | # | Gap | Until then | Who |
 |---|---|---|---|
-| 1 | The 17 limb and action checks can't read people of the videokit rig (tried on p02: 0 people found) | skipped steps, missing props and flying props are eyes only: VIEWER 3, 4, 8, 11 | checks thread |
+| 1 | The limb and action checks can't see ropes, a prop the hands follow (hat taken off) unless its hold is added by hand, or whether an action makes sense | eyes: VIEWER 1, 3, 4, 8 | checks thread |
 | 2 | ACTING.md is interim | use it with LINES_AND_CROWDS.md | research thread |
 | 3 | Playbook is a draft: the Lisbon, balloon and Beethoven videos have not finished on it | finalize when they are delivered | playbook thread |
 | 4 | Only the Lisbon monk and shop man are approved by the owner | new voices pass V1-V5; the owner hears them in the finished video | owner |

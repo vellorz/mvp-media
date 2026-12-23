@@ -4,7 +4,7 @@
   release.py init VIDEO LAST_FRAME S01:0-112 S02:113-271 ...      when the frames are known: every scene, both ends included. Keeps documents, voice and the owner's words, drops scenes and reviews
   release.py doc ID FILE                    a written gate: the file must hold the line  VERDICT: PASS  (ids: place unique evidence shown script plan)
   release.py file voice|film PATH           the finished voice / the joined video. A new file cancels its old results
-  release.py blend S01 PATH --builder NAME  the scene file. A changed file cancels the scene's checks and both reviews
+  release.py blend S01 PATH --builder NAME [--oldrig]  the scene file (--oldrig = built with the Lisbon people, not the videokit). A changed file cancels the scene's checks and both reviews
   release.py run ID [S01] -- COMMAND...     run a check and keep its output; PASS only by the check's own words and exit code
   release.py look S01|film first|second --who NAME --frames 0-112 --verdict PASS|FAIL --why "who wants what, and why each person moves" --rick "the Rick moment it is staged after, or INFERRED: ..."
   release.py waive ID [S01] --line "the failing line" --who NAME --frames 12-40 --why "..."      by somebody who looked, never the builder
@@ -56,9 +56,9 @@ def main():
         if a[0] not in ('voice', 'film') or not sha(a[1]): die('file voice|film PATH')
         d['files'][a[0]] = os.path.abspath(a[1])
     elif cmd == 'blend':
-        p = argparse.ArgumentParser(); p.add_argument('scene'); p.add_argument('path'); p.add_argument('--builder', required=True); o = p.parse_args(a)
+        p = argparse.ArgumentParser(); p.add_argument('scene'); p.add_argument('path'); p.add_argument('--builder', required=True); p.add_argument('--oldrig', action='store_true'); o = p.parse_args(a)
         if o.scene not in d['scenes'] or not sha(o.path): die('unknown scene or no such file')
-        d['scenes'][o.scene].update(blend=os.path.abspath(o.path), builder=o.builder)
+        d['scenes'][o.scene].update(blend=os.path.abspath(o.path), builder=o.builder, oldrig=o.oldrig)
     elif cmd == 'run':
         if '--' not in a: die('run ID [SCENE] -- COMMAND')
         i = a.index('--'); cid, scene, c = a[0], a[1] if i > 1 else None, a[i + 1:]
@@ -124,7 +124,7 @@ def main():
             for n in names or d['scenes']:
                 s = d['scenes'].get(n) or die('unknown scene ' + n)
                 if not sha(s.get('blend')): bad.append(n + ': no scene file'); continue
-                res(LIMB if 'limbchecks' in s['results'] else KIT, n); looks(s['looks'], s['blend'], n)
+                res(LIMB if s.get('oldrig') else {**KIT, **LIMB}, n); looks(s['looks'], s['blend'], n)
         if ph in ('deliver', 'post'):
             if names: die('a video is delivered whole')
             if not sha(d['files'].get('film')): bad.append('film: no joined video')

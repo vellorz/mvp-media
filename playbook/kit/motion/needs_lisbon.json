@@ -120,6 +120,14 @@
    "who": "monk"
   },
   {
+   "shot": "S14",
+   "f0": 1117,
+   "f1": 1120,
+   "kind": "detail",
+   "what": "the boy's tart has a bite in it (the coin on the tray was cut on purpose, verifier Dec 22)",
+   "has": "J4_tart_boy_bitten"
+  },
+  {
    "shot": "S15",
    "f0": 1121,
    "f1": 1150,
@@ -380,13 +388,6 @@
    "f1": 1077,
    "kind": "detail",
    "what": "he taps the tart, black crumbs fall on his apron, he brushes them off"
-  },
-  {
-   "shot": "S14",
-   "f0": 1078,
-   "f1": 1120,
-   "kind": "detail",
-   "what": "boy's coin turns on the tray"
   },
   {
    "shot": "S15",

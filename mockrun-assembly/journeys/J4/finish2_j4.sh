@@ -70,5 +70,6 @@ s fxclean $RUN $F $J/fxclean.py $F
 s hemclean $PY $J/hem_clean.py $F $T/hc.blend; [ -s $T/hc.blend ] && cp $T/hc.blend $F      # leg stubs painted into the coats (Q)
 s passlimit $RUN $F $J/passlimit.py $F
 s embed $RUN $F ${EMBED:?} $CT $J/camplan_j4$p.json
+[ $p = a ] && { s sleeves2 $RUN $F ${SLV:-$C/sleeves.py} $T/sl2.blend --roll 1; [ -s $T/sl2.blend ] && cp $T/sl2.blend $F; s hipsocket3 $RUN $F $J/hipsocket.py $T/hs3.blend; [ -s $T/hs3.blend ] && cp $T/hs3.blend $F; s firstlegs $RUN $F $J/firstlegs.py $T/fl.blend 931 S12_extra1 S12_extra2 S12_extra3; [ -s $T/fl.blend ] && cp $T/fl.blend $F; }      # sleeves slipped off when he shrugs f1049-1074; loose legs on f931 (only visible at full size)
 s blisterdown $PY $J/blisterdown.py $F $T/bd.blend; [ -s $T/bd.blend ] && cp $T/bd.blend $F      # burn marks sit on the custard (Q, only visible at 1440)
 echo FINISH2_DONE

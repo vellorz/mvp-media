@@ -29,7 +29,7 @@ a = sys.argv[sys.argv.index('--') + 1:]; OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 STILL, REACH, COAST = (float(os.environ.get(k, d)) for k, d in (('STILL', .08), ('REACH', .2), ('COAST', 8)))
 ALL = ['wholebody', 'armswing', 'selfmove', 'bracecheck', 'gripcheck', 'footlevel', 'walkbounce', 'looseparts']; WANT = [k for k in ALL if k in (arg('--only') or ','.join(ALL))]
-ONLY = set(filter(None, (arg('--shots') or '').split(','))); O = bpy.data.objects; sc = bpy.context.scene; EV = R.events(arg('--contacts')); JOB = R.jobs(EV); SH = {k: v for k, v in R.shots().items() if not ONLY or k in ONLY}
+ONLY = set(filter(None, (arg('--shots') or '').split(','))); O = bpy.data.objects; sc = bpy.context.scene; EV = R.events(arg('--contacts')); FLY = R.flights(arg('--steps')); JOB = R.jobs(EV); SH = {k: v for k, v in R.shots().items() if not ONLY or k in ONLY}
 MOV = re.compile(r'door|lid(_|$|\.)|(^|_)key(_|$|\.)|padlock|shackle|_leaf[LR]?$|drawer|hatch' + ('|' + arg('--also') if arg('--also') else ''), re.I); NOT = re.compile(r'frame|mould|panel|rivet|strap|keyhole|plate|leak|cut$|^CAM|MARK|_SHW|^SHT|^SF_|light|glow', re.I)
 def job(c, s, f, pad=4): return any(g - pad <= f <= r + pad for g, r, _, _ in JOB.get((c, s), []))
 def animated(o):
@@ -241,7 +241,7 @@ if 'bracecheck' in WANT:
             if len(z) > .2 * len(q): bad('bracecheck', k, '%s on %s' % (e['char'], e['prop']), z, 'feet %.2f and %.2f HW from the hips along the push' % tuple(np.mean(m, axis=0)))
 if 'selfmove' in WANT:
     for n, T in PR.items():
-        mv = [f for f, q in T.items() if q and q['mv'] > .003 and q['on']]
+        mv = [f for f, q in T.items() if q and q['mv'] > .003 and q['on'] and not R.flying(O[n], f, FLY)]      # propfly.py judges a listed flight
         if not mv: continue
         N['selfmove'] += 1; touch = [f for f in mv if T[f]['d'][0] <= REACH]
         pu = [e for e in EV if e.get('prop') == n and e.get('kind') == 'push']; z = [f for f in mv if f not in touch and not (pu and any(0 < f - t <= COAST for t in touch))]

@@ -10,12 +10,12 @@ Per frame, for every prop named in the contacts file (and what is given with --p
 import bpy, sys, os, re, json
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import beancard, kitrig, numpy as np; kitrig.adopt()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import beancard, kitrig, rigread, numpy as np; kitrig.adopt()
 a = sys.argv[sys.argv.index('--') + 1:]; CJ, OUTJ = a[:2]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 REACH, COAST = float(os.environ.get('REACH', .3)), int(os.environ.get('COAST', 8)); O = bpy.data.objects; sc = bpy.context.scene
 ev = json.load(open(CJ)); ev = kitrig.full(ev.get('events', ev) if isinstance(ev, dict) else ev); ev = [e for e in ev if e.get('prop') and 'grab' in e]
-shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {}); al = re.compile(arg('--also', '(?!x)x'))
+FLY = rigread.flights(arg('--steps')); shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {}); al = re.compile(arg('--also', '(?!x)x'))
 P = {}
 for e in ev:
     o = O.get(e['prop'])
@@ -65,7 +65,7 @@ for S, D in byshot.items():
             if inp: ptr.setdefault(f, {})[n] = on
             if mv >= .004:
                 r = rows.setdefault(n, dict(shot=S, moved=0, alone=[])); r['moved'] += 1
-                if not on and not (n in last and f - last[n] <= COAST): r['alone'].append((f, round(min(d.values(), default=9), 2)))
+                if not on and not rigread.flying(o, f, FLY) and not (n in last and f - last[n] <= COAST): r['alone'].append((f, round(min(d.values(), default=9), 2)))
         if pair and pair[1] in D and len(pair) > 2 and not O[pair[1]].hide_render:
             B = O[pair[2]]; bi = B.matrix_world.inverted(); lo = [min(v[i] for v in B.bound_box) for i in range(3)]; hi = [max(v[i] for v in B.bound_box) for i in range(3)]; pm = O[pair[1]]
             bb = [pm.matrix_world @ Vector(v) for v in pm.bound_box]; pts = [sum((bb[i] * w for i, w in zip(range(8), ws)), Vector()) for ws in [[1/8]*8]] + [bb[0].lerp(bb[6], t) for t in (.1, .3, .7, .9)] + [bb[1].lerp(bb[7], t) for t in (.1, .3, .7, .9)]

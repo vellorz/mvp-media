@@ -7,8 +7,8 @@ slot; $RUN "$1" $MO/armlayer.py $D/armlayer.json --contacts "$2" > $D/armlayer.t
 slot; $RUN "$1" $MO/armjump.py $D/armjump.json --contacts "$2" > $D/armjump.txt 2>&1 &
 slot; $RUN "$1" $MO/facedir.py $D/facedir.json --contacts "$2" > $D/facedir.txt 2>&1 &
 slot; $RUN "$1" $MO/headjoin.py $D/headjoin.json > $D/headjoin.txt 2>&1 &
-slot; $RUN "$1" $MO/movecheck.py $D/movecheck.json --contacts "$2" > $D/movecheck.txt 2>&1 &
-slot; ( $RUN "$1" $MO/insertcheck.py $D/insertcheck.json; $RUN "$1" $MO/twohandcheck.py "$2" $D/twohand.json ) > $D/hands.txt 2>&1 &
+slot; $RUN "$1" $MO/movecheck.py $D/movecheck.json --contacts "$2" --steps "${STEPS:-$MO/steps_lisbon.json}" > $D/movecheck.txt 2>&1 &
+slot; ( $RUN "$1" $MO/insertcheck.py $D/insertcheck.json; $RUN "$1" $MO/twohandcheck.py "$2" $D/twohand.json --steps "${STEPS:-$MO/steps_lisbon.json}" ) > $D/hands.txt 2>&1 &
 for k in hipover propclip curbfeet handrules legtop jumpstep; do slot; $RUN "$1" $MO/$k.py $D/$k.json --contacts "$2" > $D/$k.txt 2>&1 & done
 slot; $RUN "$1" $MO/planneeds.py $D/planneeds.json "${NEEDS:-$MO/needs_lisbon.json}" > $D/planneeds.txt 2>&1 &
 slot; $RUN "$1" $MO/stepcheck.py $D/stepcheck.json "${STEPS:-$MO/steps_lisbon.json}" > $D/stepcheck.txt 2>&1 &

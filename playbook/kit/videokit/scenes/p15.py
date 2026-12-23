@@ -1,7 +1,7 @@
 from places import *
 import rk, food
 from rk import Pieces, paint
-CLD = T.at(20, 'cloud'); A0, A1 = T.line(20)[0] - 4, CLD + 52
+CLD = T.at(20, 'cloud'); A0, A1 = 1980, CLD + 52
 
 
 @seg('p15', A0, A1)

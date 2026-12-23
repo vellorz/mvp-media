@@ -37,7 +37,7 @@ def outwall(w, h, name, loc, rz=0.0, holes=(), col=(.80, .62, .34), shut=(.07, .
                 if zz + hz / 2 < H_: [P.add((ww * .34, .03, hz), (ww * u, -.028, zz), bev=.014, axis=2) for u in (.27, .73)]; [P.add((ww * .22, .02, hz * .66), (ww * u, -.044, zz), bev=.012, axis=2) for u in (.27, .73)]
             P.make('door', dm, D); br = rk.BRASS(); food.blob(.030, br, (ww - .09, -.075, .66), bump=0, par=D); lathe([(.030, 0), (.030, .008), (.012, .012), (.012, .05)], br, (ww - .09, -.02, .66), (math.pi / 2, 0, 0), D, 20); tube([(ww / 2 + .045 * math.cos(t), -.062, 1.08 + .05 * math.sin(t)) for t in (6.283 * k / 20 for k in range(20))], .009, br, D, 'knocker', True); lathe([(0, 0), (.024, 0), (.018, .03), (0, .034)], br, (ww / 2, -.03, 1.13), (math.pi / 2, 0, 0), D, 18); box((.20, .012, .035), br, (ww / 2, -.05, .72), par=D); [tube([(.01, -.03, z), (.24, -.03, z)], .012, rk.IRON(), D, 'hinge', order=2) for z in (.22, H_ - .16)]
             e['door'] = D.name; continue
-        P = Pieces(5 + i); [P.add((.09, .10, hh + .12), (x, -.02, (z0 + z1) / 2), bev=.012, axis=2) for x in (x0 - .025, x1 + .025)]; P.add((ww + .24, .13, .11), (c, -.03, z1 + .05), bev=.014); P.add((ww + .30, .07, .05), (c, -.06, z1 + .125), bev=.012); P.add((ww + .28, .22, .05), (c, -.08, z0 - .02), bev=.012)
+        P = Pieces(5 + i); [P.add((.09, .10, hh + .12), (x, -.02, (z0 + z1) / 2), bev=.012, axis=2) for x in (x0 - .029, x1 + .029)]; di = .007 * (i % 2); P.add((ww + .24, .13 + di, .11 + di), (c, -.03, z1 + .05), bev=.014); P.add((ww + .30, .07 + di, .05 + di), (c, -.06, z1 + .125), bev=.012); P.add((ww + .28, .22 + di, .05 + di), (c, -.08, z0 - .02), bev=.012)      # neighbours never in one plane: that renders black
         if i not in openw: P.add((.035, .035, hh), (c, .05, (z0 + z1) / 2), bev=.006, axis=2); [P.add((ww, .03, .03), (c, .05, z0 + hh * u), bev=.006) for u in (.02, .35, .67, .98)]
         P.make('casing', fr, e)
         if i not in closed: D_ = box((ww, .01, hh), mats.emit('b_lit1', (1, .60, .22), .95) if i in lit else mats.flat('b_dark', (.030, .045, .080), .15), (c, .20 if i in openw else .085, z0), par=e, bev=0)
@@ -45,7 +45,7 @@ def outwall(w, h, name, loc, rz=0.0, holes=(), col=(.80, .62, .34), shut=(.07, .
         for q in (-1, 1):
             cx = c + q * (ww / 2 + .09 + sw / 2)
             if cx - sw / 2 < .02 or cx + sw / 2 > w - .02 or any(j != i and cx - sw / 2 < b and cx + sw / 2 > a and z0 < d and z1 > c_ for j, (a, b, c_, d) in enumerate(holes)): continue
-            [S_.add((.045, .035, hh), (cx + p * (sw / 2 - .022), -.035, (z0 + z1) / 2), bev=.006, axis=2) for p in (-1, 1)]; [S_.add((sw, .035, .05), (cx, -.035, z0 + hh * u), bev=.006) for u in (.03, .5, .97)]; ns = int(hh / .055); [S_.add((sw - .08, .012, .05), Matrix.Translation((cx, -.032, z0 + hh * (k + .5) / ns)) @ Matrix.Rotation(.6, 4, 'X'), bev=.002) for k in range(ns)]
+            [S_.add((.045, .035, hh), (cx + p * (sw / 2 - .022), -.035, (z0 + z1) / 2), bev=.006, axis=2) for p in (-1, 1)]; [S_.add((sw - .006, .029, .05), (cx, -.035, z0 + hh * u), bev=.006) for u in (.03, .5, .97)]; ns = int(hh / .055); [S_.add((sw - .08, .012, .05), Matrix.Translation((cx, -.032, z0 + hh * (k + .5) / ns)) @ Matrix.Rotation(.6, 4, 'X'), bev=.002) for k in range(ns)]
         S_.P and S_.make('shutters', sm_, e)
         if box_ and i not in openw and z0 > base: flowerbox(e, c, z0, ww, seed + i)
     return e
@@ -345,17 +345,24 @@ def coach():
     return C, B, WH, RR
 
 
+def squash(o, dent=(.02, 0, .0), depth=.075, sag=.10):
+    """a pillow somebody hugs: a deep dent under the arm, the ends droop, the outline gets uneven"""
+    me = o.data; W = max(abs(v.co.x) for v in me.vertices); D_ = max(abs(v.co.y) for v in me.vertices)
+    for v in me.vertices:
+        x, y, z = v.co; u = x / W; g = math.exp(-((z - dent[2] - .10 * u) / .055) ** 2) * math.exp(-(u / .75) ** 4)
+        v.co.y += (depth if y < 0 else 0) * g * min(1, abs(y) / (.35 * D_)); v.co.z += -sag * u * u + .022 * math.sin(7 * u + 1) * abs(z) / .2 + (.028 * (1 - g) * math.copysign(1, z) * abs(z) / .2); v.co.x *= 1 - .10 * g
+
+
 def plume(par, loc, s=1.0):
-    """horse's parade plume: three red ostrich feathers in a gold cup"""
-    e = empty('PLUME', loc, par); e.scale = (s,) * 3; m = [paint('plumer%d' % i, c, 'cloth', src='obj', light=(1, .34, .22)) for i, c in enumerate(((.66, .03, .04), (.80, .07, .05)))]; qm = mats.flat('quillr', (.95, .80, .62)); lathe([(0, -.02), (.030, -.02), (.034, .0), (.024, .03), (.040, .075), (.034, .075), (0, .05)], gilt(), par=e, seg=18, name='plumecup')
-    for n, (q, h) in enumerate(((-1, .20), (1, .20), (0, .30))):      # three ostrich feathers: a quill that bends over at the tip and dozens of fine soft barbs
-        C = [Vector((q * (.012 + .13 * u ** 1.7) + (.05 * u ** 4 if q == 0 else 0), -.012 * (q == 0), .06 + h * (u - .30 * u ** 5))) for u in [k / 40. for k in range(41)]]; tube(C[::4], .004, qm, e, 'quill')
-        for sd in (-1, 1):
-            for z in (0, 1):
-                bm = bmesh.new()
-                for k in range(1 + z, 41, 2):
-                    u = k / 40.; w = .050 * math.sin(math.pi * min(1, .22 + .72 * u)) ** .7 * (1 + .10 * math.sin(k * 2.3)) + .004; t = (C[k] - C[k - 1]).normalized(); nm = Vector((t.z, 0, -t.x)) * sd; p = C[k]; y = Vector((0, -.0008 * k - .001 * z, 0)); L_ = [p - t * .006, p + nm * w * .5 + t * .008, p + nm * w * .9 + t * .002, p + nm * w - t * .012, p + nm * w * .8 - t * .014, p + nm * w * .4 - t * .006, p - t * .012]; bm.faces.new([bm.verts.new(v + y) for v in L_])
-                obj('barb', bm, m[(z + n) % 2], par=e)
+    """a parade horse's plume: one tall ostrich feather in a gold cup that curls over at the tip, two short ones beside it; each feather is one soft leaf with a notched edge and a pale quill"""
+    e = empty('PLUME', loc, par); e.scale = (s,) * 3; m = [paint('plumer%d' % i, c, 'cloth', src='obj', light=(1, .34, .22)) for i, c in enumerate(((.62, .025, .035), (.80, .07, .05)))]; qm = mats.flat('quillr', (.95, .80, .62)); lathe([(0, -.02), (.030, -.02), (.034, .0), (.024, .03), (.040, .075), (.034, .075), (0, .05)], gilt(), par=e, seg=18, name='plumecup')
+    for n, (q, h, w0, cu) in enumerate(((-.05, .23, .050, .10), (.045, .20, .046, -.06), (0, .47, .072, .17))):
+        P = lambda u: Vector((q * u - cu * max(0, u - .45) ** 2 * 2.6, -.010 * n, .06 + h * (math.sin(min(1.32, u * 1.32) * math.pi / 2 * .93) if u < 1 else .9))); N = 34; L, R = [], []
+        for k in range(N + 1):
+            u = k / N; t = (P(min(1, u + .02)) - P(max(0, u - .02))).normalized(); nm = Vector((t.z, 0, -t.x)); w = w0 * math.sin(math.pi * (.10 + .86 * u)) ** .6 * (1 if k % 3 else .80); dn = t * (-.018 if k % 3 else .0); L.append(P(u) - nm * w + dn); R.append(P(u) + nm * w + dn)
+        bm = bmesh.new(); VL, VC, VR = [[bm.verts.new(p + Vector((0, y, 0))) for p in Q] for Q, y in ((L, 0), ([P(k / N) for k in range(N + 1)], -.016), (R, 0))]
+        for A_, B_ in ((VL, VC), (VC, VR)): [bm.faces.new((A_[k], B_[k], B_[k + 1], A_[k + 1])) for k in range(N)]
+        o = obj('feather', bm, m[n % 2], par=e, smooth=60); md = o.modifiers.new('S', 'SOLIDIFY'); md.thickness = .010; tube([P(k / 10.) + Vector((0, -.022, 0)) for k in range(10)], .0035, qm, e, 'quill')
     return e
 
 
@@ -366,7 +373,8 @@ def shopfront(y=2.0):
     P.add((2.72, .16, .46), (0, y - .10, 3.60), bev=.014); P.add((2.86, .26, .07), (0, y - .14, 3.87), bev=.018); P.add((2.80, .22, .05), (0, y - .12, 3.36), bev=.014); [P.add((.42, .06, .32), (-.90 + .45 * i, y - .07, .27), bev=.012) for i in range(5)]; P.add((2.24, .24, .06), (0, y - .10, .47), bev=.014); P.make('shopfront', gn); text('TRAVEL POSTERS', .27, g, (0, y - .195, 3.52)); tube([(-1.22, y - .185, 3.44), (1.22, y - .185, 3.44), (1.22, y - .185, 3.77), (-1.22, y - .185, 3.77)], .008, g, None, 'signline', True, 2)
     F = Pieces(5); [F.add((.05, .05, 2.8), (x, y + .06, 1.9), bev=.008, axis=2) for x in (-1.055, 1.055)]; F.add((2.16, .05, .05), (0, y + .06, 3.27), bev=.008); F.make('glassframe', rk.BRASS()); rm = paint('showback', (.52, .16, .09), 'cloth', src='obj', tone=.06); box((2.5, .05, 3.0), rm, (0, y + 1.0, .45), bev=0); [box((.05, 1.0, 3.0), rm, (q * 1.16, y + .55, .45), bev=0) for q in (-1, 1)]; rk.boards('showfloor', 2.4, 1.0, rk.OAK(), .16, .03, loc=(0, y + .55, .52)); box((2.4, 1.0, .05), rk.DARK(), (0, y + .55, 3.38), bev=0)
     W_, H_ = 1.16, 1.74; pz = 2.24; Y = y + .50; pic('poster_vienna', W_, H_, None, (0, Y - .012, pz)); box((W_ + .02, .03, H_ + .02), mats.flat('p_bk', (.60, .48, .30), .8), (0, Y + .01, pz), base=False, bev=0); Fr = Pieces(8); [Fr.add((W_ + .15, .06, .07), (0, Y - .01, pz + q * (H_ / 2 + .037)), bev=.014) for q in (-1, 1)]; [Fr.add((.07, .06, H_ + .02), (q * (W_ / 2 + .037), Y - .01, pz), bev=.014, axis=2) for q in (-1, 1)]; Fr.make('posterframe', paint('pframe', (.20, .085, .03), 'wood', tone=.14)); [tube([(q * .40, Y, pz + H_ / 2 + .06), (q * .46, Y + .2, 3.36)], .006, rk.BRASS(), None, 'wire', order=2) for q in (-1, 1)]
-    for q in (-1, 1): tube([(q * .90, Y - .10, 3.36), (q * .90, Y - .22, 3.24), (q * .84, Y - .24, 3.16)], .010, rk.BRASS(), None, 'lamp'); lathe([(.02, 0), (.07, -.09), (.062, -.09), (.012, -.01)], rk.BRASS(), (q * .83, Y - .24, 3.17), seg=24); l = bpy.data.lights.new('shopl', 'AREA'); l.energy = 26; l.size = .7; l.color = (1, .84, .62); o = link(bpy.data.objects.new('shopl', l)); o.location = (q * .8, y + .12, 3.2); o.rotation_euler = (Vector((q * .8, y + .12, 3.2)) - Vector((0, Y, 2.0))).to_track_quat('Z', 'Y').to_euler()
+    for q in (-1, 1): tube([(q * .90, Y - .10, 3.36), (q * .90, Y - .22, 3.24), (q * .84, Y - .24, 3.16)], .010, rk.BRASS(), None, 'lamp'); lathe([(.02, 0), (.07, -.09), (.062, -.09), (.012, -.01)], rk.BRASS(), (q * .83, Y - .24, 3.17), seg=24); l = bpy.data.lights.new('shopl', 'AREA'); l.energy = 33; l.size = .7; l.color = (1, .84, .62); o = link(bpy.data.objects.new('shopl', l)); o.location = (q * .8, y + .12, 3.2); o.rotation_euler = (Vector((q * .8, y + .12, 3.2)) - Vector((0, Y, 2.0))).to_track_quat('Z', 'Y').to_euler()
+    sh = box((2.3, .01, 3.0), rk.DARK(), (0, y + .035, .42), bev=0, name='sunstop'); [setattr(sh, 'visible_' + k, False) for k in ('camera', 'diffuse', 'glossy', 'transmission', 'volume_scatter')]      # unseen: keeps the hard sun patch off the poster, the shop lamps light it
     import settings; settings.vienna(y + 4.0, 0, False, side=1, gap=1.9); return e
 
 

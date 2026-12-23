@@ -47,7 +47,9 @@ def corner(C, a=.38, wl=3.4, wr=4.6, H=2.75, holesL=(), holesR=(), floor=(.30, .
     rk.boards('floor', wr, wl, paint('fl%02x' % int(floor[0] * 255), floor, 'wood', tone=.22), bw, .03, loc=tuple(m), rot=(0, 0, -a), along='y', lens=1.5)
     if beams:
         rk.boards('ceil', wr, wl, paint('ceilb%02x' % int(ceil[0] * 255), ceil, 'wood', tone=.12), .26, .02, loc=tuple(m + Vector((0, 0, H + .02))), rot=(math.pi, 0, -a), nails=False); P = Pieces(2); [P.add((.16, wl, .16), (x, 0, H - .08), bev=.02, axis=1) for x in np.arange(-wr / 2 + .5, wr / 2, .95)]; P.make('beams', paint('beam', (.17, .080, .034), 'wood', tone=.12), loc=tuple(m), rot=(0, 0, -a))
-    D = Pieces(1); D.add((wr + .6, .1, H + .6), (0, wl / 2 + .22, H / 2), bev=.001) if not holesR else 0; D.add((.1, wl + .6, H + .6), (-wr / 2 - .22, 0, H / 2), bev=.001) if not holesL else 0; D.add((wr + .5, wl + .5, .1), (0, 0, H + .12), bev=.001) if beams else 0; D.P and D.make('shell', rk.DARK(), loc=tuple(m), rot=(0, 0, -a)); return L, R
+    D = Pieces(1); D.add((wr + .6, .1, H + .6), (0, wl / 2 + .22, H / 2), bev=.001) if not holesR else 0; D.add((.1, wl + .6, H + .6), (-wr / 2 - .22, 0, H / 2), bev=.001) if not holesL else 0; D.add((wr + .5, wl + .5, .1), (0, 0, H + .12), bev=.001) if beams else 0; D.P and D.make('shell', rk.DARK(), loc=tuple(m), rot=(0, 0, -a))
+    if beams: S_ = Pieces(1); S_.add((wr + .7, .24, .5), (0, wl / 2 + .18, H + .13), bev=.001); S_.add((.24, wl + .7, .5), (-wr / 2 - .18, 0, H + .13), bev=.001); S_.add((.16, .16, H + .5), (-wr / 2 - .12, wl / 2 + .12, H / 2), bev=.001); S_.make('seal', rk.DARK(), loc=tuple(m), rot=(0, 0, -a))      # no daylight over the walls or through the corner
+    return L, R
 
 
 BC = ((.42, .06, .05), (.06, .20, .30), (.58, .36, .08), (.08, .24, .12), (.32, .11, .24), (.66, .54, .36), (.16, .09, .05))

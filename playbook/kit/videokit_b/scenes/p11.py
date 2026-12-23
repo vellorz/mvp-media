@@ -20,7 +20,13 @@ def pillow():
 
 
 def director(name='dir', body='pyj0', size=1.0, k=0):
-    s = Actor(name, 'crowd6', body, size=size, seed='dir'); s.hat('nightcap_b' if k == 0 else 'nightcap_w', .50, .27, stiff=.12, damp=.80); return socks(s)
+    s = Actor(name, 'crowd6', body, size=size, seed='dir'); s.hat('nightcap_b' if k == 0 else 'nightcap_d', .50, .27, stiff=.12, damp=.80); return socks(s)
+
+
+def lift(o):
+    """the hugged pillow faces the shadow side of the corridor: give its own cloth copy a little light of its own, so it stays the same white and blue pillow as in the cell"""
+    m = o.data.materials[0].copy(); o.data.materials[0] = m; nt = m.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None); print('LIFT', [n.type for n in nt.nodes])
+    if b and b.inputs['Base Color'].links: nt.links.new(b.inputs['Base Color'].links[0].from_socket, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .42
 
 
 @seg('p11a', S[11], C1)
@@ -48,7 +54,7 @@ def p11b(a, b):
     g = Actor('gd', 'soldier', 'soldier'); g.set(x=[(f, X(f) + .33) for f in range(a, b)], y=[(a, .55)], yaw=[(a, 45)], face=[(a, 'determined'), (a + 34, 'effort')], lean=[(f, 15 + 4 * math.sin((f - a) * .52)) for f in range(a, b)], head=[(a, (0, -.01, -6))]); g.walk(a, b + 20, 6, 1); g.far = [(-1, a, b), (1, a, b)]; s = director(); s.set(x=[(f, X(f - 2) - .17) for f in range(a, b)], y=[(a, .62)], yaw=[(a, 45)], z=[(a, 0)], hip=[(a, -.10)], face=[(a, 'asleep'), (T.at(11, 'dragged') + 4, 'shock'), (T.at(11, 'man') + 4, 'annoyed'), (T.at(11, 'towns') if ('towns' in [w[0] for w in T.L[10]]) else T.at(11, 'music') - 2, 'worried')], lean=[(f, -17 + 5 * math.sin((f - a) * .52 - 1)) for f in range(a, b)], head=[(f, (-.01, 0, 5 * math.sin((f - a) * .52 - 2))) for f in range(a, b, 2)])
     s.legpose = [(f, f + 1, {1: ((.20, -.02, .32), (.36, -.02, .035 + .012 * abs(math.sin(f * .8))), (.55, 0, .75)), -1: ((.13, .02, .30), (.25, .02, .035 + .012 * abs(math.cos(f * .8))), (.55, 0, .75))}) for f in range(a, b)]; mid = lambda f: Vector((X(f) + .09, .55, .84 + .015 * math.sin((f - a) * .52)))
     g.arm = {-1: [(a, ('w', mid))], 1: [(a, ('at', .20, .10)), (a + 6, ('at', .24, .18))]}; s.arm = {1: [(a, ('w', mid))], -1: [(a, ('at', .07, .13))]}; s.far = [(1, a, b)]; g.bake(a, b, cam.pos); s.bake(a, b, cam.pos)
-    pl = setb2.pillow('pillow', w=.44, h=.36, d=.20, puff=.8, col=(.95, .92, .82)); hold(pl, a, b, lambda f: Matrix.Translation(s.HW[-1][f] + Vector((-.09, .03, .01))) @ Matrix.Rotation(.35 + .05 * math.sin((f - a) * .52), 4, 'Y') ); grip(s, -1, a, b, 'pillow', .20); dm = mats.flat('c_dust', (.60, .55, .50), .9)
+    pl = setb2.pillow('pillow', w=.44, h=.36, d=.20, puff=.8, col=(1.0, .99, .95), stripe=(.12, .28, .62)); lift(pl); hold(pl, a, b, lambda f: Matrix.Translation(s.HW[-1][f] + Vector((-.09, .03, .01))) @ Matrix.Rotation(.35 + .05 * math.sin((f - a) * .52), 4, 'Y') ); setb2.squash(pl); grip(s, -1, a, b, 'pillow', .20); dm = mats.flat('c_dust', (.60, .55, .50), .9)
     for i in range(12): f0 = a + 5 * i; d = ball3(.03, dm, seg=10); d.visible_shadow = False; hold(d, a, b, lambda f, f0=f0, i=i: Matrix.Translation((X(f0) - .06, .55 + .05 * (i % 3), .03 + .006 * max(0, f - f0))) @ Matrix.Scale(max(.001, .045 * math.sin(math.pi * min(1, max(0, f - f0) / 12.))), 4)); show(d, set(range(f0, min(b, f0 + 12))), a, b)
     cam.bake()
 
@@ -68,9 +74,10 @@ def p11c(a, b):
 
 def drain(a, b, t0, fc, setf, armf, camp, nm='dir'):
     """the same man in four coats of colour: the pink runs out of his stripes from the top down"""
-    cut = [a, t0, t0 + 4, t0 + 8, b]; out = []
-    for i in range(4):
-        s = Actor(nm + str(i), 'crowd6', 'pyj%d' % i, seed='dir'); s.hat('nightcap_b' if i < 2 else 'nightcap_w', .50, .27, stiff=.12, damp=.80); socks(s); s.span = [(cut[i], cut[i + 1])]; s.blinks = False; setf(s); armf(s); s.bake(a, b, camp); out.append(s)
+    cut = [a, t0 - 3, t0, t0 + 4, t0 + 8, b]; out = []      # the cap first, then the shirt from the top
+    for j in range(5):
+        i = max(0, j - 1)
+        s = Actor(nm + str(j), 'crowd6', 'pyj%d' % i, seed='dir'); s.hat('nightcap_b' if j < 1 else 'nightcap_d', .50, .27, stiff=.12, damp=.80); socks(s); s.span = [(cut[j], cut[j + 1])]; s.blinks = False; setf(s); armf(s); s.bake(a, b, camp); out.append(s)
     return out
 
 
@@ -86,8 +93,8 @@ def p12(a, b):
     """one look: he lifts the candle, squints, the candle finds the wild face behind the bars, and all the colour runs out of him"""
     cell(a, b); tk, lk, wh = T.at(12, 'took'), T.at(12, 'look'), T.at(12, 'white'); cam = Cam().shot(a, b, [(a, (.0, -2.45, 1.16), (.0, .1, 1.0), 33), (lk, (-.03, -2.15, 1.18), (-.06, .1, 1.04), 33), (wh - 2, (-.08, -1.95, 1.2), (-.14, .1, 1.08), 33), (wh + 4, (-.14, -1.78, 1.20), (-.20, .1, 1.13), 33, 'out'), (b, (-.14, -1.74, 1.20), (-.20, .1, 1.13), 33)])
     granny(a, b, cam, 'knit'); q = beet(); q.set(x=[(a, .52)], y=[(a, .50)], yaw=[(a, -45)], face=[(a, 'deadpan'), (wh + 3, 'smug_grin')], lean=[(a, -4)], head=[(a, (0, 0, -3)), (lk + 6, (0, 0, 3))]); q.arm = {-1: [(a, ('hip',))], 1: [(a, ('hip',))]}; q.bake(a, b, cam.pos)
-    def st(s): s.far = [(1, a, wh - 1)]; s.set(x=[(a, -.37)], y=[(a, -.36)], yaw=[(a, 45), (wh - 1, 0)], face=[(a, 'sleepy'), (tk + 2, 'squint'), (lk + 7, 'skeptical'), (wh - 6, 'shock'), (wh, 'stunned')], lean=[(a, 0), (tk, 2), (lk + 3, 13), (wh - 7, 13), (wh - 1, -6, 'out'), (wh + 6, 0)], hip=[(a, 0), (wh - 7, 0), (wh - 2, .03, 'out'), (wh + 9, -.02)], head=[(a, (0, -.02, 6)), (lk + 3, (.02, 0, 0)), (wh - 7, (.02, 0, 0)), (wh - 1, (0, .03, -5), 'out'), (wh + 8, (0, -.01, 0))])
-    def ar(s): s.arm = {1: [(a, ('at', .17, .10)), (lk + 1, ('at', .345, .14), 8), (wh + 1, ('at', .27, .0), 5)], -1: [(a, ('at', -.12, .10)), (wh + 1, ('at', -.20, .10), 5)]}
+    def st(s): s.far = [(1, a, b), (-1, wh - 1, b)]; s.set(x=[(a, -.37)], y=[(a, -.36)], yaw=[(a, 45), (wh - 1, 0)], face=[(a, 'sleepy'), (tk + 2, 'squint'), (lk + 7, 'skeptical'), (wh - 6, 'shock'), (wh, 'stunned')], lean=[(a, 0), (tk, 2), (lk + 3, 13), (wh - 7, 13), (wh - 1, -6, 'out'), (wh + 6, 0)], hip=[(a, 0), (wh - 7, 0), (wh - 2, .03, 'out'), (wh + 9, -.02)], head=[(a, (0, -.02, 6)), (lk + 3, (.02, 0, 0)), (wh - 7, (.02, 0, 0)), (wh - 1, (0, .03, -5), 'out'), (wh + 8, (0, -.01, 0))])
+    def ar(s): s.arm = {1: [(a, ('at', .17, .10)), (lk + 1, ('at', .345, .14), 8), (wh + 1, ('at', .36, .04), 5)], -1: [(a, ('at', -.12, .10)), (wh + 1, ('at', -.36, .06), 5)]}
     D = drain(a, b, wh - 1, None, st, ar, cam.pos); flame(lambda f: D[0].HW[1][f], a, b); [grip(q_, 1, a, b, 'candlestick', .07) for q_ in D]; pl = pillow(); fp = lambda f: min(1, max(0, f - wh) / 9.); hold(pl, a, b, lambda f: Matrix.Translation((D[0].HW[-1][f] + Vector((-.06, .03, .02))).lerp(Vector((-.66, -.42, .07)), fp(f) ** 2)) @ Matrix.Rotation(.2 + 1.35 * fp(f) ** 2, 4, 'Y')); cam.bake()
 
 

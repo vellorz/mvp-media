@@ -3,7 +3,7 @@ import bpy, sys, os, math, random, json, zlib
 from mathutils import Vector, Matrix
 HERE = os.environ.get('ACT', '/home/user/mvp-media/mockrun/motion/acting'); sys.path.insert(0, HERE)
 import perf; from perf import track, put, curves, sm; from props2 import *; import actline
-OUT = sys.argv[-1]; Z = 2000; A, B = Z + 1, Z + 463; BL, BH, BX = 12, .0, .07; sc = bpy.context.scene; O = bpy.data.objects
+OUT = sys.argv[-1]; Z = 2000; A, B = Z + 1, Z + 463; BL, BH, BX = 18, .0, .04; sc = bpy.context.scene; O = bpy.data.objects
 gone = [n for n in ('cam_S19', 'S19_baker1', 'S19_shopman', 'S19_sign_board') if n not in O]
 if gone: sys.exit('demo_bakery.py needs the finished S19-S20 Lisbon blend (journey J5, ez6d2b), this one has no ' + ', '.join(gone))
 cam = O['cam_S19']
@@ -36,7 +36,7 @@ P = {'chars': {'baker': dict(rig='S19_baker1', kind='baker1', dir=1, x=1.30, y=2
   dict(text='So the boss just takes a bite.', w=Z + 305, type='take', who='boss', other='baker', thing='loaf', why='he will not pay, so he bites it while the baker is busy being proud', joke='he bites it right off the baker\'s hand',
        tune={'who': dict(lean=[(-30, 2), (-14, 5), (-9, 4), (-4, -7), (1, BL), (8, BL), (15, -3)], hip=[(-9, 0), (-4, -.02), (1, BH), (8, BH), (15, 0)], head=[(-4, -5), (1, 4), (8, 4), (15, 0), (19, 5), (23, -2), (27, 5), (31, -2), (37, 4), (43, 0)], arm=[(-30, 'chest', 9), (-8, 'hang', 8), (24, 'belly', 11)],
                               step=[(-31, .09), (-17, BX), (17, -.13)], face=[(-40, 'side_eye'), (-28, 'sly'), (-4, 'determined'), (0, 'shout_teeth|angry_teeth'), (3, 'closed_annoyed'), (16, 'smug'), (22, 'happy'), (28, 'smug'), (34, 'happy')]),
-             'other': dict(lean=[(-34, -7), (-22, -5), (5, -5), (9, -13), (24, -5)], head=[(-34, -8), (5, -8), (9, -10), (24, 0)], arm=[(-14, ('at', .30, .30), 20)], face=[(-36, 'quiet_pride'), (6, 'shock')])}),
+             'other': dict(lean=[(-34, -7), (-22, -5), (5, -5), (9, -13), (24, -5)], head=[(-34, -8), (5, -8), (9, -10), (24, 0)], arm=[(-14, ('at', .25, .31), 20)], face=[(-36, 'quiet_pride'), (6, 'shock')])}),
   dict(text="And that's how he found out", w=Z + 349, type='realise', who='boss', other='baker', thing='loaf', why='it tastes odd, so he chews slower and looks at the loaf', joke='the baker turns the loaf round: mould',
        tune={'who': dict(face=[(-4, 'deadpan'), (7, 'skeptical'), (24, 'look_down'), (41, 'stunned')], head=[(-4, 0), (4, 4), (10, 0), (24, 8), (38, 8), (44, -5)], lean=[(-2, 0), (24, 7), (38, 7), (45, -6)], arm=[(16, 'guard', 9), (40, 'chest', 6)]),
              'other': dict(head=[(6, 0), (14, 9), (40, 9)], lean=[(6, -4), (16, 3)], arm=[(18, ('at', .29, .30), 12)], face=[(-10, 'annoyed'), (6, 'look_down'), (42, 'surprise')])}),
@@ -49,7 +49,7 @@ from bpy_extras.object_utils import world_to_camera_view
 V = lambda f, c, d, l: (Z + f, (c, -.34, 1.02), (c, 2.2, d), l)
 # a new view on each beat, fast pushes instead of cuts: loaf, both, coin, the no, the bite, both, the mould, both
 camkeys(cam, [V(1, 1.40, .98, 39), V(62, 1.40, 1.02, 43), V(66, 1.41, 1.02, 43), V(90, 1.68, .96, 31), V(158, 1.68, .97, 32), V(172, 1.68, 1.02, 41), V(214, 1.68, 1.02, 42), V(228, 1.66, 1.04, 36), V(268, 1.66, 1.04, 37), V(284, 1.66, 1.04, 38), V(298, 1.57, 1.07, 43), V(316, 1.56, 1.07, 43), V(328, 1.62, 1.02, 39), V(366, 1.62, 1.02, 40),
-              V(377, 1.65, 1.02, 43), V(400, 1.66, 1.02, 44), V(412, 1.67, .97, 35), V(462, 1.62, .96, 35)], A, B, put, curves)
+              V(377, 1.67, 1.02, 41), V(400, 1.70, 1.02, 41), V(412, 1.69, .97, 35), V(462, 1.62, .96, 35)], A, B, put, curves)
 for s in S.values(): s.bake()
 # ---- the baker's hat: shown again, and it lags behind the head and hops (spring on the head's own movement)
 hp, hat = O['S19_baker1_hp'], O['S19_baker1_hat']; on = set(range(A, B)); W = {}

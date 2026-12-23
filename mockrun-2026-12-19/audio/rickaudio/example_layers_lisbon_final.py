@@ -62,9 +62,9 @@ def plan5(music,hero=0.,det=0.,space=0.,crack=0.,sh=1,midcut=0.,**kw):
     if 'S10' in V2:
         a('v3_sleeve_0',754,-11+det,max_s=.4,pan=-.15,keep=1); a('v3_sleeve_3',763,-12+det,max_s=.4,pan=.15,keep=1); d('put_down_wood_7',778,-13); d('put_down_wood_3',783,-11); H('big_egg_2',787,-9,max_s=.6); d('det_bubble_2',795,-13); d('put_down_plate_wood_0',798,-16); steps((770,803,841,877),-18)
         H('big_dough_1',809,-8,max_s=.4); H('big_dough_0',817,-9,max_s=.4); H('big_dough_2',825,-9,max_s=.4)
-        d('press_whisk_metal_3',849,-13); d('lay_clatter_1',858,-16,max_s=.3); a('det_bubble_3',864,-13+det,max_s=.15,keep=1); a('det_bubble_1',868,-15+det,max_s=.12,keep=1); a('det_bubble_2',872,-14+det,max_s=.15,keep=1); d(SW,881,-15)
+        d('press_whisk_metal_3',849,-13); d('lay_clatter_1',858,-16,max_s=.3); a('det_bubble_3',864,-13+det,max_s=.15,keep=1); a('lay_cloth_0',830,-18+det,max_s=.12,keep=1); a('lay_cloth_1',833,-19+det,max_s=.12,keep=1); a('det_bubble_1',869,-15+det,max_s=.12,keep=1); a('det_bubble_2',874,-14+det,max_s=.15,keep=1); d(SW,881,-15)
     if 'S11' in V2:
-        d('lay_fire_1',891,-15,max_s=.6); d('paper_slide_3',899,-15,max_s=.5); d('pop_expression_2',907.5,-19,max_s=.15); steps((915,),-15); H('put_down_tray_metal_2',904,-9,max_s=.5); d('pop_boing_1',911,-14,max_s=.3); d(CL,925,-17)
+        d('lay_fire_1',891,-15,max_s=.6); d('paper_slide_3',899,-15,max_s=.5); d('pop_expression_2',907.5,-19,max_s=.15); H('put_down_tray_metal_2',904,-9,max_s=.5); d('pop_boing_1',911,-14,max_s=.3); d(CL,925,-17)
     if 'S19' in V2:
         steps((1359,1363),-17); d('grab_1',1366,-13); a('door_open_wood_1',1375,-15+det,max_s=.5,keep=1); H('big_oven_1',1382,-8,max_s=.5); H('big_fire_3',1383,-3,max_s=1.,fade=.5); C('lay_fire_1',1384,-14); steps((1391,),-17); d(SW,1395,-17)
     if 'S20' in V2:

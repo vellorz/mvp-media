@@ -156,7 +156,7 @@ def study():
     sky((.05, .14, .40), (.80, .78, .76), 1.0, fill=(.70, .62, .60), fill_strength=1.05); indoorlight(120); L, R_ = corner((-.62, 3.05), .36, 3.4, 4.8, 2.9, holesR=((.62, 1.50, .85, 2.45),), wain=(.21, .095, .035), pap=paper('redpap', (.40, .085, .065), (.30, .05, .045), (.62, .38, .14), 'leaf', 3.4), floor=(.28, .135, .055)); harbour(8, -3.4, 1.6); bookcase(L, 2.62, 1.45, 2.45, .28, 7); bookcase(L, 1.10, 1.45, 2.45, .28, 17); bookcase(R_, 2.45, 1.45, 2.45, .28, 11); ladder(L, 2.35, 2.35); bookcase(R_, .30, .44, 2.45, .24, 5)
     P = Pieces(3); w = paint('casew', (.27, .125, .045), 'wood', tone=.14); [P.add((2.0, .15, .05), (0, .72 + .155 * i, .645), bev=.007, jit=.0012) for i in range(4)]; P.add((2.06, .05, .055), (0, .635, .645), bev=.014); P.add((1.1, .04, .10), (0, .68, .57), bev=.010); [P.add((.174, .03, .50), (-.44 + .176 * i, .70, .27), bev=.008, axis=2) for i in range(6)]
     for q in (-1, 1): [P.add((.44, .04, .17), (q * .74, .67, .10 + .185 * k), bev=.012) for k in range(3)]; [P.add((.04, .52, .60), (q * .74 + s * .23, .96, .31), bev=.008, axis=2) for s in (-1, 1)]; [lathe([(0, 0), (.018, 0), (.020, .010), (0, .016)], rk.BRASS(), (q * .74, .65, .10 + .185 * k), (math.pi / 2, 0, 0), seg=14, name='knob') for k in range(3)]
-    P.make('desk', w); globe((-1.02, 1.95, 0), 1.0, .5); ship3((.62, 1.08, .67), .17, .35); pp = paint('pages', (.80, .72, .54), 'cloth', src='obj'); R = random.Random(4)
+    P.make('desk', w); globe((.72, 1.72, 0), .85, .5); ship3((.62, 1.08, .67), .17, .35); pp = paint('pages', (.80, .72, .54), 'cloth', src='obj'); R = random.Random(4)
     [food.blob(R.uniform(.035, .055), pp, (R.uniform(-1.2, 1.2), R.uniform(.1, .58), .04), (1, .9, .8), bump=.30, seed=i, seg=10) for i in range(7)]; iw = lathe([(.05, 0), (.055, .03), (.03, .06), (.03, .075), (.022, .075), (.022, .05), (0, .05)], mats.flat('w_ink', (.05, .10, .28), .15), (.36, .84, .67), seg=24, name='inkwell'); food.candlestick(None, (-.72, .98, .67), .20, 0, 1, 3, 8); [box((.20, .27, .004), pp, (-.44 + .02 * i, .86, .673 + .004 * i), (0, 0, .2 - .12 * i), bev=0, name='page') for i in range(4)]
 
 
@@ -239,7 +239,7 @@ def parisbelow(z=-15):
         x = -190 + R.uniform(0, 12); y = 82 + j * 17
         while x < 200:
             w = R.uniform(16, 38); box((w - .8, 16, .5), C[R.randrange(5)], (x + w / 2, y, z - .22 - R.uniform(0, .08)), (0, 0, R.uniform(-.03, .03)), bev=0); x += w
-            for k in range(5): o = link(bpy.data.objects.new('hedgetree', hd[(k + j) % 4])); s = R.uniform(2.0, 4.0); o.location = (x - w * k / 5., y - 8.4, z + s * .4); o.scale = (s,) * 3
+            for k in range(5): o = link(bpy.data.objects.new('hedgetree', hd[(k + j) % 4])); s = R.uniform(2.0, 4.0); o.location = (x - w * k / 5., y - 8.5, z - .53 - s * min(v.co.z for v in o.data.vertices)); o.scale = (s,) * 3      # trunk foot in the strip between two fields, which lies .5 lower
     rk.hills('pbh1', 285, 520, 26, 4, k=.38, z0=z - 1, haze=(.72, .50, .52)); rk.hills('pbh2', 400, 760, 58, 8, rock=(.55, .50, .48), k=.60, z0=z - 1, haze=(.72, .50, .52))
 
 

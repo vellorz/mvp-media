@@ -404,10 +404,10 @@ class Actor:
                 for k in (1, -1): arms[k][f] = [p + o_ for p in arms[k][f]]; H[k][f] = (H[k][f][0], H[k][f][1] + .085, H[k][f][2]); s.HW[k][f] = Vector(dict.__getitem__(s.HW[k], f)) + o_
         keyxyz(s.root, 'location', rt); keyxyz(s.root, 'rotation_euler', rr); s.root.scale = (s.size,) * 3; keyxyz(s.lean, 'location', ll); keyxyz(s.lean, 'rotation_euler', lr); keyxyz(s.hp, 'location', hl); keyxyz(s.hp, 'rotation_euler', hr)
         if len(T['turn']) > 1 or T['turn'][0][1]: keyxyz(s.root, 'rotation_euler', {f: (0, 0, rr[f][2]) for f in fr}); s.root.rotation_mode = 'YXZ'; put(fcs(s.root, 'rotation_euler', 3)[1], {f: math.radians(track(T['turn'], f)) for f in fr})
-        s.AP, s.LP, s.AON, s.on = arms, legs, armon, on; ACT.append(s)
+        s.AP, s.LP, s.AON, s.on = arms, legs, armon, on; s.camfn, s.HAng = cam, HA; ACT.append(s)
         s.cards(a, b, on, armon, H, HA); ink = flatmat('RK_ink', INK); lon = on - {f for x, y in s.nolegs for f in range(x, y)}
         for k in (1, -1):
-            s.tube(f'arm{k:+d}', {f: arms[k][f] for f in fr}, TUBE, ink, armon[k] & on, a, b); e_ = ball(f'{s.n}_armend{k:+d}', s.c, (TUBE * s.size * 1.0,) * 3); e_.data.materials.clear(); e_.data.materials.append(ink); e_.hide_render = False; e_.visible_camera = True; e_.visible_shadow = e_.visible_diffuse = e_.visible_glossy = False; keyxyz(e_, 'location', {f: tuple(arms[k][f][0]) for f in fr}); show(e_, armon[k] & on, a, b); s.tube(f'leg{k:+d}', {f: legs[k][f][:5] for f in fr}, TUBE, ink, lon, a, b); s.tube(f'foot{k:+d}', {f: legs[k][f][4:] for f in fr}, TUBE * 1.12, ink, lon, a, b, poly=True)
+            s.tube(f'arm{k:+d}', {f: arms[k][f] for f in fr}, TUBE, ink, armon[k] & on, a, b); e_ = ball(f'{s.n}_arm{k:+d}_contact0', s.c, (TUBE * s.size * 1.0,) * 3); e_.data.materials.clear(); e_.data.materials.append(ink); e_.hide_render = False; e_.visible_camera = True; e_.visible_shadow = e_.visible_diffuse = e_.visible_glossy = False; keyxyz(e_, 'location', {f: tuple(arms[k][f][0]) for f in fr}); show(e_, armon[k] & on, a, b); s.tube(f'leg{k:+d}', {f: legs[k][f][:5] for f in fr}, TUBE, ink, lon, a, b); s.tube(f'foot{k:+d}', {f: legs[k][f][4:] for f in fr}, TUBE * 1.12, ink, lon, a, b, poly=True)
         for n, p, loc, sc in (('SHb', s.lean, (0, 0, .13), (.125 * s.girth, .10, .20)), ('SHh', s.hp, (0, 0, .19), (.205, .18, .205))):
             o = bpy.data.objects.get(f'{s.n}_{n}') or ball(f'{s.n}_{n}', s.c, sc); o.parent = p; o.location = loc; show(o, on, a, b)
         s.bakehats(a, b, on)
@@ -518,12 +518,16 @@ def fists(o, M, G, far=.12):
 
 def forward(s, k, K):
     """bring the hand card and the forearm toward the lens by K[f] metres; the shoulder stays where it is"""
-    T_ = range(s.a, s.b); keyxyz(s.hcard[k], 'location', {f: (0, -.002 - K.get(f, 0.) / s.size, .148) for f in T_})
+    T_ = range(s.a, s.b); U = {}
+    for f in T_: h = Vector(dict.__getitem__(s.HW[k], f)); U[f] = (Vector(s.camfn(f)) - h).normalized() if hasattr(s, 'camfn') else -(s.M[f].to_3x3() @ Vector((0, 1, 0))).normalized()      # straight at the lens: under a camera that looks down, "level and forward" slid the hand off the pen
+    def loc(f):
+        v = s.M[f].to_3x3().inverted() @ (U[f] * K.get(f, 0.)); v = Matrix.Rotation(-s.HAng[k][f][1], 3, 'Y') @ v if hasattr(s, 'HAng') else v; return (v.x, -.002 + v.y, .148 + v.z)
+    keyxyz(s.hcard[k], 'location', {f: loc(f) for f in T_})
     fc = bpy.data.objects[f'{s.n}_arm{k:+d}'].data.animation_data.action.fcurves; base = s.__dict__.setdefault('armbase', {})
     n = 4; w = (0., 1., 1., 1.); wf = (0., 0., 0., 1.); farf = {f for q, x, y in getattr(s, 'far', []) if q == k for f in range(x, y)}      # near arm: all of it passes the prop on the lens side; far arm: only the wrist comes round the edge, nothing in front of the coat
     if k not in base: base[k] = {(j, c): {f: fc.find(f'splines[0].points[{j}].co', index=c).evaluate(f) for f in T_} for j in range(n) for c in range(3)}
     for j in range(1, n):
-        for c in range(3): put(fc.find(f'splines[0].points[{j}].co', index=c), {f: v - K.get(f, 0.) * (wf if f in farf else w)[j] * (s.M[f].to_3x3() @ Vector((0, 1, 0))).normalized()[c] for f, v in base[k][j, c].items()})
+        for c in range(3): put(fc.find(f'splines[0].points[{j}].co', index=c), {f: v + K.get(f, 0.) * (wf if f in farf else w)[j] * U[f][c] for f, v in base[k][j, c].items()})
 
 
 def hold(o, a, b, fn, fist=True):

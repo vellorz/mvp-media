@@ -10,6 +10,7 @@ Gate (owner Dec 19 22:47Z: "whatever makes us have the style that he does", rule
 min..max envelope (10 % margin, rule 698: Rick passes all of his own videos); WARN outside p10..p90 (reviewed by eye).
 Shots are PLANNED to land near Rick's median on all four (camera_plan.json + camfollow chain calibration).
 rickcam.py (rule 706) still runs on the final as before; this gate is the stricter, owner-named part of it.
+Feed it a file 1080 px wide: the count of fast zooms moves with the picture size (Rick 34: 36.0 at 1080, 40.5 at 720, 39.6 at 540; 34.2 on the PC).
 Exit 0 PASS, 1 FAIL.
 """
 import json, os, subprocess, sys

@@ -308,7 +308,9 @@ def crash(cam, f, scale=2.0, frames=10, until=None, subject=None, close=True, ta
 
 
 def whip(cam_out, f_cut, cam_in, direction=1, frames=5, deg=35.0):
-    """Whip join (track Q: Rick 5.6-15 whips/min between scenes, 7 videos): the outgoing camera pans away accelerating
+    """DO NOT USE for Rick-style videos (Dec 23): 7 of his videos searched frame by frame hold no blurred sideways swing; his fastest
+    sideways moves are about 7 % of the width a frame and sharp. Join with a blend (xfade.py) or a travel. Kept to rebuild old scenes.
+    Whip join (track Q: Rick 5.6-15 whips/min between scenes, 7 videos): the outgoing camera pans away accelerating
     over its last `frames` frames, the incoming one arrives decelerating from the same direction over its first
     `frames` frames, deg degrees each side at the cut. Composes with existing delta rotation."""
     co = bpy.data.objects[cam_out] if isinstance(cam_out, str) else cam_out
@@ -333,7 +335,7 @@ def whip(cam_out, f_cut, cam_in, direction=1, frames=5, deg=35.0):
             # already on its way back (B Dec 21: a full-deg first frame read as a sharp, empty window flash at f583)
             angles[f] = (-direction * sign * math.radians(deg) * u, 0)
         _rotate(cam, angles)
-    # directional blur through the turn (Rick's whips are smeared, never a sharp in-between frame). use_motion_blur is not
+    # directional blur through the turn. NOT Rick's style (see the note on top of this function). use_motion_blur is not
     # animatable, so blur is on for the scene and the SHUTTER is keyed: 0 (no blur) outside whips, 1.0 on whip frames.
     sc = bpy.context.scene; r = sc.render
     if not r.use_motion_blur:

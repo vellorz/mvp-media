@@ -190,3 +190,7 @@ Rick, 7 videos: 0, 0, 0, 0, 2, 4 and 13 plain cuts, median none; 3-13 blends a m
 
 Order on a journey: place_beats or the builder's cameras, apply_plan, insertcam, `travel.py`, `reframe.py`, then the gates. Before a travel check that nobody jumps
 or is swapped on the join frame (`plan["fades"]` is for those). Plan keys: `travels`, `fades`, `reframes` (plan/reframes_lisbon.json).
+
+## Dec 23 2026: blurred swings refused, picture size
+- `swingcheck.py VIDEO`: refuses blurred sideways camera swings (whip pans). 7 of 7 Rick videos pass, the Lisbon film fails at its six. `camgate.py check VIDEO` runs it by itself, so `cameracheck.py film` does too.
+- `camgate.py` measures at 1080 wide; a file under 1080 can read up to 4.5 fast zooms a minute too high, says so and gets that much room.

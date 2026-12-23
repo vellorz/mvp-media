@@ -18,5 +18,6 @@
 
 ## Tools and check
 - `fittings.py`: plank box, strap, corner plates, bolts, bands, wheel, cord, label plate, turned shapes. `food.py`: cloth, bread, cheese, soup, roast, fruit, bottle, glass, candle, cutlery (INFERRED: Rick's 4 newest show no laid table).
+- `stores.py`: cloth sack tied with cord (seam, stripes, stamped word), copper pan with handle, rivets and dark bottom, books with ribs and gold lines, dough with dents and flour. These replace Lisbon's sacks that read as clay pots, pans that were discs, books that were blocks (INFERRED shapes, Rick's contrast; propcheck OK, 4.5 colours).
 - `propcheck.py CROPS`: one close crop per prop from the finished picture. Passes 8 test props made with these pieces, fails 5 of ours. The limits come from Rick's own crops.
 - Then somebody who doesn't know the script names every crop. Can't name it = build it again.

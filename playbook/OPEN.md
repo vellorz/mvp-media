@@ -9,3 +9,4 @@
 | 6 | Limits marked "by eye" in the scripts are not measured on Rick | a reviewer decides on doubt | checks thread |
 | 7 | Nobody on our side can hear a mix | numbers only, say so to the owner | |
 | 8 | TikTok and Instagram can't be searched without a login | the owner waives per video | owner |
+| 9 | The videokit draws no fist on a held prop: the hand ends behind it, and GRIPCHECK (HANDHID) rightly fails on every one | fix in rig.py: the holding hand's card nearer the lens than the prop; until then no scene with a held prop renders | builder of the balloon video |

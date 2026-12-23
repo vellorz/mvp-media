@@ -70,7 +70,7 @@ def rifle(par=None):
     e = empty('RIFLE', par=par); w = mats.flat('vk_stock', (.27, .115, .04), .5); st = mats.flat('vk_steel', (.30, .31, .34), .35, .6)
     box((.030, .075, .20), w, (0, .012, 0), par=e, bev=.012, name='butt'); lathe([(.024, .17), (.020, .24), (.021, .80), (.016, .82)], w, par=e, seg=16, name='stock'); lathe([(.011, .30), (.011, 1.0), (.007, 1.0), (.007, .97), (0, .97)], st, (0, -.016, 0), par=e, seg=14, name='barrel')
     for z in (.45, .66): lathe([(.026, z), (.026, z + .02)], st, par=e, seg=16, name='band')
-    box((.018, .05, .045), st, (.0, -.045, .27), par=e, bev=.006, name='lock'); tube([(0, .02, .22), (0, .055, .235), (0, .055, .27), (0, .02, .285)], .005, st, e, 'guard'); return e
+    box((.018, .05, .045), st, (.0, -.045, .27), par=e, bev=.006, name='lock'); tube([(0, .02, .19), (0, .055, .205), (0, .055, .24), (0, .02, .255)], .005, st, e, 'guard'); return e
 
 
 def between(A, sa, sb, grab, push=-.03):

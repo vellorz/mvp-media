@@ -30,6 +30,14 @@ for i, (t, s, e) in enumerate(C):
     for f in range(round(s * FPS), max(round(s * FPS) + 1, round(end * FPS))): cap[f] = t
 if '--no-captions' in sys.argv: cap = {}
 LOW = [(int(a), int(b), float(y)) for a, b, y in (x.split(':') for x in arg('--low', '').split(',') if x)]      # --low 2012:2056:.89 = caption height (share of the frame) on those frames, where the usual height hides a face or the joke
+HEIGHT = {}      # one caption, one height: a --low that touches part of a caption moves the whole caption
+for a, b, y in LOW:
+    for f in range(a, b + 1):
+        if f not in cap or f in HEIGHT: continue
+        i, j = f, f
+        while cap.get(i - 1) == cap[f]: i -= 1
+        while cap.get(j + 1) == cap[f]: j += 1
+        HEIGHT.update(dict.fromkeys(range(i, j + 1), y))
 def path(f):
     for q in (f, f + 1, f - 1) if '--partial' in sys.argv else (f,):
         for x in ('png', 'jpg'):
@@ -52,9 +60,9 @@ def stream():
             if len(q) > 24: yield q.pop(0).result()
         for x in q: yield x.result()
 part = out[:-4] + '.part.mp4'
-enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '17', '-preset', arg('--preset', 'medium'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', part], stdin=subprocess.PIPE); n = 0
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '17', '-preset', arg('--preset', 'medium'), '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', part], stdin=subprocess.PIPE); n = 0
 for f, raw in enumerate(xfade.fade(stream(), J)):
-    if f in cap: raw = cr.draw(Image.frombytes('RGB', (W, H), raw), cap[f], next((y for a, b, y in LOW if a <= f <= b), None)).tobytes()
+    if f in cap: raw = cr.draw(Image.frombytes('RGB', (W, H), raw), cap[f], HEIGHT.get(f)).tobytes()
     enc.stdin.write(raw); n += 1
 enc.stdin.close(); assert enc.wait() == 0 and n == N, n
 d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,duration', '-of', 'csv=p=0', part], capture_output=True, text=True).stdout.split(); print(d)

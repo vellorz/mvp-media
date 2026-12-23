@@ -82,10 +82,10 @@ def bench(loc, rz=0.0):
 
 
 def openwin(e, pane, ww, hh, cx, y, zz):
-    """the window stands open: two leaves with bars swung out, a flower box in front of whoever looks out"""
+    """the window stands open: two leaves with bars folded INTO the room, as they do in Vienna, so they never touch the flower box, the shutters or the person at the window"""
     fr = paint('casing', (.70, .62, .46), 'wood', tone=.05, grain=.5); gl = rk.glass()
     for q in (-1, 1):
-        l = empty('LEAF', (cx + q * ww / 2, y - .08, zz + .02)); w = ww * .48; l.rotation_euler = (0, 0, (math.pi if q > 0 else 0) + q * math.radians(65)); P = Pieces(3); [P.add((.03, .03, hh - .06), (x, 0, hh / 2), bev=.005, axis=2) for x in (.015, w - .015)]; [P.add((w, .03, .03), (w / 2, 0, z), bev=.005) for z in (.03, hh * .35, hh * .67, hh - .04)]; P.make('leaf', fr, l); box((w - .03, .006, hh - .06), gl, (w / 2, 0, .03), par=l, bev=0)
+        l = empty('LEAF', (cx + q * (ww / 2 - .02), y + .10, zz + .02)); w = ww * .48; l.rotation_euler = (0, 0, (math.pi if q > 0 else 0) - q * math.radians(82)); P = Pieces(3); [P.add((.03, .03, hh - .06), (x, 0, hh / 2), bev=.005, axis=2) for x in (.015, w - .015)]; [P.add((w, .03, .03), (w / 2, 0, z), bev=.005) for z in (.03, hh * .35, hh * .67, hh - .04)]; P.make('leaf', fr, l); box((w - .03, .006, hh - .06), gl, (w / 2, 0, .03), par=l, bev=0)
     F = empty('WBOX', (cx, y, zz)); flowerbox(F, 0, .02, ww, 7)
 
 

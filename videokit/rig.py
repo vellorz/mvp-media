@@ -4,11 +4,12 @@ Light on the drawings is painted by one shared node group (set per shot with lig
 Floor shadows come from hidden solid bodies and from the tubes themselves.
 Units: metres of the set; an adult is about 1.30 high. A character's local +x is screen right, local -y points at the lens.
 Character angle (yaw): 0 front, 45/-45 three-quarter to screen right/left, 75/-75 side, 180 back."""
-import json, bpy, math, os, random, re, zlib, armrule
+import json, bpy, math, os, random, re, zlib, armrule, numpy as np
 from mathutils import Vector, Matrix
 CF = os.environ.get('CHARFIX', '/home/user/w/cf/charfix')
 KITS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards'), CF + '/kit_new', CF + '/kit_draft', CF + '/kit_lisbon', CF + '/kit_cast2', CF + '/views19']
 INK = (.028, .017, .022)
+HERE_FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dancing-script.woff')      # handwriting (open licence, see the file beside it)
 VIEW = {0: ('F', '+000'), 45: ('QR', '+045'), -45: ('QL', '-045'), 75: ('PR', '+075'), -75: ('PL', '-075'), 180: ('B', '+180')}
 ARM, LEG, HIPDY, PIV, NECK, TUBE = .31, .575, -.055, .646, .352, .0180
 
@@ -288,12 +289,24 @@ class Actor:
             return W.inverted() @ Vector(sp[1](f) if callable(sp[1]) else sp[1])
         raise ValueError(t)
 
+    def edge(s, yaw, z, fw):
+        """half width of the drawn body at height z (body space) on the side it faces; 0 above the collar and below the hem"""
+        C = s.__dict__.setdefault('_edge', {})
+        if yaw not in C:
+            im = bpy.data.images.load(find('bodycards', f'{s.bk}_btop_y{VIEW[yaw][1]}.png'), check_existing=True); w, h = im.size; A = np.empty(w * h * 4, 'f'); im.pixels.foreach_get(A); C[yaw] = A.reshape(h, w, 4)[..., 3] > .5
+        A = C[yaw]; h, w = A.shape; r = int(((z + .075) / 1.128 + .5) * h)
+        if not 0 <= r < h: return 0.0
+        i = np.where(A[max(0, r - 6):r + 7].any(0))[0]; return 0.0 if not len(i) else max(0.0, ((i.max() if fw > 0 else w - 1 - i.min()) / w - .5) * .80 * s.girth)
+
     def armpts(s, k, f, yaw, W, cam):
         S = s.shoulder(k, yaw); ks = s.arm.get(k) or [(0, ('hang',))]; i = max([j for j, x in enumerate(ks) if x[0] <= f] or [0]); H = s.target(k, ks[i][1], f, yaw, S, W, cam)
         if i + 1 < len(ks):
             n = ks[i + 1]; d = n[2] if len(n) > 2 else min(9, n[0] - ks[i][0]); u = (f - (n[0] - d)) / float(d)
             if u > 0:
                 u = sm(u); H1 = s.target(k, n[1], f, yaw, S, W, cam); a0, a1 = H - S, H1 - S; r = a0.length + (a1.length - a0.length) * u; q = a0.lerp(a1, u); y = q.y; H = S + (q.normalized() * (q.length * .45 + r * .55) if q.length > .02 else q); H.y = S.y + y
+        if yaw not in (0, 180) and k != (-1 if yaw > 0 else 1):      # far arm: it works behind the body, the hand is only seen once it is past the outline (owner, Dec 23)
+            fw = 1 if yaw > 0 else -1; e = s.edge(yaw, H.z, fw)
+            if e and any(q == k and x0 <= f < x1 for q, x0, x1 in s.far) and fw * H.x < e + .055: H = Vector((fw * (e + .055), H.y, H.z))
         D = H - S; dist = math.hypot(D.x, D.z); mx = armrule.LONGEST * .95
         if dist > mx: s.warn.append((f, 'arm', k, round(dist, 2))); H = S + D * (mx / dist); H.y = S.y + D.y; D = H - S; dist = mx
         fr = yaw in (0, 180); nr = 0 if fr else (-1 if yaw > 0 else 1); out = Vector((k if fr else (-1 if yaw > 0 else 1) * .5, 0, -.9)); pr = Vector((-D.z, 0, D.x)).normalized() if dist > 1e-4 else Vector((k, 0, 0))
@@ -394,7 +407,7 @@ class Actor:
         s.AP, s.LP, s.AON, s.on = arms, legs, armon, on; ACT.append(s)
         s.cards(a, b, on, armon, H, HA); ink = flatmat('RK_ink', INK); lon = on - {f for x, y in s.nolegs for f in range(x, y)}
         for k in (1, -1):
-            s.tube(f'arm{k:+d}', {f: arms[k][f] for f in fr}, TUBE, ink, armon[k] & on, a, b); s.tube(f'leg{k:+d}', {f: legs[k][f][:5] for f in fr}, TUBE, ink, lon, a, b); s.tube(f'foot{k:+d}', {f: legs[k][f][4:] for f in fr}, TUBE * 1.12, ink, lon, a, b, poly=True)
+            s.tube(f'arm{k:+d}', {f: arms[k][f] for f in fr}, TUBE, ink, armon[k] & on, a, b); e_ = ball(f'{s.n}_armend{k:+d}', s.c, (TUBE * s.size * 1.0,) * 3); e_.data.materials.clear(); e_.data.materials.append(ink); e_.hide_render = False; e_.visible_camera = True; e_.visible_shadow = e_.visible_diffuse = e_.visible_glossy = False; keyxyz(e_, 'location', {f: tuple(arms[k][f][0]) for f in fr}); show(e_, armon[k] & on, a, b); s.tube(f'leg{k:+d}', {f: legs[k][f][:5] for f in fr}, TUBE, ink, lon, a, b); s.tube(f'foot{k:+d}', {f: legs[k][f][4:] for f in fr}, TUBE * 1.12, ink, lon, a, b, poly=True)
         for n, p, loc, sc in (('SHb', s.lean, (0, 0, .13), (.125 * s.girth, .10, .20)), ('SHh', s.hp, (0, 0, .19), (.205, .18, .205))):
             o = bpy.data.objects.get(f'{s.n}_{n}') or ball(f'{s.n}_{n}', s.c, sc); o.parent = p; o.location = loc; show(o, on, a, b)
         s.bakehats(a, b, on)

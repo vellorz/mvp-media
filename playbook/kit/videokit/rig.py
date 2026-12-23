@@ -4,13 +4,13 @@ Light on the drawings is painted by one shared node group (set per shot with lig
 Floor shadows come from hidden solid bodies and from the tubes themselves.
 Units: metres of the set; an adult is about 1.30 high. A character's local +x is screen right, local -y points at the lens.
 Character angle (yaw): 0 front, 45/-45 three-quarter to screen right/left, 75/-75 side, 180 back."""
-import bpy, math, os, random, re, zlib
+import json, bpy, math, os, random, re, zlib, armrule
 from mathutils import Vector, Matrix
 CF = os.environ.get('CHARFIX', '/home/user/w/cf/charfix')
 KITS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards'), CF + '/kit_new', CF + '/kit_draft', CF + '/kit_lisbon', CF + '/kit_cast2', CF + '/views19']
 INK = (.028, .017, .022)
 VIEW = {0: ('F', '+000'), 45: ('QR', '+045'), -45: ('QL', '-045'), 75: ('PR', '+075'), -75: ('PL', '-075'), 180: ('B', '+180')}
-ARM, LEG, HIPDY, PIV, NECK, TUBE = .45, .575, -.055, .646, .352, .0142
+ARM, LEG, HIPDY, PIV, NECK, TUBE = .31, .575, -.055, .646, .352, .0180
 
 
 def sm(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
@@ -141,6 +141,15 @@ def find(sub, name):
     raise FileNotFoundError(name)
 
 
+def thick(p, px=9):
+    """the same card with a heavier ink line round the outside, like Rick's (a third thicker than the traced one); made once, kept in cards/thick"""
+    q = os.path.join(KITS[0], 'thick', os.path.basename(p))
+    if not os.path.exists(q):
+        from PIL import Image, ImageFilter
+        im = Image.open(p).convert('RGBA'); a = im.getchannel('A'); g = a.filter(ImageFilter.MaxFilter(2 * px + 1)).filter(ImageFilter.GaussianBlur(1.6)); o = Image.new('RGBA', im.size, (46, 30, 38, 0)); o.putalpha(g); o.alpha_composite(im); o.putalpha(g); os.makedirs(os.path.dirname(q), exist_ok=True); o.save(q + '.%d.tmp.png' % os.getpid()); os.replace(q + '.%d.tmp.png' % os.getpid(), q)
+    return q
+
+
 ACT = []      # every baked person, for check.py
 
 
@@ -184,9 +193,34 @@ class Actor:
 
     hatoff = (0.0, 0.0)
 
-    def set(s, **k): s.T.update(k); return s
+    KIN = dict(happy='content', content='happy', smile='happy', open_smile='happy', grin='happy', cheesy_grin='happy', laugh='happy', innocent='smile', proud='content', smug='smug_grin', smug_grin='smug', deadpan='side_eye', side_eye='deadpan', neutral='side_eye', skeptical='deadpan', annoyed='side_eye', determined='stern', stern='determined', angry='determined', angry_teeth='angry', shout='angry_teeth', shock='surprise', surprise='shock', stunned='surprise', terrified='worried', panic='terrified', worried='nervous', nervous='worried', squeeze='wince', wince='squeeze', effort='squeeze', starstruck='open_smile', sad='worried', sad_tears='sad', dazed='surprise', look_up='surprise', look_down='content', fired_up='grin', eager='smile', queasy='worried', sigh='annoyed', whistle='content', blink='content')
+
+    def stir(s, F, a, b):
+        """nobody freezes: a face held longer than 42 frames changes to its nearest kin and back, every 20 to 32 frames (Rick: middle 21, 90 % under 63)"""
+        i = a
+        while i < b:
+            j = i
+            while j < b and F[j] == F[i]: j += 1
+            k = s.KIN.get(F[i])
+            if j - i > 42 and k and s.has(k, F, i):
+                q = i + s.rnd.randint(20, 30); on = True
+                while q < j - 8:
+                    n = min(j, q + s.rnd.randint(18, 28)); n = j if j - n < 10 else n
+                    if on:
+                        for f in range(q, n): F[f] = k
+                    on = not on; q = n
+            i = j
+
+    OWN = {}      # {actor: {face: face}}: a lead keeps one own face; other moods fall back on it (Rick: 2 to 9 faces per lead)
+
+    def own(s, n): return s.OWN.get(s.n, {}).get(n, n)
+
+    def set(s, **k):
+        if 'face' in k: k['face'] = [(t[0], s.own(t[1])) + tuple(t[2:]) for t in k['face']]
+        s.T.update(k); return s
 
     hops, hopt = (), None
+    ground = None      # f(x, y): height of the ground under each foot (a slope)
 
     def hopat(s, f):
         """hops = [(take-off frame, height, frames in the air)]: crouch, push-off, knees tucked in the air, soft landing. Returns lift, hip change, foot tuck"""
@@ -202,6 +236,7 @@ class Actor:
 
     def talk(s, words, base, shapes='DOLTPDTO', every=4):
         """mouth moves on [(f0, f1), ...] over the face `base`; closed between"""
+        base = s.own(base)
         F = s.T['face'] = list(s.T['face']); i = 0; own = all(os.path.exists(os.path.join(KITS[-3], 'face2cards', f'{s.hk}_h_{base}+t{c}@F.png')) for c in 'DO'); name = (lambda c: f'{base}+t{c}') if own else (lambda c: dict(D='talk_D', O='talk_o', L='talk_lens', T='talk_teeth', P='talk_pursed')[c])
         for a, b in words:
             f = a
@@ -243,25 +278,28 @@ class Actor:
             sw = 0.0
             for (w0, w1, per, lead, end) in s.walks:
                 if w0 <= f <= w1: sw = .15 * k * lead * math.cos((f - w0) / float(per) * math.pi) * (1 if yaw >= 0 else -1) * min(1, (f - w0) / 3., (w1 - f) / 4. + .3)
-            return Vector((S.x + k * (.075 + abs(sw) * .3), S.y, S.z - .325)) if fr else Vector((S.x + k * .035 + sw, S.y, S.z - .345 + abs(sw) * .25))
+            return Vector((S.x + k * (.075 + abs(sw) * .3), S.y, S.z - .26)) if fr else Vector((S.x + k * .035 + sw, S.y, S.z - .275 + abs(sw) * .25))
         if t == 'hip': return Vector((S.x + k * .055, S.y, S.z - .235)) if fr else Vector((S.x + fwd * .04, S.y, S.z - .225))
         if t == 'at': return Vector((sp[1], S.y, sp[2]))
         if t == 'b': return Vector((sp[1] * (fwd if not fr else k), S.y, sp[2]))
         if t == 'w':        # covers the world point for the lens, in the arm's own plane
             inv = W.inverted(); c, p = inv @ cam, inv @ Vector(sp[1](f) if callable(sp[1]) else sp[1]); return c.lerp(p, (S.y - .012 - c.y) / (p.y - c.y))
+        if t == 'r':        # really reaches the world point, also toward or away from the lens: a hand ON a table, a sill, a wheel
+            return W.inverted() @ Vector(sp[1](f) if callable(sp[1]) else sp[1])
         raise ValueError(t)
 
     def armpts(s, k, f, yaw, W, cam):
-        S = s.shoulder(k, yaw); ks = s.arm[k]; i = max([j for j, x in enumerate(ks) if x[0] <= f] or [0]); H = s.target(k, ks[i][1], f, yaw, S, W, cam)
+        S = s.shoulder(k, yaw); ks = s.arm.get(k) or [(0, ('hang',))]; i = max([j for j, x in enumerate(ks) if x[0] <= f] or [0]); H = s.target(k, ks[i][1], f, yaw, S, W, cam)
         if i + 1 < len(ks):
             n = ks[i + 1]; d = n[2] if len(n) > 2 else min(9, n[0] - ks[i][0]); u = (f - (n[0] - d)) / float(d)
             if u > 0:
                 u = sm(u); H1 = s.target(k, n[1], f, yaw, S, W, cam); a0, a1 = H - S, H1 - S; r = a0.length + (a1.length - a0.length) * u; q = a0.lerp(a1, u); y = q.y; H = S + (q.normalized() * (q.length * .45 + r * .55) if q.length > .02 else q); H.y = S.y + y
-        D = H - S; dist = math.hypot(D.x, D.z); mx = ARM * 1.12
+        D = H - S; dist = math.hypot(D.x, D.z); mx = armrule.LONGEST * .95
         if dist > mx: s.warn.append((f, 'arm', k, round(dist, 2))); H = S + D * (mx / dist); H.y = S.y + D.y; D = H - S; dist = mx
         fr = yaw in (0, 180); nr = 0 if fr else (-1 if yaw > 0 else 1); out = Vector((k if fr else (-1 if yaw > 0 else 1) * .5, 0, -.9)); pr = Vector((-D.z, 0, D.x)).normalized() if dist > 1e-4 else Vector((k, 0, 0))
         if nr and k == nr and D.z > -.12: out = Vector((0, 0, -1))
-        s.elb = pr.dot(out.normalized()); return s.elbow(S, D, H, pr, 1.0 if s.elb >= 0 else -1.0)
+        s.elb = float(armrule.want((S.x, S.z), (H.x, H.z), k if fr else (-1 if yaw > 0 else 1)))      # the elbow goes where Rick puts it (armrule.py)
+        return s.elbow(S, D, H, pr, 1.0 if s.elb >= 0 else -1.0)
 
     def elbow(s, S, D, H, pr, side):
         sag = 0.0
@@ -328,12 +366,20 @@ class Actor:
                 else:
                     if s.rel: fx = pos + X * (k * .055 * s.size); fx, fy, h, u = fx.x, fx.y, 0.0, None
                     else: fx, fy, h, u = s.foot(k, f)
-                    tx = fwd or k * .55; ank = Vector((fx, fy, g0 + h)) + Yb * (.040 if k != nr else .032); t = ank + X * tx * .085 * s.size + up * (-.03 * math.sin(math.pi * u) if u and u < .6 else .02 * math.sin(math.pi * u) if u else 0); t.z = max(t.z, g0)
+                    tx = fwd or k * .55; g0 = (s.ground(fx, fy) if s.ground else pos.z) + .016; ank = Vector((fx, fy, g0 + h)) + Yb * (.040 if k != nr else .032); t = ank + X * tx * .085 * s.size + up * (-.03 * math.sin(math.pi * u) if u and u < .6 else .02 * math.sin(math.pi * u) if u else 0); t.z = max(t.z, g0)
                     if tuck[f]: ank.z += tuck[f] * s.size; t = ank + X * tx * .07 * s.size - up * .05 * s.size * min(1, tuck[f] * 12)      # toes hang in the air
                     elif u is None and ank.z < g0 + .001 and (hipP - ank).length > LG0 * 1.015: ank.z += min(.075 * s.size, (hipP - ank).length - LG0 * 1.015)      # up on the toes, not a longer leg
                     d = ank - hipP; dl = d.length; LG = LG0 if fwd else min(LG0, dl * 1.012 + max(0.0, LG0 - dl - .015 * s.size) * .8); bend = .5 * math.sqrt(max(0.0, LG * LG - dl * dl)) if dl < LG else 0.0; sd = X * (fwd or k * .8); dn = d.normalized(); kn = hipP.lerp(ank, .5) + (sd - dn * sd.dot(dn)).normalized() * min(bend, .34)
                     if dl > LG0 * 1.10: s.warn.append((f, 'leg', k, round(dl / LG0, 2)))
                 legs[k][f] = (hipP, hipP.lerp(kn, .72), kn, kn.lerp(ank, .28), ank, t)
+        for k in (1, -1):      # no hand jumps: a move of more than .16 in one frame is spread over 7 to 9 frames
+            q = RAW[k]; J = [f for f in range(a + 1, b) if (q[f][1] - q[f][0] - q[f - 1][1] + q[f - 1][0]).length > .16]; G = []
+            for f in J:
+                if G and f - G[-1][1] <= 4: G[-1][1] = f
+                else: G.append([f, f])
+            for x, y in G:
+                u0, u1 = max(a, x - 4), min(b - 1, y + 3); h0, h1 = q[u0][1].copy(), q[u1][1].copy()
+                for f in range(u0 + 1, u1): S, h, e, yw = q[f]; h = h0.lerp(h1, sm((f - u0) / float(u1 - u0))); q[f] = (S, h, e, yw); H[k][f] = tuple(h); s.HW[k][f] = s.M[f] @ h
         for k in (1, -1):
             sd = s.sides({f: v[2:] for f, v in RAW[k].items()})
             for x0, x1, v_ in getattr(s, 'side', {}).get(k, ()): sd.update({f: v_ for f in sd if x0 <= f < x1})      # s.side = {arm: [(from, to, +1/-1)]} pins the elbow to one side
@@ -368,7 +414,7 @@ class Actor:
 
     def cards(s, a, b, on, armon, H, HA):
         V, B = {}, {}; nb = a + s.rnd.randint(18, 60)
-        F = {f: step(s.T['face'], f) for f in range(a, b)}
+        F = {f: step(s.T['face'], f) for f in range(a, b)}; s.stir(F, a, b)
         if s.blinks:        # a 4-frame blink every 2 to 4 s where the face has one drawn and no word is being spoken
             while nb < b - 6:
                 k = F[nb]
@@ -378,7 +424,7 @@ class Actor:
         for f in range(a, b):
             y = step(s.T['yaw'], f); v = VIEW[y]; V.setdefault((F[f] if y != 180 else 'back', v[0]), set()).add(f); B.setdefault(v[1], set()).add(f)
         for (k, v), fs in V.items():
-            o = quad(f'{s.n}_d_{k}~{v}', .55, .55, cardmat(find('face2cards', f'{s.hk}_h_{k}@{v}.png'), 1.0, 1.0, (0, 0, .22, .22)), s.c); o.parent = s.hp; o.location = (0, -.012, .186); show(o, fs & on, a, b)
+            o = quad(f'{s.n}_d_{k}~{v}', .55, .55, cardmat(thick(find('face2cards', f'{s.hk}_h_{k}@{v}.png')), 1.0, 1.0, (0, 0, .22, .22)), s.c); o.parent = s.hp; o.location = (0, -.012, .186); show(o, fs & on, a, b)
         for v, fs in B.items():
             o = quad(f'{s.n}_btop_y{v}', .80, 1.128, cardmat(find('bodycards', f'{s.bk}_btop_y{v}.png'), 0.0, 1.0, (0, .20, .15, .24)), s.c); o.parent = s.lean; o.location = (0, 0, -.075); o.scale = (s.girth, 1, 1); show(o, fs & on, a, b)
         for k in (1, -1):
@@ -404,6 +450,17 @@ def contacts(shot):
     one = {}      # a cover and its pages, a picture and its board: one hand, one thing
     for e in E: one.setdefault((e['char'], e['hand'], e['grab'], e['release']), e)
     return list(one.values())
+
+
+TOUCH = []      # rows for touchcheck.py that no grip() knows of: sitting, pressing, wearing
+
+
+def touch(kind, who, object_, f0, f1, why, part=None, against=None, **k): TOUCH.append(dict(kind=kind, who=getattr(who, 'n', who), part=part or ('seat' if kind == 'sit' else 'both'), object=object_, against=against, f0=f0, f1=f1, why=why, **k))
+
+
+def touchrows(C, old=None):
+    """scene property gate_touch: every hold as a grip row, plus the rows written with touch()"""
+    return (json.loads(old) if old else []) + TOUCH + [dict(kind='grip', who=e['char'], part=e['hand'], object=e['prop'], against=None, f0=e['grab'], f1=e['release'], why='holds it') for e in C if not e.get('far')]
 
 
 def solid(o):
@@ -469,13 +526,36 @@ def hold(o, a, b, fn, fist=True):
 
 
 class Cam:
+    CFG = {}      # per part: orbit (degrees round the look-at), lift (metres), zoom, shift, enter / leave = (frames, (eye, look, lens) or 'in' / 'out' / 'up' / 'down' / 'left' / 'right', strength)
     """one camera with cuts: shot(f0, f1, [(frame, position, look-at, lens), ...]); shots without keys at the seams are plain cuts"""
     def __init__(s): s.sh = []
     def shot(s, a, b, keys, roll=None): s.sh.append((a, b, keys, roll)); return s
     def at(s, f):
-        S = next((x for x in s.sh if x[0] <= f < x[1]), s.sh[-1] if f >= s.sh[-1][1] else s.sh[0]); K = S[2]; g = lambda i: track([(k[0], k[i]) + tuple(k[4:5]) for k in K], f); return Vector(g(1)), Vector(g(2)), g(3)
+        S = next((x for x in s.sh if x[0] <= f < x[1]), s.sh[-1] if f >= s.sh[-1][1] else s.sh[0]); K = S[2]; g = lambda i: track([(k[0], k[i]) + tuple(k[4:5]) for k in K], f); return s.fly(f, Vector(g(1)), Vector(g(2)), g(3))
+    def fly(s, f, P, A, z):
+        """the camera never cuts dead: it leaves a view in the direction of the next one and arrives with the same speed"""
+        c = s.CFG
+        if not c: return P, A, z
+        a, b = s.sh[0][0], s.sh[-1][1]; d = P - A
+        if c.get('shift'): P, A = P + Vector(c['shift']), A + Vector(c['shift'])
+        if c.get('orbit') or c.get('zoom'): d = Matrix.Rotation(math.radians(c.get('orbit', 0)), 3, 'Z') @ d * c.get('zoom', 1.0); P = A + d
+        P = P + Vector((0, 0, c.get('lift', 0))); A = A + Vector((0, 0, c.get('tilt', 0)))
+        for w in ('enter', 'leave'):
+            if w not in c: continue
+            n, to = c[w][:2]; k = c[w][2] if len(c[w]) > 2 else 1.0; u = max(0.0, 1 - (f - a) / float(n)) if w == 'enter' else max(0.0, 1 - (b - f) / float(n))
+            if u <= 0: continue
+            if not isinstance(to, str): e = u * u * (3 - 2 * u) if k == 1.0 else u * u; P, A, z = P.lerp(Vector(to[0]), e), A.lerp(Vector(to[1]), e), z + (to[2] - z) * e; continue
+            e = u * u; d = P - A; L = d.length; rt = Vector((-d.y, d.x, 0)).normalized()
+            if to == 'in': P = A + d * (1 - .55 * k * e)
+            elif to == 'out': P = A + d * (1 + 1.1 * k * e)
+            else: v = {'up': Vector((0, 0, 1)), 'down': Vector((0, 0, -1)), 'left': -rt, 'right': rt}[to] * .55 * k * L * e; P, A = P + v * .5, A + v
+        return P, A, z
     def pos(s, f): return s.at(f)[0]
+    def dump(s):
+        """first and last view of the part as planned, so a neighbour can fly from or to it (cams.py: 'prev' / 'next')"""
+        c, s.CFG = s.CFG, {k: v for k, v in s.CFG.items() if k not in ('enter', 'leave')}; a, b = s.sh[0][0], s.sh[-1][1]; d = {k: [list(q) if hasattr(q, "__len__") else q for q in s.at(f)] for k, f in (('first', a), ('last', b - 1))}; s.CFG = c; os.makedirs('camdump', exist_ok=True); json.dump(d, open('camdump/%s_%s.json' % (a, b), 'w'))
     def bake(s, name='CAM'):
+        s.dump()
         cd = bpy.data.cameras.new(name); cd.sensor_width = 36; cd.sensor_fit = 'AUTO'; cd.clip_start = .02; cd.clip_end = 3000; o = bpy.data.objects.new(name, cd); bpy.context.scene.collection.objects.link(o); bpy.context.scene.camera = o; o.rotation_mode = 'QUATERNION'; L, Q, Z = {}, {}, {}; p = None
         for a, b, K, roll in s.sh:
             for f in range(a, b):

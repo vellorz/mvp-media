@@ -32,8 +32,12 @@ cap = cv2.VideoCapture(path); fps = cap.get(cv2.CAP_PROP_FPS) or 30
 ok, fr = cap.read()
 if not ok: print("cannot read", path); sys.exit(2)
 
+fr0_w = fr.shape[1]
+
 
 def grey(f):
+    h, w = f.shape[:2]
+    if w > 1080: f = cv2.resize(f, (1080, int(round(h * 1080 / w))), interpolation=cv2.INTER_AREA)   # the zoom count moves with the picture size
     g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY); h, w = g.shape
     return cv2.resize(g, (SW, int(round(h * SW / w))), interpolation=cv2.INTER_AREA)
 
@@ -114,7 +118,7 @@ for s, e in shots:
         else: i += 1
 
 mins = n / fps / 60
-out = {"video": path, "frames": n + 1, "fps": fps, "shots": len(shots),
+out = {"width": fr0_w, "video": path, "frames": n + 1, "fps": fps, "shots": len(shots),
        "moving_pct": round(100 * float(moving[~CUT].mean()), 1),
        "shot_motion_med": round(float(np.median(shot_mean)), 2) if shots else 0.0,
        "shot_moving_share": round(float(np.mean([m >= 0.3 for m in shot_mov])), 3) if shots else 0.0,

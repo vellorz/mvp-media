@@ -10,6 +10,7 @@ Why it is this strict: on Dec 23 two films with about 40 faults passed 18 checks
 - Arms, both, in every pose: the curve goes away from the body or down. Bent inward, or both the same way = FAIL.
 - Chair, table, window, box, plants, water: look at the edge where they touch. Sunk in or passing through = FAIL. Sitting = ON the seat.
 - Shelf and background things too: pans have handles, books have spines, sacks are tied, dough has folds and flour, burnt spots are flat marks and not loose lumps.
+- Hands and arms: no hand that jumps, no arm that changes length from one frame to the next.
 - Feet keep their shape, also in throws and falls, and stand ON the step or kerb, never sunk in or fading into it.
 - Nothing reads as part of a person: no shadow like a second pair of legs, no edge or pole growing out of a head. Glasses, hats and blindfolds sit where they do their job.
 - Costume: one calm colour, a second for trim, 4 or more kinds of sewing, hat with the same care. Dots or one pattern all over = FAIL, unless the garment really has it (armour, quilt).

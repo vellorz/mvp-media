@@ -59,7 +59,11 @@ def film(f, p=None):
     elif n > LOOSE and p: bad.append("CAMERA FAIL %.1f fast zooms a minute, planned were %d to %d: slow down the small zooms inside scenes" % (n, LOW, HIGH))
     elif n > LOOSE: print("note: %.1f fast zooms a minute, busier than nine in ten of Rick's 35 videos" % n)
     for k in re.findall(r"^\s+(\S+).*\sFAIL", A, re.M):
+        if k == "blurred_swings": continue
         if k != "crash_zooms/min" or n < LOW: bad.append("CAMERA FAIL %s outside all 35 Rick videos" % k)
+    s = re.search(r"^\s+blurred_swings\s+(\d+)", A, re.M)
+    if not s: print("CAMERA NOT RUN no answer about blurred swings"); return 2
+    bad += ["CAMERA FAIL " + l for l in re.findall(r"^\s+(f\d+-\d+ \(.*blurred sideways swing.*)$", A, re.M)]
     bad += ["CAMERA" + l[6:] for l in B.splitlines() if re.match(r"TRAVEL FAIL (?!\d+$)", l)]
     print("\n".join(bad + ["CAMERA FAIL %d" % len(bad) if bad else "CAMERA OK"])); return bool(bad)
 

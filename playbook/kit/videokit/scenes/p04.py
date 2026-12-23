@@ -2,24 +2,6 @@ from places import *
 A0, CUT, C2, A1 = T.line(3)[0] - 4, T.at(3, 'moon') - 5, T.at(3, 'and') - 3, T.line(4)[0] - 4
 
 
-def attic():
-    """the scientist's room under the roof: calendar, round window on the roofs, star charts, books, a desk"""
-    sky((.06, .10, .34), (1.0, .52, .30), 1.0, fill=(.66, .58, .60), fill_strength=1.0); w = mats.plaster('a_wall', (.34, .46, .47)); fl = mats.planks('a_floor', (.32, .17, .08), .20, 'Y'); wd = mats.planks('a_wood', (.30, .15, .065), .5, 'X'); box((7, 6, .1), fl, (0, 0, -.1)); d = Vector((-.62, -.55, .62)); sun(d, 2.3, (1, .82, .60), .04); light(0, d, (1.05, .98, .88), (.50, .47, .54), (.80, .77, .82))
-    bm = bmesh.new(); n = 28; R = .40; c = Vector((.98, 2.4, 1.66)); X = [Vector((c.x + R * math.cos(6.28318 * i / n), 2.4, c.z + R * math.sin(6.28318 * i / n))) for i in range(n)]
-    def sq(t): x, z = math.cos(t), math.sin(t); k = max(abs(x) / 3.4, 0) ; return Vector((max(-3.5, min(3.5, c.x + x * 9)), 2.4, max(0, min(3.4, c.z + z * 9))))
-    for i in range(n): bm.faces.new([bm.verts.new(v) for v in (X[i], X[(i + 1) % n], sq(6.28318 * (i + 1) / n), sq(6.28318 * i / n))])
-    obj('wallA', bm, w); lathe([(R - .01, 0), (R + .10, 0), (R + .10, .08), (R - .01, .08), (R - .01, 0)], wd, (c.x, 2.41, c.z), (math.pi / 2, 0, 0), seg=48, name='ringframe'); box((.05, .05, 2 * R), wd, (c.x, 2.40, c.z - R)); box((2 * R, .05, .05), wd, (c.x, 2.40, c.z - .025)); box((7, .06, .22), wd, (0, 2.37, 0))
-    RF = mats.flat('c_slate', (.115, .135, .19), .55); H = [tinyhouse(1.4, 1.0, 1.5 + .3 * i, mats.plaster(f'c_h{i}', (.62, .50, .38)), RF, i) for i in range(3)]
-    for i in range(9): o = bpy.data.objects.new('roof', H[i % 3]); link(o); o.location = (-1.5 + i * 1.45, 9 + (i % 3) * 1.8, -2.5); o.scale = (1.2,) * 3
-    for i in range(5): box((.12, 6, .16), wd, (-2.8 + 1.4 * i, 0, 3.05), name='beam')
-    box((7, 6, .08), mats.planks('a_ceil', (.22, .11, .05), .24, 'Y'), (0, 0, 3.22)); box((1.5, .30, .05), wd, (-1.55, 2.24, 1.92)); R2 = random.Random(3); x = -2.2
-    for i in range(13): wB = R2.uniform(.05, .09); hB = R2.uniform(.20, .30); box((wB, .20, hB), mats.flat(f'a_bk{i % 5}', ((.42, .06, .05), (.08, .20, .32), (.45, .30, .08), (.10, .25, .14), (.30, .12, .28))[i % 5], .6), (x + wB / 2, 2.24, 1.97), (0, math.radians(9) if i == 9 else 0, 0), bev=.006, name='book'); x += wB + .004 + (.03 if i in (8, 9) else 0)
-    gl = empty('GLOBE', (1.02, 2.0, .62)); lathe([(.12, 0), (.03, .04), (.02, .14)], wd, par=gl, seg=20); lathe([(0, .14)] + [(.17 * math.sin(3.1416 * k / 12), .31 - .17 * math.cos(3.1416 * k / 12)) for k in range(1, 12)] + [(0, .48)], stripes('a_globe', ((.08, .30, .42), (.10, .36, .48)), 12), par=gl, seg=36, name='globe', smooth=80); tube([(.19 * math.cos(t), 0, .31 + .19 * math.sin(t)) for t in (6.283 * k / 20 for k in range(20))], .010, mats.flat('vk_brass', (.72, .40, .08), .28, .5), gl, 'gring', True); box((.9, .55, .06), wd, (1.15, 2.05, .56)); [box((.07, .07, .56), wd, (x, y, 0)) for x in (.78, 1.5) for y in (1.85, 2.25)]
-    for i, (bw, bh, rz) in enumerate(((.34, .07, .1), (.30, .06, -.15), (.32, .08, .25), (.26, .05, 0))): box((bw, .24, bh), mats.flat(f'a_bk{i}', ((.42, .06, .05), (.08, .20, .32), (.45, .30, .08), (.10, .25, .14))[i], .6), (-.98, 2.1, sum((.07, .06, .08, .05)[:i])), (0, 0, rz), bev=.008, name='pile')
-    can = lathe([(.05, 0), (.055, .01), (.015, .02), (.015, .05), (.013, .13)], mats.flat('vk_cream', (.92, .88, .78), .5), (-.98, 2.1, .26), seg=16, name='candle'); fl2 = lathe([(0, 0), (.014, .02), (0, .055)], mats.emit('vk_fire2', (1, .72, .16), 6.0), (-.98, 2.1, .395), seg=10, name='cflame', smooth=80); fl2.visible_shadow = False
-    l = bpy.data.lights.new('key', 'AREA'); l.energy = 60; l.size = 1.4; l.color = (1, .84, .62); o = link(bpy.data.objects.new('key', l)); o.location = (-2.6, -2.2, 2.9); o.rotation_euler = (Vector(o.location) - Vector((0, 1.4, .8))).to_track_quat('Z', 'Y').to_euler(); return w, wd
-
-
 def puffs(cam, a, b):
     """the edge of a thought: soft puffs around the lens"""
     m = mats.emit('vk_thought', (.97, .97, 1.0), 1.0); C = []
@@ -28,7 +10,7 @@ def puffs(cam, a, b):
     for x, z, r, i in C:
         o = lathe([(0, -r)] + [(r * math.cos(u), r * math.sin(u)) for u in (-1.5708 + 3.1416 * k / 28 for k in range(1, 28))] + [(0, r)], m, seg=72, name='puff', smooth=80); noshadow(o)
         def M(f, x=x, z=z, i=i):
-            P, A, lens = cam.at(f); q = (A - P).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); g = 1 + .07 * math.sin(f / 7. + i) + .9 * math.exp(-(f - a) / 3.5); s = 36 / lens * .5 / .5; return Matrix.Translation(P) @ q @ Matrix.Translation((x * 36 / lens * 1.0 * g ** .0 * (1 + .5 * math.exp(-(f - a) / 3.0)) * .5 * 1.02 * 1.7, z * 36 / lens * .5 * 1.02 * 1.72 * (1 + .5 * math.exp(-(f - a) / 3.0)), -.36)) @ Matrix.Scale(g * 36 / lens * .85, 4) @ Matrix.Scale(.25, 4, (0, 0, 1))
+            P, A, lens = cam.at(f); q = (A - P).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); g = 1 + .07 * math.sin(f / 7. + i) + .9 * math.exp(-(f - a) / 3.5); s = 36 / lens * .5 / .5; return Matrix.Translation(P) @ q @ Matrix.Translation((x * 36 / lens * 1.0 * g ** .0 * (1 + .5 * math.exp(-(f - a) / 3.0) + .30 * sm((f - a - 10) / 14.)) * .5 * 1.02 * 1.7, z * 36 / lens * .5 * 1.02 * 1.72 * (1 + .5 * math.exp(-(f - a) / 3.0) + .30 * sm((f - a - 10) / 14.)), -.36)) @ Matrix.Scale(g * 36 / lens * .85, 4) @ Matrix.Scale(.25, 4, (0, 0, 1))
         hold(o, a, b, M)
 
 

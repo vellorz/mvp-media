@@ -2,8 +2,8 @@
 Every still thing of the set is tied to what it touches, from the ground up: trunk to earth, crown to trunk, sign to wall. What is left over hangs in the air.
   HOVER   a thing (or a group that only touches itself) with no way down to the ground, and the camera sees the gap under it
   NOBASE  an upright thing (trunk, pillar, post, barrel, crate) that is held up only by something beside or above it, while its foot, in the picture, ends over a gap
-  HANG    a small thing (under 70 cm) more than a metre up with nothing that holds it: string lights, chandelier drops, fruit. A look, not a stop
-A gap counts when it is more than PIX pixels high in the finished picture (1920 high), at the distance where the thing stands. People: feet are checked by movecheck and setclip.
+  HANG    a small thing (under 70 cm) or one wider than high (awning, washing line) more than a metre up with nothing that holds it: string lights, chandelier drops, fruit. A look, not a stop
+A gap counts when it is more than PIX pixels high in the finished picture (1920 high), at the distance where the thing stands. A big thing (over 1 m) whose foot is hidden is named too, from twice that gap on: the owner read such a pillar as hovering. Movement counts against the ground, so a street rolling past the camera is looked at too. People: feet are checked by movecheck and setclip.
 Left out by name: sky, clouds, smoke, birds, music notes, balloons, lights, leaves that fall; and all that moves (propfly and seecheck look at those).
 Why it was missed before: setclip only looked at things that go INTO each other and at seated people; nothing asked whether a thing stands on anything.
 Meant to hang (a kite on a string that is not modelled): scene property ground_ok = [{"a","why"}] (a = beginning of the name). Result line: GROUNDCHECK OK / FAIL / NOT RUN."""
@@ -13,14 +13,16 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R
 kitrig.adopt(); sc = bpy.context.scene; PIX = float(os.environ.get('PIX', 6)); LOOKS, SIDE = 5, .12
-AIR = re.compile(r'(_SHW|SHWL|contact\d|cloud|smoke|puff|sky|horizon|sun|moon|star|bird|gull|note|glow|halo|spark|steam|dust|flame|fire|light|beam|smear|spot|shadow|fx_|FX_|motes|rain|snow|curtain_|btn|BAL$|envelope|string|rope|guy)', re.I)
+AIR = re.compile(r'(_SHW|SHWL|contact\d|cloud|smoke|puff|sky|horizon|sun|moon|star|bird|gull|note|glow|glint|halo|spark|steam|dust|flame|fire|light|beam|smear|spot|shadow|fx_|FX_|motes|rain|snow|curtain_|btn|BAL$|envelope|string|rope|guy)', re.I)
 FLAT = re.compile(r'(^|_)(Grid|land|ground|terrain|floor|paving|street|road|pavement|kerb|quay|water|sea|river|lawn|grass|field|yard|deck|plaza|path|rails?)', re.I); POST = re.compile(r'(trunk|tree|column|pillar|post|barrel|crate|lamp|pole|statue|milestone|bench|table|chair|pump|tub)', re.I)
+BLOOM = re.compile(r'(flower|blossom|petal|daisy|poppy|bloom)', re.I)
 OKS = [w for w in json.loads(sc.get('ground_ok', '[]')) if w.get('a') and w.get('why')]
 def top(o):
     while o.parent: o = o.parent
     return o
-def moves(o):
-    while o:
+def acted(o, stop):
+    """it or something it hangs on is animated or tied to something, up to the ground's own parents"""
+    while o and o.name not in stop:
         if o.animation_data and (o.animation_data.action or o.animation_data.drivers) or o.constraints: return True
         o = o.parent
     return False
@@ -33,7 +35,7 @@ class T:
         if not s.ok: return
         s.lo, s.hi = s.V.min(0), s.V.max(0); s._b = None; s.foot = s.V[s.V[:, 2] < s.lo[2] + max(.01, .02 * (s.hi[2] - s.lo[2]))]; s.foot = s.foot[:: max(1, len(s.foot) // 24)]; s.P = np.concatenate([s.V[:: max(1, len(s.V) // 160)], s.foot])
     def tree(s):
-        if s._b is None: s._b = BVHTree.FromPolygons([tuple(v) for v in s.V], [tuple(map(int, x)) for x in s.t])
+        if s._b is None: s._b = BVHTree.FromPolygons(s.V.tolist(), s.t.tolist())
         return s._b
 def touch(a, b, tol):
     if (a.lo > b.hi + tol).any() or (b.lo > a.hi + tol).any(): return False
@@ -48,10 +50,17 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
     sc.frame_set(a); dg = bpy.context.evaluated_depsgraph_get(); NM = tuple(c.name for c in R.chars(S)); L = []
     for o in sc.objects:
         if o.type in ('MESH', 'CURVE') and R.ever(o) and o.visible_camera and not AIR.search(o.name) and not AIR.search(top(o).name) and not o.name.startswith(NM or ('\0',)) and not top(o).name.startswith(NM or ('\0',)) and '_whole' not in top(o).name:
-            t = T(o, dg); t.mv = moves(o)
-            if t.ok and not (o.type == 'CURVE' and o.data.bevel_depth < .006 and max(t.hi - t.lo) < .8): L.append(t)      # not single straws and stalks
-    FR = sorted({int(x) for x in np.linspace(a, b - 1, LOOKS)}); CAM = []
-    for f in FR: sc.frame_set(f); CAM.append((f, sc.camera.matrix_world.normalized().copy(), sc.camera.data.lens / 36. * 1920, sc.camera))
+            t = T(o, dg)
+            if t.ok and not (o.type == 'CURVE' and o.data.bevel_depth < .006 and max(t.hi - t.lo) < .8) and not (BLOOM.search(o.name) and max(t.hi - t.lo) < .12): L.append(t)      # not single straws and stalks, nor the small flower heads on them
+    FR = sorted({int(x) for x in np.linspace(a, b - 1, LOOKS)}); CAM = []; WAY = {t.n: [] for t in L}; GR = max((t for t in L if FLAT.search(t.n)), key=lambda t: np.prod((t.hi - t.lo)[:2]), default=None); GO = []
+    for f in FR:
+        sc.frame_set(f); GO.append(np.array(GR.o.matrix_world)[:3, 3] if GR else np.zeros(3)); M = sc.camera.matrix_world.normalized().copy(); M.translation -= Vector(GO[-1] - GO[0]); CAM.append((f, M, sc.camera.data.lens / 36. * 1920, sc.camera))      # a street that rolls past the camera stands still, the camera moves
+        for t in L: WAY[t.n].append(np.array(t.o.matrix_world)[:3, 3] - GO[-1])
+    UP = set()      # what the ground itself hangs on
+    o = GR and GR.o
+    while o: UP.add(o.name); o = o.parent
+    for t in L:      # a tree that only sways in the wind stays where it is; a rifle, a picture or a lantern is in somebody's hand, also when he keeps still
+        e = t.hi - t.lo; t.mv = np.ptp(WAY[t.n], axis=0).max() > .05 or acted(t.o, UP) and not (e[2] > 1.5 and e[2] > .8 * e[:2].max())
     def px(P):
         """pixels per metre at P on the frame where it is nearest, and that frame"""
         z = [(k / max(.05, -(M.inverted() @ Vector(P)).z), f) for f, M, k, _ in CAM if (M.inverted() @ Vector(P)).z < 0]; return max(z, default=(1., a))
@@ -70,7 +79,18 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
             if j > i and not (big[i] and big[j]):
                 if find(i) == find(j) and not (POST.search(L[i].n + top(L[i].o).name) or POST.search(L[j].n + top(L[j].o).name)): continue
                 if touch(L[i], L[j], min(TOL[i], TOL[j])): par[find(i)] = find(j); ADJ[i].append(j); ADJ[j].append(i)
-    BV = lambda s, d, m=30.: min(((h[3], t) for t in L if (h := t.tree().ray_cast(Vector(s), Vector(d), m))[0] is not None and t is not None), key=lambda x: x[0], default=None)
+    def onray(p, d, m):
+        """the things whose box the ray goes through, the nearest box first"""
+        with np.errstate(all='ignore'): u, w = (LO - .01 - p) / d, (HI + .01 - p) / d
+        u, w = np.nan_to_num(u, nan=-1e9), np.nan_to_num(w, nan=1e9); n_, x_ = np.minimum(u, w).max(1), np.maximum(u, w).min(1); k = np.nonzero((x_ >= np.maximum(n_, 0)) & (n_ < m))[0]; return [(n_[i], L[i]) for i in k[np.argsort(n_[k])]]
+    def BV(s, d, m=30.):
+        """the first thing on the ray: (distance, thing) or None"""
+        best = None
+        for near, t in onray(np.array(s), np.array(d), m):
+            if best and near > best[0]: break
+            h = t.tree().ray_cast(Vector(s), Vector(d), m)
+            if h[0] is not None and (best is None or h[3] < best[0]): best = (h[3], t)
+        return best
     def look(P):
         """(frame, share of the foot points that camera sees)"""
         best = (a, 0.)
@@ -84,7 +104,7 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
         """how far down it is from the foot to the next thing that is not its own part"""
         g = []
         for p in P:
-            h = min((x[3] for t in L if t.n not in own for x in [t.tree().ray_cast(Vector(p) + Vector((0, 0, .001)), Vector((0, 0, -1)), 30.)] if x[0] is not None), default=None); g.append(99. if h is None else h)
+            h = min((x[3] for _, t in onray(np.array(p) + (0, 0, .001), np.array((0, 0, -1.)), 30.) if t.n not in own for x in [t.tree().ray_cast(Vector(p) + Vector((0, 0, .001)), Vector((0, 0, -1)), 30.)] if x[0] is not None), default=None); g.append(99. if h is None else h)
         return float(np.median(g))
     def hung(I):
         """one of the group hangs under or close in front of something else (a poster 3 cm off its wall reads as fixed)"""
@@ -103,18 +123,27 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
         if h_ < .05 and gap(foot, own) < .05: return      # straw, a flat stone, a puddle
         if any(name.startswith(w['a']) for w in OKS): return
         foot = foot[:: max(1, len(foot) // 16)]; f, v = look(foot)
-        if v < .25: return
+        hid = 1; big_ = np.ptp(np.concatenate([t.V for t in L if t.n in own]), axis=0)[2] > 1.
+        if v < .25:      # the foot is hidden: a big thing still reads as hanging (balloon 0:44, pillar behind the dune edge)
+            if not big_ or any(q.n not in own and top(q.o) is top(t.o) and top(t.o) is not t.o and (q.lo - .1 < t.foot.mean(0)).all() and (q.hi + .1 > t.foot.mean(0)).all() for t in L if t.n in own for q in L if not FLAT.search(q.n)): return      # a mast in its ship, a window in its house
+            Q = np.concatenate([t.P for t in L if t.n in own]); f, w_ = look(Q[:: max(1, len(Q) // 40)])
+            if w_ < .15: return
+            extra += ', its foot is hidden from the camera'; hid = 2
         g = gap(foot, own); k = px(foot.mean(0))[0]
-        size = max(np.ptp(np.concatenate([t.V for t in L if t.n in own]), axis=0))
-        if kind == 'HOVER' and g > 1. and size < .7: kind = 'HANG'
-        if g * k >= PIX: F.append(dict(kind=kind, a=name, f=f, px=round(min(9999, g * k)), gap=round(g, 3), v=('nothing under it' if g > 30 else '%.0f cm over what is under it, %d pixels in the picture' % (100 * g, g * k)) + extra))
+        ext = np.ptp(np.concatenate([t.V for t in L if t.n in own]), axis=0); size = max(ext)
+        if hid == 2 and (g > 30 or ext[2] < .8 * ext[:2].max()): return      # its foot is in the ground; or it lies or hangs
+        if size < .7:      # a small loose thing lies on something when its middle does (a sheet on a stack, corners over the edge)
+            C = np.concatenate([t.V[t.t].mean(1) for t in L if t.n in own]); C = C[C[:, 2] < C[:, 2].min() + .05]
+            if min((gap(c[None], own) for c in C[:: max(1, len(C) // 12)]), default=9.) * k < PIX: return
+        if kind == 'HOVER' and g > 1. and (size < .7 or ext[2] < ext[:2].max()): kind = 'HANG'
+        if g * k >= hid * PIX: F.append(dict(kind=kind, a=name, f=f, px=round(min(9999, g * k)), gap=round(g, 3), v=('nothing under it' if g > 30 else '%.0f cm over what is under it, %d pixels in the picture' % (100 * g, g * k)) + extra))
     for r, I in G.items():
         if r == rt: continue
         if hung(I): continue
         z = min(L[i].lo[2] for i in I); h = max(L[i].hi[2] for i in I) - z; ft = np.concatenate([L[i].foot for i in I if L[i].lo[2] < z + max(.02, .03 * h)]); low = min(I, key=lambda i: L[i].lo[2]); judge('HOVER', L[low].n, ft, {L[i].n for i in I}, ', group of %d things (%s)' % (len(I), top(L[low].o).name) if len(I) > 1 else '', h)
     for i in range(n):
         t = L[i]; s = t.hi - t.lo
-        if find(i) != rt or big[i] or s[2] < .3 or re.search(r'(leaf|leaves|cloth|curtain|flag|wash)', t.n, re.I): continue
+        if find(i) != rt or big[i] or s[2] < .3 or re.search(r'(leaf|leaves|cloth|curtain|flag|wash|tail|mane|udder|chain|bell)', t.n, re.I): continue
         w = np.ptp(t.V[t.V[:, 2] < t.lo[2] + .12 * s[2]][:, :2], axis=0); stem = s[2] > 1. and w.max() < .4 * s[:2].max() and w.max() < 2. * w.min(); pillar = s[2] > 2.2 * s[:2].max() and s[:2].max() < 2. * s[:2].min() and s[2] > .5      # a tree, a street lamp; a column
         if not (stem or pillar or POST.search(t.n)): continue
         if any(L[j].tree().find_nearest(Vector(p), 2 * TOL[i])[0] is not None for j in np.nonzero(((LO[i] - .2 < HI) & (HI[i] + .2 > LO)).all(1))[0] if j != i for p in t.foot[::3]): continue      # its foot stands on, in or against something

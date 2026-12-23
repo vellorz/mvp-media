@@ -62,8 +62,11 @@ def rope_anim(o, fn, a, b):
 def empty(name, loc=(0, 0, 0), par=None): o = link(bpy.data.objects.new(name, None)); o.location = loc; o.parent = par; o.empty_display_size = .1; return o
 
 
-def text(s, size, mat, loc, rot=(math.pi / 2, 0, 0), par=None, depth=.004, maxw=None, font=FONT):
+def text(s, size, mat, loc, rot=(math.pi / 2, 0, 0), par=None, depth=.004, maxw=None, font=FONT, fill=None):
+    """lettering. fill=(width, height) of the free face of the sign: the word is grown until it fills 88 % of the width or 74 % of the height, and stretched up to a third in the other direction (owner, Dec 23: text fills its sign)"""
     cu = bpy.data.curves.new('t', 'FONT'); cu.body = s; cu.size = size; cu.extrude = depth; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.font = bpy.data.fonts.load(font, check_existing=True); cu.materials.append(mat); o = link(bpy.data.objects.new('text', cu)); o.location = loc; o.rotation_euler = rot; o.parent = par
+    if fill:
+        bpy.context.view_layer.update(); P = [v for v in o.bound_box]; w = max(v[0] for v in P) - min(v[0] for v in P); h = max(v[1] for v in P) - min(v[1] for v in P); kx, ky = fill[0] * .88 / w, fill[1] * .74 / h; k = min(kx, ky); o.scale = (min(kx, k * 1.33), min(ky, k * 1.33), 1); cu.offset = 0; o['sign'] = fill; return o
     if maxw: bpy.context.view_layer.update(); w = o.dimensions.x; k = min(1, maxw / w) if w else 1; o.scale = (k,) * 3
     return o
 

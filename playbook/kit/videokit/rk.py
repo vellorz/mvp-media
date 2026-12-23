@@ -292,7 +292,12 @@ def crate(size, loc, rz=0.0, par=None, label=None, open_=False, wood=None, seed=
     P.add((w - .03, d - .03, .015), (0, 0, .012)); m = max(2, round(d / .13))
     if not open_: [P.add((w + .01, d / m - .008, t), (0, d * ((i + .5) / m - .5), h + t / 2), bev=.004, jit=.002) for i in range(m)]
     P.make('crate', wood or paint('rk_deal', (.50, .295, .125), 'wood'), e); D = Pieces(); D.add((w - .045, d - .045, h - .03 if not open_ else .02), (0, 0, h / 2 if not open_ else .03), bev=.001); D.make('crate_dark', DARK(), e)
-    if label: sets.text(label, h * .36, mats.flat('rk_stencil', (.045, .028, .02), .9), (0, -d / 2 - .002, h * .5), par=e, depth=.0008, maxw=w * .66)
+    if label:      # the word sits on ONE broad board nailed between the corner posts, never across the gaps between the slats
+        bw, bz = w - .135, min(.30, h * .52); q = Pieces(seed + 7); q.add((bw, .016, bz), (0, -d / 2 - .007, h * .5), bev=.004); q.make('crate_label', wood or paint('rk_deal2', (.62, .40, .19), 'wood'), e)
+        import food
+        for sx in (-1, 1):
+            for sz in (-1, 1): food.blob(.0065, IRON(), (sx * (bw / 2 - .016), -d / 2 - .015, h * .5 + sz * (bz / 2 - .016)), par=e, bump=0)
+        sets.text(label, bz * .7, mats.flat('rk_stencil', (.045, .028, .02), .9), (0, -d / 2 - .0165, h * .5), par=e, depth=.0008, fill=(bw - .05, bz))
     return e
 
 

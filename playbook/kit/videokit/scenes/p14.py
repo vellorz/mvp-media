@@ -29,9 +29,14 @@ def NIB(f):      # along the line in 11 frames, lifted back to the next one in 7
     return Vector((.04 + .13 * (u - w), .83 - .018 * (r + (r1 - r) * w), .684 + .006 * abs(math.sin(f * 1.5)) + .03 * math.sin(math.pi * w)))      # the nib runs along the lines and jumps back
 
 
+def goose():
+    """a goose quill, nib at the origin, 44 cm along +z"""
+    e = empty('QUILL'); wh = paint('featherw', (.90, .87, .78), 'cloth', src='obj'); tube([(0, 0, 0), (0, 0, .12), (.012, 0, .30), (.05, 0, .44)], .006, wh, e, 'shaft'); lathe([(0, 0), (.004, .012), (.006, .03)], mats.flat('ink', (.01, .01, .01)), par=e, seg=8, name='nib'); bm = bmesh.new(); bm.faces.new([bm.verts.new((x, -.002, z)) for x, z in ((.002, .13), (.045, .17), (.062, .27), (.088, .38), (.066, .47), (.030, .42), (-.012, .32), (-.022, .22))]); obj('vane', bm, wh, par=e); [tube([(.004 + .0055 * k, -.004, .17 + .028 * k), (.035 + .005 * k, -.004, .20 + .028 * k)], .0018, mats.flat('b_note', (.55, .50, .42), .9), e, 'barb', order=2) for k in range(9)]; return e
+
+
 def quill(s, a, b, g):
-    """goose quill in his fist, the nib on the paper while he writes; at the idea it goes up with the arm"""
-    e = empty('QUILL'); wh = paint('featherw', (.90, .87, .78), 'cloth', src='obj'); tube([(0, 0, 0), (0, 0, .12), (.012, 0, .30), (.05, 0, .44)], .006, wh, e, 'shaft'); lathe([(0, 0), (.004, .012), (.006, .03)], mats.flat('ink', (.01, .01, .01)), par=e, seg=8, name='nib'); bm = bmesh.new(); bm.faces.new([bm.verts.new((x, -.002, z)) for x, z in ((.002, .13), (.045, .17), (.062, .27), (.088, .38), (.066, .47), (.030, .42), (-.012, .32), (-.022, .22))]); obj('vane', bm, wh, par=e); [tube([(.004 + .0055 * k, -.004, .17 + .028 * k), (.035 + .005 * k, -.004, .20 + .028 * k)], .0018, mats.flat('b_note', (.55, .50, .42), .9), e, 'barb', order=2) for k in range(9)]
+    """in his fist, the nib on the paper while he writes; at the idea it goes up with the arm"""
+    e = goose()
     def Q(f): h = s.HW[1][f]; p = NIB(f) if f < g else NIB(g).lerp(h + Vector((-.03, -.02, -.09)), sm((f - g) / 3.)); return aim(p, h + (h - p) * .5 + Vector((.02, 0, .02)), 1.57 * (1 - sm((f - g + 1) / 4.)))
     hold(e, a, b, Q, fist=False); grip(s, 1, a, b, e, .06)
 

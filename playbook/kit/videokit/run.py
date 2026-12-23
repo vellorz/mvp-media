@@ -7,7 +7,7 @@ for p in sorted(glob.glob(H + '/scenes/p*.py')): s = importlib.util.spec_from_fi
 try: from cams import CAMS
 except ImportError: CAMS = {}
 def build(n, res=(1080, 1920), spp=4):
-    rig.Cam.CFG = CAMS.get(n, {}) if not os.environ.get('NOCAM') else {}; places.HILL[0] = None; a, b, fn = places.PARTS[n]; sc = rig.scene(a, b, res, spp); c = sc.cycles; c.denoising_prefilter = 'FAST'; fn(a, b); import standing; sc.frame_set((a + b) // 2); standing.settle(); sc['floating'] = str(standing.floats() or ''); import rk; rk.grade(.92, 1.05, .40); return sc
+    rig.Cam.CFG = CAMS.get(n, {}) if not os.environ.get('NOCAM') else {}; places.HILL[0] = None; a, b, fn = places.PARTS[n]; sc = rig.scene(a, b, res, spp); c = sc.cycles; c.denoising_prefilter = 'FAST'; fn(a, b); import standing; sc.frame_set((a + b) // 2); standing.settle(); bad_ = standing.floats(); sc['floating'] = str(bad_ or ''); standing.stop(bad_) if 'save' in sys.argv else None; import rk; rk.grade(.92, 1.05, .40); return sc
 if __name__ == '__main__':
     n, mode, *r = sys.argv[1:]; a, b, _ = places.PARTS[n]; low = mode in ('still', 'sheet'); t = time.time(); sc = build(n, (1080, 1920), 4)
     if low: sc.render.resolution_percentage = int(os.environ.get('PCT', 40))

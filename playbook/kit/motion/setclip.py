@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R
 kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects
 STEP = next((int(x[5:]) for x in sys.argv if x.startswith('step=')), 3); SINK, GAP, DEEP, LINE = .13, .07, .05, 4      # LINE: seen points, 1.5 cm apart on a body of normal size
-SKIP = re.compile(r'(_SHW|cloud|smoke|puff|shadow|sky|glow|spark|steam|star|dust|flame|seg|light|beam|smear|spots)', re.I); SOFT = re.compile(r'(hay|straw)', re.I); CLEAR = re.compile(r'(glass|pane|dome|water|seine)', re.I)
+SKIP = re.compile(r'(_SHW|cloud|smoke|puff|shadow|sky|glow|spark|steam|star|dust|flame|seg|light|beam|smear|spots)', re.I); SOFT = re.compile(r'(hay|straw)', re.I); SWIM = re.compile(r'(boat|ship|barge|raft|buoy|duck|swan|goose)', re.I); WET = re.compile(r'(water|_wat|wat\d|river|seine|\bsea\b|_sea|lake|pond|canal)', re.I); CLEAR = re.compile(r'(glass|pane|dome|water|seine)', re.I)
 OKS = [w for w in json.loads(sc.get('clip_ok2', '[]')) if all(k in w for k in ('a', 'b', 'f0', 'f1', 'why'))]
 sh = R.shots(); PEOPLE = {c: s for s in sh for c in R.chars(s)}; NM = tuple(c.name + '_' for c in PEOPLE)
 def top(o):
@@ -181,6 +181,7 @@ def main():
                 for j in np.nonzero((A < B[i]).all(1) & (B > A[i]).all(1))[0]:
                     q = on[j]
                     if q.t == p.t or SOFT.search(p.t + q.t + q.o.name) or q.o.type != 'MESH': continue
+                    if any(SWIM.search(x.t) and max(y.hi - y.lo) > 2. and WET.search(' '.join([y.o.name] + [m.name for m in y.o.data.materials if m])) for x, y in ((p, q), (q, p))): continue      # a hull lies in its water
                     if not (p.mv or q.mv) and (p.o.name, q.o.name) in SEENP: continue
                     W = p.sample() @ p.M[:3, :3].T + p.M[:3, 3]; I = ((W > q.a) & (W < q.b)).all(1); d = (max([inside(q, x) for x in W[I]], default=0), 0); need = .15 if min(p.b - p.a) < .01 or ((p.hi - p.lo) * np.linalg.norm(p.M[:3, :3], axis=0)).min() < .01 else DEEP if p.mv or q.mv else 1.3 * DEEP
                     if d[0] < need: d = (through(q, W), 0)

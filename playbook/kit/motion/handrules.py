@@ -17,6 +17,9 @@ SPOT, HANGS = re.compile(r'handle|stick|shaft|bow$|bow\.|rim|strap|stem|cord', r
 def top(o):
     while o.parent and not re.search('SETROOT', o.parent.name): o = o.parent
     return o
+def geo(o):
+    """a prop may be an empty that only carries its parts"""
+    return [q for q in [o] + list(o.children_recursive) if q.type in ('MESH', 'CURVE')] if o.type == 'EMPTY' else [o]
 def main():
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]; out = next(x for x in a if x.endswith('.json')); ev = rr.events(a[a.index('--contacts') + 1]) if '--contacts' in a else rr.events_in(); sc = bpy.context.scene
     S = rr.shots(); names = rr.people()[0]; G = sc.get('grip'); G = json.loads(G) if isinstance(G, str) else dict(G or {}); AR = sc.get('arm_rest'); AR = json.loads(AR) if isinstance(AR, str) else list(AR or [])
@@ -26,7 +29,7 @@ def main():
     for e in holds:
         p = e['prop']
         if p in zone: continue
-        r = top(O[p]); fam = [o for o in [r] + list(r.children_recursive) if o.type == 'MESH' and len(o.data.vertices)]; z = [O[x] for x in G.get(p, G.get(r.name, [])) if x in O] or ([O[p]] if SPOT.search(p) else [o for o in fam if SPOT.search(o.name)])
+        r = top(O[p]); fam = [o for o in [r] + list(r.children_recursive) if o.type == 'MESH' and len(o.data.vertices)]; z = [q for x in G.get(p, G.get(r.name, [])) if x in O for q in geo(O[x])] or (geo(O[p]) if SPOT.search(p) else [o for o in fam if SPOT.search(o.name)])
         zone[p] = (z, [o for o in fam if o not in z and o is not r and re.search('apple|fruit|bread|fish|tart|egg|flower|loaf|content|fill', o.name)], bool(HANGS.search(r.name) or HANGS.search(p)))
         if not z: note.add(p)
     keys = [o for o in O if o.type == 'MESH' and KEY.search(o.name) and not re.search(r'plate|lock|hole|_SHW', o.name)]; holes = [o for o in O if o.type == 'MESH' and HOLE.search(o.name)]; kf = {}

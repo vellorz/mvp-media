@@ -47,6 +47,7 @@ def main():
     sc = bpy.context.scene; O = bpy.data.objects; st = sc.get('gate_steps'); tab = json.loads(st) if isinstance(st, str) else json.load(open([x for x in js[1:] if x != c_][0])) if [x for x in js[1:] if x != c_] else {}
     so = sc.get('see_ok'); OK = tab.get('see_ok', []) + (json.loads(so) if isinstance(so, str) else []); FLY = tab.get('flights', []); f0, f1 = [int(x) for x in os.environ['FR'].split()] if 'FR' in os.environ else (sc.frame_start, sc.frame_end); S = rr.shots(); starts = {v[0] for v in S.values()} | set(tab.get('scene_starts', []))
     EV = [e for e in (rr.events(c_) if c_ else rr.events_in()) if e.get('grab') is not None and e.get('release') is not None]; names = rr.people()[0]; ppl = tuple(n + '_' for n in names) + tuple(o.name + '_' for o in O if o.type == 'EMPTY' and (o.get('kind') or O.get(o.name + '_whole')))
+    hugs = lambda n, g, f, m, person: re.search('pillow|cushion|blanket|duvet|sack|bear|bouquet', label[g], re.I) and len({str(e.get('hand')).replace('h3', '') for e in EV if e['char'] == n and e['grab'] <= f <= e['release'] and any(x.name.startswith(str(e.get('prop'))) for o in G[g] for x in up(o))} | {sd for sd, h in person[n]['hand'].items() if (near_ := np.pad(np.isfinite(h), 5)) is not None and any(near_[5 + y:5 + y + H, 5 + x:5 + x + W][m].any() for y in (-4, 0, 4) for x in (-4, 0, 4))}) >= 2      # both arms round something soft: one part in front, one behind is right (armthrough looks for the arm going through it)
     armed = lambda n, f: any(e['char'] == n and re.match('RIFLE|MUSKET|GUN', str(e.get('prop')), re.I) and e['grab'] <= f <= e['release'] for e in EV)
     owner = lambda n: next((p for p in names if n.startswith(p + '_')), None)
     def up(o):
@@ -72,7 +73,7 @@ def main():
             elif rr.TORSO.search(o.name): P['body'].append(o)
             elif '_d_' in o.name: P['face'].append(o)
     keep = TS | {o for P in parts.values() for v in (P['body'], P['face'], *P['hand'].values(), *P['arm'].values()) for o in v}
-    PH = [o for o in allm if re.search('pov_hand', o.name)]; keep |= set(PH)
+    PH = [o for o in sc.objects if o.type in ('MESH', 'CURVE') and rr.ever(o) and re.search(r'pov_hand|^eyearm|^finger\d|^thumb', o.name)]; keep |= set(PH)
     for o in still: rr.solid(o)
     def box(o): M = np.array(o.matrix_world); q = np.array(o.bound_box) @ M[:3, :3].T + M[:3, 3]; return q.min(0), q.max(0)
     SB = {o.name: box(o) for o in still}; LIVE = [o for o in still if alive(o)]
@@ -146,7 +147,7 @@ def main():
             if on:
                 p = np.concatenate([pts(o) for o in on]); D = splat(p, V)
                 if np.isfinite(D).any(): L[('thing', g)] = D; PT[g] = p
-        PV = {o.name: card(o, V) if rr.alpha(o) is not None else splat(pts(o), V) for o in PH if rr.shown(o)}; POV = np.min(list(PV.values()), axis=0) if PV else None
+        PV = {o.name: card(o, V) if rr.alpha(o) is not None else splat(pts(o) if o.type == 'MESH' else bendy(o, dg), V) for o in PH if rr.shown(o)}; POV = np.min(list(PV.values()), axis=0) if PV else None
         Z = np.min(list(L.values()), axis=0) if L else np.full((H, W), np.inf); area = {}; mask = {}
         for key, D in L.items():
             if key[0] == 'thing': mask[key] = vis(D, Z); area[key] = mask[key].sum() / PX
@@ -217,7 +218,7 @@ def main():
                     df = np.full((H, W), np.nan); df[b] = D[b] - E[b]; fro, beh = np.nan_to_num(df, nan=9.) < -.003, np.nan_to_num(df, nan=-9.) > .003
                     if min(fro.sum(), beh.sum()) < max(.15 * w, 5): continue
                     nf, nb = fro & (df > -.03), beh & (df < .03); t = (nf[1:] & nb[:-1]).sum() + (nf[:-1] & nb[1:]).sum() + (nf[:, 1:] & nb[:, :-1]).sum() + (nf[:, :-1] & nb[:, 1:]).sum()
-                    if t >= 3 and (vis(E, Z) & beh).sum() >= 5: rec('NOTE back edge in the coat' if part == 'body' and re.search('tray|board|plate|paddle', label[g], re.I) else 'THROUGH', label[g], '%s of %s' % (part, n), f, min(fro.sum(), beh.sum()) / w)
+                    if t >= 3 and (vis(E, Z) & beh).sum() >= 5: rec('NOTE back edge in the coat' if part == 'body' and re.search('tray|board|plate|paddle', label[g], re.I) else 'NOTE soft thing in the arms' if part == 'sleeve' and hugs(n, g, f, m, person) else 'THROUGH', label[g], '%s of %s' % (part, n), f, min(fro.sum(), beh.sum()) / w)
                 if Q['face'] is not None:
                     if n in ELL:
                         E = Q['face']; over = mask[key] & (D < E); v, w = [(e & over).sum() / max(1, e.sum()) for e in ELL[n]]
@@ -226,6 +227,9 @@ def main():
             flat = any(re.search(F['prop'], x.name) for F in FLY if F['f0'] <= f <= F['f1'] for o in G[g] for x in up(o))
             if flat or all(FIXED.search(o.name) for o in G[g]) or FIXED.search(label[g]): ok.add(g); continue
             ys, xs = np.nonzero(mask[key]); held = False
+            if not names and POV is not None and len(xs):      # a first-person shot with nobody else in it: only our own hands
+                hy, hx = np.nonzero(np.isfinite(POV))
+                if len(hy): q = np.c_[hx, hy][::3]; r = np.c_[xs, ys][:: max(1, len(xs) // 300)]; held = np.sqrt(((q[:, None] - r[None]) ** 2).sum(2)).min() < .02 * W and abs(np.median(POV[hy, hx]) - np.median(D[m])) < 1.
             for n in names:
                 for sd, h in list(person[n]['hand'].items()) + ([('pov', POV)] if POV is not None and n == names[0] else []):
                     hv = np.isfinite(h) & (vis(h, Z) | (np.isfinite(D) & (D < h)) | (OTH[n] < h - .004 if n in OTH else False))      # the hand in sight, behind the thing it holds, or behind somebody else

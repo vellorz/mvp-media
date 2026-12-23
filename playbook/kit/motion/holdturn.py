@@ -66,7 +66,7 @@ def carried():
         if fr and min(np.linalg.norm(L[f][0]) for f in fr) < .25: ROW.setdefault(k, set()).update(f + i for f in fr for i in range(12))
 carried()
 for o in sc.objects:
-    if re.match(r'pov_hand', o.name) and R.ever(o): LEFT['first person', o.name[8:], 'whatever it holds'] = 'hands seen from inside are not measured'
+    if re.match(r'pov_hand|eyearm', o.name) and R.ever(o): LEFT['first person', o.name[-2:], 'whatever it holds'] = 'hands seen from inside are not measured'
 lev = {t['object'] for t in T if t.get('level')}
 for (c, s, prop), fr in ROW.items():
     o = body(prop)

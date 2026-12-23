@@ -29,7 +29,8 @@ def main():
     for n, R in D.items():
         runs, F = [], sorted(R); seen += len(F)
         for f in F: (runs[-1].append(f) if runs and f == runs[-1][-1] + 1 and f not in cuts else runs.append([f]))
-        stand = {k: np.median([np.linalg.norm(R[f][0][:, 0] - R[f][0][:, 2], axis=1).mean() for f in F if R[f][1] == k]) for k in {R[f][1] for f in F}}
+        way = lambda P: (np.linalg.norm(P[..., 0, :] - P[..., 1, :], axis=-1) + np.linalg.norm(P[..., 1, :] - P[..., 2, :], axis=-1)).max(-1)      # along the leg over the knee, the longer leg: getting up from a crouch is no stretching
+        stand = {k: np.median([way(R[f][0]) if k else np.linalg.norm(R[f][0][:, 0] - R[f][0][:, 2], axis=1).mean() for f in F if R[f][1] == k]) for k in {R[f][1] for f in F}}
         def add(k, fr, why): fr = [f for f in fr if (n, f) not in free]; (rows.append(dict(kind=k, char=n, frames=fr, why=why)) if fr else None)
         for r in runs:
             if len(r) < 4: continue
@@ -50,7 +51,7 @@ def main():
             for e in ep:
                 c = P[:, :, 2, :2].mean(1); far = np.linalg.norm(c[e[-1] + 1] - c[e[0]]) / hw; st = np.mean([(v[i].min() < .02) for i in e])
                 if far > GO and st < .5: add('NOSTEPS', [r[i] for i in range(e[0], e[-1] + 2)], 'travels %.1f HW, a step shows on %.0f %% of the moving frames' % (far, 100 * st))
-            ln = np.linalg.norm(P[:, :, 0] - P[:, :, 2], axis=2).mean(1) / np.array([stand[R[f][1]] for f in r]); bad = [i for i in range(m) if (ln[i] > 1 + LEN or not R[r[i]][1] and ln[i] < 1 - LEN) and not R[r[i]][1] or R[r[i]][1] and ln[i] > 1.35]
+            ln = np.where([R[f][1] for f in r], way(P), np.linalg.norm(P[:, :, 0] - P[:, :, 2], axis=2).mean(1)) / np.array([stand[R[f][1]] for f in r]); bad = [i for i in range(m) if (ln[i] > 1 + LEN or not R[r[i]][1] and ln[i] < 1 - LEN) and not R[r[i]][1] or R[r[i]][1] and ln[i] > 1.25]
             if len(bad) > 1: w = max(bad, key=lambda i: abs(ln[i] - 1)); add('STRETCH', [r[i] for i in bad], 'legs %.0f %% of their standing length at f%d, shoes on the ground' % (100 * ln[w], r[w]))
     for r in rows: print('  ', r['kind'], r['char'], rr.spans(r['frames']), '|', r['why'])
     st = rr.finish('JUMPSTEP', rows, seen, '%d people, %d person-frames, %d faults' % (len(D), seen, len(rows))); json.dump(dict(state=st, faults=rows), open(out, 'w'), indent=1); sys.stdout.flush(); os._exit(1 if st == 'FAIL' else 0)

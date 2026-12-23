@@ -12,7 +12,7 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R
 kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects; HOLD, FACE, LONG, NARROW, N = 3, .18, 15, 1.3, 28
-SKIP = re.compile(r'(_SHW|SHWL|contact\d|cloud|smoke|puff|shadow|sky|glow|halo|spark|steam|star|dust|flame|light|beam|smear|fx_|FX_|Grid|land|horizon)', re.I)
+SKIP = re.compile(r'(_SHW|SHWL|contact\d|cloud|smoke|puff|shadow|sky|glow|halo|spark|steam|star|dust|flame|light|beam|smear|fx_|FX_|Grid|land|horizon|grass|straw)', re.I)
 OKS = [w for w in json.loads(sc.get('through_ok', '[]')) if all(w.get(k) for k in ('kind', 'who', 'what', 'why'))]
 def top(o):
     while o.parent: o = o.parent
@@ -55,7 +55,7 @@ def covered(j, X, far, D, C, BX, own, rad):
 for S, (f0, f1) in R.shots().items():
     a, b = max(f0, sc.frame_start), min(f1, sc.frame_end + 1); CH = R.chars(S); NM = tuple(c.name for c in CH)
     if not CH: continue
-    TH = [o for o in sc.objects if o.type in ('MESH', 'CURVE') and R.ever(o) and o.visible_camera and not SKIP.search(o.name) and not o.name.startswith(NM) and not top(o).name.startswith(NM)]
+    TH = [o for o in sc.objects if o.type in ('MESH', 'CURVE') and R.ever(o) and o.visible_camera and not SKIP.search(o.name) and not (o.data.materials and all(m and re.search('grass|straw', m.name, re.I) for m in o.data.materials)) and not o.name.startswith(NM) and not top(o).name.startswith(NM)]
     HELDN = {str(e.get('prop')) for e in R.events_in()}
     for f in range(a, b):
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); cam = sc.camera; C = np.array(cam.matrix_world.translation); PM = np.array(cam.matrix_world.normalized().inverted())

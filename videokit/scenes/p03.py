@@ -30,7 +30,8 @@ def p03b(a, b):
     for i, (n, h, bd, x, y, yw, fc, sz) in enumerate((('g1', 'soldier', 'soldier', -.50, 1.50, 45, [(a, 'stern'), (a + 12, 'side_eye'), (lick, 'tongue')], 1.0), ('g2', 'mum', 'mum', .56, 1.50, -45, [(a, 'starstruck'), (lick + 2, 'lick')], 1.02), ('g4', 'boyL', 'boyL', .06, 1.66, 0, [(a, 'hope'), (a + 16, 'surprise'), (lick, 'lick')], 1.0))):
         s = Actor(n, h, bd, size=sz); s.set(x=[(a, x)], y=[(a, y)], z=[(a, .20)], yaw=[(a, yw)], face=fc, lean=[(a, [2, -2, 0][i]), (a + 18, [9, -11, 3][i])], hip=[(f, .012 * math.sin(f * .25 + i * 2)) for f in range(a, b, 4)], head=[(a, (0, 0, 0)), (a + 20, [(.02, -.03, 8), (-.02, -.04, -9), (0, -.02, 2)][i])]); s.arm = {k: [(a, ('r', Vector((x + k * .20, 1.27, .815))))] for k in (1, -1)}
         if i == 0: s.arm = {-1: [(a, ('at', -.24, .22))], 1: [(a, ('r', Vector((-.36, 1.27, .815))))]}; s.far = [(1, a, b)]
-        if i == 1: s.far = [(-1, a, b)]
+        if i == 1: s.far = [(-1, a, b)]; s.arm = {1: [(a, ('r', Vector((x + .16, 1.27, .815))))], -1: [(a, ('r', Vector((x - .24, 1.27, .815))))]}
+        if i == 2: s.arm = {1: [(a, ('r', Vector((x + .15, 1.27, .815))))], -1: [(a, ('at', -.11, .10)), (a + 20, ('at', -.09, .14), 8)]}
         s.bake(a, b, cam.pos)
         if i == 0: r = rifle(); hold(r, a, b, lambda f, s=s: Matrix.Translation(s.HW[-1][f] + Vector((0, -.03, 0))) @ Matrix.Rotation(math.radians(-6), 4, 'Y') @ Matrix.Translation((0, 0, -.55)))
     cam.bake()

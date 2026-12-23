@@ -159,7 +159,11 @@ def wall(name, w, h, mat, holes=(), t=.30, row=(.30, .38, .24), bw=(.45, .95), p
     for q in holes:
         if q[0] == 'arch':
             r = q[2]; n = max(7, int(3.1416 * r / .30)) | 1
-            for k in range(n): a = math.pi * (k + .5) / n; P.add((.30, t + .08, 3.1416 * (r + .13) / n - gap), Matrix.Translation((q[1] + (r + .13) * math.cos(a), t / 2 - .03, q[3] + (r + .13) * math.sin(a))) @ Matrix.Rotation(-a, 4, 'Y'), bev=bev)
+            bm_ = bmesh.new()      # wedge stones that meet in a true curve
+            for k in range(n):
+                a0, a1 = math.pi * k / n + .012, math.pi * (k + 1) / n - .012; r1 = r + .27 + (.03 if k == n // 2 else 0); V_ = [bm_.verts.new((q[1] + R1 * math.cos(a_), y_, q[3] + R1 * math.sin(a_))) for y_ in (-.045, t * .5) for R1, a_ in ((r - .012, a0), (r1, a0), (r1, (a0 + a1) / 2), (r1, a1), (r - .012, a1), (r - .012, (a0 + a1) / 2))]
+                bm_.faces.new(V_[:6]); bm_.faces.new(V_[6:][::-1]); [bm_.faces.new((V_[i_], V_[6 + i_], V_[6 + (i_ + 1) % 6], V_[(i_ + 1) % 6])) for i_ in range(6)]
+            bmesh.ops.recalc_face_normals(bm_, faces=bm_.faces); ring_ = obj(name + '_ring', bm_, mat, bev=.014, smooth=40)
             for s in (-1, 1):
                 for k in range(int(q[3] / .34)): P.add((.26 if k % 2 else .34, t + .08, .34 - gap), (q[1] + s * (r + (.13 if k % 2 else .17)), t / 2 - .03, .34 * k + .17), bev=bev)
     if crenel:
@@ -174,7 +178,9 @@ def wall(name, w, h, mat, holes=(), t=.30, row=(.30, .38, .24), bw=(.45, .95), p
                 x_, z_ = w * (a + .5) / nx, h * (k + .5) / nz; on = k < nz and not inside(holes, x_, z_, .13)
                 if on and run is None: run = k
                 if not on and run is not None: D.add((w / nx + .002, t * .7, h * (k - run) / nz), (x_, t / 2, h * (run + k) / 2 / nz), bev=0.0001); run = None
-    e = empty(name, loc, par); e.rotation_euler = rot; P.make(name + '_blocks', mat, e); D.make(name + '_joint', DARK(), e); return e
+    e = empty(name, loc, par); e.rotation_euler = rot; P.make(name + '_blocks', mat, e); D.make(name + '_joint', DARK(), e)
+    for o_ in [o_ for o_ in bpy.data.objects if o_.name.startswith(name + '_ring') and o_.parent is None]: o_.parent = e
+    return e
 
 
 def boards(name, w, h, mat, bw=.16, t=.03, par=None, loc=(0, 0, 0), rot=(0, 0, 0), along='x', seed=1, nails=True, gap=.006, lens=None, jit=.0025):

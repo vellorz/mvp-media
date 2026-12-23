@@ -10,7 +10,7 @@ def p02a(a, b):
     for i in range(10): box((.215, .85, .02), rd[i % 2], (-.97 + .215 * i, -.10, 2.12), (.30, 0, 0), par=t, bev=0); box((.215, .02, .13), rd[i % 2], (-.97 + .215 * i, -.51, 1.86), par=t, bev=.01)
     [tube([(q * .98, .24, .7), (q * .98, .24, 2.2)], .022, wood(), t, order=2) for q in (-1, 1)]; [pic('portrait', w_, w_ * 1.333, t, (x, .10, z), (0, r, 0)) for x, z, w_, r in ((-.70, 1.12, .36, .04), (.0, 1.22, .50, 0), (.70, 1.12, .36, -.04))]
     bm_ = mats.flat('b_bust', (.80, .78, .74), .5)
-    for i, x in enumerate((-.42, -.24, .24, .42)): lathe([(.045, .77), (.045, .79), (.02, .80), (.055, .84), (.02, .87)], bm_, (x, -.12, 0), par=t, seg=14); ball3(.042, bm_, (x, -.12, .905), t); [ball3(.024, bm_, (x + .042 * math.cos(q), -.10, .92 + .04 * math.sin(q)), t, seg=8) for q in (0, .6, 1.2, 1.9, 2.5, 3.1)]
+    for i, x in enumerate((-.36, .33)): lathe([(.045, .77), (.045, .79), (.02, .80), (.055, .84), (.02, .87)], bm_, (x, -.12, 0), par=t, seg=14); ball3(.042, bm_, (x, -.12, .905), t); [ball3(.024, bm_, (x + .042 * math.cos(q), -.10, .92 + .04 * math.sin(q)), t, seg=8) for q in (0, .6, 1.2, 1.9, 2.5, 3.1)]
     s = beet(); g0, g1 = a + 4, b + 14; s.set(x=[(a, -1.75), (g0, -1.75), (g1, 1.6, 'lin')], y=[(a, 2.15)], yaw=[(a, 45)], face=[(a, 'annoyed'), (T.at(2, 'composer'), 'side_eye'), (T.at(2, 'alive'), 'sigh')], lean=[(a, 5)]); s.walk(g0, g1, 9, 1); s.arm = {-1: [(a, ('hang',))], 1: [(a, ('hang',))]}; s.bake(a, b, cam.pos)
     fam = T.at(2, 'famous')
     for i, (n, h, bd, x, y, k, sz) in enumerate((('f1', 'mum', 'mum', -.60, .45, 1, .97), ('f2', 'boyL', 'boyL', .02, .30, 1, .70), ('f3', 'gran', 'rose', .60, .50, -1, .90))):

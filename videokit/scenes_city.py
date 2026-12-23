@@ -48,6 +48,8 @@ def church(p, rz, s=1.0, night=False):
     for sx in (-1, 1):
         for r in range(9):
             for i in range(14): u = (r + .5) / 9; S.add((.36, .03, .30), Matrix.Translation((sx * 1.95 * (1 - u), 1.0 + (i + .5 * (r % 2)) * .34, 3.6 + 1.8 * u)) @ Matrix.Rotation(sx * math.pi / 2, 4, 'Z') @ Matrix.Rotation(-math.atan2(1.95, 1.8) + .05, 4, 'X'), bev=.006, axis=2)
+    for r in range(8):      # the gable between the towers is built of stone
+        u = (r + .5) / 8; w_ = 3.9 * (1 - u); n_ = max(1, round(w_ / .5)); [P.add((w_ / n_ - .012, .12, .213), (w_ * ((i + .5) / n_ - .5), -.02, 3.6 + 1.8 * u), bev=.006) for i in range(n_)]
     S.make('slates', sl, e); lathe([(.34, 4.9), (.30, 5.6), (.40, 5.65), (.05, 9.2), (0, 9.3)], sl, (0, 3.4, 0), par=e, seg=8); P.make('church', st, e); D.make('church_dark', rk.DARK(), e); return e
 
 

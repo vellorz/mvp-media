@@ -242,7 +242,7 @@ def flash(p, d, f0, a, b, s=1.0):
     p, d = Vector(p), Vector(d).normalized(); o = lathe([(0, 0), (.05, .06), (.03, .16), (0, .30)], mats.emit('vk_fire2', (1, .72, .16), 6.0), seg=8, name='flash', smooth=10); o.visible_shadow = False; hold(o, a, b, lambda f: aim(p, p + d) @ Matrix.Scale(s * (1.0 if f == f0 else .7), 4)); show(o, {f0, f0 + 1}, a, b); m = mats.flat('vk_gsmoke', (.50, .45, .50), .95)
     for i in range(4):
         q = lathe([(0, -1)] + [(math.cos(u), math.sin(u)) for u in (-1.5708 + 3.1416 * k / 8 for k in range(1, 8))] + [(0, 1)], m, seg=16, name='smoke', smooth=80); q.visible_shadow = False; dr = Vector((math.sin(i * 2.1) * .05, 0, .05 * i)); on = set(range(f0 + 1, f0 + 19)); show(q, on, a, b)
-        hold(q, a, b, lambda f, i=i, dr=dr: Matrix.Translation(p + d * (.10 + .10 * i) + dr + Vector((0, 0, .008 * max(0, f - f0)))) @ Matrix.Scale(max(.001, s * (.05 + .012 * i) * min(1.6, .5 + .25 * max(0, f - f0)) * max(0.02, 1 - max(0, f - f0 - 5) / 14.)), 4))
+        hold(q, a, b, lambda f, i=i, dr=dr: Matrix.Translation(p + d * (.06 + .055 * i) + dr * .5 + Vector((0, 0, .008 * max(0, f - f0)))) @ Matrix.Scale(max(.001, s * (.058 + .010 * i) * min(1.6, .5 + .25 * max(0, f - f0)) * max(0.02, 1 - max(0, f - f0 - 5) / 14.)), 4))
 
 
 def bird(par=None, col=(.36, .40, .48)):

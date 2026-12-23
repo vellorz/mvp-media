@@ -74,7 +74,7 @@ def hangsign_(p, rz, kind='note'):
 
 
 def flagsn(y, night=False):
-    cb = paint('cob' + ('n' if night else ''), (.33, .31, .30) if not night else (.27, .27, .31), 'stone', tone=.24); rk.flags('paving2', 7.5, y + 3.2, cb, (0, (y - 3.2) / 2, .004), (.20, .34), (.18, .26), bump=.004, gap=.014, seed=5)
+    cb = paint('cob' + ('n' if night else ''), (.46, .355, .245) if not night else (.27, .27, .31), 'stone', tone=.24); rk.flags('paving2', 7.5, y + 3.2, cb, (0, (y - 3.2) / 2, .004), (.20, .34), (.18, .26), bump=.004, gap=.014, seed=5)
 
 
 def bench(loc, rz=0.0):
@@ -91,13 +91,13 @@ def openwin(e, pane, ww, hh, cx, y, zz):
 
 def stonecell(a, b, shake=None, gate=None, day=False):
     """the jail from the corridor: bars at y = 0; block walls, vault beams, window with the moon, plank bunk on chains, straw, bucket, days scratched into the wall, a rat's hole with a tiny barred door"""
-    rk.sky('night', rz=2.2, seed=6, zen=(.004, .010, .060), mid=(.012, .030, .14), hor=(.05, .09, .24), lit=(.20, .26, .44), shade=(.05, .07, .16), fill=(.62, .52, .50) if day else (.38, .40, .60), fs=.62 if day else .48); st = paint('cellst', (.36, .34, .35), 'stone', tone=.24); R = random.Random(5)
+    rk.sky('night', rz=2.2, seed=6, zen=(.004, .010, .060), mid=(.012, .030, .14), hor=(.05, .09, .24), lit=(.20, .26, .44), shade=(.05, .07, .16), fill=(.62, .52, .50) if day else (.38, .40, .60), fs=.72 if day else .80); st = paint('cellst', (.50, .45, .41), 'stone', tone=.24); R = random.Random(5)
     rk.wall('cback', 3.7, 3.3, st, (('rect', 1.20, 2.50, 1.55, 2.30),), .4, (.26, .34, .22), (.35, .80), loc=(-1.85, 1.95, 0), seed=3); rk.wall('cleft', 2.3, 3.3, st, (), .3, (.26, .34, .22), (.35, .80), loc=(-1.66, -.30, 0), rot=(0, 0, math.pi / 2), seed=4); rk.wall('cright', 2.3, 3.3, st, (), .3, (.26, .34, .22), (.35, .80), loc=(1.66, 2.0, 0), rot=(0, 0, -math.pi / 2), seed=6)
-    [rk.wall('pier', 1.4, 3.3, paint('cellst2', (.43, .39, .36), 'stone', tone=.22), (), .30, (.30, .24), (.35, .60), loc=(q * 1.56 - (1.4 if q < 0 else 0), -.12, 0), seed=7 + q) for q in (-1, 1)]; rk.wall('lintel', 3.2, .7, paint('cellst2', (.43, .39, .36), 'stone', tone=.22), (), .3, (.35,), (.4, .7), loc=(-1.6, -.12, 2.72), seed=9)
-    rk.flags('cfloor', 5.6, 6.4, paint('cellfl', (.36, .32, .30), 'stone', tone=.26), (0, -.9, 0), (.35, .62), (.30, .42), seed=4); box((6, 7, .02), rk.DARK(), (0, -.9, -.06), bev=0); P = Pieces(3); [P.add((.18, 2.4, .18), (x, .9, 3.0), bev=.02, axis=1) for x in (-1.1, 0, 1.1)]; P.make('cbeams', paint('beam', (.17, .080, .034), 'wood', tone=.12)); box((3.8, 2.6, .1), rk.DARK(), (0, .9, 3.12), bev=0)
+    [rk.wall('pier', 1.4, 3.3, paint('cellst2', (.52, .46, .40), 'stone', tone=.22), (), .30, (.30, .24), (.35, .60), loc=(q * 1.56 - (1.4 if q < 0 else 0), -.12, 0), seed=7 + q) for q in (-1, 1)]; rk.wall('lintel', 3.2, .7, paint('cellst2', (.52, .46, .40), 'stone', tone=.22), (), .3, (.35,), (.4, .7), loc=(-1.6, -.12, 2.72), seed=9)
+    rk.flags('cfloor', 5.6, 6.4, paint('cellfl', (.46, .39, .33), 'stone', tone=.26), (0, -.9, 0), (.35, .62), (.30, .42), seed=4); box((6, 7, .02), rk.DARK(), (0, -.9, -.06), bev=0); P = Pieces(3); [P.add((.18, 2.4, .18), (x, .9, 3.0), bev=.02, axis=1) for x in (-1.1, 0, 1.1)]; P.make('cbeams', paint('beam', (.17, .080, .034), 'wood', tone=.12)); box((3.8, 2.6, .1), rk.DARK(), (0, .9, 3.12), bev=0)
     if day: panel(1.5, 1.0, mats.emit('c_day', (.95, .74, .46), 1.0), (0, 2.6, 1.95))
     else: mo = ball3(.15, mats.emit('b_moon', (1.0, .93, .74), 1.15), (.40, 3.2, 2.14), sc=(1, .2, 1)); noshadow(mo); st_ = mats.emit('b_star', (.9, .93, 1), 1.2); [noshadow(ball3(.012, st_, (x, 3.4, z), seg=6)) for x, z in ((-.5, 2.3), (-.2, 2.5), (.05, 2.2), (.7, 2.42), (-.35, 2.05))]
-    [lathe([(.022, 0), (.022, .80)], rk.IRON(), (-.45 + .18 * i, 2.02, 1.52), seg=12, name='wbar') for i in range(6)]; P = Pieces(5); P.add((1.50, .22, .07), (0, 1.94, 1.51), bev=.015); P.make('wsill', paint('cellst2', (.43, .39, .36), 'stone', tone=.22))
+    [lathe([(.022, 0), (.022, .80)], rk.IRON(), (-.45 + .18 * i, 2.02, 1.52), seg=12, name='wbar') for i in range(6)]; P = Pieces(5); P.add((1.50, .22, .07), (0, 1.94, 1.51), bev=.015); P.make('wsill', paint('cellst2', (.52, .46, .40), 'stone', tone=.22))
     B = Pieces(6); [B.add((1.20, .13, .04), (-.98, 1.50 + .135 * i, .42), bev=.007) for i in range(3)]; [B.add((.06, .42, .06), (x, 1.63, .37), bev=.01, axis=1) for x in (-1.45, -.50)]; B.make('bunk', rk.OAK()); [tube([(x, 1.46, .43), (x, 1.92, 1.05)], .011, rk.IRON(), None, 'chain', order=2) for x in (-1.45, -.50)]
     sw = paint('straw', (.72, .52, .18), 'cloth', src='obj')
     for i in range(150):
@@ -112,7 +112,7 @@ def stonecell(a, b, shake=None, gate=None, day=False):
         # the lock: a box with a brass plate and a dark keyhole; its bolt slides into the post when the key turns
         box((.24, .10, .26), ir, (1.06, -.03, .80), par=g, bev=.012, name='lockbox'); lathe([(0, 0), (.075, 0), (.075, .008), (0, .010)], rk.BRASS(), (1.10, -.080, .93), (math.pi / 2, 0, 0), g, 28, 'lockplate'); lathe([(0, 0), (.016, 0), (.016, .004), (0, .004)], rk.DARK(), (1.10, -.0905, .945), (math.pi / 2, 0, 0), g, 16, 'keyhole'); box((.013, .004, .045), rk.DARK(), (1.10, -.0925, .905), par=g, bev=0, name='keyslot'); swing(g, a, b, lambda f: ((0, 0, gate(f)), (-.60, -.01, 0))); box((.10, .09, .22), ir, (.655, -.03, .82), par=e, bev=.01, name='strike')
     if shake: swing(e, a, b, lambda f: ((0, 0, 0), (shake(f), .3 * shake(f), 0)))
-    l = bpy.data.lights.new('corr', 'POINT'); l.energy = 74; l.color = (1, .66, .34); l.shadow_soft_size = .14; o = link(bpy.data.objects.new('corr', l)); o.location = (-1.1, -1.5, 2.25); m = bpy.data.lights.new('mo', 'AREA'); m.energy = 44; m.size = .9; m.color = (.52, .66, 1) if not day else (1, .8, .55); q = link(bpy.data.objects.new('mo', m)); q.location = (.3, 2.2, 2.4); q.rotation_euler = (-1.05, 0, .1); light(0, (-.6, -.7, .5), (1.05, .97, .88), (.52, .48, .56), (.80, .76, .84)); return e
+    l = bpy.data.lights.new('corr', 'POINT'); l.energy = 190; l.color = (1, .72, .44); l.shadow_soft_size = .14; o = link(bpy.data.objects.new('corr', l)); o.location = (-1.1, -1.5, 2.25); m = bpy.data.lights.new('mo', 'AREA'); m.energy = 95; m.size = .9; m.color = (.52, .66, 1) if not day else (1, .8, .55); q = link(bpy.data.objects.new('mo', m)); q.location = (.3, 2.2, 2.4); q.rotation_euler = (-1.05, 0, .1); light(0, (-.6, -.7, .5), (1.05, .97, .88), (.52, .48, .56), (.80, .76, .84)); return e
 
 
 def tubtree(*a): import settings; return settings.tubtree(*a)
@@ -121,7 +121,7 @@ def tubtree(*a): import settings; return settings.tubtree(*a)
 def cell(a, b, shake=None, gate=None, day=False): return stonecell(a, b, shake, gate, day)
 
 
-def pillow(name='PIL', w=.52, h=.34, d=.13, col=(.80, .77, .68), stripe=(.30, .42, .58)):
+def pillow(name='PIL', w=.52, h=.34, d=.13, col=(.80, .77, .68), stripe=(.30, .42, .58), puff=0.0):
     """a fat feather pillow: puffed middle, pinched corners, ticking stripes, a seam round the edge; centre at the origin, wide along x"""
     def pat(g, v, c): x, y, z = g.xyz(v); w_ = g.m('ABSOLUTE', g.add(g.m('FRACT', g.mul(x, 15.0)), -.5)); return g.mix(g.rng(w_, .40, .43, 0, 1), c, stripe)
     bm = bmesh.new(); n, m = 26, 18; G_ = {}
@@ -130,7 +130,7 @@ def pillow(name='PIL', w=.52, h=.34, d=.13, col=(.80, .77, .68), stripe=(.30, .4
             for j in range(m + 1):
                 u, v = 2 * i / n - 1, 2 * j / m - 1; ed = i in (0, n) or j in (0, m); k = (0, i, j) if ed else (q, i, j)
                 if k in G_: continue
-                pf = max(0, (1 - u ** 4) * (1 - v ** 4)) ** .55; sx = 1 - .10 * (1 - u * u) * 0 - .09 * (1 - abs(v) ** 2.2) * abs(u) ** 6; sz = 1 - .13 * (1 - abs(u) ** 2.2) * abs(v) ** 6; G_[k] = bm.verts.new((u * w / 2 * sx, q * d * .5 * pf, v * h / 2 * sz))
+                pf = max(0, (1 - u ** 4) * (1 - v ** 4)) ** .55; sx = 1 - .10 * (1 - u * u) * 0 - .09 * (1 - abs(v) ** 2.2) * abs(u) ** 6; sz = 1 - .13 * (1 - abs(u) ** 2.2) * abs(v) ** 6; k_ = puff * (abs(u) * abs(v)) ** 3; sx -= .20 * k_; sz -= .24 * k_; sx += puff * .10 * abs(u) ** 6 * (1 - v * v); sz += puff * .15 * abs(v) ** 6 * (1 - u * u); G_[k] = bm.verts.new((u * w / 2 * sx, q * d * .5 * pf, v * h / 2 * sz))
         for i in range(n):
             for j in range(m):
                 f = [G_.get((0, x, y)) or G_[q, x, y] for x, y in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]; bm.faces.new(f if q < 0 else f[::-1])
@@ -139,7 +139,7 @@ def pillow(name='PIL', w=.52, h=.34, d=.13, col=(.80, .77, .68), stripe=(.30, .4
 
 def bentpillow(name='EARPIL', r=.250, w=.46, d=.135):
     """the same pillow bent over a head like a roof: both ends hang down over the ears; origin = middle of the head, wide enough to cover the sides"""
-    def pat(g, v, c): x, y, z = g.xyz(v); w_ = g.m('ABSOLUTE', g.add(g.m('FRACT', g.mul(y, 22.0)), -.5)); return g.mix(g.rng(w_, .38, .42, 0, 1), c, (.30, .42, .58))
+    def pat(g, v, c): x, y, z = g.xyz(v); w_ = g.m('ABSOLUTE', g.add(g.m('FRACT', g.mul(y, 11.0)), -.5)); return g.mix(g.rng(w_, .33, .36, 0, 1), c, (.10, .24, .62))
     bm = bmesh.new(); n, m = 44, 10; V = {}
     for i in range(n + 1):
         t = -1 + 2 * i / n; an = t * 2.02; e_ = max(0, 1 - abs(t) ** 6) ** .5
@@ -147,7 +147,7 @@ def bentpillow(name='EARPIL', r=.250, w=.46, d=.135):
             c = 6.2832 * j / (m * 2); y = .5 * w * math.cos(c) * (.80 + .20 * e_) * .62; th = d * e_ * (.55 + .45 * abs(math.sin(c))) * math.sin(c) + (.012 * math.sin(an * 7) * e_); R_ = r + d * .55 + th; V[i, j] = bm.verts.new((R_ * math.sin(an) * (1.0 + .06 * abs(t) ** 4), y, R_ * math.cos(an) * 1.0))
     for i in range(n):
         for j in range(m * 2): bm.faces.new([V[i, j], V[i, (j + 1) % (m * 2)], V[i + 1, (j + 1) % (m * 2)], V[i + 1, j]])
-    bm.faces.new([V[0, j] for j in range(m * 2)][::-1]); bm.faces.new([V[n, j] for j in range(m * 2)]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return obj(name, bm, paint('tickb', (.95, .92, .82), 'cloth', src='obj', pattern=pat), smooth=180)
+    bm.faces.new([V[0, j] for j in range(m * 2)][::-1]); bm.faces.new([V[n, j] for j in range(m * 2)]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return obj(name, bm, paint('tickb', (.98, .97, .94), 'cloth', src='obj', pattern=pat), smooth=180)
 
 
 def stool(loc, h=.50, r=.17):
@@ -252,9 +252,9 @@ def podium(loc, w=1.0, d=.66, h=.20):
 
 def dinnerwall(curtain=False, lit=True, seed=6):
     """the house of the family from the street: one tall window, 2 metres wide (x -1..1, z .56..2.16); with `curtain` the red curtain behind it is shut and glows"""
-    w = 6.4; H = ((w / 2 - 1.0, w / 2 + 1.0, .56, 2.16), (.30, .95, .86, 1.80), (w - .95, w - .30, .86, 1.80), (1.0, 1.7, 3.1, 4.2), (w / 2 - .35, w / 2 + .35, 3.1, 4.2), (w - 1.7, w - 1.0, 3.1, 4.2)); e = outwall(w, 5.6, 'TOWNWALL', (-w / 2, -.30, 0), 0, H, (.60, .50, .42), (.36, .10, .06), seed, None, openw=(0,), closed=(0,), lit=(3,)); P = Pieces(4); [P.add((2.0, .04, .05), (w / 2, .06, z), bev=.008) for z in (.60, 2.12)]; [P.add((.05, .04, 1.6), (x, .06, 1.36), bev=.008, axis=2) for x in (w / 2 - .97, w / 2 + .97)]; P.make('winframe', paint('casing', (.70, .62, .46), 'wood', tone=.05, grain=.5), e)
+    w = 6.4; H = ((w / 2 - 1.0, w / 2 + 1.0, .56, 2.16), (.30, .95, .86, 1.80), (w - .95, w - .30, .86, 1.80), (1.0, 1.7, 3.1, 4.2), (w / 2 - .35, w / 2 + .35, 3.1, 4.2), (w - 1.7, w - 1.0, 3.1, 4.2)); e = outwall(w, 5.6, 'TOWNWALL', (-w / 2, -.30, 0), 0, H, (.60, .50, .42), (.36, .10, .06), seed, None, openw=(0,), closed=(0,), lit=(3,)); P = Pieces(4); [P.add((2.10, .05, .10), (w / 2, .05, z), bev=.008) for z in (.585, 2.135)]; [P.add((.10, .045, 1.70), (x, .055, 1.36), bev=.008, axis=2) for x in (w / 2 - .985, w / 2 + .985)]; P.make('winframe', paint('casing', (.70, .62, .46), 'wood', tone=.05, grain=.5), e)
     if curtain:
-        c = drapewall(-1.05, 1.05, .50, 2.2, .06, 'shutcurt', .035, seed=2); c.data.materials.clear(); m = paint('curtglow', (.86, .16, .07), 'cloth', src='obj', light=(1, .44, .16)); c.data.materials.append(m); l = bpy.data.lights.new('cg', 'AREA'); l.energy = 30; l.size = 1.4; l.color = (1, .55, .25); o = link(bpy.data.objects.new('cg', l)); o.location = (0, -.28, 1.4); o.rotation_euler = (math.pi / 2, 0, math.pi)
+        c = drapewall(-1.12, 1.12, .50, 2.40, .06, 'shutcurt', .035, seed=2); c.data.materials.clear(); m = paint('curtglow', (.86, .16, .07), 'cloth', src='obj', light=(1, .44, .16)); c.data.materials.append(m); l = bpy.data.lights.new('cg', 'AREA'); l.energy = 30; l.size = 1.4; l.color = (1, .55, .25); o = link(bpy.data.objects.new('cg', l)); o.location = (0, -.28, 1.4); o.rotation_euler = (math.pi / 2, 0, math.pi)
     l = bpy.data.lights.new('wg', 'AREA'); l.energy = 34; l.size = 1.6; l.color = (1, .62, .28); o = link(bpy.data.objects.new('wg', l)); o.location = (0, -.34, 1.5); o.rotation_euler = (-1.15, 0, 0); flagsn(1.6, True); [bench((x, -.62, 0)) for x in ()]; settings_tub((-1.62, -.62, 0)); barrel((1.52, -.62, 0), .9); return e
 
 
@@ -286,7 +286,12 @@ def dollhouse():
     T_ = Pieces(11); n = 13; sl = .92
     for r in range(11):
         for k in range(n + r % 2): T_.add(((W_ + .9) / n - .010, .20, .028), Matrix.Translation((-(W_ + .9) / 2 + (W_ + .9) / n * (k + .5 - .5 * (r % 2)), -.02 + .14 * r * math.cos(sl), FL[3] + .10 + .14 * r * math.sin(sl))) @ Matrix.Rotation(sl - .10, 4, 'X'), bev=.010, jit=.006, axis=1)
-    T_.make('tiles', paint('claytile', (.50, .155, .070), 'clay', tone=.26)); G_ = Pieces(2); G_.add((W_ + 1.0, .24, .05), (0, -.20, FL[3] + .035), bev=.012); [G_.add((.08, .20, .14), (-W_ / 2 - .3 + .28 * i, -.14, FL[3] - .06), bev=.012, axis=1) for i in range(11)]; G_.make('gutter', wd); P = Pieces(6); [P.add((.30, .15, .10), (.62 + (.08 if i % 2 else 0) * (1 if j else -1) * 0 + (j - .5) * .16 * (i % 2), .62 + (j - .5) * .16 * (1 - i % 2), FL[3] + .55 + .105 * i), bev=.010, jit=.004) for i in range(9) for j in (0, 1)]; P.make('chimney', br); lathe([(.07, 0), (.09, .03), (.075, .20), (.09, .22), (.06, .22), (.05, .05)], paint('pot', (.60, .24, .10), 'clay', src='obj'), (.62, .62, FL[3] + 1.50), seg=22)
+    T_.make('tiles', paint('claytile', (.50, .155, .070), 'clay', tone=.26)); G_ = Pieces(2); G_.add((W_ + 1.0, .24, .05), (0, -.20, FL[3] + .035), bev=.012); [G_.add((.08, .20, .14), (-W_ / 2 - .3 + .28 * i, -.14, FL[3] - .06), bev=.012, axis=1) for i in range(11)]; G_.make('gutter', wd); P = Pieces(6); cx, cy, z0, n = .62, .62, FL[3] + .46, 13; box((.36, .26, n * .078), rk.DARK(), (cx, cy, z0), bev=0, name='chimcore')
+    for r in range(n):
+        for sx, sy, lx, ly in ((0, -1, .42, .05), (0, 1, .42, .05), (1, 0, .05, .30), (-1, 0, .05, .30)):
+            L_ = max(lx, ly); m_ = 3 if r % 2 else 2; ed_ = L_ / m_
+            for q in range(m_): t_ = -L_ / 2 + ed_ * (q + .5); P.add((ed_ - .010, .055, .068) if lx > ly else (.055, ed_ - .010, .068), (cx + sx * .185 + (t_ if lx > ly else 0), cy + sy * .135 + (0 if lx > ly else t_), z0 + .039 + r * .078), bev=.007, jit=.002)
+    P.add((.52, .40, .07), (cx, cy, z0 + n * .078 + .035), bev=.014); P.make('chimney', br); [lathe([(.070, 0), (.085, .02), (.068, .18), (.082, .20), (.055, .20), (.045, .05)], paint('pot', (.60, .24, .10), 'clay', src='obj'), (cx + q * .11, cy, z0 + n * .078 + .068), seg=22, name='pot') for q in (-1, 1)]
     import settings; H = settings.houses(True)
     for i, (x, y, z, s, k) in enumerate(((-3.6, 3.4, 0, 1.25, 0), (3.7, 3.0, 0, 1.3, 2), (-1.0, 6.5, 0, 1.3, 3), (1.9, 7.5, 0, 1.35, 1), (-5.6, 7.0, 0, 1.4, 4), (5.4, 8.0, 0, 1.4, 0))): rk.place(H[k], (x, y, z), 0, s)
     from scenes_city import church; church(Vector((-3.4, 17, 0)), .2, 1.05, True); flagsn(1.0, True); mo = ball3(1.5, mats.emit('b_moon', (1.0, .93, .74), 1.15), (3.4, 24, 9.0), sc=(1, .2, 1)); noshadow(mo)
@@ -305,15 +310,13 @@ def canal():
     """tow path: earth with two cart ruts, stones and puddles, grass and flowers on both sides, cut quay stones, a boat, on the far bank a quay wall, fence, trees, houses, laundry, church and hills. he walks at y = .95"""
     import settings; tr = lambda g, x, y: g.rng(g.m('ABSOLUTE', g.add(g.add(y, -1.95), g.mul(g.m('SINE', g.mul(x, 1.7)), .06))), .48, .72, 1, 0); ground((40, 6), rk.turf('tow_turf', path=tr, dark=(.045, .11, .012), mid=(.12, .25, .02), light=(.32, .44, .06)), (0, -1.0, 0), 8); R = random.Random(8); so = paint('rutsoil', (.17, .090, .042), 'plaster', src='obj', tone=.05)
     AV = [(x + .20, 1.60, x + .72, 1.95) for x in (-2.0, -.05, 2.0)]; rick_tree.grass('tw0', [(-4, -1.6, 4.5, .28)], 0, 60, (.04, .12), 4); rick_tree.grass('tw1', [(-4, 1.58, 4.5, 1.84)], 0, 80, (.05, .15), 5, None, AV); P = Pieces(3)
-    for y in (.72, 1.22):      # ruts pressed into the path
-        bm = bmesh.new(); V = [[bm.verts.new((-5 + .1 * i, y + q * (.060 + .016 * math.sin(i * .9 + q)) + .03 * math.sin(i * .16), .004)) for q in (-1, 1)] for i in range(101)]; [bm.faces.new((V[i][0], V[i + 1][0], V[i + 1][1], V[i][1])) for i in range(100)]; obj('rut', bm, so)
     stp = [paint('pebble%d' % i, c, 'stone', src='obj') for i, c in enumerate(((.46, .42, .36), (.34, .31, .29), (.60, .54, .44)))]; [food.blob(R.uniform(.014, .045), stp[i % 3], (R.uniform(-4, 4.4), R.uniform(.34, 1.58) if i % 3 else R.choice((.36, 1.56)) + R.uniform(-.06, .06), .008), (1.2, 1, .6), bump=.14, seed=i, seg=10) for i in range(110)]
-    for x, y, r in ((-1.1, 1.24, .20), (1.35, .70, .24), (3.0, 1.22, .20)): bm = bmesh.new(); bm.faces.new([bm.verts.new((x + r * (1 + .22 * math.sin(3 * t + x) + .1 * math.sin(5 * t)) * 1.5 * math.cos(t), y + r * .42 * (1 + .2 * math.sin(2 * t + x)) * math.sin(t), .006)) for t in (6.283 * k / 30 for k in range(30))]); obj('puddle', bm, mats.water('puddlew', (.16, .24, .32), (.42, .56, .70)))
-    [food.blob(.024, paint('poppy%d' % (i % 3), ((.80, .05, .03), (.90, .86, .74), (.92, .62, .06))[i % 3], 'food', src='obj'), (R.uniform(-4, 4.4), R.uniform(-1.2, .15) if i % 3 else R.uniform(1.62, 1.8), .13 + .04 * (i % 3)), (1, 1, .6), bump=.1, seg=8) for i in range(46)]
-    st = paint('quayst', (.62, .57, .48), 'stone', tone=.20); Q = Pieces(6); [Q.add((.58 + .03 * (i % 3), .26, .14), (-6 + .62 * i, 1.99, -.02), bev=.022, jit=.005) for i in range(20)]; Q.make('quay', st); rk.wall('quaywall', 12, .5, st, (), .2, (.2, .24), (.4, .7), loc=(-6, 2.08, -.60)); ground((60, 5.4), mats.water('b_wat', (.02, .13, .17), (.10, .30, .32)), (0, 4.7, -.24)); boat((1.5, 3.25, -.36), .22, 1.0); boat((-2.7, 5.6, -.36), -.12, 1.0)
+    for x, y, r in ((-1.1, 1.24, .20), (1.35, .70, .24), (3.0, 1.22, .20)): bm = bmesh.new(); bm.faces.new([bm.verts.new((x + r * (1 + .22 * math.sin(3 * t + x) + .1 * math.sin(5 * t)) * 1.5 * math.cos(t), y + r * .42 * (1 + .2 * math.sin(2 * t + x)) * math.sin(t), .006)) for t in (6.283 * k / 30 for k in range(30))]); obj('puddle', bm, __import__('flora').stillwater('puddlew', (.12, .10, .08), (.26, .27, .27), 2.0, 5.0))
+    import flora; flora.meadow([(R.uniform(-4, 4.4), R.uniform(-1.4, .15) if i % 3 else R.uniform(1.62, 1.8)) for i in range(120)], 1.0)
+    st = paint('quayst', (.62, .57, .48), 'stone', tone=.20); Q = Pieces(6); [Q.add((.58 + .03 * (i % 3), .26, .14), (-6 + .62 * i, 1.99, -.02), bev=.022, jit=.005) for i in range(20)]; Q.make('quay', st); rk.wall('quaywall', 12, .5, st, (), .2, (.2, .24), (.4, .7), loc=(-6, 2.08, -.60)); ground((60, 5.4), flora.stillwater('b_wat2'), (0, 4.7, -.24)); boat((1.5, 3.25, -.36), .22, 1.0); boat((-2.7, 5.6, -.36), -.12, 1.0)
     rk.wall('farquay', 40, .75, st, (), .3, (.25,), (.5, .9), loc=(-20, 7.2, -.45), seed=5); ground((90, 50), rk.turf('bank_turf', dark=(.045, .11, .012), mid=(.12, .25, .02), light=(.32, .44, .06)), (0, 32.3, .28), 8); fw = Pieces(5); [fw.add((.09, .09, .70), (-10 + 1.2 * i, 7.8, .60), bev=.016, axis=2) for i in range(18)]; [fw.add((1.24, .05, .08), (-9.4 + 1.2 * i, 7.75, z), bev=.014, jit=.01) for i in range(17) for z in (.58, .84)]; fw.make('fence', paint('ladw', (.46, .24, .09), 'wood', tone=.12))
     H = settings.houses(False, 'wien'); [rk.place(H[(i * 2 + 1) % 5], (x, 11.4 + .8 * (i % 2), .28), .12 * (i % 3 - 1), 1.25) for i, x in enumerate((-8.6, -4.9, -.4, 3.5, 7.4, 11.2))]; [settings.laundry((x, 9.6, 2.4), (x + 2.6, 9.4, 2.5), i) for i, x in enumerate((-3.4, 1.6))]
-    for i, (x, y, s) in enumerate(((-6.6, 9.2, 1.5), (-2.6, 9.6, 1.3), (1.7, 9.0, 1.5), (5.4, 9.4, 1.4), (9.3, 9.0, 1.5))): tube([(x - .06, y, -.4), (x + .05, y, .9), (x, y, 1.5 + s * .8)], .17, rk.OAKR(), None, 'trunk'); o = link(bpy.data.objects.new('ft', rick_tree.far_tree_mesh(i))); o.location = (x, y, 1.6 + s * .8); o.scale = (s,) * 3
+    for i, (x, y, s) in enumerate(((-6.6, 9.2, 1.5), (-2.6, 9.6, 1.3), (1.7, 9.0, 1.5), (5.4, 9.4, 1.4), (9.3, 9.0, 1.5))): o = link(bpy.data.objects.new('ft', rick_tree.far_tree_mesh(i))); k_ = s * 1.9; o.location = (x, y, .28 + k_ * .5); o.scale = (k_,) * 3
     from scenes_city import church; church(Vector((-1.8, 27, .3)), .15, 1.1); rk.hills('ch1', 48, 170, 13, 3, ((.05, .13, .04), (.20, .32, .08)), k=.25, z0=0); rk.hills('ch2', 100, 320, 27, 7, ((.05, .12, .06), (.16, .27, .12)), k=.5, z0=0)
 
 
@@ -343,8 +346,15 @@ def coach():
 
 def plume(par, loc, s=1.0):
     """horse's parade plume: three red ostrich feathers in a gold cup"""
-    e = empty('PLUME', loc, par); e.scale = (s,) * 3; m = paint('plumer', (.72, .03, .04), 'cloth', src='obj', light=(1, .24, .16)); lathe([(.012, 0), (.035, .05), (.030, .05), (0, .02)], gilt(), par=e, seg=16)
-    for q, h in ((-1, .22), (0, .30), (1, .22)): [food.blob(.030 + .012 * math.sin(math.pi * k / 7), m, (q * (.02 + .012 * k) + .0, 0, .05 + h * k / 7), (1, .6, 1.2), e, bump=.22, seed=k + q) for k in range(8)]
+    e = empty('PLUME', loc, par); e.scale = (s,) * 3; m = [paint('plumer%d' % i, c, 'cloth', src='obj', light=(1, .34, .22)) for i, c in enumerate(((.66, .03, .04), (.80, .07, .05)))]; qm = mats.flat('quillr', (.95, .80, .62)); lathe([(0, -.02), (.030, -.02), (.034, .0), (.024, .03), (.040, .075), (.034, .075), (0, .05)], gilt(), par=e, seg=18, name='plumecup')
+    for n, (q, h) in enumerate(((-1, .20), (1, .20), (0, .30))):      # three ostrich feathers: a quill that bends over at the tip and dozens of fine soft barbs
+        C = [Vector((q * (.012 + .13 * u ** 1.7) + (.05 * u ** 4 if q == 0 else 0), -.012 * (q == 0), .06 + h * (u - .30 * u ** 5))) for u in [k / 40. for k in range(41)]]; tube(C[::4], .004, qm, e, 'quill')
+        for sd in (-1, 1):
+            for z in (0, 1):
+                bm = bmesh.new()
+                for k in range(1 + z, 41, 2):
+                    u = k / 40.; w = .050 * math.sin(math.pi * min(1, .22 + .72 * u)) ** .7 * (1 + .10 * math.sin(k * 2.3)) + .004; t = (C[k] - C[k - 1]).normalized(); nm = Vector((t.z, 0, -t.x)) * sd; p = C[k]; y = Vector((0, -.0008 * k - .001 * z, 0)); L_ = [p - t * .006, p + nm * w * .5 + t * .008, p + nm * w * .9 + t * .002, p + nm * w - t * .012, p + nm * w * .8 - t * .014, p + nm * w * .4 - t * .006, p - t * .012]; bm.faces.new([bm.verts.new(v + y) for v in L_])
+                obj('barb', bm, m[(z + n) % 2], par=e)
     return e
 
 

@@ -35,7 +35,7 @@ class T:
         if not s.ok: return
         s.lo, s.hi = s.V.min(0), s.V.max(0); s._b = None; s.foot = s.V[s.V[:, 2] < s.lo[2] + max(.01, .02 * (s.hi[2] - s.lo[2]))]; s.foot = s.foot[:: max(1, len(s.foot) // 24)]; s.P = np.concatenate([s.V[:: max(1, len(s.V) // 160)], s.foot])
     def tree(s):
-        if s._b is None: s._b = BVHTree.FromPolygons([tuple(v) for v in s.V], [tuple(map(int, x)) for x in s.t])
+        if s._b is None: s._b = BVHTree.FromPolygons(s.V.tolist(), s.t.tolist())
         return s._b
 def touch(a, b, tol):
     if (a.lo > b.hi + tol).any() or (b.lo > a.hi + tol).any(): return False
@@ -79,7 +79,18 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
             if j > i and not (big[i] and big[j]):
                 if find(i) == find(j) and not (POST.search(L[i].n + top(L[i].o).name) or POST.search(L[j].n + top(L[j].o).name)): continue
                 if touch(L[i], L[j], min(TOL[i], TOL[j])): par[find(i)] = find(j); ADJ[i].append(j); ADJ[j].append(i)
-    BV = lambda s, d, m=30.: min(((h[3], t) for t in L if (h := t.tree().ray_cast(Vector(s), Vector(d), m))[0] is not None and t is not None), key=lambda x: x[0], default=None)
+    def onray(p, d, m):
+        """the things whose box the ray goes through, the nearest box first"""
+        with np.errstate(all='ignore'): u, w = (LO - .01 - p) / d, (HI + .01 - p) / d
+        u, w = np.nan_to_num(u, nan=-1e9), np.nan_to_num(w, nan=1e9); n_, x_ = np.minimum(u, w).max(1), np.maximum(u, w).min(1); k = np.nonzero((x_ >= np.maximum(n_, 0)) & (n_ < m))[0]; return [(n_[i], L[i]) for i in k[np.argsort(n_[k])]]
+    def BV(s, d, m=30.):
+        """the first thing on the ray: (distance, thing) or None"""
+        best = None
+        for near, t in onray(np.array(s), np.array(d), m):
+            if best and near > best[0]: break
+            h = t.tree().ray_cast(Vector(s), Vector(d), m)
+            if h[0] is not None and (best is None or h[3] < best[0]): best = (h[3], t)
+        return best
     def look(P):
         """(frame, share of the foot points that camera sees)"""
         best = (a, 0.)
@@ -93,7 +104,7 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
         """how far down it is from the foot to the next thing that is not its own part"""
         g = []
         for p in P:
-            h = min((x[3] for t in L if t.n not in own for x in [t.tree().ray_cast(Vector(p) + Vector((0, 0, .001)), Vector((0, 0, -1)), 30.)] if x[0] is not None), default=None); g.append(99. if h is None else h)
+            h = min((x[3] for _, t in onray(np.array(p) + (0, 0, .001), np.array((0, 0, -1.)), 30.) if t.n not in own for x in [t.tree().ray_cast(Vector(p) + Vector((0, 0, .001)), Vector((0, 0, -1)), 30.)] if x[0] is not None), default=None); g.append(99. if h is None else h)
         return float(np.median(g))
     def hung(I):
         """one of the group hangs under or close in front of something else (a poster 3 cm off its wall reads as fixed)"""

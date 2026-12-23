@@ -27,9 +27,9 @@ sc.frame_set(1056); mouth = near['h3'].location.copy(); sc.frame_set(F0); hang =
 def bez(a, v, b, t): return a * (1 - t) ** 2 + v * 2 * t * (1 - t) + b * t * t
 for f in range(F0, END + 2):
     sc.frame_set(f); S = far['ap'].matrix_world.translation.copy(); N = near['ap'].matrix_world.translation.copy(); M3 = cam.matrix_world.to_3x3(); R, U, B = M3 @ Vector((1, 0, 0)), M3 @ Vector((0, 1, 0)), M3 @ Vector((0, 0, 1))
-    tart = sum((T1.matrix_world @ v.co for v in T1.data.vertices), Vector()) / len(T1.data.vertices); rest = S.lerp(N, .45) - U * .25 - B * .06; touch = tart + U * .012 + R * .026 + B * .03
+    tart = sum((T1.matrix_world @ v.co for v in T1.data.vertices), Vector()) / len(T1.data.vertices); rest = S.lerp(N, .45) - U * .24 - B * .06; touch = tart + U * .012 + R * .026 + B * .03
     mo = (far['h3'].parent.matrix_world @ far['h3'].matrix_parent_inverse) @ mouth; via = S - R * .22 + U * .02 + B * .12; chest = S - R * .13 - U * .10 + B * .16
-    if f <= TOUCH: t = sm((f - F0) / (TOUCH - F0)); H = rest.lerp(touch, t) + (U * .02 - R * .04) * 4 * t * (1 - t)
+    if f <= TOUCH: t = sm((f - F0) / (TOUCH - F0)); H = rest.lerp(touch, t)      # comes out from behind the body at the waist
     elif f < OFF: H = touch
     elif f <= MOUTH: t = sm((f - OFF + 1) / (MOUTH - OFF + 1)); H = bez(touch, via, mo, t)
     elif f <= DOWN0: H = mo
@@ -39,6 +39,7 @@ for f in range(F0, END + 2):
     elif f <= REL: H = touch
     else: H = touch + (U * .05 + R * .07) * sm((f - REL) / (END - REL))      # the fingers open, the hand leaves the tart
     v = H - S; d = v.length; L = .50; sag = max(.04, (max(0, (L / 2) ** 2 - (d / 2) ** 2)) ** .5); n = -U * .9 - R * .45 + B * .1; n = (n - v.normalized() * n.dot(v.normalized())).normalized() * sag * 1.15
+    if f <= TOUCH: n = n.lerp(-U * min(sag, .13), 1 - sm((f - TOUCH + 3) / 3))      # elbow always hangs: it flipped sides f1037 (checks thread)
     P = {'h3': H, 'b3': S + v * .3 + n, 'b3b': S + v * .7 + n}
     w = sm((f - OFF) / (MOUTH - OFF)) if f <= DOWN0 else 1 - .6 * sm((f - DOWN0) / (CHEST - DOWN0)) if f <= CH1 else .4 * (1 - sm((f - CH1) / (PUT - CH1)))
     if w > 0: e, p_ = (-R * .85 - U * .53), (U * .85 - R * .53); P['b3'] = P['b3'].lerp(S + e * .21 - p_ * .07, w); P['b3b'] = P['b3b'].lerp(H + e * .25 + p_ * .045 - B * .02, w)

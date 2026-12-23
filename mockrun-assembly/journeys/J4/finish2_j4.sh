@@ -64,6 +64,7 @@ s laststep $RUN $F $J/laststep.py $T/ls.blend; [ -s $T/ls.blend ] && cp $T/ls.bl
 [ $p = b ] && s taketart $RUN $F $J/taketart.py $T/tt.blend $CT && { $RUN $T/tt.blend $J/palm.py $T/tt2.blend J4_tart_boy=S12_boy:h31 J4_tart_boy_bitten=S12_boy:h31; $RUN $T/tt2.blend $J/tiltin.py $F J4_tart_boy:J4_tray_S12_tart1:1110; } > $T/palm2.log 2>&1      # the boy really takes the tart off the tray
 [ $p = b ] && { s verifierfix $RUN $F $J/verifierfix_b.py $T/vf.blend; [ -s $T/vf.blend ] && cp $T/vf.blend $F; s hipsocket2 $RUN $F $J/hipsocket.py $T/hs2.blend; [ -s $T/hs2.blend ] && cp $T/hs2.blend $F; }      # push-off before the run; coin, ladle, cut-off arm out (verifier)
 [ $p = b ] && s overfeet $RUN $F $J/overfeet.py $T/of.blend 1203 1209 S12_boy,S12_family2 && [ -s $T/of.blend ] && cp $T/of.blend $F      # boy and father come to rest over their own feet
+[ $p = a ] && s checkfix $RUN $F $J/checkfix_a.py $T/cf.blend && [ -s $T/cf.blend ] && cp $T/cf.blend $F      # moustache mouth on the basket woman, knee snap, reach-out arm (checks thread)
 s standsocket $RUN $F $J/standsocket.py $T/ss.blend; [ -s $T/ss.blend ] && cp $T/ss.blend $F      # tops of STANDING legs behind the coat (black dots in the shirt that came and went)
 s fxclean $RUN $F $J/fxclean.py $F
 s hemclean $PY $J/hem_clean.py $F $T/hc.blend; [ -s $T/hc.blend ] && cp $T/hc.blend $F      # leg stubs painted into the coats (Q)

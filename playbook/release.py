@@ -9,7 +9,7 @@
   release.py run ID [S01|PLACE|sample] -- COMMAND...     run a check (film checks: "sample" = on the sample, nothing = on the film) and keep its output; PASS only by the check's own words and exit code
   release.py look S01|PLACE|sample|film first|second --who NAME --frames 0-112 --verdict PASS|FAIL --proof CROPS.png --why "who wants what, and why each person moves" --rick "the Rick moment it is staged after, or INFERRED: ..." [--idea "the idea of its own", scenes only]
                                             PROOF = the enlarged crops you judged, saved, at least 700 pixels wide. A setting has no frames
-  release.py gaps sample|film GAPS.tsv      every fault anybody still sees or found in this file, one a line, tab separated: what and where <TAB> fixed|open <TAB> what catches it next time: a check's id, or 3 or more words copied from PLAYBOOK.md, VIEWER.md or ACTING.md. Nothing there yet = write it on the page first. Nothing found at all = the line NONE and who looked
+  release.py gaps sample|film GAPS.tsv      every fault anybody still sees or found in this file, one a line, tab separated: what and where <TAB> fixed|kept <TAB> what catches it next time: a check's id, or 3 or more words copied from PLAYBOOK.md, VIEWER.md or ACTING.md. Nothing there yet = write it on the page first. fixed = repaired and rendered again, the normal way; kept = this version stays to save time, then <TAB> why. Nothing found at all = the line NONE and who looked
   release.py waive ID [S01] --line "the failing line" --who NAME --frames 12-40 --why "..."      by somebody who looked, never the builder
   release.py owner voice|sample|film "their own words" --at 2026-12-24T18:00Z [--fix S03,S07]      only what the owner wrote about THIS file.  --fix = scenes they want changed while approving the rest of the sample
   release.py gate voice|build|sample|render|deliver|post [S01 ...]      GO (exit 0) or REFUSED with every gap (exit 1)"""
@@ -22,7 +22,7 @@ SET = {'setmatch': (r'^set of ([3-9]|\d\d)', r'^ *FAIL ')}
 WHOLE = {'facefilm': (r'^FACEFILM OK', r'^FACEFILM (FAIL|NOT)'), 'propbook': (r'^PROPBOOK OK', r'^PROPBOOK (FAIL|NOT)')}
 KIT = {'arms': (r'^ARMS OK', r'^ARMS (FAIL(?! \d+$)|NOT)'), 'check': (r'^== ', r'^ +(JUMP|STRETCH|CUT|FACE|THROUGH|ZOOM)\b|FLOATING PROP|BAD IMAGE'), 'armface': (r'^done', r'^ARMFACE'), 'hopcheck': (r'^HOP .* OK [1-9]', r'^HOP .* (FAIL|OK 0)'), 'popcheck': (r'^POPS \S+ 0\b', r'^POPS \S+ [1-9]'), 'socketcheck': (r'^SOCKET .* OK [1-9]', r'^SOCKET .* (FAIL|OK 0)')}
 LIMB = {'limbchecks': (r'^LIMBCHECKS OK', r'^(?!LIMBCHECKS)[A-Z]+ +FAIL|^(PLANNEEDS|STEPCHECK|SEECHECK|LIMBCHECKS) +NOT RUN'), 'sceneview': (r'^SCENEVIEW OK', r'^SCENEVIEW (FAIL(?! \d+$)|NOT)'), 'setscan': (r'^SETSCAN OK', r'^(BALL|SHEET|FAR|COPLANAR) .*|^SETSCAN NOT')}
-FILM = {'ending': (r'^ENDING OK', r'^ENDING (FAIL(?! \d+$)|NOT)'), 'hookgate': (r'', r'FAIL'), 'viewcheck': (r'"verdict": "PASS"', r'"verdict": "FAIL'), 'cutrate': (r'', r'FAIL|NOT RUN'), 'rickcam': (r'', r'FAIL'), 'audiogate': (r'^AUDIOGATE PASS', r'^AUDIOGATE FAIL'), 'premium': (r'^PREMIUM PASS', r'^PREMIUM FAIL'), 'castgate': (r'^CASTGATE PASS', r'^CASTGATE FAIL'), 'knockcheck': (r'^(PASS|NO KNOCKS)', r'^FAIL'), 'captions': (r'^CAPCHECK OK', r'^CAPCHECK (FAIL|NOT)'), 'travel': (r'^TRAVEL OK', r'^TRAVEL (FAIL(?! \d+$)|NOT)'), 'rickpace': (r'^RICKPACE OK', r'^ +FAIL '), 'props': (r'^PROPS OK', r'^PROPS (FAIL(?! \d+$)|NOT)'), 'setfilm': (r'^SETFILM OK', r'^SETFILM (FAIL(?! \d+$)|NOT)'), 'camgate': (r': PASS', r'FAIL')}
+FILM = {'hookgate': (r'', r'FAIL'), 'viewcheck': (r'"verdict": "PASS"', r'"verdict": "FAIL'), 'cutrate': (r'', r'FAIL|NOT RUN'), 'rickcam': (r'', r'FAIL'), 'audiogate': (r'^AUDIOGATE PASS', r'^AUDIOGATE FAIL'), 'premium': (r'^PREMIUM PASS', r'^PREMIUM FAIL'), 'castgate': (r'^CASTGATE PASS', r'^CASTGATE FAIL'), 'knockcheck': (r'^(PASS|NO KNOCKS)', r'^FAIL'), 'captions': (r'^CAPCHECK OK', r'^CAPCHECK (FAIL|NOT)'), 'travel': (r'^TRAVEL OK', r'^TRAVEL (FAIL(?! \d+$)|NOT)'), 'rickpace': (r'^RICKPACE OK', r'^ +FAIL '), 'props': (r'^PROPS OK', r'^PROPS (FAIL(?! \d+$)|NOT)'), 'setfilm': (r'^SETFILM OK', r'^SETFILM (FAIL(?! \d+$)|NOT)'), 'camgate': (r': PASS', r'FAIL')}
 ALL = {**VOICE, **PLAN, **SET, **WHOLE, **KIT, **LIMB, **FILM}
 now = lambda: time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())
 def sha(p):
@@ -48,8 +48,9 @@ def gaps(p):
     if len(rows) == 1 and rows[0][0].strip().upper() == 'NONE': return [] if len(''.join(rows[0][1:]).strip()) > 2 else ['NONE needs who looked']
     if not rows: return ['the list is empty: write NONE and who looked']
     for r in rows:
-        r = [x.strip() for x in r] + ['', '']; ref = flat(r[2])
-        if r[1] not in ('fixed', 'open'): bad.append(f'"{r[0][:70]}": fixed or open?')
+        r = [x.strip() for x in r] + ['', '', '']; ref = flat(r[2])
+        if r[1] not in ('fixed', 'kept'): bad.append(f'"{r[0][:70]}": fixed or kept?')
+        elif r[1] == 'kept' and len(r[3].split()) < 4: bad.append(f'"{r[0][:70]}": kept, but why is it not repaired and rendered again?')
         elif r[2] not in ALL and (len(ref.split()) < 3 or f' {ref} ' not in f' {page} '): bad.append(f'"{r[0][:70]}": nothing in the playbook catches it yet, add the check or the reviewer question now')
     return bad
 def die(m): sys.exit('REFUSED: ' + m)

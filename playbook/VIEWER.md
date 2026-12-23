@@ -35,7 +35,7 @@ A new version gets all three looks on every part, not only on changed frames. Mu
 | 14 | Why is each person there, how did he get there, is the reason still true now? A gag shown again has a new reason | he only stands beside the thing; the first joke is over |
 | 15 | Animals walk with all legs, vehicles have parts that work, windows show life, lettering adds something | a cat hops; a sign repeats the narrator |
 | 16 | Is each joke understood at phone size without explaining? | it can be read as a mistake (upside-down book) |
-| 17 | Sample and film: every join, sign, caption; is the ending funny and new? | cut inside one place; the film runs on after the last word; the poster hangs on a bare wall outside the story; no quotation marks on a spoken line; caption on a face; poster cut or under 4 s; a head over its lettering, also while the camera arrives |
+| 17 | Sample and film: every join, sign, caption; is the ending funny and new? | cut inside one place; the poster hangs in a place we used before; the payoff is cut short, or nothing at all moves in it; no quotation marks on a spoken line; caption on a face; poster cut or under 4 s; a head over its lettering, also while the camera arrives |
 
 ## Who catches what
 | Fault | videokit scene | Lisbon-rig scene |

@@ -15,4 +15,11 @@ def ok(n, v): bad.append(n) if not v else None
 ok('setts', 'sz_setts' in O and len(O['sz_setts'].data.vertices) > 9000); ok('old ground hidden', O['paving_slabs'].hide_render); ok('squared', bl.data.name.startswith('sz_sq')); ok('leaves', any(o.name.startswith('sz_leaves') for o in O)); ok('people untouched', len(rk.node_tree.nodes) == n0)
 ok('wear', bpy.data.materials['tableoak'].get('sz')); ok('haze', any(n.type == 'CAMERA' for n in bpy.data.materials['tableoak'].node_tree.nodes)); ok('soft background', c.data.dof.use_dof and c.data.dof.focus_object and c.data.dof.focus_object.parent == r); ok('hour', z.hour_of(sc) == 'day'); l.color = (.5, .7, 1); ok('night', z.hour_of(sc) == 'night')
 sc.render.resolution_x, sc.render.resolution_y = 90, 160; sc.cycles.samples = 4; sc.render.filepath = '/tmp/szlooktest.png'; bpy.ops.render.render(write_still=True); q = bpy.data.images.load('/tmp/szlooktest.png'); v = np.array(q.pixels[:]).reshape(-1, 4)[:, :3]; ok('picture', .05 < v.mean() < .9 and v.std() > .04)
+for n, make in (('one background', 1), ('plain colour', 0), ('no world', None)):      # other skies: gapkit rickland.sky has one background and no picture
+    sc.world = None if make is None else bpy.data.worlds.new('q')
+    if make is not None:
+        sc.world.use_nodes = True; t = sc.world.node_tree
+        if make: t.links.new(t.nodes.new('ShaderNodeTexNoise').outputs[1], t.nodes['Background'].inputs[0])
+    try: z.sky_ready(sc); z.world(sc, z.AIR['day']); ok(n, sum(b.type == 'BACKGROUND' and b.outputs[0].is_linked for b in sc.world.node_tree.nodes) == 2)
+    except Exception as e: ok(f'{n}: {e!r}', False)
 print('SZLOOKTEST OK' if not bad else 'SZLOOKTEST FAIL ' + ', '.join(bad))

@@ -244,8 +244,12 @@ def haze(A):
         if not m.use_nodes or m.name.startswith(skip) or not m.users: continue
         t = m.node_tree; o = next((n for n in t.nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output), None)
         if not o or not o.inputs[0].is_linked: continue
-        src = o.inputs[0].links[0].from_socket; N, L = t.nodes, t.links; cd = N.new('ShaderNodeCameraData'); mr = N.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP' if A['soft'] else 'LINEAR'; L.new(cd.outputs['View Distance'], mr.inputs[0]); mr.inputs[1].default_value = A['h0']; mr.inputs[2].default_value = A['h1']; pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; L.new(mr.outputs[0], pw.inputs[0]); pw.inputs[1].default_value = A.get('pow', .62)
+        if any(n.type == 'BSDF_TRANSPARENT' for n in t.nodes): continue      # veils, smoke, cut-out cards: haze would fill their empty parts
+        src = o.inputs[0].links[0].from_socket; N, L = t.nodes, t.links; al = src.node.inputs['Alpha'] if src.node.type == 'BSDF_PRINCIPLED' else None; cd = N.new('ShaderNodeCameraData'); mr = N.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP' if A['soft'] else 'LINEAR'; L.new(cd.outputs['View Distance'], mr.inputs[0]); mr.inputs[1].default_value = A['h0']; mr.inputs[2].default_value = A['h1']; pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; L.new(mr.outputs[0], pw.inputs[0]); pw.inputs[1].default_value = A.get('pow', .62)
         ml = N.new('ShaderNodeMath'); ml.operation = 'MULTIPLY'; L.new(pw.outputs[0], ml.inputs[0]); lp = N.new('ShaderNodeLightPath'); m2 = N.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L.new(lp.outputs['Is Camera Ray'], m2.inputs[0]); m2.inputs[1].default_value = A['hmax']; L.new(m2.outputs[0], ml.inputs[1])
+        if al and (al.is_linked or al.default_value < 1):      # see-through parts stay see-through
+            m3 = N.new('ShaderNodeMath'); m3.operation = 'MULTIPLY'; L.new(ml.outputs[0], m3.inputs[0]); m3.inputs[1].default_value = al.default_value; ml = m3
+            if al.is_linked: L.new(al.links[0].from_socket, m3.inputs[1])
         e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*A['haze'], 1); mx = N.new('ShaderNodeMixShader'); L.new(ml.outputs[0], mx.inputs[0]); L.new(src, mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], o.inputs[0])
 
 @once
@@ -264,11 +268,19 @@ def drain(x, y, rz):
     """iron drain cover, worn bright"""
     B = Boxes(); T = Matrix.Translation; [B.add((.30, .018, .02), T((0, q * .034 - .10, .004)), 0, .004) for q in range(7)]; [B.add((.022, .26, .024), T((q * .15, 0, .004)), 0, .004) for q in (-1, 0, 1)]; B.add((.34, .28, .01), T((0, 0, -.006)), 1); o = link(bpy.data.objects.new('sz_drain', B.mesh('sz_drain', [metal((.07, .072, .078), .3), joint(.9)]))); o.location = (x, y, 0); o.rotation_euler = (0, 0, rz)
 
+def sky_ready(sc):
+    """every scene gets a world with a background that is really used; an empty one gets a plain blue sky"""
+    if not sc.world: sc.world = bpy.data.worlds.new('sz_sky')
+    sc.world.use_nodes = True; t = sc.world.node_tree
+    if not any(n.type == 'BACKGROUND' and n.outputs[0].is_linked for n in t.nodes): t.nodes.clear(); b = t.nodes.new('ShaderNodeBackground'); b.inputs[0].default_value = (.20, .38, .75, 1); t.links.new(b.outputs[0], t.nodes.new('ShaderNodeOutputWorld').inputs[0]); print('NO SKY in this scene: plain blue put in, build a real one')
+
 def world(sc, A):
     """sky for the lens stays painted, but sinks into haze at the horizon; the blue fill light comes from above"""
-    t = sc.world.node_tree; N, L = t.nodes, t.links; env = next(n for n in N if n.type == 'TEX_ENVIRONMENT'); bgs = [n for n in N if n.type == 'BACKGROUND']; cam = next(b for b in bgs if b.inputs[0].is_linked); fill = next(b for b in bgs if not b.inputs[0].is_linked)
+    t = sc.world.node_tree; N, L = t.nodes, t.links; bgs = [n for n in N if n.type == 'BACKGROUND' and n.outputs[0].is_linked]; cam = next((b for b in bgs if b.inputs[0].is_linked), bgs[0]); fill = next((b for b in bgs if b != cam and not b.inputs[0].is_linked), None); src = cam.inputs[0].links[0].from_socket if cam.inputs[0].is_linked else None
+    if not fill:      # a sky with one background: the lens and mirrors keep it, the light comes from a second one
+        to = [l.to_socket for l in cam.outputs[0].links]; fill = N.new('ShaderNodeBackground'); lp = N.new('ShaderNodeLightPath'); see = N.new('ShaderNodeMath'); see.operation = 'MAXIMUM'; L.new(lp.outputs['Is Camera Ray'], see.inputs[0]); L.new(lp.outputs['Is Glossy Ray'], see.inputs[1]); ms = N.new('ShaderNodeMixShader'); L.new(see.outputs[0], ms.inputs[0]); L.new(fill.outputs[0], ms.inputs[1]); L.new(cam.outputs[0], ms.inputs[2]); [L.new(ms.outputs[0], q) for q in to]
     ge = N.new('ShaderNodeTexCoord'); sx = N.new('ShaderNodeSeparateXYZ'); L.new(ge.outputs['Generated'], sx.inputs[0]); mr = N.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; L.new(sx.outputs[2], mr.inputs[0]); mr.inputs[1].default_value = .02; mr.inputs[2].default_value = .42; mr.inputs[3].default_value = .85 * A.get('sky', 1); mr.inputs[4].default_value = 0
-    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(mr.outputs[0], mx.inputs[0]); L.new(env.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (*A['haze'], 1); L.new(mx.outputs[2], cam.inputs[0]); fill.inputs[0].default_value = (*A['fill'], 1); fill.inputs[1].default_value = A['fs']
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(mr.outputs[0], mx.inputs[0]); mx.inputs[6].default_value = cam.inputs[0].default_value; src and L.new(src, mx.inputs[6]); mx.inputs[7].default_value = (*A['haze'], 1); L.new(mx.outputs[2], cam.inputs[0]); fill.inputs[0].default_value = (*A['fill'], 1); fill.inputs[1].default_value = A['fs']
 
 # ---------- everything that is not a street: walls, rooms, land, plants, props ----------
 SKIP = ('af_glow', 'af_sun', 'af_moon', 'RKC_', 'RK_ink', 'sz_', 'pic_', 'anc_', 'bn_', 'b_moon', 'b_star', 'cloud', 'rl_', 'fl_halo', 'glint', 'cheek', 'chim', 'cs0', 'cs1', 'cs2')
@@ -300,7 +312,7 @@ def weather():
         bc = p.inputs['Base Color']; col = bc.links[0].from_socket if bc.is_linked else tuple(bc.default_value[:3]); nor = p.inputs['Normal'].links[0].from_socket if p.inputs['Normal'].is_linked else None
         if k == 'water':
             a = g.noise(g.map(geo.outputs['Position'], (1.0, 2.2, 1.0)), 2.2, 4, .6, .4); g.set(p.inputs['Roughness'], .06); g.set(p.inputs['Normal'], g.bump(a, .05, .55, nor)); p.inputs['Specular IOR Level'].default_value = .8; g.set(bc, g.hsv(col, .5, .82, .72)); continue
-        tone, spk, stk, crev, edge, bmp, ro, sat = WEAR[k]; o = g.map(geo.outputs['Position'] if k == 'land' else tc, 1.0, g.m_('MULTIPLY', isl, 19.0)); f0 = .8 if k == 'land' else 3.2; a = g.noise(o, f0, 5, .62); b = g.noise(o, f0 * 9, 4, .68); f = g.noise(o, 60.0 if k == 'land' else 130.0, 2, .7)
+        tone, spk, stk, crev, edge, bmp, ro, sat = WEAR[k]; own = m.name.startswith('wp_'); tone, spk, stk = (v * (.3 if own else 1) for v in (tone, spk, stk)); o = g.map(geo.outputs['Position'] if k == 'land' else tc, 1.0, g.m_('MULTIPLY', isl, 19.0)); f0 = .8 if k == 'land' else 3.2; a = g.noise(o, f0, 5, .62); b = g.noise(o, f0 * 9, 4, .68); f = g.noise(o, 60.0 if k == 'land' else 130.0, 2, .7)
         c = g.hsv(col, g.rng(isl, 0, 1, .47, .53) if k == 'leaf' else .5, sat, g.m_('MULTIPLY', g.rng(a, .30, .72, 1 - tone, 1 + tone * .42), g.rng(isl, 0, 1, .80, 1.16) if k in ('leaf', 'stone', 'wood') else 1.0))
         dirt = g.hsv(col, .5, .75, .34); c = g.mix(g.m_('MULTIPLY', g.rng(b, .54, .74), spk), c, dirt); c = g.mix(g.m_('MULTIPLY', g.rng(f, .56, .78), spk * .8), c, dirt)
         if 'grass' in m.name: c = g.mix(g.rng(isl, .55, 1.0, 0, .75), g.hsv(c, .475, .80, .92), (.30, .235, .085))
@@ -419,7 +431,7 @@ AIR['jail'] = dict(AIR['room'], fill=(.20, .28, .66), fs=.62, haze=(.05, .07, .1
 SETTS = ('cob', 'cobn', 'cobst', 'farcob', 'farcobn', 'b_nsett', 'b_sett')
 
 def apply(hour='auto'):
-    sc = bpy.context.scene; hour = hour_of(sc) if hour == 'auto' else hour; night = hour in ('night', 'roomnight', 'eclipse', 'jail'); A = AIR[hour]; wet = .95 if night else .55; cam = sc.camera.matrix_world.translation.copy(); spots = ground_spots(sc); print('HOUR', hour)
+    sc = bpy.context.scene; sky_ready(sc); hour = hour_of(sc) if hour == 'auto' else hour; night = hour in ('night', 'roomnight', 'eclipse', 'jail'); A = AIR[hour]; wet = .95 if night else .55; cam = sc.camera.matrix_world.translation.copy(); spots = ground_spots(sc); print('HOUR', hour)
     area = []; tall = {}; under = []; other = []; box2 = lambda o: (lambda q: (min(v.x for v in q), min(v.y for v in q), max(v.x for v in q), max(v.y for v in q)))([o.matrix_world @ Vector(c) for c in o.bound_box])
     for o in list(sc.objects):
         b = o.name.split('.')[0]; mn = o.data.materials[0].name.split('.')[0] if o.type == 'MESH' and len(o.data.materials) and o.data.materials[0] else ''
@@ -470,8 +482,10 @@ def apply(hour='auto'):
                 T = Matrix.Rotation((0, math.pi / 2, 0, -math.pi / 2)[sd], 4, 'Z') @ Matrix.Translation((.0 if sd else -.02, -(d if sd in (0, 2) else w) / 2, 1.30)); M = o.matrix_world @ T; nn = M.to_3x3() @ Vector((0, -1, 0))
                 if nn.dot(cam - M.translation) > 0: lantern(M, 30 if night else 0)
     if hour == 'room' and tall:      # by day the town outside the window stands in bright air, in the colour of the sky at the horizon
-        im = next(n for n in sc.world.node_tree.nodes if n.type == 'TEX_ENVIRONMENT').image; px = np.empty(im.size[0] * im.size[1] * 4, 'f'); im.pixels.foreach_get(px); px = px.reshape(im.size[1], -1, 4); q = px[int(im.size[1] * .52):int(im.size[1] * .60), ::16, :3].reshape(-1, 3).mean(0); q = q if im.is_float or im.colorspace_settings.name == 'Non-Color' else ((q + .055) / 1.055) ** 2.4
-        A = dict(A, haze=tuple(float(v) * .85 for v in q), h0=5, h1=18, hmax=.42, pow=.8)
+        im = next((n.image for n in sc.world.node_tree.nodes if n.type == 'TEX_ENVIRONMENT' and n.image), None); q = np.array(AIR['day']['haze'])
+    if hour == 'room' and tall and im:
+        px = np.empty(im.size[0] * im.size[1] * 4, 'f'); im.pixels.foreach_get(px); px = px.reshape(im.size[1], -1, 4); q = px[int(im.size[1] * .52):int(im.size[1] * .60), ::16, :3].reshape(-1, 3).mean(0); q = q if im.is_float or im.colorspace_settings.name == 'Non-Color' else ((q + .055) / 1.055) ** 2.4
+    if hour == 'room' and tall: A = dict(A, haze=tuple(float(v) * .85 for v in q), h0=5, h1=18, hmax=.42, pow=.8)
     print('WORN', weather()); world(sc, A); haze(A)
     who = lead(sc); f = float(OPT['focus']) if 'focus' in OPT else who[2] if who else 2.6; print('LEAD', who and who[1].name, round(f, 2)); air(sc, A, f)
     if who and 'focus' not in OPT:      # the focus walks with the lead

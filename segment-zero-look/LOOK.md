@@ -27,3 +27,4 @@ Checks: `setlook.py STILL.png...` (light, colour, blue shade, soft distance agai
 Numbers (median, whole frames): middle lightness his 37, Rick 50; blue of the shade his -2, our films before +7, this tool -2.
 What gives way to it: background blur off, neutral shade, props without wear, setmatch limits for grain, soft edges and the warm/cold split. All other Rick numbers stay: far distance, wall at an angle, one big thing, low camera, no outlines on sets.
 Licence: every surface is made by code in Blender, nothing downloaded.
+Skies: a sky picture, `rickland.sky` or a plain colour all work; a scene without any sky gets a plain blue one and the line NO SKY, then build a real one. Walls from `wallpaint.py` bring their own wear and get only a third of this one.

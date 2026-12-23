@@ -69,7 +69,7 @@ Clock (frames): **snap** in 3-6, hold 7, out 6; **say** in 6-8, hold 13, out 5; 
 ## 4. Commands
     python3 $PB/acting/actline.py check LINES.json
     in the scene: T = actline.tracks(P, f0, f1); S = actline.perform(P, T, cam, f0, f1, kit=rig)     then bake. demo_videokit.py = new people, demo_bakery.py = Lisbon people (no kit)
-    $PB/motion/limbchecks.sh X.blend CONTACTS.json                                                   contacts: actline.contacts(P, f1); scene["shots"] must be set
+    $PB/motion/limbchecks.sh X.blend CONTACTS.json                                                   contacts: actline.contacts(P, f1); scene["shots"] and scene["gate_answers"] = json of actline.answers(P) must be set
     one more gesture on a finished Lisbon scene: $PB/legs/armact.py, then legact.py, then $PB/motion/facekey.py (not for videokit people)
 
 ## 5. Must pass, in this order

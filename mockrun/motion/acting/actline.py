@@ -102,6 +102,13 @@ def contacts(P, f1):
     for l in P['lines']:
         for p, c in l.get('after', {}).items(): H[p].append((l['w'], c))
     return [dict(shot=P.get('shot', 'S01'), char=P['chars'][c].get('rig', c), hand='h3%d' % -P['chars'][c]['dir'], prop=o, grab=a or f0, release=b - 1, kind='hold') for p, h in H.items() for (a, c), (b, _) in zip(h, h[1:] + [(f1, '')]) for o in P.get('objects', {}).get(p, [p])]
+def answers(P):
+    """scene["gate_answers"] = json.dumps(answers(P)): who must react to whom, from which frame on, looking at what (limbchecks reads it from the blend)"""
+    n = lambda c: P['chars'][c].get('rig', c) if c in P['chars'] else P.get('objects', {}).get(c, [c])[0]; out = []
+    for l in P['lines']:
+        if l.get('other') and l['type'] != 'fact':
+            K = dict(R[l['type']]['A']); K.update(l.get('tune', {}).get('who', {})); f = min([k[0] for t in ('lean', 'head', 'face', 'arm') for k in K[t] if k[0] >= -6] or [0]); out.append(dict(cause=n(l['who']), f=l['w'] + f, answer=n(l['other']), looks_at=n(l.get('look', l['who']))))
+    return out
 def page():
     o = ["""# ACTING: from a script line to a move
 Written by `actline.py page` from acttable.py, change it there. Rick column = video + frame (263 moments, 18 videos, 7 crowd scenes, one reader). Works on the videokit people (rig.py) and on finished Lisbon scenes (perf.py).
@@ -129,7 +136,7 @@ Written by `actline.py page` from acttable.py, change it there. Rick column = vi
 ## 4. Commands
     python3 $PB/acting/actline.py check LINES.json
     in the scene: T = actline.tracks(P, f0, f1); S = actline.perform(P, T, cam, f0, f1, kit=rig)     then bake. demo_videokit.py = new people, demo_bakery.py = Lisbon people (no kit)
-    $PB/motion/limbchecks.sh X.blend CONTACTS.json                                                   contacts: actline.contacts(P, f1); scene["shots"] must be set
+    $PB/motion/limbchecks.sh X.blend CONTACTS.json                                                   contacts: actline.contacts(P, f1); scene["shots"] and scene["gate_answers"] = json of actline.answers(P) must be set
     one more gesture on a finished Lisbon scene: $PB/legs/armact.py, then legact.py, then $PB/motion/facekey.py (not for videokit people)
 
 ## 5. Must pass, in this order

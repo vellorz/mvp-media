@@ -2,7 +2,7 @@
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [sys.argv[1], HERE]
 import bpy, rig, actline; from mathutils import Vector
-P = {'chars': {'guard': dict(head='soldier', body='soldier', dir=1, x=-.45, y=1.5, size=1.08, face='stern'), 'tramp': dict(head='extra2', body='oldcoat', dir=-1, x=.36, y=1.5, face='determined')}, 'props': {}, 'lines': [
+P = {'chars': {'guard': dict(head='soldier', body='soldier', dir=1, x=-.45, y=1.5, size=1.08, face='stern'), 'tramp': dict(head='extra2', body='extra2', dir=-1, x=.36, y=1.5, face='determined')}, 'props': {}, 'lines': [
   dict(text='A guard grabbed him.', w=30, type='catch', who='guard', other='tramp', thing='tramp', why='he takes him for a tramp, so he wants him off the street'),
   dict(text='"I am Beethoven!"', w=75, type='argue', who='tramp', other='guard', thing='guard', why='nobody believes him, so he gets loud'),
   dict(text='"Of course you are," said the guard.', w=125, type='mock', who='guard', other='tramp', thing='tramp', why='he thinks it is a joke, so he plays along', joke='he bows to a tramp')]}

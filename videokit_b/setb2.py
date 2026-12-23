@@ -286,6 +286,7 @@ def dollhouse():
     T_ = Pieces(11); n = 13; sl = .92
     for r in range(11):
         for k in range(n + r % 2): T_.add(((W_ + .9) / n - .010, .20, .028), Matrix.Translation((-(W_ + .9) / 2 + (W_ + .9) / n * (k + .5 - .5 * (r % 2)), -.02 + .14 * r * math.cos(sl), FL[3] + .10 + .14 * r * math.sin(sl))) @ Matrix.Rotation(sl - .10, 4, 'X'), bev=.010, jit=.006, axis=1)
+    box((W_ + .86, 1.66, .02), rk.DARK(), (0, -.02 + .72 * math.cos(sl) + .04 * math.sin(sl), FL[3] + .10 + .72 * math.sin(sl) - .055 * math.cos(sl)), (sl, 0, 0), bev=0, base=False, name='roofboard'); box((W_ + .86, .03, .16), rk.DARK(), (0, -.02, FL[3] - .10), bev=0, name='eaves')      # no night sky between the tiles
     T_.make('tiles', paint('claytile', (.50, .155, .070), 'clay', tone=.26)); G_ = Pieces(2); G_.add((W_ + 1.0, .24, .05), (0, -.20, FL[3] + .035), bev=.012); [G_.add((.08, .20, .14), (-W_ / 2 - .3 + .28 * i, -.14, FL[3] - .06), bev=.012, axis=1) for i in range(11)]; G_.make('gutter', wd); P = Pieces(6); cx, cy, z0, n = .62, .62, FL[3] + .46, 13; box((.36, .26, n * .078), rk.DARK(), (cx, cy, z0), bev=0, name='chimcore')
     for r in range(n):
         for sx, sy, lx, ly in ((0, -1, .42, .05), (0, 1, .42, .05), (1, 0, .05, .30), (-1, 0, .05, .30)):

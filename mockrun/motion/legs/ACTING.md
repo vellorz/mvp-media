@@ -68,6 +68,7 @@ Clock (frames): **snap** in 3-6, hold 7, out 6; **say** in 6-8, hold 13, out 5; 
 - **Contact in plain sight**: a bite at the open mouth, a grab at the hand. A held thing never covers the eyes of the one who acts.
 - **From somewhere, to somewhere**: a small thing comes out of a pocket or from the table and goes back there.
 - **A new view on each beat**: no framing over 3 s. Close on the thing that decides the joke, wide for the answer.
+- **A blink changes the eyes only**: use the `<face>+blink` card, never the plain `blink` (actline.py does this by itself).
 - **Words and picture agree**: no line the picture disproves, no half sign or cut-off word in view.
 - Lines and crowds: `$PB/own/LINES_AND_CROWDS.md`.
 
@@ -86,6 +87,6 @@ Clock (frames): **snap** in 3-6, hold 7, out 6; **say** in 6-8, hold 13, out 5; 
 | "No sound, no plan: what does this person want and why do they move?" Every person. No sentence, or another one than the line = FAIL | viewer |
 | "Next to the nearest Rick moment, what would he not do here?" Who acts, where they face, how many at once = FAIL; small pose differences are notes | viewer |
 | the one who reacts looks at the cause; a thing from one shot is still there in the next | viewer |
-| the five bold rules of section 3 | viewer, first on stills of every contact, then on every 4th frame |
+| the six bold rules of section 3 | viewer, first on stills of every contact, then on every 4th frame |
 
 Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all seven pass.

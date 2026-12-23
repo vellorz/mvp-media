@@ -1,0 +1,5 @@
+{"doc": "Rick's 4 newest full videos (22, 24, 34, 35), 60 scenes. The four shares were counted by eye on the middle frame of each scene by one reader (Dec 23); the film numbers were measured on one frame a second. Numbers only.",
+ "far_share_min": 0.70, "square_share_max": 0.15, "open_share_max": 0.32, "big_share_min": 0.55,
+ "per_video": {"35": {"scenes": 21, "far": 15, "square": 1, "open": 6, "big": 18}, "34": {"scenes": 15, "far": 12, "square": 2, "open": 4, "big": 13}, "22": {"scenes": 11, "far": 8, "square": 0, "open": 2, "big": 6}, "24": {"scenes": 13, "far": 11, "square": 0, "open": 2, "big": 11}},
+ "ours": {"balloon": {"scenes": 12, "far": 6, "square": 6, "open": 3, "big": 8}, "beethoven": {"scenes": 12, "far": 1, "square": 11, "open": 10, "big": 4}},
+ "film_square_max": 0.40, "film_floor_std_min": 13.0}

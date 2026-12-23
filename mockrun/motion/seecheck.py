@@ -151,9 +151,9 @@ def main():
                     if key in L: m |= vis(L[key], Z)
                 if m.any(): mask[('limb', n, sd)] = m; area[('limb', n, sd)] = m.sum() / PX
         flat_ = set()
-        for n in names:                                            # a face mostly behind somebody doesn't count
+        for n in names:                                            # a face more than half behind somebody doesn't count
             D = seenf.pop((n, f), None)
-            if D is not None and (vis(D, Z)).sum() < .75 * np.isfinite(D).sum(): [v.pop(f, None) for k, v in track.items() if isinstance(k, tuple) and k[0] == n]
+            if D is not None and (vis(D, Z)).sum() < .5 * np.isfinite(D).sum(): [v.pop(f, None) for k, v in track.items() if isinstance(k, tuple) and k[0] == n]
         for g in PT:                                               # a flap or badge lying flat on the coat is part of the drawing
             D = L[('thing', g)]; m = np.isfinite(D)
             for n in names:

@@ -1,0 +1,5 @@
+{"doc": "Lowest and highest of 7 Rick videos (04, 10, 12, 22, 24, 34, 35), measured with camtravel.py on Dec 23. Limits rounded outward a little. Numbers only.",
+ "travels_per_min_min": 6.2, "depth_travels_per_min_min": 3.5, "sideways_share_max": 0.23,
+ "longest_without_travel_s_max": 32.5, "peak_max": 0.24, "frames_max": 95, "plain_cuts_per_min_max": 11.5,
+ "unlinked_share_max": 0.46, "plan_travel_frames": [12, 60],
+ "median": {"travels_per_min": 11.1, "depth_travels_per_min": 9.1, "frames": 27, "peak": 0.06, "zoom_in": 2.8, "zoom_out": 0.32, "unlinked_share": 0.33}}

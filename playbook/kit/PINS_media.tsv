@@ -7,4 +7,6 @@ videokit	media	b8a66aa2ca2582abea1673a25d48fb36c71d5a9e	videokit
 videokit_b	media	b8a66aa2ca2582abea1673a25d48fb36c71d5a9e	videokit_b
 sound	media	b8a66aa2ca2582abea1673a25d48fb36c71d5a9e	videokit_sound
 lead	media	f15989e915136d247dcf1f6f95da20dd8b4ea332	mockrun-2026-12-19/lead
+setlook	media	7bdba4d9d33482342255767bea520b4654ac6cde	rick-set-look
+gapkit	media	5d8afa05ddbc225cdca24a3d28bb419a58fcfe0b	gapkit
 story	media	86c7b3d1d0647281185588e25d44b54262d75dc8	live-docs/research/rick-style-spec

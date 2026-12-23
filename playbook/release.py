@@ -2,33 +2,55 @@
 """release.py: the gate of the playbook. Nothing is voiced, rendered or delivered until it prints GO. One RELEASE.json per video, in the folder you run it from.
   release.py init VIDEO                     start the ledger, before step 1
   release.py init VIDEO LAST_FRAME S01:0-112 S02:113-271 ...      when the frames are known: every scene, both ends included. Keeps documents, voice and the owner's words, drops scenes and reviews; changed frames also drop the plan checks
-  release.py doc ID FILE                    a written gate: the file must hold the line  VERDICT: PASS  (ids: place unique evidence shown script plan)
-  release.py file voice|film PATH           the finished voice / the joined video. A new file cancels its old results
+  release.py doc ID FILE                    a written gate: the file must hold the line  VERDICT: PASS  (ids: place unique evidence shown script plan costumes)
+  release.py place NAME SHEET.png S01,S02   one setting: a full-size still of it beside 2-3 Rick frames of the same kind of place, and its scenes. A new sheet cancels its results
+  release.py file voice|sample|film PATH    the finished voice / the joined low-cost sample / the joined full-size video. A new file cancels its old results
   release.py blend S01 PATH --builder NAME [--oldrig]  the scene file (--oldrig = built with the Lisbon people, not the videokit). A changed file cancels the scene's checks and both reviews
-  release.py run ID [S01] -- COMMAND...     run a check and keep its output; PASS only by the check's own words and exit code
-  release.py look S01|film first|second --who NAME --frames 0-112 --verdict PASS|FAIL --why "who wants what, and why each person moves" --rick "the Rick moment it is staged after, or INFERRED: ..."
+  release.py run ID [S01|PLACE|sample] -- COMMAND...     run a check (film checks: "sample" = on the sample, nothing = on the film) and keep its output; PASS only by the check's own words and exit code
+  release.py look S01|PLACE|sample|film first|second --who NAME --frames 0-112 --verdict PASS|FAIL --proof CROPS.png --why "who wants what, and why each person moves" --rick "the Rick moment it is staged after, or INFERRED: ..." [--idea "the idea of its own", scenes only]
+                                            PROOF = the enlarged crops you judged, saved, at least 700 pixels wide. A setting has no frames
   release.py waive ID [S01] --line "the failing line" --who NAME --frames 12-40 --why "..."      by somebody who looked, never the builder
-  release.py owner voice|film|unseen "their own words" --at 2026-12-24T18:00Z      only what the owner wrote about THIS file. unseen = they waive the TikTok/Instagram search
-  release.py gate voice|render|deliver|post [S01 ...]      GO (exit 0) or REFUSED with every gap (exit 1)"""
+  release.py owner voice|sample|film "their own words" --at 2026-12-24T18:00Z [--fix S03,S07]      only what the owner wrote about THIS file.  --fix = scenes they want changed while approving the rest of the sample
+  release.py gate voice|build|sample|render|deliver|post [S01 ...]      GO (exit 0) or REFUSED with every gap (exit 1)"""
 import argparse, hashlib, json, os, re, subprocess, sys, time
-L = 'RELEASE.json'; DOCS = ['place', 'unique', 'evidence', 'shown', 'script']
+L = 'RELEASE.json'; DOCS = ['place', 'unique', 'evidence', 'shown', 'script']; PLANDOCS = ['plan', 'costumes']
 # id: (words that mean PASS, words that never pass). The exit code must be 0 too, unless the script has none
-VOICE = {'pace': (r'^PACE PASS', r'^PACE FAIL'), 'words': (r'', None), 'voicecheck': (r'^PASS', r'^FAIL')}
-PLAN = {'lines': (r'^ACTLINE OK, [1-9]', r'^ACTLINE FAIL'), 'plan_checks': (r'== plan check .*: PASS', r'== plan check .*: (FAIL|NOT RUN)')}
+VOICE = {'pace': (r'^PACE PASS', r'^PACE FAIL'), 'words': (r'', None), 'voicecheck': (r'^PASS', r'^FAIL'), 'narrator': (r'^NARRATORCHECK OK', r'^NARRATORCHECK FAIL')}
+PLAN = {'lines': (r'^ACTLINE OK, [1-9]', r'^ACTLINE FAIL'), 'plan_checks': (r'== plan check .*: PASS', r'== plan check .*: (FAIL|NOT RUN)'), 'links': (r'^LINKS OK', r'^LINKS (FAIL|NOT)'), 'camplan': (r'^camplan_check: PASS', r'FAIL$'), 'payoff': (r'^PAYOFFCHECK OK', r'^PAYOFFCHECK FAIL')}
+SET = {'setmatch': (r'^set of ([3-9]|\d\d)', r'^ *FAIL ')}
+WHOLE = {'propbook': (r'^PROPBOOK OK', r'^PROPBOOK (FAIL|NOT)')}
 KIT = {'check': (r'^== ', r'^ +(JUMP|STRETCH|CUT|FACE|THROUGH|ZOOM)\b|FLOATING PROP|BAD IMAGE'), 'armface': (r'^done', r'^ARMFACE'), 'hopcheck': (r'^HOP .* OK [1-9]', r'^HOP .* (FAIL|OK 0)'), 'popcheck': (r'^POPS \S+ 0\b', r'^POPS \S+ [1-9]'), 'socketcheck': (r'^SOCKET .* OK [1-9]', r'^SOCKET .* (FAIL|OK 0)')}
-LIMB = {'limbchecks': (r'^LIMBCHECKS OK', r'^(?!LIMBCHECKS)[A-Z]+ +FAIL|^(PLANNEEDS|STEPCHECK|SEECHECK|LIMBCHECKS) +NOT RUN')}
-FILM = {'hookgate': (r'', r'FAIL'), 'viewcheck': (r'"verdict": "PASS"', r'"verdict": "FAIL'), 'cutrate': (r'', r'FAIL|NOT RUN'), 'rickcam': (r'', r'FAIL'), 'audiogate': (r'^AUDIOGATE PASS', r'^AUDIOGATE FAIL'), 'premium': (r'^PREMIUM PASS', r'^PREMIUM FAIL'), 'castgate': (r'^CASTGATE PASS', r'^CASTGATE FAIL'), 'knockcheck': (r'^(PASS|NO KNOCKS)', r'^FAIL')}
-ALL = {**VOICE, **PLAN, **KIT, **LIMB, **FILM}
+LIMB = {'limbchecks': (r'^LIMBCHECKS OK', r'^(?!LIMBCHECKS)[A-Z]+ +FAIL|^(PLANNEEDS|STEPCHECK|SEECHECK|LIMBCHECKS) +NOT RUN'), 'setscan': (r'^SETSCAN OK', r'^(BALL|SHEET|FAR|COPLANAR) .*|^SETSCAN NOT')}
+FILM = {'hookgate': (r'', r'FAIL'), 'viewcheck': (r'"verdict": "PASS"', r'"verdict": "FAIL'), 'cutrate': (r'', r'FAIL|NOT RUN'), 'rickcam': (r'', r'FAIL'), 'audiogate': (r'^AUDIOGATE PASS', r'^AUDIOGATE FAIL'), 'premium': (r'^PREMIUM PASS', r'^PREMIUM FAIL'), 'castgate': (r'^CASTGATE PASS', r'^CASTGATE FAIL'), 'knockcheck': (r'^(PASS|NO KNOCKS)', r'^FAIL'), 'captions': (r'^CAPCHECK OK', r'^CAPCHECK (FAIL|NOT)'), 'travel': (r'^TRAVEL OK', r'^TRAVEL (FAIL|NOT)'), 'camgate': (r': PASS', r'FAIL')}
+ALL = {**VOICE, **PLAN, **SET, **WHOLE, **KIT, **LIMB, **FILM}
 now = lambda: time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())
-def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest() if p and os.path.isfile(p) else None
+def sha(p):
+    if isinstance(p, list): return hashlib.sha256(''.join(sha(x) or 'none' for x in p).encode()).hexdigest() if p else None      # all scene files together
+    return hashlib.sha256(open(p, 'rb').read()).hexdigest() if p and os.path.isfile(p) else None
+def width(p):
+    """pixels across a png or jpg, 0 when it is neither"""
+    try: b = open(p, 'rb').read()
+    except OSError: return 0
+    if b[:8] == b'\x89PNG\r\n\x1a\n': return int.from_bytes(b[16:20], 'big')
+    i = 2
+    while b[:2] == b'\xff\xd8' and i + 9 < len(b):
+        if b[i] != 255: return 0
+        if b[i + 1] in (0xC0, 0xC1, 0xC2): return int.from_bytes(b[i + 7:i + 9], 'big')
+        i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+    return 0
 def die(m): sys.exit('REFUSED: ' + m)
 def rng(t): m = re.fullmatch(r'(\d+)-(\d+)', t or ''); return (int(m[1]), int(m[2])) if m else die('frames must look like 0-112')
 def target(d, cid, scene):
     """what a result belongs to: (record that keeps it, file it was measured on)"""
     if cid in KIT or cid in LIMB:
         s = d['scenes'].get(scene) or die(f'{cid} needs a scene name'); return s, s.get('blend')
+    if cid in SET: s = d['places'].get(scene) or die(f'{cid} needs a setting, name it first (release.py place)'); return s, s['sheet']
+    if cid in WHOLE: return d, blends(d)
     if cid in PLAN: return d, None
+    if cid in FILM and scene == 'sample': return d['sample'], d['files'].get('sample')
+    if scene: die(f'{cid} takes no scene, only "sample" for film checks')
     k = 'voice' if cid in VOICE else 'film'; return d, d['files'].get(k)
+blends = lambda d: [s.get('blend') for n, s in sorted(d['scenes'].items())] if d['scenes'] and all(s.get('blend') for s in d['scenes'].values()) else None
 def main():
     if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help'): print(__doc__); return 0
     cmd, a = sys.argv[1], sys.argv[2:]
@@ -43,18 +65,21 @@ def main():
         old = json.load(open(L)) if os.path.exists(L) else {}
         if old and old['video'] != a[0]: die('this folder belongs to ' + old['video'])
         if old: os.replace(L, L + '.' + time.strftime('%Y%m%d%H%M%S'))
-        d = dict(video=a[0], last=e, docs={}, files={}, results={}, scenes=sc, looks={}, waivers=[], owner={})
-        for k in ('docs', 'files', 'owner'): d[k] = old.get(k, {})
+        d = dict(video=a[0], last=e, docs={}, files={}, results={}, scenes=sc, places={}, sample=dict(results={}, looks={}), looks={}, waivers=[], owner={})
+        for k in ('docs', 'files', 'owner') + (() if sc and old.get('scenes') else ('places',)): d[k] = old.get(k, {})
         d['results'] = {k: v for k, v in old.get('results', {}).items() if k in VOICE or k in PLAN and not old.get('scenes')}; json.dump(d, open(L, 'w'), indent=1); print('ledger ready:', len(sc), 'scenes'); return 0
     if not os.path.exists(L): die('no RELEASE.json here, run init first')
-    d = json.load(open(L)); code = 0
+    d = json.load(open(L)); code = 0; d.setdefault('places', {}); d.setdefault('sample', dict(results={}, looks={}))
     if cmd == 'doc':
-        if a[0] not in DOCS + ['plan']: die('unknown document ' + a[0])
+        if a[0] not in DOCS + PLANDOCS: die('unknown document ' + a[0])
         if not re.search(r'^\W*VERDICT:\W*PASS\b', open(a[1], encoding='utf-8').read(), re.M): die(a[1] + ' has no line VERDICT: PASS')
         d['docs'][a[0]] = dict(file=os.path.abspath(a[1]), sha=sha(a[1]), at=now())
     elif cmd == 'file':
-        if a[0] not in ('voice', 'film') or not sha(a[1]): die('file voice|film PATH')
+        if a[0] not in ('voice', 'sample', 'film') or not sha(a[1]): die('file voice|sample|film PATH')
         d['files'][a[0]] = os.path.abspath(a[1])
+    elif cmd == 'place':
+        if len(a) != 3 or not sha(a[1]) or a[0] in d['scenes'] or a[0] in ('sample', 'film'): die('place NAME SHEET S01,S02')
+        o = d['places'].setdefault(a[0], dict(results={}, looks={})); o.update(sheet=os.path.abspath(a[1]), scenes=a[2].split(','))
     elif cmd == 'blend':
         p = argparse.ArgumentParser(); p.add_argument('scene'); p.add_argument('path'); p.add_argument('--builder', required=True); p.add_argument('--oldrig', action='store_true'); o = p.parse_args(a)
         if o.scene not in d['scenes'] or not sha(o.path): die('unknown scene or no such file')
@@ -72,28 +97,34 @@ def main():
         t['results'][cid] = dict(ok=good, sha=before, log=log, log_sha=sha(log), at=now()); print(out[-1500:]); print(cid, scene or '', 'PASS' if good else 'NOT PASSED', log); code = 0 if good else 1
     elif cmd == 'look':
         p = argparse.ArgumentParser(); p.add_argument('scene'); p.add_argument('which', choices=['first', 'second']); p.add_argument('--verdict', choices=['PASS', 'FAIL'], required=True)
-        for k in ('who', 'frames', 'why', 'rick'): p.add_argument('--' + k, required=True)
-        o = p.parse_args(a); s = dict(first=0, last=d['last'], blend=d['files'].get('film'), builder=None) if o.scene == 'film' else d['scenes'].get(o.scene) or die('unknown scene')
+        for k in ('who', 'why', 'rick', 'proof'): p.add_argument('--' + k, required=True)
+        p.add_argument('--frames'); p.add_argument('--idea', default=''); o = p.parse_args(a); whole = o.scene in ('sample', 'film'); setting = o.scene in d['places']
+        s = dict(first=0, last=d['last'], blend=d['files'].get(o.scene), builder=None) if whole else dict(blend=d['places'][o.scene]['sheet']) if setting else d['scenes'].get(o.scene) or die('unknown scene or setting')
         if not sha(s.get('blend')): die('name the file first')
-        if (s['first'], s['last']) != rng(o.frames): die(f'a review covers every frame, {s["first"]}-{s["last"]}')
+        if not setting and (s['first'], s['last']) != rng(o.frames): die(f'a review covers every frame, {s["first"]}-{s["last"]}')
         if min(len(o.why), len(o.rick)) < 15: die('--why and --rick need a real answer')
+        if not whole and not setting and len(o.idea.split()) < 4: die('--idea: which idea of its own does this scene have? None = FAIL')
+        if width(o.proof) < 700: die('--proof: a saved picture of the crops you judged, 700 pixels wide or more')
         if o.who == s.get('builder'): die('the builder never reviews their own scene')
-        k = d['looks'] if o.scene == 'film' else d['scenes'][o.scene]['looks']
+        k = d['looks'] if o.scene == 'film' else d['sample']['looks'] if o.scene == 'sample' else (d['places'] if setting else d['scenes'])[o.scene]['looks']
         if any(v['who'] == o.who for w, v in k.items() if w != o.which): die('the two reviews need two different people')
-        k[o.which] = dict(who=o.who, verdict=o.verdict, why=o.why, rick=o.rick, sha=sha(s['blend']), at=now())
+        if any(v.get('proof') == sha(o.proof) for v in k.values() if v['who'] != o.who): die('the two reviews need their own crops')
+        k[o.which] = dict(who=o.who, verdict=o.verdict, why=o.why, rick=o.rick, idea=o.idea, proof=sha(o.proof), sha=sha(s['blend']), at=now())
     elif cmd == 'waive':
         p = argparse.ArgumentParser(); p.add_argument('id'); p.add_argument('scene', nargs='?')
         for k in ('line', 'who', 'frames', 'why'): p.add_argument('--' + k, required=True)
         o = p.parse_args(a); rng(o.frames); t, f = target(d, o.id, o.scene) if o.id in ALL else die('unknown check')
-        if o.who == t.get('builder') or len(o.why) < 12 or o.id in ('hopcheck', 'plan_checks'): die('not by the builder, not without a reason, and never for hopcheck or plan_checks')
+        if o.who == t.get('builder') or len(o.why) < 12 or o.id in ('hopcheck', 'plan_checks', 'narrator', 'propbook', 'captions'): die('not by the builder, not without a reason, and never for hopcheck, plan_checks, narrator, propbook or captions')
         if o.id not in t['results'] or o.line not in open(t['results'][o.id]['log'], encoding='utf-8').read(): die('that line is not in the check output')
         d['waivers'].append(dict(id=o.id, scene=o.scene, line=o.line, who=o.who, frames=o.frames, why=o.why, sha=sha(f), at=now()))
     elif cmd == 'owner':
-        p = argparse.ArgumentParser(); p.add_argument('what', choices=['voice', 'film', 'unseen']); p.add_argument('words'); p.add_argument('--at', required=True); o = p.parse_args(a)
-        d['owner'][o.what] = dict(words=o.words, at=o.at, sha=sha(d['files'].get(o.what)))
+        p = argparse.ArgumentParser(); p.add_argument('what', choices=['voice', 'sample', 'film']); p.add_argument('words'); p.add_argument('--at', required=True); p.add_argument('--fix', default=''); o = p.parse_args(a)
+        fix = [x for x in o.fix.split(',') if x]
+        if any(x not in d['scenes'] for x in fix): die('--fix names an unknown scene')
+        d['owner'][o.what] = dict(words=o.words, at=o.at, sha=sha(d['files'].get(o.what)), fix=fix, scenes={n: sha(s.get('blend')) for n, s in d['scenes'].items()} if o.what == 'sample' else {})
     elif cmd == 'gate':
         ph, names = a[0], a[1:]; bad = []
-        if ph not in ('voice', 'render', 'deliver', 'post'): die('gate voice|render|deliver|post')
+        if ph not in ('voice', 'build', 'sample', 'render', 'deliver', 'post'): die('gate voice|build|sample|render|deliver|post')
         def docs(L_):
             for x in L_:
                 r = d['docs'].get(x)
@@ -116,17 +147,29 @@ def main():
                 elif r['verdict'] != 'PASS': bad.append(f'{n}: {w} review says FAIL')
                 elif r['sha'] != sha(f): bad.append(f'{n}: file changed since the {w} review')
         docs(DOCS)
-        ev = ''.join(open(d['docs'][x]['file'], encoding='utf-8').read() for x in ('unique', 'evidence') if x in d['docs'] and os.path.isfile(d['docs'][x]['file']))
-        if re.search(r'(TikTok|Instagram)[^\n]*NOT RUN|NOT RUN[^\n]*(TikTok|Instagram)', ev, re.I) and 'unseen' not in d['owner']: bad.append("evidence: TikTok or Instagram NOT RUN, and the owner has not waived it for this video")
+        ev = open(d['docs']['evidence']['file'], encoding='utf-8').read() if 'evidence' in d['docs'] and os.path.isfile(d['docs']['evidence']['file']) else ''
+        if ev and not re.search(r'TikTok and Instagram:? not searched in the apps', ev, re.I): bad.append('evidence: say it plainly, "TikTok and Instagram: not searched in the apps", with what the web search showed')
         if ph != 'voice':
-            res(VOICE); docs(['plan']); res(PLAN)
+            res(VOICE); docs(PLANDOCS); res(PLAN)
             if not d['scenes']: bad.append('no scenes in the ledger: init again with their frames')
+            has = {x for q in d['places'].values() for x in q['scenes']}; bad += [f'{n}: belongs to no setting (release.py place)' for n in d['scenes'] if n not in has]
+            for n, q in d['places'].items(): res(SET, n); looks(q['looks'], q['sheet'], 'setting ' + n)
+        if ph not in ('voice', 'build'):
             for n in names or d['scenes']:
                 s = d['scenes'].get(n) or die('unknown scene ' + n)
                 if not sha(s.get('blend')): bad.append(n + ': no scene file'); continue
                 res(LIMB if s.get('oldrig') else {**KIT, **LIMB}, n); looks(s['looks'], s['blend'], n)
+            if ph != 'render' or not names: res(WHOLE)
+            ok = d['owner'].get('sample') or {}
+            if ph == 'sample' or not ok:      # after the owner's yes the sample has done its work
+                if not sha(d['files'].get('sample')): bad.append('sample: no joined sample of the whole video')
+                else: res(FILM, 'sample'); looks(d['sample']['looks'], d['files']['sample'], 'sample')
+            if ph != 'sample':
+                if not ok: bad.append("sample: the owner has not approved it yet")
+                elif ok['sha'] != sha(d['files'].get('sample')): bad.append("sample: the owner's yes was for another file")
+                bad += [f"{n}: changed since the owner approved the sample, show them again" for n in names or d['scenes'] if ok and n not in ok['fix'] and ok['scenes'].get(n) != sha(d['scenes'][n].get('blend'))]
+        if ph in ('sample', 'deliver', 'post') and names: die('a video is judged whole')
         if ph in ('deliver', 'post'):
-            if names: die('a video is delivered whole')
             if not sha(d['files'].get('film')): bad.append('film: no joined video')
             else: res(FILM); looks(d['looks'], d['files']['film'], 'film')
         if ph == 'post' and (d['owner'].get('film') or {}).get('sha') != (sha(d['files'].get('film')) or 'none'): bad.append("film: the owner's yes to this file is missing")

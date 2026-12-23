@@ -1,5 +1,5 @@
 import sherpa_onnx,librosa,numpy as np,glob,os
-M=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/models/'   # getkit.sh puts them there
+M=os.environ.get('PB_MODELS',os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/models')+'/'   # getkit.sh puts them there
 D=M+'sherpa-onnx-whisper-small.en/small.en-'
 _r=None
 def asr(y,sr):

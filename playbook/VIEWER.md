@@ -1,10 +1,21 @@
 # VIEWER: the two reviews
 You get every frame, the spoken words with their frames, and this page. The second reviewer gets no plan, no builder's note and no first verdict.
-1. Look at every 4th frame small, then every frame, then enlarged crops of hands, feet and small props (one at 1440 per scene with small props).
-2. Answer each question per scene with frames. One NO = FAIL. A detail you can't name = cut it.
-3. Must-fix = frames, what a viewer sees, the smallest fix. Confirm it in a crop first. Your PASS counts for that file only.
+Why it is this strict: on Dec 23 two films with about 40 faults passed 18 checks and two reviews. The reviewers never asked "is it as rich as Rick's", looked at pictures 150-300 pixels wide, checked only changed frames, and let "minor" faults go.
 
-| # | Ask, sound off | FAIL when |
+## Three looks. No PASS without them; save the crops you judged (`--proof`, 700 pixels wide or more)
+**1. Setting, before anything moves.** Full-size still beside 2-3 newest Rick frames of the same kind of place (`$PB/.bridge` branch claude/project-thread-08p9yu, reference/rick-new; private). Compare one by one: ground, walls, wood, plants, far background, food, main prop, clothes. Poorer in one = FAIL. Good numbers don't replace the look.
+**2. Objects and people, a full-size crop of each.**
+- Prop: a stranger can name it from the crop. Right way up, all parts joined (wheels, heads), lettering readable and worth reading, frames not empty.
+- Hands: closed round the thing. "Beside it" = FAIL.
+- Arms, both, in every pose: the curve goes away from the body or down. Bent inward, or both the same way = FAIL.
+- Chair, table, window, box, plants, water: look at the edge where they touch. Sunk in or passing through = FAIL. Sitting = ON the seat.
+- Feet keep their shape, also in throws and falls. Glasses, hats and blindfolds sit where they do their job.
+- Costume: pattern, seams, buttons, folds, one accent, as on Rick's people.
+**3. Motion, every frame at 700 pixels or wider.** Small first for the flow, then large.
+
+A new version gets all three looks on every part, not only on changed frames. Must-fix = frames, what a viewer sees, the smallest fix. "Minor" is a FAIL.
+
+| # | Ask, sound off. One NO = FAIL, with frames | FAIL when |
 |---|---|---|
 | 1 | What does each person want, and why does each one move? Background people too | a move has no reason, however clean it is |
 | 2 | Would Rick stage it like this? Name his moment, or say INFERRED and why | people swap, leave or wander without the line saying so |
@@ -15,10 +26,12 @@ You get every frame, the spoken words with their frames, and this page. The seco
 | 7 | Leg openings the same on every frame? | a stub or hole shows and goes |
 | 8 | Does a small flying or falling prop strain, snap, arc, bounce, settle in view? | it drops stiffly or disappears |
 | 9 | Do arms bend outward and naturally, no two mirrored, none frozen over 1 s? | elbow flips, a hand moves in a straight line, arm glued to the chest |
-| 10 | Does the face fit the word, and stay the same person? | moustache or features change; mouth shut on a spoken quote |
+| 10 | Does the face fit the word, change as often as Rick's, and stay the same person? | one face is held through a new thought; moustache or features change; mouth shut on a spoken quote |
 | 11 | Do clothes, dirt and props carry on from the scene before? | they change without a cause |
 | 12 | Does the picture show what the words say at that word? | it contradicts them, or lands late |
-| 13 | Film only: every join, sign, caption, poster | poster cut, caption on a face, sign cropped |
+| 13 | Which idea of its own does this scene have? | you can't name it, or it was in the scene before or in an earlier video |
+| 14 | Is each joke understood at phone size without explaining? | it can be read as a mistake (upside-down book) |
+| 15 | Sample and film: every join, sign, caption; is the ending funny and new? | cut inside one place; no quotation marks on a spoken line; caption on a face; poster cut or under 4 s |
 
 ## Who catches what
 | Fault | videokit scene | Lisbon-rig scene |
@@ -29,4 +42,11 @@ You get every frame, the spoken words with their frames, and this page. The seco
 | Face covered, two mouths, body through things | check, armface, seecheck, mouthcheck | seecheck, propclip |
 | Skipped step, missing clothes or prop, flying prop | limbchecks with this video's tables; ropes and props the hands follow by eye (3, 4, 8, 11) | the same |
 | The other person doesn't react in time | limbchecks (answercheck); if the reaction fits: eyes (1) | the same |
+| Set, prop and plant detail, colour | setmatch (numbers), setscan (ball plants, flat lawns, flicker); richness: **eyes** (look 1) | the same |
+| Reused prop or set | propbook | propbook |
+| Camera cuts inside one place, dead camera | linkcheck, travelcheck, camplan, camgate; if a travel makes sense: eyes | the same |
+| Missing words or quotation marks in captions | capcheck | capcheck |
+| Another narrator voice, raw take, pace | narratorcheck, pace | the same |
+| Arms inward, both arms the same way; body in chair, table, window; loose grip; face held too long; loose wheels or heads; upside-down or empty lettering | **eyes only until the checks in [OPEN.md](OPEN.md) row 1 arrive** (look 2) | the same |
+| Funny? A new ending? | payoffcheck compares with earlier ones; funny: **eyes** (15) | the same |
 | No reason to move, not like Rick, dull or odd acting | **eyes only** (1, 2) | **eyes only** (1, 2) |

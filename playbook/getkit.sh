@@ -10,6 +10,7 @@ url=$(git -C "$M" remote get-url origin | sed -E 's#[^/:]+/mvp-media(\.git)?/?$#
 [ -d "$B/.git" ] || git clone -q --depth 1 --filter=blob:none --no-checkout "$url" "$B" || miss "private tools: no access to mvp-bridge (add it to this project)"
 [ -d "$B/.git" ] && { "$H/sync.sh" bridge "$B" "$PB" | grep MISSING && bad=1; }
 git -C "$B" fetch -q --depth 1 origin claude/project-thread-fsb6xs && mkdir -p "$PB/sfx/full" && git -C "$B" archive FETCH_HEAD sfx-catalog/richfx_layers 2>/dev/null | tar -x --strip-components=1 -C "$PB/sfx/full" || miss "sound takes richfx_layers"
+mkdir -p "$PB/own/pipeline"; git -C "$B" show FETCH_HEAD:pipeline/narrator.json > "$PB/own/pipeline/narrator.json" 2>/dev/null; [ -s "$PB/own/pipeline/narrator.json" ] || miss "voice print of the approved narrator"
 # commits that checks/plan_checks.py reads
 for c in $(grep -ohE "'media', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev/null | cut -d"'" -f4 | sort -u); do git -C "$M" fetch -q --depth 1 --filter=blob:none origin $c || miss "plan check commit $c"; done
 for c in $(grep -ohE "'bridge', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev/null | cut -d"'" -f4 | sort -u); do git -C "$B" fetch -q --depth 1 --filter=blob:none origin $c || miss "plan check commit $c"; done
@@ -17,15 +18,15 @@ for c in $(grep -ohE "'bridge', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/de
 MD=$PB/models; U=https://github.com/k2-fsa/sherpa-onnx/releases/download; mkdir -p "$MD"
 [ -s "$MD/sherpa-onnx-whisper-small.en/small.en-tokens.txt" ] || { curl -fsSL "$U/asr-models/sherpa-onnx-whisper-small.en.tar.bz2" | tar -xj -C "$MD" --wildcards '*int8.onnx' '*tokens.txt'; } &
 [ -s "$MD/wespeaker_en_voxceleb_resnet34_LM.onnx" ] || curl -fsSL -o "$MD/wespeaker_en_voxceleb_resnet34_LM.onnx" "$U/speaker-recongition-models/wespeaker_en_voxceleb_resnet34_LM.onnx" &
-P=$PB/bpyenv/bin/python; [ -x "$P" ] || { python3.11 -m venv "$PB/bpyenv" && "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check bpy==4.2.0 "numpy<2" pillow opencv-python-headless==4.11.0.86 scipy soundfile soxr pyloudnorm librosa yt-dlp sherpa-onnx; } &
+P=$PB/bpyenv/bin/python; [ -x "$P" ] || { python3.11 -m venv "$PB/bpyenv" && "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check bpy==4.2.0 "numpy<2" pillow opencv-python-headless==4.11.0.86 scipy soundfile soxr pyloudnorm librosa yt-dlp sherpa-onnx shapely; } &
 while IFS=$'\t' read -r dir _ branch path _; do (
   A=$PB/.asset_$dir; [ -d "$A/.git" ] || git clone -q --depth 1 --filter=blob:none --sparse -b "$branch" "$(git -C "$M" remote get-url origin)" "$A"
   git -C "$A" sparse-checkout set "$path" && git -C "$A" pull -q --ff-only; [ -d "$A/$path" ] && { rm -rf "${PB:?}/$dir"; ln -s "$A/$path" "$PB/$dir"; } ) & done < <(grep -P '\tasset\t' "$H/SOURCES.tsv")
 wait
 for d in charfix sets; do [ -d "$PB/$d/" ] || miss "assets $d"; done
-"$P" -c "import sherpa_onnx" 2>/dev/null || "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check sherpa-onnx
+"$P" -c "import sherpa_onnx, shapely" 2>/dev/null || "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check sherpa-onnx shapely
 [ -s "$MD/sherpa-onnx-whisper-small.en/small.en-tokens.txt" ] && [ -s "$MD/wespeaker_en_voxceleb_resnet34_LM.onnx" ] || miss "speech models"
-"$P" -c "import bpy,cv2,scipy,soundfile,soxr,pyloudnorm,librosa,sherpa_onnx" 2>/dev/null || miss "python packages in $PB/bpyenv"
+"$P" -c "import bpy,cv2,scipy,soundfile,soxr,pyloudnorm,librosa,sherpa_onnx,shapely" 2>/dev/null || miss "python packages in $PB/bpyenv"
 for x in ffmpeg bc rubberband; do command -v $x >/dev/null || { x2=$x; [ $x = rubberband ] && x2=rubberband-cli; (apt-get update -q; apt-get install -y -q $x2) >/dev/null 2>&1; }; command -v $x >/dev/null || miss "program $x"; done
 # the tools were written with their builders' own folders: point them at this one
 grep -rlE "/home/user/(vk|bpyenv|w/cf/charfix|w/oc/mockrun-sets|tools/mockrun|mvp-media/mockrun-2026)|/mnt/project-files/sfx-catalog" "$PB" --include=*.py --include=*.sh --exclude-dir=bpyenv --exclude-dir='.*' 2>/dev/null | xargs -r sed -i -E "s#/home/user/vk#$PB/videokit#g; s#/home/user/bpyenv#$PB/bpyenv#g; s#/home/user/w/cf/charfix#$PB/charfix#g; s#/home/user/w/oc/mockrun-sets#$PB/sets#g; s#/home/user/(tools|mvp-media)/mockrun-2026-12-19/audio/rickaudio#$PB/rickaudio#g; s#/mnt/project-files/sfx-catalog#$PB/sfx/full#g"
@@ -34,4 +35,5 @@ sed -i "s#= 1080, 1920, 100\$#= *map(int, os.environ.get('SIZE', '1080x1920').sp
 mkdir -p "$PB/videokit/fonts"; cp "$PB"/join/fonts/* "$PB/videokit/fonts/" 2>/dev/null
 (cd "$PB/videokit" && PYTHONPATH="$PB/join" "$P" -c "import captions_rick as c, xfade; from PIL import Image; c.draw(Image.new('RGB', (270, 480)), 'test')") >/dev/null 2>&1 || miss "join tool (captions or their font)"
 grep -q gate_contacts "$PB/videokit/run.py" || patch -s -p1 -d "$PB/videokit" < "$PB/motion/videokit_contacts.patch"; grep -q gate_contacts "$PB/videokit/run.py" && grep -q "def contacts" "$PB/videokit/rig.py" || miss "who-holds-what patch for videokit"
+rm -f "$PB/story/STORY_UNIQUENESS_GATE.md"   # replaced by searchproof/SEARCH_EVIDENCE_GATE.md (it asked for signed-in searches)
 [ $bad = 0 ] && echo "KIT READY in $PB" || { echo "KIT NOT READY"; exit 1; }

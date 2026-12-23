@@ -49,7 +49,7 @@ def lock_():
     p.hand(1, lambda f: Q(f) @ Vector((1.32 * w, 0, 0)), .14, a, F['out'] + 6, cuff=(.45, .30, .16)); print(F); return cam, n
 
 def watch_():
-    n = 50; stage(n); cam = Cam().shot(0, n, [(0, (.05, -1.2, .95), (.05, 1.0, .90), 34)]); s = Actor('tim', 'baker3', 'extra3'); s.set(x=[(0, 0)], y=[(0, 1.0)], yaw=[(0, 45)], face=[(0, 'neutral+lookR')]); s.arm[-1] = [(0, ('at', .20, .13))]; s.bake(0, n, cam.pos); o, h, c = watch(.075); hangs(o, s, -1, 0, n, level=True, at=(0, 0, -.012), fist=False); keyxyz(h, 'rotation_euler', {f: (0, math.radians(6 * (f // 6)), 0) for f in range(n)}); return cam, n
+    n = 50; stage(n); cam = Cam().shot(0, n, [(0, (.05, -1.2, .95), (.05, 1.0, .90), 34)]); s = Actor('tim', 'baker3', 'extra3'); s.set(x=[(0, 0)], y=[(0, 1.0)], yaw=[(0, 45)], face=[(0, 'neutral+lookR')]); s.arm[-1] = [(0, ('at', .21, .27))]; s.side = {-1: [(0, 99, -1)]}; s.bake(0, n, cam.pos); o, h, c = watch(.068); hangs(o, s, -1, 0, n, level=True, at=(0, 0, -.012), fist=False); keyxyz(h, 'rotation_euler', {f: (0, math.radians(6 * (f // 6)), 0) for f in range(n)}); return cam, n
 
 def pillow_():
     n = 40; stage(n); cam = Cam().shot(0, n, [(0, (0, -1.4, .95), (0, 1.0, .86), 34)]); s = Actor('sle', 'extra2', 'extra2'); s.set(x=[(0, 0)], y=[(0, 1.0)], yaw=[(0, 0)], face=[(0, 'content')]); s.arm = {1: [(0, ('at', -.02, .10))], -1: [(0, ('at', .03, .16))]}; s.bake(0, n, cam.pos)

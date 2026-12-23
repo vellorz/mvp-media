@@ -1,13 +1,15 @@
 # ACTING: from a script line to a move
 Written by `actline.py page` from acttable.py, change it there. Rick column = video + frame (263 moments, 18 videos, 7 crowd scenes, one reader). Works on the videokit people (rig.py) and on finished Lisbon scenes (perf.py).
 
-## 1. Per line, before building: LINES.json (example: demo_bakery.py)
+## 1. Per line, before building: LINES.json (example for the actions only: demo_bakery.py, its pace is refused)
 1. **Change**: who gets, loses, learns or feels something? That person acts. Nobody: row `fact`, move the camera or the thing instead.
 2. **Row** (`type`): fits the change, not the verb. None fits: add a row, do not bend one.
 3. **Why**: "he wants ..., so he ...". No sentence, no move.
 4. **Thing**: the body turns to it and touches it. It stays with its holder until a line hands it on.
 5. **Other one**: answers 4 to 24 frames after the cause and looks at it. Everyone else: a reason to be still.
 6. **Joke**: one line in six shows a result the words leave out, on the thing itself.
+
+7. **Pace** (`pace`), from Rick's measurements only: 3.4 to 4.1 words a second, no pauses added between lines. 10 to 21 places a minute, middle one 3 s, 9 in 10 under 9 s, the first left within 10 s. One framing 7 s at most, 7 or more framings in the first 15 s. A story in one place gets short cutaways to other places. An action that needs longer than its words is cut down to its key poses; the voice never waits for it.
 
 ## 2. Rows
 | type | line says | he does | the other one | clock | Rick |
@@ -81,7 +83,8 @@ Clock (frames): **snap** in 3-6, hold 7, out 6; **say** in 6-8, hold 13, out 5; 
 ## 5. Must pass, in this order
 | Rule | Caught by |
 |---|---|
-| change, why and thing per line; a job or a reason for everyone; answer after its cause; no row twice running; one joke; things stay with their holder | actline.py check |
+| change, why and thing per line; a job or a reason for everyone; answer after its cause; no row twice running; one joke; things stay with their holder; as quick as Rick | actline.py check (rickpace.py; `--rick` = his own 7 videos pass) |
+| the voice is the finished narrator, never the raw take | $PB/own/pipeline/narratorcheck.py |
 | nobody freezes over 24 frames, no arm moves alone or stays put over 48, steps not hops, elbows, leg openings, held things, nothing through a body | limbchecks.sh (it also times the answers in the blend) |
 | every step of a job is there | stepcheck.py (STEPS table) |
 | "No sound, no plan: what does this person want and why do they move?" Every person. No sentence, or another one than the line = FAIL | viewer |
@@ -89,4 +92,4 @@ Clock (frames): **snap** in 3-6, hold 7, out 6; **say** in 6-8, hold 13, out 5; 
 | the one who reacts looks at the cause; a thing from one shot is still there in the next | viewer |
 | the six bold rules of section 3 | viewer, first on stills of every contact, then on every 4th frame |
 
-Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all seven pass.
+Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all eight pass.

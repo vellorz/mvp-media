@@ -1,0 +1,27 @@
+#!/bin/bash
+# getkit.sh [WORKDIR]   one folder with every tool of the playbook, ready to run. Default /home/user/pb. Safe to run again.
+# Needs: this branch checked out, read access to artemiyzakorchemnyy/mvp-bridge. Ends with KIT READY, or KIT NOT READY and one MISSING line per gap.
+set -u; H=$(cd "$(dirname "$0")" && pwd); PB=${1:-/home/user/pb}; M=$(cd "$H/.." && pwd); B=$PB/.bridge; mkdir -p "$PB"; bad=0
+miss() { echo "MISSING $*"; bad=1; }
+cp -r "$H"/kit/. "$PB"/; cp -r "$H"/own "$PB"/; cp -r "$M/engine/searchproof" "$PB"/; cp "$H"/release.py "$H"/pace.py "$PB"/
+mkdir -p "$PB/videokit/cards/hats" "$PB/videokit/cards/pics" "$PB/videokit/cards/face2cards" "$PB/videokit/cards/bodycards"
+# private tools
+url=$(git -C "$M" remote get-url origin | sed -E 's#[^/:]+/mvp-media(\.git)?/?$#artemiyzakorchemnyy/mvp-bridge#')
+[ -d "$B/.git" ] || git clone -q --depth 1 --filter=blob:none --no-checkout "$url" "$B" || miss "private tools: no access to mvp-bridge (add it to this project)"
+[ -d "$B/.git" ] && { "$H/sync.sh" bridge "$B" "$PB" | grep MISSING && bad=1; }
+git -C "$B" fetch -q --depth 1 origin claude/project-thread-fsb6xs && mkdir -p "$PB/sfx/full" && git -C "$B" archive FETCH_HEAD sfx-catalog/richfx_layers 2>/dev/null | tar -x --strip-components=1 -C "$PB/sfx/full" || miss "sound takes richfx_layers"
+# commits that checks/plan_checks.py reads
+for c in $(grep -ohE "'media', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev/null | cut -d"'" -f4 | sort -u); do git -C "$M" fetch -q --depth 1 --filter=blob:none origin $c || miss "plan check commit $c"; done
+for c in $(grep -ohE "'bridge', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev/null | cut -d"'" -f4 | sort -u); do git -C "$B" fetch -q --depth 1 --filter=blob:none origin $c || miss "plan check commit $c"; done
+# cast cards, sets and Blender side by side (about 2 minutes the first time)
+P=$PB/bpyenv/bin/python; [ -x "$P" ] || { python3.11 -m venv "$PB/bpyenv" && "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check bpy==4.2.0 "numpy<2" pillow opencv-python-headless==4.11.0.86 scipy soundfile soxr pyloudnorm librosa yt-dlp; } &
+grep -P '\tasset\t' "$H/SOURCES.tsv" | while IFS=$'\t' read -r dir _ branch path _; do (
+  A=$PB/.asset_$dir; [ -d "$A/.git" ] || git clone -q --depth 1 --filter=blob:none --sparse -b "$branch" "$(git -C "$M" remote get-url origin)" "$A"
+  git -C "$A" sparse-checkout set "$path" && git -C "$A" pull -q --ff-only; [ -d "$A/$path" ] && { rm -rf "${PB:?}/$dir"; ln -s "$A/$path" "$PB/$dir"; } ) & done; wait
+for d in charfix sets; do [ -d "$PB/$d/" ] || miss "assets $d"; done
+"$P" -c "import bpy,cv2,scipy,soundfile,soxr,pyloudnorm,librosa" 2>/dev/null || miss "python packages in $PB/bpyenv"
+for x in ffmpeg bc rubberband; do command -v $x >/dev/null || { x2=$x; [ $x = rubberband ] && x2=rubberband-cli; (apt-get update -q; apt-get install -y -q $x2) >/dev/null 2>&1; }; command -v $x >/dev/null || miss "program $x"; done
+# the tools were written with their builders' own folders: point them at this one
+grep -rlE "/home/user/(vk|bpyenv|w/cf/charfix|w/oc/mockrun-sets|tools/mockrun|mvp-media/mockrun-2026)|/mnt/project-files/sfx-catalog" "$PB" --include=*.py --include=*.sh --exclude-dir=bpyenv --exclude-dir='.*' 2>/dev/null | xargs -r sed -i -E "s#/home/user/vk#$PB/videokit#g; s#/home/user/bpyenv#$PB/bpyenv#g; s#/home/user/w/cf/charfix#$PB/charfix#g; s#/home/user/w/oc/mockrun-sets#$PB/sets#g; s#/home/user/(tools|mvp-media)/mockrun-2026-12-19/audio/rickaudio#$PB/rickaudio#g; s#/mnt/project-files/sfx-catalog#$PB/sfx/full#g"
+sed -i "s#^F = '/mnt/project-files/[^']*'#F = os.environ['FARM'].rstrip('/') + '/'#" "$PB/videokit/mkqueue.py"
+[ $bad = 0 ] && echo "KIT READY in $PB" || { echo "KIT NOT READY"; exit 1; }

@@ -1,0 +1,793 @@
+{
+ "head_tilt": {
+  "src": "rick",
+  "n": 26,
+  "tags": [
+   "listen",
+   "notice",
+   "amused",
+   "doubt"
+  ],
+  "act": "head_tilt",
+  "face": "eyes to the thing",
+  "recipe": null,
+  "body": true,
+  "cards": "look_up"
+ },
+ "lean_in": {
+  "src": "rick",
+  "n": 26,
+  "tags": [
+   "inspect",
+   "effort",
+   "secret",
+   "threat",
+   "curious"
+  ],
+  "act": "lean_in",
+  "face": "narrow eyes",
+  "recipe": null,
+  "body": true,
+  "cards": "squint"
+ },
+ "hand_lift": {
+  "src": "rick",
+  "n": 15,
+  "tags": [
+   "greet",
+   "evidence",
+   "call",
+   "dismiss"
+  ],
+  "act": "hand_lift",
+  "face": "mouth opens",
+  "recipe": null,
+  "body": true,
+  "cards": "open_smile"
+ },
+ "grin": {
+  "src": "rick",
+  "n": 13,
+  "tags": [
+   "savor",
+   "joke",
+   "win",
+   "pretend"
+  ],
+  "act": null,
+  "face": "grin",
+  "recipe": null,
+  "body": false,
+  "cards": "grin"
+ },
+ "blink_burst": {
+  "src": "rick",
+  "n": 12,
+  "tags": [
+   "takes_in",
+   "hesitate",
+   "composes"
+  ],
+  "act": null,
+  "face": "2 blinks, 16 f apart",
+  "recipe": null,
+  "body": false
+ },
+ "eyes_widen": {
+  "src": "rick",
+  "n": 12,
+  "tags": [
+   "notice",
+   "shock",
+   "realise"
+  ],
+  "act": null,
+  "face": "round eyes",
+  "recipe": null,
+  "body": false,
+  "cards": "surprise"
+ },
+ "present_prop": {
+  "src": "rick",
+  "n": 11,
+  "tags": [
+   "evidence",
+   "reveal",
+   "boast"
+  ],
+  "act": null,
+  "face": "eyes to viewer",
+  "recipe": {
+   "parts": {
+    "hand_a": {
+     "to": "out",
+     "dx": -0.25,
+     "dz": 0.15
+    },
+    "torso": {
+     "tilt": -4
+    }
+   }
+  },
+  "body": true,
+  "cards": "eager"
+ },
+ "jaw_drop": {
+  "src": "rick",
+  "n": 10,
+  "tags": [
+   "shock",
+   "payout",
+   "alarm"
+  ],
+  "act": null,
+  "face": "jaw_drop",
+  "recipe": null,
+  "body": false,
+  "cards": "shock"
+ },
+ "sweat_drop": {
+  "src": "rick",
+  "n": 10,
+  "tags": [
+   "worry",
+   "dread"
+  ],
+  "act": null,
+  "face": "sweat",
+  "recipe": null,
+  "body": false,
+  "cards": "dot_sweat"
+ },
+ "arms_up": {
+  "src": "rick",
+  "n": 9,
+  "tags": [
+   "win",
+   "boast",
+   "alarm"
+  ],
+  "act": "arms_up",
+  "face": "open mouth",
+  "recipe": null,
+  "body": true,
+  "cards": "beam_open"
+ },
+ "recoil": {
+  "src": "rick",
+  "n": 9,
+  "tags": [
+   "shock",
+   "impact"
+  ],
+  "act": "recoil",
+  "face": "squeezed eyes, then round",
+  "recipe": null,
+  "body": true,
+  "cards": "wince>shock"
+ },
+ "slump": {
+  "src": "rick",
+  "n": 9,
+  "tags": [
+   "defeat",
+   "tired"
+  ],
+  "act": "slump",
+  "face": "half lids, mouth down",
+  "recipe": null,
+  "body": true,
+  "cards": "sigh"
+ },
+ "hand_on_hip": {
+  "src": "rick",
+  "n": 7,
+  "tags": [
+   "proud",
+   "stubborn",
+   "doubt"
+  ],
+  "act": "hand_on_hip",
+  "face": "one brow up",
+  "recipe": null,
+  "body": true,
+  "cards": "skeptical"
+ },
+ "laugh_bob": {
+  "src": "rick",
+  "n": 6,
+  "tags": [
+   "joke",
+   "mock"
+  ],
+  "act": "laugh_bob",
+  "face": "laugh_squeeze",
+  "recipe": null,
+  "body": true,
+  "cards": "laugh_squeeze"
+ },
+ "palm_up": {
+  "src": "rick",
+  "n": 6,
+  "tags": [
+   "explain",
+   "price",
+   "dismiss"
+  ],
+  "act": "palm_up",
+  "face": "brows up",
+  "recipe": null,
+  "body": true,
+  "cards": "innocent"
+ },
+ "shrug": {
+  "src": "rick",
+  "n": 5,
+  "tags": [
+   "admit",
+   "unknown",
+   "empty"
+  ],
+  "act": "shrug",
+  "face": "flat mouth",
+  "recipe": null,
+  "body": true,
+  "cards": "hmm_curly"
+ },
+ "startle": {
+  "src": "rick",
+  "n": 4,
+  "tags": [
+   "shock",
+   "wake"
+  ],
+  "act": "startle",
+  "face": "round eyes",
+  "recipe": null,
+  "body": true,
+  "cards": "startle"
+ },
+ "grimace": {
+  "src": "rick",
+  "n": 4,
+  "tags": [
+   "effort",
+   "refuse"
+  ],
+  "act": null,
+  "face": "grimace",
+  "recipe": null,
+  "body": false,
+  "cards": "angry_teeth"
+ },
+ "nod": {
+  "src": "rick",
+  "n": 3,
+  "tags": [
+   "agree",
+   "tired",
+   "settle"
+  ],
+  "act": "nod",
+  "face": "lids lower",
+  "recipe": null,
+  "body": true,
+  "cards": "determined"
+ },
+ "deadpan": {
+  "src": "rick",
+  "n": 3,
+  "tags": [
+   "cost",
+   "blow",
+   "verdict"
+  ],
+  "act": null,
+  "face": "flat stare",
+  "recipe": null,
+  "body": false,
+  "cards": "deadpan"
+ },
+ "temple_press": {
+  "src": "rick",
+  "n": 3,
+  "tags": [
+   "pain",
+   "think"
+  ],
+  "act": null,
+  "face": "squeezed eyes",
+  "recipe": {
+   "parts": {
+    "hand_a": {
+     "to": "temple",
+     "dx": 0,
+     "dz": 0
+    },
+    "head": {
+     "tilt": 9
+    }
+   }
+  },
+  "body": true,
+  "cards": "closed_annoyed"
+ },
+ "belly_laugh": {
+  "src": "rick",
+  "n": 2,
+  "tags": [
+   "mock",
+   "joke"
+  ],
+  "act": "belly_laugh",
+  "face": "laugh_squeeze held",
+  "recipe": null,
+  "body": true,
+  "cards": "laugh_squeeze"
+ },
+ "side_eye": {
+  "src": "rick",
+  "n": 2,
+  "tags": [
+   "suspect",
+   "check"
+  ],
+  "act": null,
+  "face": "side look",
+  "recipe": null,
+  "body": false,
+  "cards": "side_eye"
+ },
+ "facepalm": {
+  "src": "rick",
+  "n": 1,
+  "tags": [
+   "defeat",
+   "blow"
+  ],
+  "act": null,
+  "face": "eyes shut",
+  "recipe": {
+   "parts": {
+    "hand_a": {
+     "to": "brow",
+     "dx": 0,
+     "dz": 0
+    },
+    "head": {
+     "tilt": 8,
+     "dz": -0.06,
+     "delay": 2
+    }
+   }
+  },
+  "body": true,
+  "cards": "closed_annoyed"
+ },
+ "head_scratch": {
+  "src": "rick",
+  "n": 1,
+  "tags": [
+   "unknown",
+   "think"
+  ],
+  "act": null,
+  "face": "one brow up",
+  "recipe": {
+   "parts": {
+    "hand_a": {
+     "to": "temple",
+     "dx": 0.05,
+     "dz": 0.1,
+     "beat": {
+      "n": 3,
+      "period": 5,
+      "depth": 0.6
+     }
+    },
+    "head": {
+     "tilt": 8
+    }
+   }
+  },
+  "body": true,
+  "cards": "skeptical"
+ },
+ "hand_to_mouth": {
+  "src": "rick",
+  "n": 1,
+  "tags": [
+   "eat",
+   "shock"
+  ],
+  "act": null,
+  "face": "cheeks full",
+  "recipe": {
+   "parts": {
+    "hand_a": {
+     "to": "mouth",
+     "dx": 0,
+     "dz": 0
+    },
+    "head": {
+     "tilt": 5,
+     "dz": -0.03
+    }
+   }
+  },
+  "body": true
+ },
+ "knock": {
+  "src": "ours",
+  "tags": [
+   "arrive"
+  ],
+  "act": "knock",
+  "body": true,
+  "face": "hopeful, eyes up",
+  "cards": "eager"
+ },
+ "puff": {
+  "src": "ours",
+  "tags": [
+   "proud",
+   "boast"
+  ],
+  "act": "puff",
+  "body": true,
+  "face": "proud grin",
+  "cards": "proud"
+ },
+ "perk": {
+  "src": "ours",
+  "tags": [
+   "idea",
+   "hope"
+  ],
+  "act": "perk",
+  "body": true,
+  "face": "round eyes, then grin",
+  "cards": "surprise>grin"
+ },
+ "sneak": {
+  "src": "ours",
+  "tags": [
+   "secret",
+   "hide"
+  ],
+  "act": "sneak",
+  "body": true,
+  "face": "side look",
+  "cards": "side_eye"
+ },
+ "heave": {
+  "src": "ours",
+  "tags": [
+   "effort",
+   "force"
+  ],
+  "act": "heave",
+  "body": true,
+  "face": "gritted teeth",
+  "cards": "angry_teeth"
+ },
+ "tiptoe": {
+  "src": "ours",
+  "tags": [
+   "reach",
+   "small"
+  ],
+  "act": "tiptoe",
+  "body": true,
+  "face": "tongue out, eyes up",
+  "cards": "look_up"
+ },
+ "headshake": {
+  "src": "ours",
+  "tags": [
+   "refuse"
+  ],
+  "act": "headshake",
+  "body": true,
+  "face": "eyes shut, mouth down",
+  "cards": "closed_annoyed"
+ },
+ "point": {
+  "src": "ours",
+  "tags": [
+   "accuse",
+   "direct"
+  ],
+  "act": "point",
+  "body": true,
+  "face": "one brow up, sneer",
+  "cards": "smug"
+ },
+ "pillow_hands": {
+  "src": "new",
+  "act": null,
+  "verb": "miss the bed",
+  "tags": [
+   "loss_of_bed",
+   "sleep",
+   "tired"
+  ],
+  "after": [
+   "temple_press",
+   "slump",
+   "head_tilt"
+  ],
+  "face": "eyes shut, then sad",
+  "recipe": {
+   "parts": {
+    "hand_a": {
+     "to": "cheek",
+     "dx": 0,
+     "dz": 0
+    },
+    "hand_b": {
+     "to": "cheek",
+     "dx": -0.75,
+     "dz": -0.06,
+     "delay": 1
+    },
+    "head": {
+     "tilt": -20,
+     "delay": 2
+    },
+    "torso": {
+     "tilt": -4,
+     "delay": 2
+    }
+   },
+   "attack": 6,
+   "release": 2
+  },
+  "why": "Both hands become a pillow under the cheek, then drop: he has no bed.",
+  "body": true,
+  "cards": "asleep>sad_tilt"
+ },
+ "empty_belly": {
+  "src": "new",
+  "act": null,
+  "verb": "feel the hunger",
+  "tags": [
+   "hunger",
+   "empty"
+  ],
+  "after": [
+   "belly_laugh",
+   "slump"
+  ],
+  "face": "eyes look down, mouth wobbles",
+  "recipe": {
+   "parts": {
+    "hand_a": {
+     "to": "belly",
+     "dx": 0,
+     "dz": 0.12,
+     "beat": {
+      "n": 2,
+      "period": 7,
+      "depth": 0.35
+     }
+    },
+    "head": {
+     "tilt": 6,
+     "dz": -0.05,
+     "delay": 2
+    },
+    "torso": {
+     "dz": -0.05
+    }
+   },
+   "attack": 5,
+   "release": 6
+  },
+  "why": "One hand circles the belly twice while the head sinks.",
+  "body": true,
+  "cards": "look_down>sad_tilt"
+ },
+ "tap_the_head": {
+  "src": "new",
+  "act": null,
+  "verb": "keep it in here",
+  "tags": [
+   "idea",
+   "secret",
+   "proud"
+  ],
+  "after": [
+   "temple_press",
+   "grin"
+  ],
+  "face": "smug grin, eyes to viewer",
+  "recipe": {
+   "parts": {
+    "hand_a": {
+     "to": "temple",
+     "dx": 0.12,
+     "dz": 0.05,
+     "beat": {
+      "n": 2,
+      "period": 6,
+      "depth": 0.0
+     }
+    },
+    "head": {
+     "tilt": -7,
+     "delay": 1
+    }
+   },
+   "attack": 5,
+   "release": 5
+  },
+  "why": "The free hand taps the temple: the recipe is in his head.",
+  "body": true,
+  "cards": "smug_grin"
+ },
+ "zip_it": {
+  "src": "new",
+  "act": null,
+  "verb": "guard the secret",
+  "tags": [
+   "secret",
+   "guard"
+  ],
+  "after": [
+   "hand_to_mouth",
+   "side_eye"
+  ],
+  "face": "side look, mouth small",
+  "recipe": {
+   "phases": [
+    {
+     "at": 0,
+     "parts": {
+      "hand_a": {
+       "to": "mouth",
+       "dx": -0.12,
+       "dz": 0
+      },
+      "head": {
+       "tilt": 6
+      },
+      "torso": {
+       "tilt": 5
+      }
+     }
+    },
+    {
+     "at": 9,
+     "parts": {
+      "hand_a": {
+       "to": "mouth",
+       "dx": 0.22,
+       "dz": 0
+      },
+      "head": {
+       "tilt": -6
+      },
+      "torso": {
+       "tilt": 5
+      }
+     }
+    }
+   ],
+   "attack": 4,
+   "release": 4
+  },
+  "why": "The hand draws a zip across the mouth while the eyes check the room.",
+  "body": true,
+  "cards": "side_eye"
+ },
+ "swallowed_laugh": {
+  "src": "new",
+  "act": null,
+  "verb": "choke the laugh back",
+  "tags": [
+   "comeuppance",
+   "never_again"
+  ],
+  "after": [
+   "laugh_bob",
+   "hand_to_mouth",
+   "deadpan"
+  ],
+  "face": "laugh starts, then flat stare",
+  "recipe": {
+   "phases": [
+    {
+     "at": 0,
+     "parts": {
+      "head": {
+       "tilt": -12,
+       "dz": 0.05
+      },
+      "torso": {
+       "tilt": -6,
+       "dz": 0.04
+      }
+     }
+    },
+    {
+     "at": 6,
+     "parts": {
+      "hand_a": {
+       "to": "mouth",
+       "dx": 0,
+       "dz": 0
+      },
+      "head": {
+       "tilt": 3,
+       "dz": -0.03
+      },
+      "torso": {
+       "dz": -0.02
+      }
+     }
+    }
+   ],
+   "attack": 3,
+   "release": 8
+  },
+  "why": "He starts the same belly laugh as before, catches himself, claps a hand over his mouth and goes flat. Pays off the first laugh.",
+  "body": true,
+  "cards": "laugh>deadpan"
+ },
+ "squint_and_pinch": {
+  "src": "new",
+  "act": null,
+  "verb": "judge the tart",
+  "tags": [
+   "inspect",
+   "verdict"
+  ],
+  "after": [
+   "lean_in",
+   "deadpan"
+  ],
+  "face": "one eye shut, then flat",
+  "recipe": {
+   "phases": [
+    {
+     "at": 0,
+     "parts": {
+      "torso": {
+       "tilt": 12
+      },
+      "head": {
+       "tilt": 8
+      },
+      "hand_a": {
+       "to": "chin",
+       "dx": 0,
+       "dz": 0
+      }
+     }
+    },
+    {
+     "at": 12,
+     "parts": {
+      "torso": {
+       "tilt": -3
+      },
+      "head": {
+       "tilt": 0
+      },
+      "hand_a": {
+       "to": "chest",
+       "dx": 0.3,
+       "dz": -0.1
+      }
+     }
+    }
+   ],
+   "attack": 5,
+   "release": 6
+  },
+  "why": "Leans in like an expert, hand on chin, then straightens for the one-word verdict.",
+  "body": true,
+  "cards": "squint>deadpan"
+ }
+}

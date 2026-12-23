@@ -1,0 +1,568 @@
+{
+ "fps": 30,
+ "cues": [
+  {
+   "at": "slammed",
+   "f0": 44,
+   "f1": 103,
+   "who": "soldier",
+   "act": "heave",
+   "move": "heave",
+   "target": "gate",
+   "max": 2
+  },
+  {
+   "at": "nothing",
+   "f0": 161,
+   "f1": 168,
+   "who": "monk",
+   "act": "shrug",
+   "move": "shrug",
+   "att": 9,
+   "rel": 6
+  },
+  {
+   "at": "no",
+   "f0": 281,
+   "f1": 287,
+   "who": "monk",
+   "act": "slump",
+   "move": "slump",
+   "att": 12,
+   "rel": 6
+  },
+  {
+   "at": "bed,",
+   "f0": 312,
+   "f1": 317,
+   "who": "monk",
+   "act": "move",
+   "move": "pillow_hands",
+   "att": 12,
+   "rel": 6,
+   "recipe": {
+    "parts": {
+     "hand_a": {
+      "to": "cheek",
+      "dx": 0,
+      "dz": 0
+     },
+     "hand_b": {
+      "to": "cheek",
+      "dx": -0.75,
+      "dz": -0.06,
+      "delay": 1
+     },
+     "head": {
+      "tilt": -20,
+      "delay": 2
+     },
+     "torso": {
+      "tilt": -4,
+      "delay": 2
+     }
+    },
+    "attack": 6,
+    "release": 2
+   }
+  },
+  {
+   "at": "soup.",
+   "f0": 339,
+   "f1": 353,
+   "who": "monk",
+   "act": "move",
+   "move": "empty_belly",
+   "att": 12,
+   "rel": 6,
+   "recipe": {
+    "parts": {
+     "hand_a": {
+      "to": "belly",
+      "dx": 0,
+      "dz": 0.12,
+      "beat": {
+       "n": 2,
+       "period": 7,
+       "depth": 0.35
+      }
+     },
+     "head": {
+      "tilt": 6,
+      "dz": -0.05,
+      "delay": 2
+     },
+     "torso": {
+      "dz": -0.05
+     }
+    },
+    "attack": 5,
+    "release": 6
+   }
+  },
+  {
+   "at": "thing",
+   "f0": 386,
+   "f1": 399,
+   "who": "monk",
+   "act": "move",
+   "move": "tap_the_head",
+   "att": 15,
+   "rel": 4,
+   "recipe": {
+    "parts": {
+     "hand_a": {
+      "to": "temple",
+      "dx": 0.12,
+      "dz": 0.05,
+      "beat": {
+       "n": 2,
+       "period": 6,
+       "depth": 0.0
+      }
+     },
+     "head": {
+      "tilt": -7,
+      "delay": 1
+     }
+    },
+    "attack": 5,
+    "release": 5
+   }
+  },
+  {
+   "at": "secret",
+   "f0": 413,
+   "f1": 429,
+   "who": "monk",
+   "act": "move",
+   "move": "zip_it",
+   "att": 9,
+   "rel": 6,
+   "recipe": {
+    "phases": [
+     {
+      "at": 0,
+      "parts": {
+       "hand_a": {
+        "to": "mouth",
+        "dx": -0.12,
+        "dz": 0
+       },
+       "head": {
+        "tilt": 6
+       },
+       "torso": {
+        "tilt": 5
+       }
+      }
+     },
+     {
+      "at": 9,
+      "parts": {
+       "hand_a": {
+        "to": "mouth",
+        "dx": 0.22,
+        "dz": 0
+       },
+       "head": {
+        "tilt": -6
+       },
+       "torso": {
+        "tilt": 5
+       }
+      }
+     }
+    ],
+    "attack": 4,
+    "release": 4
+   }
+  },
+  {
+   "at": "knocked,",
+   "f0": 536,
+   "f1": 543,
+   "who": "monk",
+   "act": "knock",
+   "move": "knock",
+   "target": "shopman",
+   "n_knocks": 3,
+   "min_hold": 10
+  },
+  {
+   "at": "bake.",
+   "f0": 577,
+   "f1": 590,
+   "who": "monk",
+   "act": "puff",
+   "move": "puff",
+   "att": 15,
+   "rel": 6
+  },
+  {
+   "at": "laughed",
+   "f0": 610,
+   "f1": 661,
+   "who": "shopman",
+   "act": "belly_laugh",
+   "move": "belly_laugh",
+   "gain": 1.2,
+   "min_hold": 40
+  },
+  {
+   "at": "Sweets?",
+   "f0": 680,
+   "f1": 693,
+   "who": "shopman",
+   "act": "point",
+   "move": "point",
+   "att": 9,
+   "rel": 6,
+   "target": "monk"
+  },
+  {
+   "at": "Nobody",
+   "f0": 725,
+   "f1": 752,
+   "who": "shopman",
+   "act": "headshake",
+   "move": "headshake",
+   "clip_f": 748
+  },
+  {
+   "at": "baked",
+   "f0": 775,
+   "f1": 782,
+   "who": "monk",
+   "act": "nod",
+   "move": "nod"
+  },
+  {
+   "at": "walked",
+   "f0": 970,
+   "f1": 977,
+   "who": "monk",
+   "act": "move",
+   "move": "present_prop",
+   "att": 9,
+   "rel": 6,
+   "recipe": {
+    "parts": {
+     "hand_a": {
+      "to": "out",
+      "dx": -0.25,
+      "dz": 0.15
+     },
+     "torso": {
+      "tilt": -4
+     }
+    }
+   }
+  },
+  {
+   "at": "look",
+   "f0": 1041,
+   "f1": 1060,
+   "who": "shopman",
+   "act": "move",
+   "move": "squint_and_pinch",
+   "att": 9,
+   "rel": 6,
+   "recipe": {
+    "phases": [
+     {
+      "at": 0,
+      "parts": {
+       "torso": {
+        "tilt": 12
+       },
+       "head": {
+        "tilt": 8
+       },
+       "hand_a": {
+        "to": "chin",
+        "dx": 0,
+        "dz": 0
+       }
+      }
+     },
+     {
+      "at": 12,
+      "parts": {
+       "torso": {
+        "tilt": -3
+       },
+       "head": {
+        "tilt": 0
+       },
+       "hand_a": {
+        "to": "chest",
+        "dx": 0.3,
+        "dz": -0.1
+       }
+      }
+     }
+    ],
+    "attack": 5,
+    "release": 6
+   },
+   "target": "monk"
+  },
+  {
+   "at": "bite",
+   "f0": 1143,
+   "f1": 1150,
+   "who": "boy",
+   "act": "startle",
+   "move": "startle",
+   "gain": 0.6
+  },
+  {
+   "at": "laughing.",
+   "f0": 1347,
+   "f1": 1354,
+   "who": "shopman",
+   "act": "slump",
+   "move": "slump",
+   "att": 9,
+   "rel": 6
+  },
+  {
+   "at": "big",
+   "f0": 1376,
+   "f1": 1389,
+   "who": "shopman",
+   "act": "hand_on_hip",
+   "move": "hand_on_hip",
+   "att": 15,
+   "rel": 6,
+   "clip_f": 1398
+  },
+  {
+   "at": "hid",
+   "f0": 1411,
+   "f1": 1418,
+   "who": "shopman",
+   "act": "sneak",
+   "move": "sneak",
+   "att": 9,
+   "rel": 6
+  },
+  {
+   "at": "never",
+   "f0": 1905,
+   "f1": 1924,
+   "who": "shopman",
+   "act": "move",
+   "move": "swallowed_laugh",
+   "att": 9,
+   "rel": 6,
+   "recipe": {
+    "phases": [
+     {
+      "at": 0,
+      "parts": {
+       "head": {
+        "tilt": -12,
+        "dz": 0.05
+       },
+       "torso": {
+        "tilt": -6,
+        "dz": 0.04
+       }
+      }
+     },
+     {
+      "at": 6,
+      "parts": {
+       "hand_a": {
+        "to": "mouth",
+        "dx": 0,
+        "dz": 0
+       },
+       "head": {
+        "tilt": 3,
+        "dz": -0.03
+       },
+       "torso": {
+        "dz": -0.02
+       }
+      }
+     }
+    ],
+    "attack": 3,
+    "release": 8
+   }
+  }
+ ],
+ "faces": [
+  {
+   "who": "soldier",
+   "f0": 35,
+   "f1": 103,
+   "face": "gritted teeth",
+   "cards": "angry_teeth",
+   "move": "heave"
+  },
+  {
+   "who": "monk",
+   "f0": 152,
+   "f1": 168,
+   "face": "flat mouth",
+   "cards": "hmm_curly",
+   "move": "shrug"
+  },
+  {
+   "who": "monk",
+   "f0": 272,
+   "f1": 287,
+   "face": "half lids, mouth down",
+   "cards": "sigh",
+   "move": "slump"
+  },
+  {
+   "who": "monk",
+   "f0": 303,
+   "f1": 317,
+   "face": "eyes shut, then sad",
+   "cards": "asleep>sad_tilt",
+   "move": "pillow_hands"
+  },
+  {
+   "who": "monk",
+   "f0": 330,
+   "f1": 353,
+   "face": "eyes look down, mouth wobbles",
+   "cards": "look_down>sad_tilt",
+   "move": "empty_belly"
+  },
+  {
+   "who": "monk",
+   "f0": 377,
+   "f1": 399,
+   "face": "smug grin, eyes to viewer",
+   "cards": "smug_grin",
+   "move": "tap_the_head"
+  },
+  {
+   "who": "monk",
+   "f0": 404,
+   "f1": 429,
+   "face": "side look, mouth small",
+   "cards": "side_eye",
+   "move": "zip_it"
+  },
+  {
+   "who": "monk",
+   "f0": 527,
+   "f1": 543,
+   "face": "hopeful, eyes up",
+   "cards": "eager",
+   "move": "knock"
+  },
+  {
+   "who": "monk",
+   "f0": 568,
+   "f1": 590,
+   "face": "proud grin",
+   "cards": "proud",
+   "move": "puff"
+  },
+  {
+   "who": "shopman",
+   "f0": 601,
+   "f1": 661,
+   "face": "laugh_squeeze held",
+   "cards": "laugh_squeeze",
+   "move": "belly_laugh"
+  },
+  {
+   "who": "monk",
+   "f0": 636,
+   "f1": 652,
+   "face": "flat stare",
+   "cards": "deadpan",
+   "move": "deadpan"
+  },
+  {
+   "who": "shopman",
+   "f0": 671,
+   "f1": 693,
+   "face": "one brow up, sneer",
+   "cards": "smug",
+   "move": "point"
+  },
+  {
+   "who": "shopman",
+   "f0": 716,
+   "f1": 752,
+   "face": "eyes shut, mouth down",
+   "cards": "closed_annoyed",
+   "move": "headshake"
+  },
+  {
+   "who": "monk",
+   "f0": 766,
+   "f1": 782,
+   "face": "lids lower",
+   "cards": "determined",
+   "move": "nod"
+  },
+  {
+   "who": "monk",
+   "f0": 961,
+   "f1": 977,
+   "face": "eyes to viewer",
+   "cards": "eager",
+   "move": "present_prop"
+  },
+  {
+   "who": "shopman",
+   "f0": 1032,
+   "f1": 1060,
+   "face": "one eye shut, then flat",
+   "cards": "squint>deadpan",
+   "move": "squint_and_pinch"
+  },
+  {
+   "who": "boy",
+   "f0": 1137,
+   "f1": 1150,
+   "face": "round eyes",
+   "cards": "startle",
+   "move": "startle"
+  },
+  {
+   "who": "shopman",
+   "f0": 1338,
+   "f1": 1354,
+   "face": "half lids, mouth down",
+   "cards": "sigh",
+   "move": "slump"
+  },
+  {
+   "who": "shopman",
+   "f0": 1367,
+   "f1": 1389,
+   "face": "one brow up",
+   "cards": "skeptical",
+   "move": "hand_on_hip"
+  },
+  {
+   "who": "shopman",
+   "f0": 1402,
+   "f1": 1418,
+   "face": "side look",
+   "cards": "side_eye",
+   "move": "sneak"
+  },
+  {
+   "who": "shopman",
+   "f0": 1896,
+   "f1": 1924,
+   "face": "laugh starts, then flat stare",
+   "cards": "laugh>deadpan",
+   "move": "swallowed_laugh"
+  }
+ ]
+}

@@ -1,0 +1,418 @@
+"""rig.py (videokit): one clean rig for the card characters, built from the drawings, nothing taken over from old blends.
+Head and body are flat drawings that always face the lens; arms and legs are round ink tubes with constant length; every frame is keyed.
+Light on the drawings is painted by one shared node group (set per shot with light()), so there is no noise and no black card.
+Floor shadows come from hidden solid bodies and from the tubes themselves.
+Units: metres of the set; an adult is about 1.30 high. A character's local +x is screen right, local -y points at the lens.
+Character angle (yaw): 0 front, 45/-45 three-quarter to screen right/left, 75/-75 side, 180 back."""
+import bpy, math, os, random, re, zlib
+from mathutils import Vector, Matrix
+CF = os.environ.get('CHARFIX', '/home/user/w/cf/charfix')
+KITS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards'), CF + '/kit_new', CF + '/kit_draft', CF + '/kit_lisbon', CF + '/kit_cast2', CF + '/views19']
+INK = (.028, .017, .022)
+VIEW = {0: ('F', '+000'), 45: ('QR', '+045'), -45: ('QL', '-045'), 75: ('PR', '+075'), -75: ('PL', '-075'), 180: ('B', '+180')}
+ARM, LEG, HIPDY, PIV, NECK, TUBE = .45, .575, -.055, .646, .352, .0142
+
+
+def sm(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
+
+
+def track(keys, f):
+    """eased value of [(frame, value[, 'lin'|'out'|'in'|'over'])]; the mode belongs to the move that ARRIVES at that key"""
+    if f <= keys[0][0]: return keys[0][1]
+    for k0, k1 in zip(keys, keys[1:]):
+        a, va, b, vb = k0[0], k0[1], k1[0], k1[1]
+        if f < b:
+            t = (f - a) / float(b - a); m = k1[2] if len(k1) > 2 else ''
+            u = t if m == 'lin' else 1 - (1 - t) ** 2.4 if m == 'out' else t ** 2.4 if m == 'in' else (1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2) if m == 'over' else sm(t)
+            return tuple(x + (y - x) * u for x, y in zip(va, vb)) if isinstance(va, (tuple, list)) else va + (vb - va) * u
+    return keys[-1][1]
+
+
+def step(keys, f):
+    v = keys[0][1]
+    for k in keys:
+        if f >= k[0]: v = k[1]
+    return v
+
+
+def coll(name, parent=None):
+    c = bpy.data.collections.get(name) or bpy.data.collections.new(name); p = parent or bpy.context.scene.collection
+    if c.name not in [x.name for x in p.children] and not any(c.name in [y.name for y in q.children] for q in bpy.data.collections): p.children.link(c)
+    return c
+
+
+def fcs(o, path, n=1):
+    ad = o.animation_data or o.animation_data_create()
+    if not ad.action: ad.action = bpy.data.actions.new(o.name)
+    return [ad.action.fcurves.find(path, index=i) or ad.action.fcurves.new(path, index=i) for i in range(n)]
+
+
+def put(fc, d, const=False):
+    """bulk keys {frame: value}; runs of one value are thinned to their ends"""
+    F = sorted(d); keep = [f for i, f in enumerate(F) if i in (0, len(F) - 1) or (abs(d[F[i - 1]] - d[f]) > 1e-6) or (not const and abs(d[F[i + 1]] - d[f]) > 1e-6)]
+    fc.keyframe_points.clear(); fc.keyframe_points.add(len(keep)); co = [x for f in keep for x in (f, d[f])]; fc.keyframe_points.foreach_set('co', co)
+    for k in fc.keyframe_points: k.interpolation = 'CONSTANT' if const else 'LINEAR'
+    fc.update()
+
+
+def keyxyz(o, path, d):
+    for i, c in enumerate(fcs(o, path, 3)): put(c, {f: v[i] for f, v in d.items()})
+
+
+def show(o, on, lo, hi):
+    """o renders on the frames in `on` only"""
+    d = {f: 0.0 if f in on else 1.0 for f in range(lo, hi)}; d[lo - 1] = 1.0; d[hi] = 1.0; put(fcs(o, 'hide_render')[0], d, True); o.hide_render = True
+
+
+# ---- painted light -------------------------------------------------------------------------------------------------------------------------
+def lightgroup():
+    g = bpy.data.node_groups.get('RK_LIGHT')
+    if g: return g
+    g = bpy.data.node_groups.new('RK_LIGHT', 'ShaderNodeTree'); N, L = g.nodes, g.links
+    I = g.interface; I.new_socket('Color', in_out='INPUT', socket_type='NodeSocketColor'); I.new_socket('Round', in_out='INPUT', socket_type='NodeSocketVector'); I.new_socket('Face', in_out='INPUT', socket_type='NodeSocketFloat')
+    I.new_socket('Color', in_out='OUTPUT', socket_type='NodeSocketColor'); gi, go = N.new('NodeGroupInput'), N.new('NodeGroupOutput')
+    def val(n, v): x = N.new('ShaderNodeValue'); x.name = n; x.outputs[0].default_value = v; return x.outputs[0]
+    def rgb(p, v):
+        c = N.new('ShaderNodeCombineColor')
+        for i, a in enumerate('RGB'): L.new(val(p + a, v[i]), c.inputs[i])
+        return c.outputs[0]
+    d = N.new('ShaderNodeCombineXYZ')
+    for i, (a, v) in enumerate((('X', -.6), ('Y', -.5), ('Z', .6))): L.new(val('L' + a, v), d.inputs[i])
+    vt = N.new('ShaderNodeVectorTransform'); vt.vector_type = 'NORMAL'; vt.convert_from, vt.convert_to = 'OBJECT', 'WORLD'; L.new(gi.outputs['Round'], vt.inputs[0])
+    nn, dn = N.new('ShaderNodeVectorMath'), N.new('ShaderNodeVectorMath'); nn.operation = dn.operation = 'NORMALIZE'; L.new(vt.outputs[0], nn.inputs[0]); L.new(d.outputs[0], dn.inputs[0])
+    dt = N.new('ShaderNodeVectorMath'); dt.operation = 'DOT_PRODUCT'; L.new(nn.outputs[0], dt.inputs[0]); L.new(dn.outputs[0], dt.inputs[1])
+    mr = N.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs['From Min'].default_value = -.55; mr.inputs['From Max'].default_value = .45; L.new(dt.outputs['Value'], mr.inputs[0])
+    lit, shB, shF = rgb('LIT', (1.04, 1.0, .95)), rgb('SHB', (.52, .53, .62)), rgb('SHF', (.74, .76, .85))
+    def mix(f, a, b, bl='MIX'):
+        m = N.new('ShaderNodeMix'); m.data_type = 'RGBA'; m.blend_type = bl
+        if isinstance(f, float): m.inputs[0].default_value = f
+        else: L.new(f, m.inputs[0])
+        L.new(a, m.inputs[6]); L.new(b, m.inputs[7]); return m.outputs[2]
+    sh = mix(gi.outputs['Face'], shB, shF); L.new(mix(1.0, gi.outputs['Color'], mix(mr.outputs[0], sh, lit), 'MULTIPLY'), go.inputs[0]); return g
+
+
+def light(f, d, lit=(1.04, 1.0, .95), body=(.52, .53, .62), face=(.74, .76, .85)):
+    """light on every character from frame f on: d = direction TOWARDS the lamp (world), colours multiply the drawing"""
+    g = lightgroup(); d = Vector(d).normalized()
+    for n, v in [('LX', d.x), ('LY', d.y), ('LZ', d.z)] + [(p + a, c[i]) for p, c in (('LIT', lit), ('SHB', body), ('SHF', face)) for i, a in enumerate('RGB')]:
+        s = g.nodes[n].outputs[0]; s.default_value = v; s.keyframe_insert('default_value', frame=f)
+    for fc in g.animation_data.action.fcurves:
+        for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
+
+
+def cardmat(path, face=0.0, gain=1.0, round_=(0, 0, 1, 1)):
+    if 'face2cards' in path: import facefix; path = facefix.clean(path)
+    if '_btop' in path: import facefix; path = facefix.hem(path)
+    n = 'RKC_' + os.path.basename(path); m = bpy.data.materials.get(n)
+    if m: return m
+    m = bpy.data.materials.new(n); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear()
+    tx = N.new('ShaderNodeTexImage'); im = bpy.data.images.load(path, check_existing=True); im.pack(); tx.image = im; tx.extension = 'CLIP'
+    tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeVectorMath'); mp.operation = 'SUBTRACT'; mp.inputs[1].default_value = (round_[0], 0, round_[1]); dv = N.new('ShaderNodeVectorMath'); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = (round_[2], 1, round_[3])
+    ad = N.new('ShaderNodeVectorMath'); ad.operation = 'ADD'; ad.inputs[1].default_value = (0, -.75, 0); L.new(tc.outputs['Object'], mp.inputs[0]); L.new(mp.outputs[0], dv.inputs[0]); L.new(dv.outputs[0], ad.inputs[0])
+    g = N.new('ShaderNodeGroup'); g.node_tree = lightgroup(); L.new(tx.outputs[0], g.inputs['Color']); L.new(ad.outputs[0], g.inputs['Round']); g.inputs['Face'].default_value = face
+    em = N.new('ShaderNodeEmission'); em.inputs[1].default_value = gain; L.new(g.outputs[0], em.inputs[0]); tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); out = N.new('ShaderNodeOutputMaterial')
+    L.new(tx.outputs[1], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0]); m.use_backface_culling = False; return m
+
+
+def flatmat(name, rgb, gain=1.0):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*rgb, 1); e.inputs[1].default_value = gain; o = N.new('ShaderNodeOutputMaterial'); L.new(e.outputs[0], o.inputs[0]); return m
+
+
+def quad(name, w, h, mat, c):
+    me = bpy.data.meshes.new(name); me.from_pydata([(-w / 2, 0, -h / 2), (w / 2, 0, -h / 2), (w / 2, 0, h / 2), (-w / 2, 0, h / 2)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new()
+    for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): uv.data[i].uv = q
+    me.materials.append(mat); o = bpy.data.objects.new(name, me); c.objects.link(o); noshadow(o); return o
+
+
+def noshadow(o): o.visible_shadow = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False
+
+
+def ball(name, c, sc):
+    me = bpy.data.meshes.new(name); import bmesh; bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=1); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); c.objects.link(o); o.scale = sc
+    o.visible_camera = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False; return o
+
+
+def find(sub, name):
+    for d in KITS:
+        p = os.path.join(d, sub, name)
+        if os.path.exists(p): return p
+    raise FileNotFoundError(name)
+
+
+ACT = []      # every baked person, for check.py
+
+
+class Hand(dict):
+    """hand positions per frame. Asking for a hand whose arm is hidden behind the body is a FLOATING PROP: reported when the blend is saved (HIDDEN)"""
+    LOG = {}
+
+    def __getitem__(s, f):
+        if f not in s.on: Hand.LOG.setdefault(s.tag, set()).add(f)
+        return dict.__getitem__(s, f)
+
+
+class Actor:
+    """a = Actor('scientist', head='baker3', body='extra3'); a.set(x=[...], ...); a.arm[1] = [...]; a.walk(...); a.bake(f0, f1, cam)
+    tracks: x y z lean(deg, + to screen right) hip(+-height) hx head(dx, dz, deg) yaw face size; arms per side 1 = screen right, -1 = screen left (front view)
+    arm key = (frame, spec[, frames the move takes]); specs: ('hang',) ('hip',) ('at', x, z) in body space ('w', fn(f)->world point) ('b', x, z) same as at, mirrored to the facing side"""
+    def __init__(s, name, head, body=None, size=1.0, girth=1.0, seed=None):
+        s.n, s.hk, s.bk, s.size, s.girth = name, head, body or head, size, girth; s.c = coll('CAST'); s.rnd = random.Random(zlib.crc32((name + str(seed or '')).encode()))
+        s.T = dict(x=[(0, 0.0)], y=[(0, 0.0)], z=[(0, 0.0)], lean=[(0, 0.0)], hip=[(0, 0.0)], hx=[(0, 0.0)], head=[(0, (0.0, 0.0, 0.0))], yaw=[(0, 0)], face=[(0, 'neutral')], turn=[(0, 0.0)])
+        s.arm = {1: [(0, ('hang',))], -1: [(0, ('hang',))]}; s.feet = {}; s.walks = []; s.far = []; s.span = None; s.breath = 1.0; s.warn = []; s.worn = []; s.blinks = True; s.rel = None; s.legpose = []; s.hand = {1: 'hand', -1: 'hand'}; s.nolegs = []; s.hats = []; s.plant = []
+        e = lambda n, p=None: s._empty(n, p); s.root = e('root'); s.lean = e('lean', s.root); s.hp = e('hp', s.lean); s.h = {k: e(f'h{k:+d}', s.lean) for k in (1, -1)}
+
+    def _empty(s, n, p):
+        o = bpy.data.objects.new(f'{s.n}_{n}', None); o.empty_display_size = .05; s.c.objects.link(o); o.parent = p; return o
+
+    def hat(s, png, w, z=.29, dx=0.0, tilt=0.0, stiff=.16, damp=.72, frames=None, y=-.016):
+        """a drawn hat that sits on the head and hops, tips and settles after the head (spring). w = width in metres of the card, z = height of its bottom edge over the neck"""
+        s.hats.append((png, w, z, dx, tilt, stiff, damp, frames, y)); return s
+
+    def bakehats(s, a, b, on):
+        for i, (png, w, z, dx, tilt, st, da, fr, yy) in enumerate(s.hats):
+            p = os.path.join(KITS[0], 'hats', png + '.png'); im = bpy.data.images.load(p, check_existing=True); h = w * im.size[1] / im.size[0]; o = quad(f'{s.n}_hat{i}_{png}', w, h, cardmat(p, 0.0, 1.0, (0, 0, w * .5, h * .7)), s.c); o.parent = s.hp; L, Ro = {}, {}; py = s.HM[a].translation.z; v = 0.0; u = 0.0; px = s.T['x']; q = 0.0; qv = 0.0; lx = track(px, a); vz0 = 0.0
+            for f in range(a, b):
+                nz = s.HM[f].translation.z; vz = nz - py; py = nz; jump = abs(vz) > .25; acc = 0.0 if jump else vz - vz0; vz0 = 0.0 if jump else vz; v = (v - acc) * da - st * u; u += v
+                if u < 0: u, v = 0.0, abs(v) * .35
+                x = track(px, f); dxv = x - lx; lx = x; qv = (qv - dxv * 60 * .12 - q * .10) * .80; q += qv; q = max(-9, min(9, q)); L[f] = (dx + s.hatoff[0], yy - i * .003, z + h / 2 + min(u, .10)); Ro[f] = (0, math.radians(tilt + q + u * 60), 0)
+            keyxyz(o, 'location', L); keyxyz(o, 'rotation_euler', Ro); vis = {f for f in on if fr is None or any(x <= f < y for x, y in fr)}; show(o, vis, a, b)
+
+    hatoff = (0.0, 0.0)
+
+    def set(s, **k): s.T.update(k); return s
+
+    hops, hopt = (), None
+
+    def hopat(s, f):
+        """hops = [(take-off frame, height, frames in the air)]: crouch, push-off, knees tucked in the air, soft landing. Returns lift, hip change, foot tuck"""
+        dz = dh = tk = 0.0; f = s.hopt(f) if s.hopt else f
+        for t, h, n in s.hops:
+            d = .035 + .30 * h; u = (f - t) / float(n)
+            if t - 7 <= f < t: dh = min(dh, -d * (sm((f - t + 7) / 4.) if f < t - 2 else 1 - .55 * (f - t + 3) / 3.))
+            elif 0 <= u < 1: dz = 4 * h * u * (1 - u); dh = .02 * (1 - u) * (u > 0); tk = (.05 + .28 * h) * math.sin(math.pi * u) ** 1.3
+            elif t + n <= f < t + n + 9: v = f - t - n; dh = min(dh, -d * (sm((v + 1.2) / 3.) if v < 3 else 1 - sm((v - 3) / 6.)))
+        return dz, dh, tk
+
+    def walk(s, f0, f1, per=8, lead=1, end=None): s.walks.append((f0, f1, per, lead, end or {})); return s
+
+    def talk(s, words, base, shapes='DOLTPDTO', every=4):
+        """mouth moves on [(f0, f1), ...] over the face `base`; closed between"""
+        F = s.T['face'] = list(s.T['face']); i = 0; own = all(os.path.exists(os.path.join(KITS[-3], 'face2cards', f'{s.hk}_h_{base}+t{c}@F.png')) for c in 'DO'); name = (lambda c: f'{base}+t{c}') if own else (lambda c: dict(D='talk_D', O='talk_o', L='talk_lens', T='talk_teeth', P='talk_pursed')[c])
+        for a, b in words:
+            f = a
+            while f < b: F.append((f, name(shapes[i % len(shapes)]))); i += 1; f += every + (i % 2)
+            F.append((b, base))
+        F.sort(key=lambda t: t[0]); return s
+
+    # feet -------------------------------------------------------------------------------------------------------------------------------------
+    def plan_feet(s, a):
+        P = {k: list(v) for k, v in s.feet.items()}; x0, y0 = track(s.T['x'], a), track(s.T['y'], a); v = step(s.T['yaw'], a)
+        for k in (1, -1): P.setdefault(k, []); P[k].insert(0, (a - 99, a - 98, x0 + k * .055 * s.size, y0))
+        for (w0, w1, per, lead, end) in s.walks:
+            for n in range(int(math.ceil((w1 - w0) / float(per))) + 1):
+                t = w0 + n * per; k = lead if n % 2 == 0 else -lead; at = min(w1, t + per * 1.35); last = t + per >= w1; X = w1 if last else at; x, y = track(s.T['x'], X), track(s.T['y'], X)
+                if last: x += end.get(k, k * .05)
+                P[k].append((t, min(t + per, w1 + 3), x, y))
+        for t in s.plant:
+            for k in P: P[k].append((t - 1, t, track(s.T['x'], t) + k * .055 * s.size, track(s.T['y'], t)))
+        for k in P: P[k].sort()
+        s.P = P
+
+    def foot(s, k, f):
+        pl = s.P[k]; cur = pl[0]
+        for st in pl:
+            if f >= st[1]: cur = st
+            elif f > st[0]:
+                u = (f - st[0]) / float(st[1] - st[0]); d = math.hypot(st[2] - cur[2], st[3] - cur[3]); e = sm(u); return cur[2] + (st[2] - cur[2]) * e, cur[3] + (st[3] - cur[3]) * e, min(.13, .035 + .22 * d) * math.sin(math.pi * u), u
+        return cur[2], cur[3], 0.0, None
+
+    # arms -------------------------------------------------------------------------------------------------------------------------------------
+    def shoulder(s, k, yaw):
+        g = s.girth
+        if yaw in (0, 180): return Vector((k * .100 * g, -.03 if yaw == 0 else -.028, .268))
+        nr = -1 if yaw > 0 else 1; fwd = 1 if yaw > 0 else -1; return Vector((-fwd * .058 * g, -.035, .272)) if k == nr else Vector((fwd * .085 * g, .03, .272))
+
+    def target(s, k, sp, f, yaw, S, W, cam):
+        t = sp[0]; fr = yaw in (0, 180); fwd = 1 if yaw > 0 else -1
+        if t == 'hang':
+            sw = 0.0
+            for (w0, w1, per, lead, end) in s.walks:
+                if w0 <= f <= w1: sw = -.15 * k * lead * math.cos((f - w0) / float(per) * math.pi) * (1 if yaw >= 0 else -1) * min(1, (f - w0) / 3., (w1 - f) / 4. + .3)
+            return Vector((S.x + k * (.075 + abs(sw) * .3), S.y, S.z - .325)) if fr else Vector((S.x + k * .035 + sw, S.y, S.z - .345 + abs(sw) * .25))
+        if t == 'hip': return Vector((S.x + k * .055, S.y, S.z - .235)) if fr else Vector((S.x + fwd * .04, S.y, S.z - .225))
+        if t == 'at': return Vector((sp[1], S.y, sp[2]))
+        if t == 'b': return Vector((sp[1] * (fwd if not fr else k), S.y, sp[2]))
+        if t == 'w':        # covers the world point for the lens, in the arm's own plane
+            inv = W.inverted(); c, p = inv @ cam, inv @ Vector(sp[1](f) if callable(sp[1]) else sp[1]); return c.lerp(p, (S.y - .012 - c.y) / (p.y - c.y))
+        raise ValueError(t)
+
+    def armpts(s, k, f, yaw, W, cam):
+        S = s.shoulder(k, yaw); ks = s.arm[k]; i = max([j for j, x in enumerate(ks) if x[0] <= f] or [0]); H = s.target(k, ks[i][1], f, yaw, S, W, cam)
+        if i + 1 < len(ks):
+            n = ks[i + 1]; d = n[2] if len(n) > 2 else min(9, n[0] - ks[i][0]); u = (f - (n[0] - d)) / float(d)
+            if u > 0:
+                u = sm(u); H1 = s.target(k, n[1], f, yaw, S, W, cam); a0, a1 = H - S, H1 - S; r = a0.length + (a1.length - a0.length) * u; q = a0.lerp(a1, u); y = q.y; H = S + (q.normalized() * (q.length * .45 + r * .55) if q.length > .02 else q); H.y = S.y + y
+        D = H - S; dist = math.hypot(D.x, D.z); mx = ARM * 1.12
+        if dist > mx: s.warn.append((f, 'arm', k, round(dist, 2))); H = S + D * (mx / dist); H.y = S.y + D.y; D = H - S; dist = mx
+        fr = yaw in (0, 180); nr = 0 if fr else (-1 if yaw > 0 else 1); out = Vector((k if fr else (-1 if yaw > 0 else 1) * .5, 0, -.9)); pr = Vector((-D.z, 0, D.x)).normalized() if dist > 1e-4 else Vector((k, 0, 0))
+        if nr and k == nr and D.z > -.12: out = Vector((0, 0, -1))
+        s.elb = pr.dot(out.normalized()); return s.elbow(S, D, H, pr, 1.0 if s.elb >= 0 else -1.0)
+
+    def elbow(s, S, D, H, pr, side):
+        sag = 0.0
+        for _ in range(90):
+            q1, q2 = S + D * .33 + pr * sag, S + D * .70 + pr * sag * .85
+            if (q1 - S).length + (q2 - q1).length + (H - q2).length >= ARM: break
+            sag += .003
+        return S, S + D * .33 + pr * sag * side, S + D * .70 + pr * sag * .85 * side, H
+
+    def sides(s, E):
+        """E = {frame: (how clearly the elbow points out, direction facing)}: one steady side per pose; a real change of side takes 7 frames, short flickers are dropped"""
+        out = {}; F = sorted(E); segs = []
+        for f in F:
+            if segs and segs[-1][-1] == f - 1 and E[f][1] == E[f - 1][1]: segs[-1].append(f)
+            else: segs.append([f])
+        for g in segs:
+            v = []; c = 1 if sum(E[f][0] for f in g[:8]) >= 0 else -1
+            for f in g:
+                if E[f][0] * c < -.35: c = -c
+                v.append(c)
+            R = []
+            for i, x in enumerate(v):
+                if R and R[-1][0] == x: R[-1][2] = i
+                else: R.append([x, i, i])
+            while len(R) > 1:
+                j = min(range(len(R)), key=lambda q: R[q][2] - R[q][1])
+                if R[j][2] - R[j][1] >= 13: break
+                n = R[j - 1] if j and (j == len(R) - 1 or R[j - 1][2] - R[j - 1][1] >= R[j + 1][2] - R[j + 1][1]) else R[j + 1]; R[j][0] = n[0]; Q = []
+                for r in R:
+                    if Q and Q[-1][0] == r[0]: Q[-1][2] = r[2]
+                    else: Q.append(r)
+                R = Q
+            w = [r[0] for r in R for _ in range(r[1], r[2] + 1)]
+            for i, f in enumerate(g): z = w[max(0, i - 3):i + 4]; out[f] = sum(z) / len(z)
+        return out
+
+    # bake -------------------------------------------------------------------------------------------------------------------------------------
+    def bake(s, a, b, cam):
+        """cam(f) -> world position of the lens on frame f"""
+        T = s.T; fr = range(a, b); s.a, s.b = a, b; s.plan_feet(a); R = s.rnd; p1, p2, w1, w2 = R.uniform(0, 6.28), R.uniform(0, 6.28), R.uniform(24, 31), R.uniform(37, 49); on = {f for f in fr if s.span is None or any(x <= f < y for x, y in s.span)}
+        rt, rr, ll, lr, hl, hr = {}, {}, {}, {}, {}, {}; H = {1: {}, -1: {}}; HA = {1: {}, -1: {}}; arms = {1: {}, -1: {}}; legs = {1: {}, -1: {}}; armon = {1: set(), -1: set()}; s.M = {}; s.HM = {}; s.HW = {1: Hand(), -1: Hand()}; prev = None; tuck = {}; RAW = {1: {}, -1: {}}
+        for k in (1, -1): s.HW[k].on, s.HW[k].tag = armon[k], (s.n if hasattr(s, 'n') else '?', k)
+        for f in fr:
+            C = Vector(cam(f)); x, y, z = track(T['x'], f), track(T['y'], f), track(T['z'], f); pos = Vector((x, y, z))
+            if s.rel: M0 = s.rel(f); pos = M0 @ pos
+            d = C - pos; ang = math.atan2(d.y, d.x) + math.pi / 2
+            if prev is not None: ang += 2 * math.pi * round((prev - ang) / (2 * math.pi))
+            prev = ang; bob = 0.0; yaw = step(T['yaw'], f)
+            for (w0, wE, per, lead, end) in s.walks:
+                if w0 <= f <= wE: bob += -.024 * math.cos(2 * math.pi * (f - w0) / float(per)) * min(1, (wE - f) / 4.) - .010
+            dz_, dh_, tuck[f] = s.hopat(f); pos.z += dz_; hz = track(T['hip'], f) + dh_ + s.breath * .004 * math.sin(6.283 * f / w1 + p1) + bob; le = track(T['lean'], f) + s.breath * .9 * math.sin(6.283 * f / w2 + p2); hd = track(T['head'], f)
+            rt[f] = tuple(pos); rr[f] = (0, 0, ang); ll[f] = (track(T['hx'], f), 0, PIV + hz); lr[f] = (0, math.radians(le), 0); hl[f] = (hd[0], 0, NECK + hd[1]); hr[f] = (0, math.radians(hd[2]), 0)
+            RM = Matrix.Translation(pos) @ Matrix.Rotation(ang, 4, 'Z') @ Matrix.Scale(s.size, 4) @ Matrix.Rotation(math.radians(track(T['turn'], f)), 4, 'Y'); W = RM @ Matrix.Translation(ll[f]) @ Matrix.Rotation(lr[f][1], 4, 'Y'); s.M[f] = W; s.HM[f] = W @ Matrix.Translation(hl[f]) @ Matrix.Rotation(hr[f][1], 4, 'Y')
+            nr = 0 if yaw in (0, 180) else (-1 if yaw > 0 else 1)
+            for k in (1, -1):
+                S, q1, q2, h = s.armpts(k, f, yaw, W, C); RAW[k][f] = (S, h, s.elb, yaw); H[k][f] = tuple(h); s.HW[k][f] = W @ h
+                if nr == 0 or k == nr or any(q == k and x0 <= f < x1 for q, x0, x1 in s.far): armon[k].add(f)
+            fwd = 0 if yaw in (0, 180) else (1 if yaw > 0 else -1); X = (RM.to_3x3() @ Vector((1, 0, 0))).normalized(); Yb = (RM.to_3x3() @ Vector((0, 1, 0))).normalized(); up = Vector((0, 0, 1)); g0 = pos.z + .016
+            lp = next((p for p in s.legpose if p[0] <= f < p[1]), None)
+            for k in (1, -1):
+                hipP = W @ Vector((k * (.048 if fwd == 0 else .026) * s.girth, .040 + (0 if k != nr else -.006), HIPDY)); LG0 = LEG * s.size
+                if lp:      # hand-set legs in body-root space: {side: (knee, ankle, toe direction)}
+                    kn, ank, td = lp[2][k]; kn, ank = RM @ Vector(kn), RM @ Vector(ank); t = ank + (RM.to_3x3() @ Vector(td)).normalized() * .085 * s.size
+                else:
+                    if s.rel: fx = pos + X * (k * .055 * s.size); fx, fy, h, u = fx.x, fx.y, 0.0, None
+                    else: fx, fy, h, u = s.foot(k, f)
+                    tx = fwd or k * .55; ank = Vector((fx, fy, g0 + h)) + Yb * (.040 if k != nr else .032); t = ank + X * tx * .085 * s.size + up * (-.03 * math.sin(math.pi * u) if u and u < .6 else .02 * math.sin(math.pi * u) if u else 0); t.z = max(t.z, g0)
+                    if tuck[f]: ank.z += tuck[f] * s.size; t = ank + X * tx * .07 * s.size - up * .05 * s.size * min(1, tuck[f] * 12)      # toes hang in the air
+                    elif u is None and ank.z < g0 + .001 and (hipP - ank).length > LG0 * 1.015: ank.z += min(.075 * s.size, (hipP - ank).length - LG0 * 1.015)      # up on the toes, not a longer leg
+                    d = ank - hipP; dl = d.length; LG = LG0 if fwd else min(LG0, dl * 1.012 + max(0.0, LG0 - dl - .015 * s.size) * .8); bend = .5 * math.sqrt(max(0.0, LG * LG - dl * dl)) if dl < LG else 0.0; sd = X * (fwd or k * .8); dn = d.normalized(); kn = hipP.lerp(ank, .5) + (sd - dn * sd.dot(dn)).normalized() * min(bend, .34)
+                    if dl > LG0 * 1.10: s.warn.append((f, 'leg', k, round(dl / LG0, 2)))
+                legs[k][f] = (hipP, hipP.lerp(kn, .72), kn, kn.lerp(ank, .28), ank, t)
+        for k in (1, -1):
+            sd = s.sides({f: v[2:] for f, v in RAW[k].items()})
+            for x0, x1, v_ in getattr(s, 'side', {}).get(k, ()): sd.update({f: v_ for f in sd if x0 <= f < x1})      # s.side = {arm: [(from, to, +1/-1)]} pins the elbow to one side
+            for f, (S, h, _, _) in RAW[k].items():
+                D = h - S; pr = Vector((-D.z, 0, D.x)); pr = pr.normalized() if pr.length > 1e-4 else Vector((k, 0, 0)); S, q1, q2, h = s.elbow(S, D, h, pr, sd[f]); arms[k][f] = [s.M[f] @ p for p in (S, q1, q2, h)]; e = h - q2; HA[k][f] = (0, math.atan2(-e.x, -e.z), 0)
+        keyxyz(s.root, 'location', rt); keyxyz(s.root, 'rotation_euler', rr); s.root.scale = (s.size,) * 3; keyxyz(s.lean, 'location', ll); keyxyz(s.lean, 'rotation_euler', lr); keyxyz(s.hp, 'location', hl); keyxyz(s.hp, 'rotation_euler', hr)
+        if len(T['turn']) > 1 or T['turn'][0][1]: keyxyz(s.root, 'rotation_euler', {f: (0, 0, rr[f][2]) for f in fr}); s.root.rotation_mode = 'YXZ'; put(fcs(s.root, 'rotation_euler', 3)[1], {f: math.radians(track(T['turn'], f)) for f in fr})
+        s.AP, s.LP, s.AON, s.on = arms, legs, armon, on; ACT.append(s)
+        s.cards(a, b, on, armon, H, HA); ink = flatmat('RK_ink', INK); lon = on - {f for x, y in s.nolegs for f in range(x, y)}
+        for k in (1, -1):
+            s.tube(f'arm{k:+d}', {f: arms[k][f] for f in fr}, TUBE, ink, armon[k] & on, a, b); s.tube(f'leg{k:+d}', {f: legs[k][f][:5] for f in fr}, TUBE, ink, lon, a, b); s.tube(f'foot{k:+d}', {f: legs[k][f][4:] for f in fr}, TUBE * 1.12, ink, lon, a, b, poly=True)
+        for n, p, loc, sc in (('SHb', s.lean, (0, 0, .13), (.125 * s.girth, .10, .20)), ('SHh', s.hp, (0, 0, .19), (.205, .18, .205))):
+            o = bpy.data.objects.get(f'{s.n}_{n}') or ball(f'{s.n}_{n}', s.c, sc); o.parent = p; o.location = loc; show(o, on, a, b)
+        s.bakehats(a, b, on)
+        for w in s.worn: w(s, a, b, on)
+        if s.warn: print('RIG WARN', s.n, s.warn[:8], len(s.warn))
+        return s
+
+    def tube(s, n, P, r, mat, on, a, b, poly=False):
+        n = f'{s.n}_{n}'; pts = next(iter(P.values())); cu = bpy.data.curves.new(n, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r * s.size; cu.bevel_resolution = 4; cu.use_fill_caps = True; cu.resolution_u = 10
+        sp = cu.splines.new('POLY' if poly else 'NURBS'); sp.points.add(len(pts) - 1)
+        if not poly: sp.order_u = 3; sp.use_endpoint_u = True
+        o = bpy.data.objects.new(n, cu); s.c.objects.link(o); cu.materials.append(mat); o.visible_diffuse = o.visible_glossy = False; cu.animation_data_create().action = bpy.data.actions.new(n + 'p')
+        for j in range(len(pts)):
+            sp.points[j].co = (*pts[j], 1)
+            for c in range(3): put(cu.animation_data.action.fcurves.new(f'splines[0].points[{j}].co', index=c), {f: P[f][j][c] for f in P})
+        show(o, on, a, b); return o
+
+    def cards(s, a, b, on, armon, H, HA):
+        V, B = {}, {}; nb = a + s.rnd.randint(18, 60)
+        F = {f: step(s.T['face'], f) for f in range(a, b)}
+        if s.blinks:        # a 4-frame blink every 2 to 4 s where the face has one drawn and no word is being spoken
+            while nb < b - 6:
+                k = F[nb]
+                if all(F[q] == k for q in range(nb - 3, nb + 7)) and '+' not in k and s.has(k + '+blink', F, nb):
+                    for q, x in ((0, '+blinkhalf'), (1, '+blink'), (2, '+blink'), (3, '+blinkhalf')): F[nb + q] = k + x
+                nb += s.rnd.randint(55, 115)
+        for f in range(a, b):
+            y = step(s.T['yaw'], f); v = VIEW[y]; V.setdefault((F[f] if y != 180 else 'back', v[0]), set()).add(f); B.setdefault(v[1], set()).add(f)
+        for (k, v), fs in V.items():
+            o = quad(f'{s.n}_d_{k}~{v}', .55, .55, cardmat(find('face2cards', f'{s.hk}_h_{k}@{v}.png'), 1.0, 1.0, (0, 0, .22, .22)), s.c); o.parent = s.hp; o.location = (0, -.012, .186); show(o, fs & on, a, b)
+        for v, fs in B.items():
+            o = quad(f'{s.n}_btop_y{v}', .80, 1.128, cardmat(find('bodycards', f'{s.bk}_btop_y{v}.png'), 0.0, 1.0, (0, .20, .15, .24)), s.c); o.parent = s.lean; o.location = (0, 0, -.075); o.scale = (s.girth, 1, 1); show(o, fs & on, a, b)
+        for k in (1, -1):
+            o = quad(f'{s.n}_hand{k:+d}', .226, .508, cardmat(find('bodycards', f'{s.bk}_{s.hand[k]}{"_L" if k < 0 else ""}.png'), 0.0), s.c); o.parent = s.h[k]; o.location = (0, 0, 0); q = s._empty(f'hr{k:+d}', s.h[k]); o.parent = q; o.location = (0, -.002, .148); keyxyz(s.h[k], 'location', H[k]); keyxyz(q, 'rotation_euler', HA[k]); show(o, armon[k] & on, a, b)
+
+    def has(s, k, F, f):
+        try: find('face2cards', f'{s.hk}_h_{k}@{VIEW[step(s.T["yaw"], f)][0]}.png'); return True
+        except FileNotFoundError: return False
+
+
+def hold(o, a, b, fn):
+    """key a prop on every frame: fn(f) -> world matrix"""
+    o.rotation_mode = 'QUATERNION'; L, Q, S, p = {}, {}, {}, None
+    for f in range(a, b):
+        l, q, s = fn(f).decompose()
+        if p and p.dot(q) < 0: q = -q
+        L[f], Q[f], S[f], p = l, q, s, q
+    keyxyz(o, 'location', L); keyxyz(o, 'scale', S)
+    for i, c in enumerate(fcs(o, 'rotation_quaternion', 4)): put(c, {f: q[i] for f, q in Q.items()})
+
+
+class Cam:
+    """one camera with cuts: shot(f0, f1, [(frame, position, look-at, lens), ...]); shots without keys at the seams are plain cuts"""
+    def __init__(s): s.sh = []
+    def shot(s, a, b, keys, roll=None): s.sh.append((a, b, keys, roll)); return s
+    def at(s, f):
+        S = next((x for x in s.sh if x[0] <= f < x[1]), s.sh[-1] if f >= s.sh[-1][1] else s.sh[0]); K = S[2]; g = lambda i: track([(k[0], k[i]) + tuple(k[4:5]) for k in K], f); return Vector(g(1)), Vector(g(2)), g(3)
+    def pos(s, f): return s.at(f)[0]
+    def bake(s, name='CAM'):
+        cd = bpy.data.cameras.new(name); cd.sensor_width = 36; cd.sensor_fit = 'AUTO'; cd.clip_start = .02; cd.clip_end = 3000; o = bpy.data.objects.new(name, cd); bpy.context.scene.collection.objects.link(o); bpy.context.scene.camera = o; o.rotation_mode = 'QUATERNION'; L, Q, Z = {}, {}, {}; p = None
+        for a, b, K, roll in s.sh:
+            for f in range(a, b):
+                P, A, z = s.at(f); q = (A - P).to_track_quat('-Z', 'Y')
+                if roll: q = q @ Matrix.Rotation(math.radians(track(roll, f)), 3, 'Z').to_quaternion()
+                if p and p.dot(q) < 0: q = -q
+                L[f], Q[f], Z[f], p = P, q, z, q
+        keyxyz(o, 'location', L)
+        for i, c in enumerate(fcs(o, 'rotation_quaternion', 4)): put(c, {f: q[i] for f, q in Q.items()})
+        put(fcs(cd, 'lens')[0], Z); s.o = o; return o
+
+
+def scene(f0, f1, res=(1080, 1920), spp=16):
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.render.fps = 30; sc.frame_start, sc.frame_end = f0, f1 - 1; sc.render.resolution_x, sc.render.resolution_y = res; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'
+    c = sc.cycles; c.samples = spp; c.use_denoising = True; c.max_bounces = 5; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transparent_max_bounces = 48; c.use_light_tree = False; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; sc.render.use_persistent_data = True; return sc

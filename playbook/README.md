@@ -1,0 +1,1 @@
+Start with [PLAYBOOK.md](PLAYBOOK.md). Always the newest version of this branch. `kit/` is copied by `sync.sh media` from the builders' branches (commits in `kit/PINS_media.tsv`): change a tool in its own branch, sync, run `test_release.sh` and one real scene, commit.

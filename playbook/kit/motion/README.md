@@ -1,0 +1,35 @@
+# Track M (mock run Dec 19 2026): walk phase, never idle, whole-body motion, hand-prop contact, prop shots
+Owner fixes 3, 9, 11, 12, 13 + owner note 22:35Z (no fixed pattern: every character moves its own way).
+Pipeline (cloud: pip bpy==4.2.0 on python3.11; PC: Blender 4.2 -b X.blend -P script -- args):
+1. `motionprobe.py -- PROBE.json [SHOTS=]` dumps every rig part per frame (root, hips, head, shoulders, hands, walk feet, cards).
+2. Checks (pure python, seconds):
+   - `walkphase.py PROBE.json` (fix 3) arm swing must not follow its own leg; Rick 5/5 traced walks pass (#04 #10 #12 #22 #24).
+   - `bodymotion.py PROBE.json` (fixes 9, 11 + REPEATCHECK) idle runs, upper/lower body corr, upper-only share, repeated canned beats.
+   - `blcollide.py --contacts` (fix 12, extends rule 708 tool) + `handprop.py contacts.json` SLIP/SLIDE/POP/THROUGH/SNAPGRAB/SNAPREL.
+   - `propshots.py shotplan.json|csv` (fix 13) every prop action / insert cites a measured Rick example (`rick_propshots.json`).
+3. Fix passes (bpy): `walkphase_fix.py -- PROBE.json OUT.blend`, `bodyfix.py -- PROBE.json OUT.blend [contacts.json]` (per-character
+   seeded profiles, hands in contact world-locked). Order: after walkrig/walkarms/heldprop, before snaphold, grips and headpass fit.
+4. `contactevents.py PROBE.json contacts.json OUT.json` -> track A audio events (step/grab/release).
+5. `stillstrip.py` before/after stills (FOLLOW=char gives a labelled CHECK camera).
+Thresholds marked INFERRED are replaced by track Q's Rick bands (Q3, Q5, Q9a/b) before they gate.
+
+## Limb and movement checks (owner's notes of Dec 22 02:31Z), one command: `limbchecks.sh X.blend CONTACTS.json [OUTDIR]`
+- `armlayer.py` far arm behind the body, near arm in front, nothing half in and half out; `armjump.py` one-frame jumps, morphs, blinks, both arms bent the same way.
+- `movecheck.py` wholebody, armswing, selfmove, bracecheck, gripcheck, footlevel, walkbounce, looseparts (one read of the blend; `--only a,b`).
+- `facedir.py` face, coat front and toes of a turned body point the same way as the camera sees them (mirrored coat or leg cards). A look over the shoulder: contacts `{kind: lookback, char, f0, f1}`.
+- `headjoin.py` every head touches its coat, every frame, as the camera sees it. The fix for a loose head is charfix/bl_headseat.py (8lsacm).
+- `insertcheck.py` key in keyhole: position, turn, size, shape; `twohandcheck.py` one hand per job.
+- Owner's second round, Dec 22 19:13Z (issue rows 56-65): `hipover.py` legs and body one piece; `propclip.py` props and hands go through nothing (scene `clip_ok` waives one clip: a, b, who, frames, why); `curbfeet.py` shoes on the ground, not in the kerb;
+  `handrules.py` things held where a person holds them (scene `grip` names the spot), no arm resting on the chest or sticking out without a job, no key left in the lock (contact `"left": "why"` allows it);
+  `planneeds.py` the clothes, props and marks every action needs, the same from shot to shot, and one new detail per shot. Each new video writes its own table like `needs_lisbon.json`; a builder names his detail in scene `details`.
+- Owner Dec 22 20:43Z and 20:47Z (rows 66, 67): `stepcheck.py` an action shows all its steps in order (key: in the lock, turned, the lock reacts, out). Each new video lists its actions like `steps_lisbon.json` (or scene `gate_steps`); a key, lock, lid or door that moves without a listed action fails.
+  `legtop.py` the openings the legs come out of stay the same on every frame. It runs `hipsocket.py --check` (queue builder) and `hem_clean.py --check` (Q) plus its own flip measurement. Repair: `hipsocket.py OUT.blend`, then `hem_clean.py IN.blend OUT.blend`; both repairs together pass on S12-S13. Seated person: contacts kind `legfront`.
+- Owner Dec 22 21:30Z and 21:31Z (rows 68, 69): `propfly.py` a loose prop that pops, is thrown or drops strains first, starts fast, is pulled down evenly, turns, bounces lower each time and settles where we see it (list `flights` in the same table as stepcheck).
+  `jumpstep.py` nobody jumps on straight knees, changes place without steps, or grows longer legs. Painted leg cards have no knee, so a jump needs the walk or acting legs. Carried or falling: contacts kind `legsok`.
+- Independent verifier, Dec 22 21:44Z (row 70): `seecheck.py` draws people and loose things into a small picture on every frame and fails a prop in the air with no hand on it, a prop or arm that is there from one frame to the next, a prop through a sleeve, a held prop sunk behind its own sleeve, a prop or somebody's arm over a face, a moustache on and off.
+  Waive in the table's `see_ok` (kind, thing, who, frames, why). `scene_starts` in the same table = first frame of each scene, so a blend between scenes is no jump. It needs the contacts to call a held prop sunk; without them it prints a NOTE. Not tested: hair, hats, glasses, clothes that change. About .2 s a frame; FR="100 200" runs only those frames.
+  `waivercheck.py` (mvp-bridge checks/) no gate line is waived without a name, frames and a reason.
+- They read the evaluated scene through the camera (`rigread.py`). They cannot run on a Rick video: limits come from his measured numbers where the header says so, the rest are set by eye.
+- Contacts they need: every hand that holds, pushes or pulls something is an event {shot, char, hand, prop, grab, release, kind}. Extras: `"far": true` (a far arm that must show in a push),
+  `"light": true` (a push without body weight), `"into": name` (a hand working inside something), kind `"pull"` (the hand must be on the handle).
+- FAIL = seen on screen. NOT RUN = nothing of that kind in the blend, or a person the checks could not read. Neither is a pass.

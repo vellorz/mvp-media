@@ -1,0 +1,1 @@
+cd /home/user/tools/mockrun-2026-12-19/audio/rickaudio; P=/home/user/bpyenv/bin/python; $P audiogate.py $1 2>&1 | tail -30 & $P premium.py x $1/mix.wav > /tmp/prem.txt 2>&1; wait; tail -30 /tmp/prem.txt

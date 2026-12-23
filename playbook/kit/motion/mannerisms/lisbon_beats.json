@@ -1,0 +1,283 @@
+{
+ "video": "Lisbon custard tart",
+ "rows": [
+  {
+   "line": "soldiers slammed the big monastery gate shut",
+   "who": "soldier",
+   "at": "slammed",
+   "meaning": "effort",
+   "emotion": "effort",
+   "move": "heave",
+   "object": "gate",
+   "target": "gate",
+   "keep": {
+    "max": 2,
+    "to": "shut,"
+   }
+  },
+  {
+   "line": "left in the street with nothing but a wooden spoon",
+   "who": "monk",
+   "at": "nothing",
+   "meaning": "defeat",
+   "emotion": "puzzled",
+   "move": "shrug",
+   "object": "wooden spoon"
+  },
+  {
+   "line": "The country had closed every monastery",
+   "who": "monk",
+   "at": "country",
+   "meaning": "setup",
+   "emotion": "calm",
+   "rest": "the picture carries it; the next line needs a still start"
+  },
+  {
+   "line": "he had no home",
+   "who": "monk",
+   "at": "no",
+   "meaning": "defeat",
+   "emotion": "tired",
+   "move": "slump",
+   "hold": 6
+  },
+  {
+   "line": "no bed",
+   "who": "monk",
+   "at": "bed,",
+   "meaning": "defeat",
+   "emotion": "tired",
+   "move": "pillow_hands",
+   "object": "bed",
+   "relation": "added_gag",
+   "hold": 5
+  },
+  {
+   "line": "and no soup",
+   "who": "monk",
+   "at": "soup.",
+   "meaning": "defeat",
+   "emotion": "tired",
+   "move": "empty_belly",
+   "object": "soup",
+   "relation": "added_gag",
+   "hold": 14
+  },
+  {
+   "line": "But he still had one thing in his head",
+   "who": "monk",
+   "at": "thing",
+   "meaning": "reveal",
+   "emotion": "pride",
+   "move": "tap_the_head",
+   "object": "head"
+  },
+  {
+   "line": "a secret recipe only the monks knew",
+   "who": "monk",
+   "at": "secret",
+   "meaning": "scheme",
+   "emotion": "calm",
+   "move": "zip_it",
+   "object": "secret",
+   "relation": "reaction"
+  },
+  {
+   "line": "So he walked to the sugar shop by the river",
+   "who": "monk",
+   "at": "walked",
+   "meaning": "setup",
+   "emotion": "calm",
+   "rest": "he is walking; the walk is the acting"
+  },
+  {
+   "line": "knocked",
+   "who": "monk",
+   "at": "knocked,",
+   "meaning": "decision",
+   "emotion": "effort",
+   "move": "knock",
+   "target": "shopman",
+   "keep": {
+    "n_knocks": 3,
+    "min_hold": 10
+   }
+  },
+  {
+   "line": "and said, I can bake",
+   "who": "monk",
+   "at": "bake.",
+   "meaning": "boast",
+   "emotion": "pride",
+   "move": "puff"
+  },
+  {
+   "line": "The shop man laughed so hard his belly shook",
+   "who": "shopman",
+   "at": "laughed",
+   "meaning": "joke_or_mockery",
+   "emotion": "mockery",
+   "move": "belly_laugh",
+   "object": "belly",
+   "keep": {
+    "to": "shook.",
+    "gain": 1.2,
+    "min_hold": 40
+   }
+  },
+  {
+   "line": "(the monk while he is laughed at)",
+   "who": "monk",
+   "at": "belly",
+   "meaning": "joke_or_mockery",
+   "emotion": "calm",
+   "move": "deadpan",
+   "relation": "reaction",
+   "role": "listener"
+  },
+  {
+   "line": "Sweets? From a monk?",
+   "who": "shopman",
+   "at": "Sweets?",
+   "meaning": "joke_or_mockery",
+   "emotion": "mockery",
+   "move": "point",
+   "target": "monk"
+  },
+  {
+   "line": "Nobody will buy that",
+   "who": "shopman",
+   "at": "Nobody",
+   "meaning": "refusal_or_order",
+   "emotion": "mockery",
+   "move": "headshake",
+   "keep": {
+    "to": "that.",
+    "clip_f": 748
+   }
+  },
+  {
+   "line": "The monk baked anyway",
+   "who": "monk",
+   "at": "baked",
+   "meaning": "decision",
+   "emotion": "effort",
+   "move": "nod"
+  },
+  {
+   "line": "tiny cups of crispy pastry with yellow cream",
+   "who": "monk",
+   "at": "tiny",
+   "meaning": "explanation",
+   "emotion": "calm",
+   "rest": "close-up of the tart: hands and prop only"
+  },
+  {
+   "line": "people walked right past",
+   "who": "monk",
+   "at": "walked",
+   "meaning": "waiting",
+   "emotion": "puzzled",
+   "move": "present_prop",
+   "n": 2,
+   "object": "tart",
+   "relation": "contrast"
+  },
+  {
+   "line": "the shop man took one look and said, burnt",
+   "who": "shopman",
+   "at": "look",
+   "meaning": "refusal_or_order",
+   "emotion": "calm",
+   "move": "squint_and_pinch",
+   "target": "monk",
+   "object": "tart"
+  },
+  {
+   "line": "a little boy took one bite",
+   "who": "boy",
+   "at": "bite",
+   "meaning": "reveal",
+   "emotion": "shock",
+   "move": "startle",
+   "keep": {
+    "gain": 0.6
+   },
+   "object": "tart"
+  },
+  {
+   "line": "ran home to fetch his whole family",
+   "who": "boy",
+   "at": "ran",
+   "meaning": "win",
+   "emotion": "joy",
+   "rest": "he is running; the run is the acting"
+  },
+  {
+   "line": "the line went out the door and down the street",
+   "who": "shopman",
+   "at": "line",
+   "meaning": "win",
+   "emotion": "shock",
+   "rest": "camera shot of the queue"
+  },
+  {
+   "line": "and the shop man stopped laughing",
+   "who": "shopman",
+   "at": "laughing.",
+   "meaning": "defeat",
+   "emotion": "calm",
+   "move": "slump",
+   "relation": "reaction"
+  },
+  {
+   "line": "He built big hot ovens",
+   "who": "shopman",
+   "at": "big",
+   "meaning": "boast",
+   "emotion": "pride",
+   "move": "hand_on_hip",
+   "n": 2,
+   "object": "ovens",
+   "keep": {
+    "clip_f": 1398
+   }
+  },
+  {
+   "line": "and hid the recipe in a locked room",
+   "who": "shopman",
+   "at": "hid",
+   "meaning": "scheme",
+   "emotion": "calm",
+   "move": "sneak",
+   "object": "recipe"
+  },
+  {
+   "line": "where only a few bakers were allowed",
+   "who": "shopman",
+   "at": "few",
+   "meaning": "refusal_or_order",
+   "emotion": "calm",
+   "rest": "a sign and the stopped baker carry the joke"
+  },
+  {
+   "line": "Almost 200 years later",
+   "who": "monk",
+   "at": "years",
+   "meaning": "setup",
+   "emotion": "calm",
+   "rest": "poster shot: nothing moves in front of the poster"
+  },
+  {
+   "line": "And the shop man never laughed at a monk again",
+   "who": "shopman",
+   "at": "never",
+   "meaning": "defeat",
+   "emotion": "mockery",
+   "move": "swallowed_laugh",
+   "n": 2,
+   "relation": "added_gag",
+   "callback": true
+  }
+ ]
+}

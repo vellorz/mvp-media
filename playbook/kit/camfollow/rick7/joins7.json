@@ -1,0 +1,156 @@
+{
+ "doc": "plain cuts by cutrate.py, each looked at; blends = cross-fades read by eye off frame strips (a few may be missed)",
+ "videos": {
+  "04_Mz72MuPgnGY.mp4": {
+   "cuts": [],
+   "per_min": 0.0,
+   "seconds": 64.6,
+   "verdict": "PASS",
+   "blends": [
+    566,
+    898,
+    1101,
+    1284,
+    1575
+   ],
+   "blends_per_min": 4.6
+  },
+  "10_GM9UKnZ6JFw.mp4": {
+   "cuts": [],
+   "per_min": 0.0,
+   "seconds": 59.5,
+   "verdict": "PASS",
+   "blends": [
+    300,
+    519,
+    569,
+    713,
+    1239,
+    1390,
+    1439,
+    1470,
+    1576
+   ],
+   "blends_per_min": 9.1
+  },
+  "12_0m6G8pDtzNs.mp4": {
+   "cuts": [],
+   "per_min": 0.0,
+   "seconds": 60.5,
+   "verdict": "PASS",
+   "blends": [
+    287,
+    413,
+    484,
+    524,
+    577,
+    603,
+    645,
+    773,
+    860,
+    1002,
+    1278,
+    1358,
+    1428
+   ],
+   "blends_per_min": 12.9
+  },
+  "22_i4hYq1oSXTg.mp4": {
+   "cuts": [],
+   "per_min": 0.0,
+   "seconds": 66.8,
+   "verdict": "PASS",
+   "blends": [
+    143,
+    1105,
+    1172,
+    1303,
+    1354,
+    1407,
+    1453,
+    1525,
+    1760,
+    1811
+   ],
+   "blends_per_min": 9.0
+  },
+  "24_aD73kaL_PtY.mp4": {
+   "cuts": [
+    687,
+    732,
+    815,
+    860,
+    938,
+    1069,
+    1122,
+    1206,
+    1369,
+    1473,
+    1552,
+    1638,
+    1754
+   ],
+   "per_min": 13.1,
+   "seconds": 59.4,
+   "verdict": "WARN",
+   "blends": [
+    285,
+    365,
+    519
+   ],
+   "blends_per_min": 3.0
+  },
+  "34_uvpU0esVoKc.mp4": {
+   "cuts": [
+    176,
+    1249
+   ],
+   "per_min": 1.8,
+   "seconds": 66.7,
+   "verdict": "PASS",
+   "blends": [
+    295,
+    500,
+    752,
+    960,
+    1040
+   ],
+   "blends_per_min": 4.5
+  },
+  "35_fRiuArwaa5E.mp4": {
+   "cuts": [
+    810,
+    839,
+    874,
+    969
+   ],
+   "per_min": 4.0,
+   "seconds": 60.2,
+   "verdict": "PASS",
+   "blends": [
+    549,
+    606,
+    774,
+    1212,
+    1308,
+    1339,
+    1363,
+    1475,
+    1524,
+    1565,
+    1617
+   ],
+   "blends_per_min": 11.0
+  }
+ },
+ "travel_frames_p10_50_90": [
+  1,
+  21,
+  40
+ ],
+ "blend_frames_p10_50_90": [
+  3,
+  4,
+  5
+ ]
+}

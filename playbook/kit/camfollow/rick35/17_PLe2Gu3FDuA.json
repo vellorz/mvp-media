@@ -1,0 +1,172 @@
+{
+ "video": "D:\\AI\\rick-reference\\17_PLe2Gu3FDuA.mp4",
+ "frames": 1350,
+ "fps": 30.00066668148181,
+ "shots": 2,
+ "moving_pct": 74.0,
+ "shot_motion_med": 8.39,
+ "shot_moving_share": 1.0,
+ "crash_zooms": 7,
+ "crash_zooms/min": 9.3,
+ "travel_events": 8,
+ "travel_events/min": 10.7,
+ "follow_share": 0.75,
+ "follow_ratio_med": 0.52,
+ "crash_events": [
+  [
+   260,
+   304,
+   -164.37951383910834
+  ],
+  [
+   361,
+   404,
+   145.72796280614827
+  ],
+  [
+   624,
+   665,
+   -152.986233309165
+  ],
+  [
+   761,
+   767,
+   10.487242449678359
+  ],
+  [
+   1121,
+   1128,
+   23.40305000354701
+  ],
+  [
+   1137,
+   1147,
+   11.976833756711667
+  ],
+  [
+   1158,
+   1159,
+   -5.383557775374825
+  ]
+ ],
+ "travel": [
+  {
+   "f0": 202,
+   "f1": 223,
+   "subject_travel_px": 175.5,
+   "dir": [
+    -1.0,
+    -0.04
+   ],
+   "cam_along_px": 798.8,
+   "zoom_pct": 14.9,
+   "ratio": 4.55,
+   "follow": true
+  },
+  {
+   "f0": 272,
+   "f1": 347,
+   "subject_travel_px": 994.6,
+   "dir": [
+    0.06,
+    -1.0
+   ],
+   "cam_along_px": 238.3,
+   "zoom_pct": -181.6,
+   "ratio": 0.24,
+   "follow": true
+  },
+  {
+   "f0": 448,
+   "f1": 483,
+   "subject_travel_px": 218.5,
+   "dir": [
+    0.99,
+    0.11
+   ],
+   "cam_along_px": 202.5,
+   "zoom_pct": -6.1,
+   "ratio": 0.93,
+   "follow": true
+  },
+  {
+   "f0": 533,
+   "f1": 553,
+   "subject_travel_px": 386.9,
+   "dir": [
+    1.0,
+    0.04
+   ],
+   "cam_along_px": -0.9,
+   "zoom_pct": 1.1,
+   "ratio": -0.0,
+   "follow": false
+  },
+  {
+   "f0": 650,
+   "f1": 710,
+   "subject_travel_px": 265.6,
+   "dir": [
+    0.18,
+    -0.98
+   ],
+   "cam_along_px": 210.7,
+   "zoom_pct": -92.7,
+   "ratio": 0.79,
+   "follow": true
+  },
+  {
+   "f0": 1063,
+   "f1": 1072,
+   "subject_travel_px": 334.1,
+   "dir": [
+    0.6,
+    0.8
+   ],
+   "cam_along_px": -1.4,
+   "zoom_pct": 1.5,
+   "ratio": -0.0,
+   "follow": false
+  },
+  {
+   "f0": 1135,
+   "f1": 1145,
+   "subject_travel_px": 264.0,
+   "dir": [
+    0.88,
+    -0.47
+   ],
+   "cam_along_px": 28.9,
+   "zoom_pct": 21.0,
+   "ratio": 0.11,
+   "follow": true
+  },
+  {
+   "f0": 1232,
+   "f1": 1250,
+   "subject_travel_px": 197.2,
+   "dir": [
+    1.0,
+    0.01
+   ],
+   "cam_along_px": 385.8,
+   "zoom_pct": -0.6,
+   "ratio": 1.96,
+   "follow": true
+  }
+ ],
+ "shot_list": [
+  {
+   "f0": 1,
+   "f1": 839,
+   "mean_speed": 10.76,
+   "moving": 0.79
+  },
+  {
+   "f0": 840,
+   "f1": 1349,
+   "mean_speed": 6.02,
+   "moving": 0.66
+  }
+ ]
+}

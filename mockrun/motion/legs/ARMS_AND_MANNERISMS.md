@@ -47,12 +47,12 @@ startled, oh_really, furious, wave_off, take_cover) that start arm, body, head, 
     then gripfix --front, hem_clean, shadowfix_legs.py if the blend has no shadows yet, checks
 
 Which mannerism fits which line: `mannerplan.py suggest` (track M) and `Q15/MANNERISM_RULES.md`. Put "at" on the word.
-The eight are building blocks. Invent more by adding a line to MAN: 2-3 parts, one carries the size (mannerisms/METHOD.md B).
+The nine are building blocks. Invent more by adding a line to MAN: 2-3 parts, one carries the size (mannerisms/METHOD.md B).
 Rick's sizes for things we changed: arm height and width come from Q22 and the frames above; head and body angles (3-9 degrees) are INFERRED from the pictures.
 
 ## 4. Tests and limits (Dec 22)
-- S13, the shop man, scene frozen on f1030 and the eight mannerisms, the duck and the hop played one after another: every frame looked at. Arm length constant, no elbow flips, feet planted,
-  leg shadows there. Sample: /mnt/project-files/mock-run-2026-12-19/motion/final/arm_and_mannerism_sample.mp4. Because the scene is frozen, breathing and idle motion are missing in it.
+- S13, the shop man, scene frozen on f1030 and the nine mannerisms and the hop played one after another (405 frames, second version): every frame of the moves looked at. Arm length constant, no elbow flips, feet planted,
+  leg shadows there. Sample: /mnt/project-files/mock-run-2026-12-19/motion/final/arm_and_mannerism_sample.mp4. The scene is frozen there; breathing was added by hand for the sample.
 - S13 as it really plays, "bend" while he takes the tart: hand on the tray 0 mm off, tart arrives at the mouth (LEG_AND_LIMB_RULES.md section 3).
 - S23, the baker, front view, both arms: startled, furious, show_off with the other arm, hip, cover_ears on 12 stills. Poses right. The FACE part did not run there: his face cards are not in the
   Lisbon kit folder (facekey says MISSING), give it the kit he was built from.
@@ -67,3 +67,10 @@ Where these differ from section 1, the viewer's eye won, not the measurement:
 - A bare duck means nothing without a face and a hand: take_cover = duck + hand to the head + scrunched face, then a worried look up.
 - The hop crouches over 5 frames (Rick 3). Holds sink by a hair instead of standing frozen; breathing comes from the scene.
 - furious uses the snarl card; the rage card's teeth look like a grid on the chin.
+
+## 6. Verdict on the second version (independent viewer, no labels, Dec 23 00:03Z): PASS
+Clear without words: wave 9/10, take_cover 8, show_off 7, furious 7. (shake_fist, argue, startled, hop: no score given.)
+- cover_ears 6: the wink reads as "oops, silly me". Use it only with a loud noise on the same frame, or leave the wink out.
+- oh_really 5: use it only when the line itself says it.
+Open, small, not repaired: at the hop's landing the legs are straight for one frame between two bent ones; furious drops to a calm face in one frame, after the body
+is already straight; in startled only one knee bends.

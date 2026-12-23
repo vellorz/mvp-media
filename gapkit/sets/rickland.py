@@ -148,7 +148,7 @@ def mud(w=60, d=60, loc=(0, 0, 0), col=((.17, .075, .032), (.33, .165, .075)), w
                 e = X - (x0 + sl * (Y + d / 2) + .5 * math.sin(Y * .16 + ph) + q); h += bump * (-.55 * math.exp(-(e / .10) ** 2) + .28 * math.exp(-((abs(e) - .20) / .07) ** 2)) * (.7 + .3 * math.sin(Y * 9))
         return h
     sx = lambda u: math.copysign(abs(u) ** 1.7, u); V = [(w / 2 * sx(2 * i / n - 1), d * ((j / n) ** 2.2 - .5), 0) for j in range(n + 1) for i in range(n + 1)]; V = [(a, b_, H(a, b_)) for a, b_, _ in V]; g = _obj('rl_mud', V, [(k, k + 1, k + n + 2, k + n + 1) for j in range(n) for i in range(n) for k in (j * (n + 1) + i,)], m); g.location = loc
-    sm, st, sp = _mat('rl_stone', .8); sp.inputs['Base Color'].default_value = (*(min(1, q * 1.5 + .05) for q in col[1]), 1); wd, _, wp = _mat('rl_splinter', .8); wp.inputs['Base Color'].default_value = (.42, .27, .12, 1); V, F, MI = [], [], []
+    sm, st, sp = _mat('rl_stone', .8); sp.inputs['Base Color'].default_value = (*(q * .9 + .03 for q in col[1]), 1); wd, _, wp = _mat('rl_splinter', .8); wp.inputs['Base Color'].default_value = (.42, .27, .12, 1); V, F, MI = [], [], []
     for i in range(scraps):
         X, Y = R.gauss(0, 4.5), -d / 2 + abs(R.gauss(0, 9)) + .8; Z = H(X, Y); a = R.uniform(0, 6.28); long = i % 3 == 0; l, b_, c_ = (R.uniform(.06, .22), .018, .012) if long else (R.uniform(.02, .07),) * 3; k = len(V)
         for u in (-1, 1):

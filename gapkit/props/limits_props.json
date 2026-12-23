@@ -1,0 +1,3 @@
+{"doc": "287 near and middle props of Rick's 4 newest videos (22, 24, 34, 35), each at least 3 % of the picture, without buildings and plants. Measured on the crops with propcheck.py, Dec 23. Numbers only.",
+ "colours": {"p10": 2, "median": 4, "p90": 6}, "light_dark": {"p10": 35, "p25": 53, "median": 68}, "one_min_colours": 2, "one_min_light_dark": 35, "all_median_colours": 3.5, "all_median_light_dark": 53,
+ "kinds_per_picture": {"p10": 5.5, "median": 8, "p90": 10}, "parts_big_prop": {"p10": 3, "median": 8, "p90": 20}}

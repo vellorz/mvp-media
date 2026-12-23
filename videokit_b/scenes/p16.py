@@ -33,8 +33,8 @@ def orchestra(a, b, cam, play, faces):
     """five players in a half circle; play(f) 1 = bows move, 0 = bows down"""
     P = []
     for i, (x, y, h) in enumerate(((-.86, 1.55, 'shopman'), (-.44, 2.05, 'crowd3'), (.44, 2.05, 'crowd6'), (.86, 1.55, 'crowd4'))):
-        s = Actor('or%d' % i, h, 'extra3', size=.92); s.set(x=[(a, x)], y=[(a, y)], yaw=[(a, 0)], face=faces(i), lean=[(f, 4 * math.sin(f * .285) * play(f)) for f in range(a, b)]); vp = lambda f, s=s: s.M[f] @ Vector((.10, -.075, .20)); s.arm = {1: [(a, ('at', .22, .36))], -1: [(f, ('at', -.10 - .10 * play(f) * (.5 + .5 * math.sin(f * .57 + i * .3)) - .10 * (1 - play(f)), .22 * play(f) - .02 * (1 - play(f)))) for f in range(a, b, 3)]}; s.bake(a, b, cam.pos)
-        v = violin(); hold(v, a, b, lambda f, s=s: s.M[f] @ Matrix.Translation((.045, -.07, .22)) @ Matrix.Rotation(math.radians(48), 4, 'Y')); w = bow(); hold(w, a, b, lambda f, s=s: Matrix.Translation(s.HW[-1][f] + Vector((0, -.05, 0))) @ Matrix.Rotation(math.radians(68 * play(f) + 8 * (1 - play(f))), 4, 'Y') @ Matrix.Scale(.72, 4)); P.append(s)
+        s = Actor('or%d' % i, h, 'extra3', size=.92); s.set(x=[(a, x)], y=[(a, y)], yaw=[(a, 0)], face=faces(i), lean=[(f, 4 * math.sin(f * .285) * play(f)) for f in range(a, b)]); vp = lambda f, s=s: s.M[f] @ Vector((.10, -.075, .20)); s.arm = {1: [(a, ('at', .22, .36))], -1: [(f, ('at', -.10 - .10 * play(f) * (.5 + .5 * math.sin(f * .57 + i * .3)) - .10 * (1 - play(f)), .13 * play(f) - .02 * (1 - play(f)))) for f in range(a, b, 3)]}; s.bake(a, b, cam.pos)
+        v = violin(); hold(v, a, b, lambda f, s=s: s.M[f] @ Matrix.Translation((.045, -.07, .22)) @ Matrix.Rotation(math.radians(48), 4, 'Y')); w = bow(); hold(w, a, b, lambda f, s=s: Matrix.Translation(s.HW[-1][f] + Vector((0, -.05, 0))) @ Matrix.Rotation(math.radians(74 * play(f) + 8 * (1 - play(f))), 4, 'Y') @ Matrix.Scale(.72, 4)); P.append(s)
     return P
 
 
@@ -54,6 +54,8 @@ def hall(a, b, cam, jump, faces, hopt=None, rows=((1.95, 0, .0), (2.75, 4, .28))
         for i in range(5):
             if (r, i) in skip: continue
             n, h, bd, sz = AUD[(i + k0) % 8]; x = -1.24 + .62 * i + .20 * (r % 2); s = Actor(f'{n}_{r}{i}', h, bd, size=sz); s.set(x=[(a, x)], y=[(a, y)], z=[(a, dz)], face=faces(h, i + r), lean=[(f, 6 * math.sin(f * .42 + i * 1.7)) for f in range(a, b)]); s.hops = jump(i + 2 * r); s.hopt = hopt; s.rel = (lambda s_, x_, y_: (lambda f: Matrix.Identity(4)))(s, x, y); w = (i + r) % 2; s.arm = {k: [(a + 5 * j + (i % 3), ('at', k * (.24 if (j + (k > 0) + i) % 2 else .30), .62 if (j + i) % 2 else .46), 5) for j in range((b - a) // 5 + 2)] for k in (1, -1)}; s.bake(a, b, cam.pos); A.append(s)
+            if w == 0:      # every second one waves a hat, brim in the fist
+                p = [q for q in (os.path.join(q, 'hats', hats[(i + 2 * r) % 4] + '.png') for q in KITS) if os.path.exists(q)][0]; im = bpy.data.images.load(p, check_existing=True); q = quad('hh%d%d' % (r, i), .28, .28 * im.size[1] / im.size[0], cardmat(p, 0, 1, (0, 0, .2, .2)), coll('CAST')); hold(q, a, b, lambda f, s=s, i=i: Matrix.Translation(s.HW[1][f] + Vector((.01, -.03, .08))) @ Matrix.Rotation(math.radians(14 * math.sin((min(f, hopt(f)) if hopt else f) * .55 + i)), 4, 'Y'))
     return A
 
 

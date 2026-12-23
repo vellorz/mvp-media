@@ -333,6 +333,7 @@ class Actor:
                 legs[k][f] = (hipP, hipP.lerp(kn, .72), kn, kn.lerp(ank, .28), ank, t)
         for k in (1, -1):
             sd = s.sides({f: v[2:] for f, v in RAW[k].items()})
+            for x0, x1, v_ in getattr(s, 'side', {}).get(k, ()): sd.update({f: v_ for f in sd if x0 <= f < x1})      # s.side = {arm: [(from, to, +1/-1)]} pins the elbow to one side
             for f, (S, h, _, _) in RAW[k].items():
                 D = h - S; pr = Vector((-D.z, 0, D.x)); pr = pr.normalized() if pr.length > 1e-4 else Vector((k, 0, 0)); S, q1, q2, h = s.elbow(S, D, h, pr, sd[f]); arms[k][f] = [s.M[f] @ p for p in (S, q1, q2, h)]; e = h - q2; HA[k][f] = (0, math.atan2(-e.x, -e.z), 0)
         keyxyz(s.root, 'location', rt); keyxyz(s.root, 'rotation_euler', rr); s.root.scale = (s.size,) * 3; keyxyz(s.lean, 'location', ll); keyxyz(s.lean, 'rotation_euler', lr); keyxyz(s.hp, 'location', hl); keyxyz(s.hp, 'rotation_euler', hr)

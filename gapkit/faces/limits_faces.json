@@ -1,0 +1,9 @@
+{"lead_family_min": 0.35, "lead_calm_or_own_note": "Rick's 7 leads, by eye at every caption: 40 to 97 % of the time in one family, middle 62",
+ "lead_faces_max": 14, "lead_faces_note": "Rick's leads 2 to 9 different faces, middle 7; 14 leaves room for mouth variants",
+ "lead_min_share": 0.15, "tail_max": 26, "tail_note": "frames from the last caption coming on to the end of the film: Rick 13 17 20 21 23 17 17",
+ "families": {"calm": ["deadpan", "neutral", "stern", "squint", "whistle", "side_eye", "skeptical", "queasy", "sigh", "look_down", "proud", "blink", "sleepy"],
+  "smug": ["smug", "smug_grin", "tongue", "wink_grin", "cool_shades"], "cross": ["angry", "determined", "annoyed", "angry_teeth", "shout", "rage", "shout_teeth"],
+  "glad": ["happy", "content", "laugh", "open_smile", "smug_laugh", "cheesy_grin", "beam_open", "proud_blush", "ring_blush_smile"],
+  "bright": ["innocent", "smile", "grin", "eager", "oh", "starstruck", "manic_grin", "fired_up", "hope"],
+  "shock": ["panic", "shock", "stunned", "startle", "surprise", "terrified", "worried", "look_up", "dazed"],
+  "pain": ["squeeze", "effort", "wince", "ouch", "cry_laugh", "sad_tears", "nervous", "sad"], "asleep": ["asleep"]}}

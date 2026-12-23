@@ -1,0 +1,38 @@
+# Faces and endings, from 7 Rick films looked at caption by caption (Q, Dec 23)
+Numbers marked (eye) are my counts on one picture per caption, about 390 faces; the rest is measured. Pictures are private: /mnt/project-files/mock-run-2026-12-22/gapkit/faces/.
+
+## Why ours felt wrong although faces changed often enough
+| | Rick | Balloon | Beethoven |
+|---|---|---|---|
+| Lead's share of time in one family of faces | 40-97 %, middle 62 (eye) | 29 % | 25 % |
+| Different faces the lead wears | 2-9, middle 7 (eye) | 27 | 30 |
+| Frames from the last caption to the end of the film | 13-23 | 48 | 37 (Lisbon 38) |
+
+A face that changes mood on every phrase has no character. Rick's 30-frame change is mostly SMALL: a brow tilts, the look moves, a blink, the mouth.
+
+## Method for the plan
+1. **Give each lead one own face, written in the cast list, that IS the joke.** The cook stays bored through storm and pirates. The widow never blinks at the bell. The boss grins while he ruins people. Default if nothing better: half-closed lids, short shut mouth off centre.
+2. **At least half of the lead's time in that family.** Inside it, change something small every 25 to 35 frames: brow, look, blink, mouth, a sweat drop that slides down.
+3. **Leave it 4 to 7 times a film, on the word that turns the story** ("dead", "nobody", "worse"), for 15 to 45 frames, then go back.
+4. **Hold on purpose:** when everyone panics and the lead does not care, keep the same face for 5 to 8 captions with a blink in between. Sign it `face_ok` with that reason.
+5. **Opposites in one picture:** lead flat, the others wide-eyed. Round white eyes are rare, about 1 face in 8 (eye), so they still shock.
+6. **Open mouths belong to whoever speaks or screams.** In a quoted line the mouth changes on every caption. While the narrator talks, mouths stay shut.
+7. **Last face change on the last word:** widow smirks on "hers", archer on "misses", boss's eyes pop on "nobody".
+
+## Endings: the joke lands ON the last word, then the film is over
+Kinds seen, one or two each, so pick a different one every time:
+| Kind | Rick's example in our words |
+|---|---|
+| The weapon turns on the villain | the big wave drops on the pirates |
+| Quiet winner | small smirk beside what they got away with |
+| Winner with the disaster behind them | arms crossed, explosion at their back |
+| Door opens on the dark truth | nice sign, sad person behind the glass |
+| Too late, new proof | the thing everybody hit is gone, somebody hits the leftover |
+| Loser who never finds out | officer fumes, steam from the ears |
+| New habit | the careless driver now sits as straight as a pole |
+Shared by all 7: it happens in the story's own place, the last line gives NEW information, a big face or a big event fills the last picture, the camera still moves in the last 2 seconds in 6 of 7.
+**For our poster:** hang it in the story's own place, whole and readable while the last line is spoken, and let the joke happen in front of it on the last word. Balloon and Beethoven both end on the same beige wall, same two lamps, small people under a poster: never build that picture again.
+
+## Checks
+- `python3.11 -I ownface.py FOLDER_OF_BLENDS` before the sample: lead under 35 % in one family, or over 14 faces, fails. Fails on balloon and Beethoven. Reads videokit people only.
+- `python3 -I endcheck.py FILM.mp4` on sample and final: over 26 frames after the last caption fails. OK on 7 of 7 Rick films, fails on our three.

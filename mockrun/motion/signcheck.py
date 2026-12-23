@@ -98,7 +98,7 @@ for k, b in best.items():
 for k, b in best.items():
     if not b or k[0] not in 'TP': continue
     h, f, t, ex, ey = b[:5]
-    if h < SIZE and (k[0] == 'T' or h == big[k[1]]): add('SMALL', t, f, 'capitals %.1f %% of the picture height at their largest (needs %.1f)' % (100 * h, 100 * SIZE))
+    if h < SIZE and (k[0] == 'T' or len(re.sub(r'[^A-Za-z0-9]', '', t)) > 3) and (k[0] == 'T' or h == big[k[1]]): add('SMALL', t, f, 'capitals %.1f %% of the picture height at their largest (needs %.1f)' % (100 * h, 100 * SIZE))
     if ey[1] < -.35 * np.linalg.norm(ey): add('UPSIDE', t, f, b[7] if len(b) > 7 else '')
     elif ex[0] * ey[1] - ex[1] * ey[0] < 0: add('MIRROR', t, f, b[7] if len(b) > 7 else '')
     if b[5]:
@@ -107,7 +107,7 @@ for k, b in best.items():
             M = b[5].matrix_world; X, Y, Z = [(M.to_3x3() @ Vector(v)).normalized() for v in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]; T3 = np.array([np.array(v) for v in (X, Y, Z)])
             V = np.array([(q.matrix_world @ Vector(c))[:] for c in q.bound_box]) @ T3.T; same = [x for x in TXT if x is b[5] or x.parent == b[5].parent and R.shown(x) and (x.matrix_world.translation - M.translation).length < np.ptp(V[:, 1])]; W = np.concatenate([w_(x, box(x)) for x in same]) @ T3.T      # all the lines on this board together
             bw, bh = np.ptp(V[:, 0]), np.ptp(V[:, 1]); tw, th = np.ptp(W[:, 0]), np.ptp(W[:, 1]); k = min(.88 * bw / tw, .88 * bh / th); off = np.abs((W.min(0) + W.max(0)) / 2 - (V.min(0) + V.max(0)) / 2)[:2] / (bw, bh)
-            sign = bw < 4 and np.ptp(V[:, 2]) < .12      # a crate or milestone is no sign
+            sign = bw < 4 and np.ptp(V[:, 2]) < .12 and k < 5      # a crate or milestone is no sign, and a number on a door doesn't fill the door
             if sign and k > GROW and b[5] is same[0]: add('FILL', t, f, 'could be %.0f %% bigger: it covers %.0f %% of the width and %.0f %% of the height of its board (%s)' % (100 * (k - 1), 100 * tw / bw, 100 * th / bh, q.name))
             if sign and off.max() > .12 and b[5] is same[0]: add('LOW', t, f, 'its middle is %.0f %% off the middle of the board' % (100 * off.max()))
             # seams: rays straight through the letters onto what is behind them

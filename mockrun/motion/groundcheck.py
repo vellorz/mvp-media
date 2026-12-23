@@ -2,6 +2,7 @@
 Every still thing of the set is tied to what it touches, from the ground up: trunk to earth, crown to trunk, sign to wall. What is left over hangs in the air.
   HOVER   a thing (or a group that only touches itself) with no way down to the ground, and the camera sees the gap under it
   NOBASE  an upright thing (trunk, pillar, post, barrel, crate) that is held up only by something beside or above it, while its foot, in the picture, ends over a gap
+  HANG    a small thing (under 70 cm) more than a metre up with nothing that holds it: string lights, chandelier drops, fruit. A look, not a stop
 A gap counts when it is more than PIX pixels high in the finished picture (1920 high), at the distance where the thing stands. People: feet are checked by movecheck and setclip.
 Left out by name: sky, clouds, smoke, birds, music notes, balloons, lights, leaves that fall; and all that moves (propfly and seecheck look at those).
 Why it was missed before: setclip only looked at things that go INTO each other and at seated people; nothing asked whether a thing stands on anything.
@@ -104,6 +105,8 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
         foot = foot[:: max(1, len(foot) // 16)]; f, v = look(foot)
         if v < .25: return
         g = gap(foot, own); k = px(foot.mean(0))[0]
+        size = max(np.ptp(np.concatenate([t.V for t in L if t.n in own]), axis=0))
+        if kind == 'HOVER' and g > 1. and size < .7: kind = 'HANG'
         if g * k >= PIX: F.append(dict(kind=kind, a=name, f=f, px=round(min(9999, g * k)), gap=round(g, 3), v=('nothing under it' if g > 30 else '%.0f cm over what is under it, %d pixels in the picture' % (100 * g, g * k)) + extra))
     for r, I in G.items():
         if r == rt: continue

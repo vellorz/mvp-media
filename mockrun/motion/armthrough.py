@@ -3,7 +3,7 @@ Follows both arms ring by ring, as the camera sees them, and asks every thing ne
   PIERCE  the arm changes from in front of a thing to behind it in the middle of that thing: it goes through (a hand that comes round the edge is fine)
   START   the first bit of an arm that can be seen lies on top of a held thing that covers the body there: the arm seems to grow out of the pillow or book. The thing must cover the shoulder, or the shoulder must be free
   SPLIT   a thing stands in front of the top of a leg but behind the body it belongs to (window ledge through the hips)
-  OWNFACE an arm covers more than FACE of its owner's face for half a second        ROPE   a rope or pole runs across a face for half a second
+  OWNFACE an arm covers more than FACE of its owner's face for half a second        ROPE   a rope or pole runs across a face for half a second (BAR: a prison bar or window frame does; a look, not a stop)
 Held things count too, and window panes: setclip left both out on purpose (a held thing was "judged by gripcheck", glass "is clear"), which is how the book, the frames and the pane got through.
 Things that go into the fist (rope, handle, pen: narrower than NARROW hand widths) can't be pierced. Counts from HOLD frames on. Limits set by eye.
 Meant: scene property through_ok = [{"kind","who","what","why","crop"}] (beginnings of names; crop = picture the reviewer looked at). Result line: ARMTHROUGH OK / FAIL / NOT RUN."""
@@ -17,6 +17,11 @@ OKS = [w for w in json.loads(sc.get('through_ok', '[]')) if all(w.get(k) for k i
 def top(o):
     while o.parent: o = o.parent
     return o
+def moving(o):
+    while o:
+        if o.animation_data and o.animation_data.action or o.type == 'CURVE' and o.data.animation_data: return True
+        o = o.parent
+    return False
 def tree(o, dg, live):
     if o.name not in _T or live:
         from mathutils.bvhtree import BVHTree
@@ -99,7 +104,7 @@ for S, (f0, f1) in R.shots().items():
                             add('PIERCE', c.name + ' ' + s, top(o).name if any(w) else o.name, f, (i + .5) / len(st)); break
                     if leg and (st[: N // 3] < 0).sum() >= 2 and see[: N // 3].any():      # the thing hides the top of the leg: then it can't be behind the body that the leg hangs on
                         P = tk.points(15); P = P[P[:, 2] < P[:, 2].min() + .1 * np.ptp(P[:, 2])]; e = P - C; n = np.linalg.norm(e, axis=1); y = depth(o, t[0], C, e / n[:, None])[:, 0]
-                        if (y > n + .004).mean() > .5 and abs(np.nanmedian(y) - np.nanmedian(dz[: N // 3, 0][st[: N // 3] < 0])) < .12:      # the same side of it, not the far rim of a basket
+                        if np.isfinite(y).sum() >= 3 and np.nanmean(y > n + .004) > .5 and abs(np.nanmedian(y) - np.nanmedian(dz[: N // 3, 0][st[: N // 3] < 0])) < .12:      # the same side of it, not the far rim of a basket
                             add('SPLIT', c.name + ' ' + s, o.name, f, 1)
                     if any(w) and not leg and st[0] == 1 and st[1] == 1 and see[0] and on[0] and dep[0] >= 0 and dz[0, 0] < far[0] + dep[0]: add('START', c.name + ' ' + s, top(o).name, f, 1)
             if fk is not None and len(cover) and cover.mean() > FACE: add('OWNFACE', c.name, 'own face', f, cover.mean())
@@ -112,7 +117,7 @@ for S, (f0, f1) in R.shots().items():
                     m_ = np.array(o.dimensions); 
                     if not (o.type == 'CURVE' or sorted(m_)[1] < .12 * sorted(m_)[2]) : continue
                     mid = fp[abs(fq[:, 0] - fq[:, 0].mean()) < .36 * wf]; g = np.concatenate([mid + (np.array(cam.matrix_world.to_3x3())[:, 0] * k * .02 * fz * wf)[None] for k in (-1, 0, 1)]); d = g - C; n = np.linalg.norm(d, axis=1); z = depth(o, t[0], C, d / n[:, None])[:, 0]; k = np.nan_to_num(z, nan=99) < n - .01; rows = len({round(float(v), 3) for v in pj(g[k])[:, 1]}) if k.any() else 0
-                    if rows >= 5 and k.mean() < .5: add('ROPE', c.name, o.name, f, k.mean())
+                    if rows >= 5 and k.mean() < .5: add('ROPE' if o.type == 'CURVE' and moving(o) or re.search(r'(stay|rope|guy|string|(^|_)line|pole|stick)', o.name, re.I) else 'BAR', c.name, o.name, f, k.mean())
 def waived(k, w, x): return any(o['kind'] == k and w.split('_', 1)[-1].startswith(o['who'].split('_', 1)[-1]) and x.startswith(o['what']) for o in OKS)
 F = [dict(kind=k, who=w, what=x, frames=sorted(L), most=max(L.values())) for (k, w, x), L in HIT.items() if len(L) >= (HOLD if k in ('PIERCE', 'START', 'SPLIT') else LONG) and not waived(k, w, x)]; F.sort(key=lambda x: (x['kind'], -len(x['frames'])))
 R.finish('ARMTHROUGH', F, tested, '%d arm-frames, %d faults' % (tested, len(F)))

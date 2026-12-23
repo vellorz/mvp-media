@@ -8,15 +8,24 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R
 kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects; NEAR, RUN = .04, 10
-PEN = re.compile(r'(^|_)(quill|pen|pencil|feather|chalk|paintbrush)(\b|_|\.|$)', re.I); INK = re.compile(r'(^|_)(line|ink(?!well|pot|bottle)|writ\w*|scribble|stroke|letter)(\b|_|\.|\d|$)', re.I); PAGE = re.compile(r'(page|sheet|paper|parchment|note|letter|canvas|board|desk)', re.I)
+PEN = re.compile(r'(^|_)(quill|pen|pencil|feather|chalk|paintbrush)(\b|_|\.|$)', re.I); INK = re.compile(r'(^|_)(line|ink(?!well|pot|bottle)\d*|writ\w*|scribble|stroke|letter)(\b|_|\.|\d|$)', re.I); PAGE = re.compile(r'(page|sheet|paper|parchment|note|letter|canvas|board|desk)', re.I)
 OKS = [w for w in json.loads(sc.get('ink_ok', '[]')) if w.get('kind') and w.get('why')]; F, tested = [], 0
 def top(o):
     while o.parent: o = o.parent
     return o
-def pts(o, dg):
+def edge(o):
+    """ink drawn by its material (hands/use.py, Ink): visible only left of a keyed number; None = all of it"""
+    for m in o.material_slots:
+        t = m.material and m.material.use_nodes and m.material.node_tree
+        if t and t.animation_data and t.animation_data.action:
+            v = [n for n in t.nodes if n.type == 'VALUE' and n.outputs[0].is_linked]
+            if len(v) == 1: return v[0].outputs[0].default_value
+def pts(o, dg, ink=False):
     e = o.evaluated_get(dg); me = e.to_mesh()
     if me is None or not len(me.vertices): return None
-    V = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', V); e.to_mesh_clear(); M = np.array(o.matrix_world); return V.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+    V = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', V); e.to_mesh_clear(); M = np.array(o.matrix_world); V = V.reshape(-1, 3); k = edge(o) if ink else None; V = V if k is None else V[V[:, 0] <= k]
+    if not len(V): return None
+    return V @ M[:3, :3].T + M[:3, 3]
 pens = {}
 for o in sc.objects:
     if o.type in ('MESH', 'CURVE') and R.ever(o) and (PEN.search(o.name) or PEN.search(top(o).name)): pens.setdefault(top(o).name if PEN.search(top(o).name) else o.name, []).append(o)
@@ -32,7 +41,7 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
             if min(d, default=9.) > .06: continue      # the pen is in the air
             T[f] = pj(t[None])[0]; tested += 1
             for o in inks:
-                v = pts(o, dg) if R.shown(o) else None
+                v = pts(o, dg, True) if R.shown(o) else None
                 if v is not None and np.linalg.norm(v.mean(0) - t) < .6: q = pj(v); G.setdefault(o.name, {})[f] = (float(np.linalg.norm(np.ptp(v, axis=0))), q)
         if len(T) < RUN or max(np.linalg.norm(T[a] - T[b]) for a in T for b in list(T)[::5]) < .02: continue      # nobody writes
         FR = sorted(T); grow = {}; starts = {}

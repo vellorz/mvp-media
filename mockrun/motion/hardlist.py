@@ -3,7 +3,7 @@ Why: 7 of the mistakes the owner named had been found by armlayer, setclip and t
 HARD kinds = faults a viewer sees at once. One hard line = no release. A person who isn't the builder can waive one, but only with "crop": the path of the picture they looked at; a hard waiver without a crop counts as a fault.
 Everything else is SOFT: read it, repair what the still shows. Last line: HARDLIST OK / FAIL n / NOT RUN."""
 import sys, os, re, json
-HARD = {'armlayer': 'FAROVER NEARHID CLIP NOARM', 'armthrough': 'PIERCE START SPLIT OWNFACE ROPE', 'setclip': 'BODY LIMB SUNK FLOAT PROP', 'setpair': 'CROSS', 'groundcheck': 'HOVER NOBASE', 'signcheck': 'SMALL FILL LOW SEAM UPSIDE MIRROR FRAME EYES', 'viewcheck': 'END PLAIN', 'holdturn': 'STIFF ONEHAND SIGHTS STOCK', 'inkcheck': 'STILL DRY AWAY UP',
+HARD = {'armlayer': 'FAROVER NEARHID CLIP NOARM', 'armthrough': 'PIERCE START SPLIT OWNFACE ROPE', 'setclip': 'BODY LIMB SUNK FLOAT PROP', 'setpair': 'CROSS', 'groundcheck': 'HOVER NOBASE', 'signcheck': 'SMALL FILL LOW SEAM UPSIDE MIRROR FRAME EYES', 'viewcheck': 'END PLAIN', 'holdturn': 'STIFF ONEHAND SIGHTS STOCK PUSH', 'inkcheck': 'STILL DRY AWAY UP',
         'stepcheck': 'SKIPPED ORDER SHUT TEMPLATE NOHAND', 'touchcheck': 'GRIP PRESS BESIDE', 'seecheck': 'THROUGH NOHAND ARMFACE', 'jumpstep': 'STRETCH', 'partjoin': 'LOOSE AIR', 'armbend': 'INWARD'}
 def main(d):
     hard, soft, bare, ran = [], 0, [], 0

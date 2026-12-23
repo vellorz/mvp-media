@@ -5,7 +5,7 @@ Why it is this strict: on Dec 23 two films with about 40 faults passed 18 checks
 ## Three looks. No PASS without them; save the crops you judged (`--proof`, 700 pixels wide or more)
 **1. Setting, before anything moves.** Full-size still beside 2-3 newest Rick frames of the same kind of place (`$PB/.bridge` branch claude/project-thread-08p9yu, reference/rick-new; private). Compare one by one: ground, walls, wood, plants, far background, food, main prop, clothes. Poorer in one = FAIL. Good numbers don't replace the look.
 **2. Objects and people, a full-size crop of each.**
-- Prop: a stranger can name it from the crop. Right way up, all parts joined (wheels, heads), lettering readable and worth reading, frames not empty.
+- Prop: the second reviewer names every prop from its crop BEFORE reading the words. A wrong name = build it again. Right way up, all parts joined (wheels, heads), lettering readable and worth reading, frames not empty.
 - Hands: closed round the thing. "Beside it" = FAIL.
 - Arms, both, in every pose: the curve goes away from the body or down. Bent inward, or both the same way = FAIL.
 - Chair, table, window, box, plants, water: look at the edge where they touch. Sunk in or passing through = FAIL. Sitting = ON the seat.
@@ -43,6 +43,7 @@ A new version gets all three looks on every part, not only on changed frames. Mu
 | Skipped step, missing clothes or prop, flying prop | limbchecks with this video's tables; ropes and props the hands follow by eye (3, 4, 8, 11) | the same |
 | The other person doesn't react in time | limbchecks (answercheck); if the reaction fits: eyes (1) | the same |
 | Set, prop and plant detail, colour | setmatch (numbers), setscan (ball plants, flat lawns, flicker), viewcheck, viewscene, setfilm (far distance, wall filmed straight on, one-coloured ground). setmatch alone passed two films the owner rejected; richness: **eyes** (look 1) | the same |
+| Dull props (few colours, flat light) | propcheck on crops; recognisable: **eyes** (look 2) | the same |
 | Reused prop or set | propbook | propbook |
 | Camera cuts inside one place, dead camera | linkcheck, travelcheck, camplan, camgate; if a travel makes sense: eyes | the same |
 | Missing words or quotation marks in captions | capcheck | capcheck |

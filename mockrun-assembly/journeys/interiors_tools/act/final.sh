@@ -10,5 +10,6 @@ $R /tmp/lf/$J.c.blend /tmp/mo/embed_inputs.py $C /tmp/kplan.json 2>&1 | grep -v 
 /home/user/bpyenv/bin/python act/details.py /tmp/lf/$J.c.blend $J | grep DETAILS
 $R /tmp/lf/$J.c.blend /tmp/sc/hipsocket.py /tmp/lf/$J.hs.blend 2>&1 | grep HIPS; [ -f /tmp/lf/$J.hs.blend ] && mv /tmp/lf/$J.hs.blend /tmp/lf/$J.c.blend
 $R /tmp/lf/$J.c.blend /tmp/sc/hipsocket.py x --check 2>&1 | grep HIPS
+[ $J = J3 ] && { /home/user/bpyenv/bin/python act/cupfix.py /tmp/lf/$J.c.blend /tmp/lf/$J.cf.blend 2>&1 | grep CUPFIX; mv /tmp/lf/$J.cf.blend /tmp/lf/$J.c.blend; }
 $R /tmp/lf/$J.c.blend /tmp/ck/mockrun/motion/standsocket.py x --check 2>&1 | grep -a STANDS
 /home/user/bpyenv/bin/python /tmp/sc/hem_clean.py /tmp/lf/$J.c.blend /tmp/lf/$J.h.blend | grep -i hem; mv /tmp/lf/$J.h.blend /tmp/lf/$J.c.blend; /home/user/bpyenv/bin/python /tmp/sc/hem_clean.py --check /tmp/lf/$J.c.blend | grep HEMCHECK

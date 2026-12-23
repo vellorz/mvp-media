@@ -102,4 +102,4 @@ def p13(a, b):
         p = g.HW[-1][min(f, dr)] + Vector((0, -.05, 0)); 
         if f <= dr: return Matrix.Translation(p) @ Matrix.Rotation(math.radians(360 * (f - a) / 14. if f < bt - 4 else 20 * math.sin(f)), 4, 'Y')
         z = p.z - .0044 * (f - dr) ** 2; fl = .035; t1 = math.sqrt((p.z - fl) / .0044); u = f - dr - t1; z = z if u < 0 else fl + max(0, .10 * math.sin(math.pi * min(1, u / 9.))) + (max(0, .03 * math.sin(math.pi * min(1, (u - 9) / 6.))) if u > 9 else 0); return Matrix.Translation((p.x, p.y, z)) @ Matrix.Rotation(math.radians(90 * SM(f, dr + t1 - 3, 5)), 4, 'X') @ Matrix.Rotation(.05 * u if 0 < u < 15 else 0, 4, 'Y')
-    hold(Q, a, b, KM); cam.bake()
+    hold(Q, a, b, KM); bpy.context.scene['gate_steps'] = __import__('json').dumps([dict(kind='drop', key=Q.name, who='gd', steps=dict(slides_off=dr, lands=dr + 13, second_bounce=dr + 22, lies_still=dr + 30))]); cam.bake()

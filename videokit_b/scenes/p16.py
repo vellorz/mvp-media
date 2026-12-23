@@ -8,10 +8,10 @@ def baton(s, k, a, b):
 
 
 def conduct(a, b, per=11, big=1.0):
-    """two arms that beat time: opposite heights, a big one on every fourth"""
+    """two arms that beat time: mirrored like a real conductor, the baton hand higher, a big one on every fourth"""
     r = {1: [], -1: []}
     for i in range((b - a) // per + 3):
-        for k in (1, -1): up = (i % 2 == 0) == (k > 0); r[k].append((a + per * i, ('at', k * (.30 if up else .24) * big, (.58 if i % 4 == 0 else .48) if up else .12), per - 2))
+        for k in (1, -1): up = i % 2 == 0; r[k].append((a + per * i, ('at', k * ((.33, .27)[i // 2 % 2] if up else .27) * big, ((.58, .40)[i // 2 % 2] if up else .10) - (.10 if k < 0 and up else 0)), per - 2))
     return r
 
 
@@ -22,19 +22,25 @@ def p16a(a, b):
     s = beet(body='tails'); s.back = 0; s.set(x=[(f, .02 * math.sin((f - a) * .14)) for f in range(a, b)], y=[(a, 1.0)], z=[(a, .24)], face=[(a, 'determined'), (a + 20, 'fired_up'), (a + 44, 'shout'), (vi, 'squeeze'), (vi + 14, 'starstruck')], lean=[(a + 11 * i, (9 if i % 2 else -9)) for i in range(12)], hip=[(a + 11 * i, (.03 if i % 4 == 0 else -.03)) for i in range(12)], head=[(a + 11 * i, (0, .01, (9 if i % 2 else -9))) for i in range(12)]); s.arm = conduct(a, b); s.bake(a, b, cam.pos); baton(s, 1, a, b)
     for z, y, n, k0 in ((1.75, 3.17, 6, 0), (3.15, 3.17, 6, 3)):
         for i in range(n):
-            n_, h, bd, sz = AUD[(i + k0) % 8]; o = Actor(f'{n_}_{int(z*10)}{i}', h, bd, size=.62); o.set(x=[(a, -2.0 + .80 * i)], y=[(a, y)], z=[(a, z + .03)], face=[(a, ('happy', 'surprise', 'smile', 'starstruck', 'content')[(i + k0) % 5] if h != 'customer' else 'smile')], lean=[(f, 5 * math.sin((f - a) * .285 + (0 if z < 2 else 3.1))) for f in range(a, b)]); o.nolegs = [(a, b)]; o.arm = {1: [(a, ('at', .14, .10))], -1: [(a, ('at', -.14, .10))]}; o.bake(a, b, cam.pos)
-    for i in range(6): x = -1.75 + .70 * i; q = Actor('s%d' % i, AUD[(i + 5) % 8][1], AUD[(i + 5) % 8][2], size=.86); q.set(x=[(a, x)], y=[(a, 2.35)], z=[(a, -.34)], face=[(a, ('smile', 'proud', 'surprise')[i % 3])], lean=[(f, 4 * math.sin((f - a) * .285 + i)) for f in range(a, b)]); q.nolegs = [(a, b)]; q.arm = {1: [(a, ('at', .12, .10))], -1: [(a, ('at', -.12, .10))]}; q.bake(a, b, cam.pos)
+            n_, h, bd, sz = AUD[(i + k0) % 8]; o = Actor(f'{n_}_{int(z*10)}{i}', h, bd, size=.62); o.set(x=[(a, -2.0 + .80 * i + (.30 if i == 1 else 0))], y=[(a, y)], z=[(a, z + .03)], face=[(a, ('happy', 'surprise', 'smile', 'starstruck', 'content')[(i + k0) % 5] if h != 'customer' else 'smile')], lean=[(f, 5 * math.sin((f - a) * .285 + (0 if z < 2 else 3.1))) for f in range(a, b)]); o.nolegs = [(a, b)]; o.arm = {k: [(f, ('at', k * (.15 + .03 * math.sin(f * .35 + i + k)), .13 + .04 * math.sin(f * .35 + i)), 5) for f in range(a, b, 6)] for k in (1, -1)}; o.bake(a, b, cam.pos)
+    for i in range(6): x = -1.75 + .70 * i; q = Actor('s%d' % i, AUD[(i + 5) % 8][1], AUD[(i + 5) % 8][2], size=.86); q.set(x=[(a, x)], y=[(a, 2.35)], z=[(a, -.34)], face=[(a, ('smile', 'proud', 'surprise')[i % 3])], lean=[(f, 4 * math.sin((f - a) * .285 + i)) for f in range(a, b)]); q.nolegs = [(a, b)]; q.arm = {k: [(f, ('at', k * (.13 + .03 * math.sin(f * .35 + i + k)), .13 + .04 * math.sin(f * .35 + i)), 5) for f in range(a, b, 6)] for k in (1, -1)}; q.bake(a, b, cam.pos)
     for i, x in enumerate((-.50, .50)):      # two players from behind, bows sawing over their heads
         q = Actor('fr%d' % i, ('crowd3', 'shopman')[i], 'extra3', size=.95); q.set(x=[(a, x)], y=[(a, -.30)], z=[(a, -.66)], yaw=[(a, 180)], lean=[(f, 5 * math.sin((f - a) * .285 + i)) for f in range(a, b)]); q.nolegs = [(a, b)]; sw = lambda f, i=i: .06 * math.sin((f - a) * .57 + i * .4); q.arm = {1: [(a, ('hang',))], -1: [(a, ('hang',))]}; q.bake(a, b, cam.pos)      # only heads and shoulders in the picture: their violins are below its edge
     cam.bake()
+
+
+BA = 36.
+def FR(f, i, play):
+    """where the bow hand is: it saws along the bow, which crosses the strings beside his chin; bow down = arm at his side"""
+    p = play(f); t = .055 * math.sin(f * .57 + i * .3); r = math.radians(BA); return ((.055 + t * math.sin(r)) * p - .20 * (1 - p), (.045 + t * math.cos(r)) * p + .0 * (1 - p))
 
 
 def orchestra(a, b, cam, play, faces):
     """five players in a half circle; play(f) 1 = bows move, 0 = bows down"""
     P = []
     for i, (x, y, h) in enumerate(((-.88, 1.50, 'shopman'), (-.50, 2.36, 'crowd3'), (.50, 2.36, 'crowd6'), (.88, 1.50, 'crowd4'))):
-        s = Actor('or%d' % i, h, 'extra3', size=.92); musicstand((x + (.24 if x > 0 else -.24), y - .34, .27 if y > 2 else 0), (-.3 if x > 0 else .3), h=.80); s.set(x=[(a, x)], y=[(a, y)], z=[(a, .27 if y > 2 else 0)], yaw=[(a, 0)], face=faces(i), lean=[(f, 4 * math.sin(f * .285) * play(f)) for f in range(a, b)]); vp = lambda f, s=s: s.M[f] @ Vector((.10, -.075, .20)); s.arm = {1: [(a, ('at', .22, .36))], -1: [(f, ('at', -.10 - .10 * play(f) * (.5 + .5 * math.sin(f * .57 + i * .3)) - .10 * (1 - play(f)), .13 * play(f) - .02 * (1 - play(f)))) for f in range(a, b, 3)]}; s.bake(a, b, cam.pos)
-        v = violin(); hold(v, a, b, lambda f, s=s: s.M[f] @ Matrix.Translation((.045, -.07, .22)) @ Matrix.Rotation(math.radians(48), 4, 'Y')); w = bow(); hold(w, a, b, lambda f, s=s: Matrix.Translation(s.HW[-1][f] + Vector((0, -.05, 0))) @ Matrix.Rotation(math.radians(74 * play(f) + 8 * (1 - play(f))), 4, 'Y') @ Matrix.Scale(.72, 4)); grip(s, 1, a, b, v, .05); grip(s, -1, a, b, w, .05); P.append(s)
+        s = Actor('or%d' % i, h, 'extra3', size=.92); musicstand((x + (.24 if x > 0 else -.24), y - .34, .27 if y > 2 else 0), (-.3 if x > 0 else .3), h=.80); s.set(x=[(a, x)], y=[(a, y)], z=[(a, .27 if y > 2 else 0)], yaw=[(a, 0)], face=faces(i), lean=[(f, 4 * math.sin(f * .285) * play(f)) for f in range(a, b)]); vp = lambda f, s=s: s.M[f] @ Vector((.10, -.075, .20)); s.arm = {1: [(a, ('at', .37, .19))], -1: [(f, ('at', *FR(f, i, play))) for f in range(a, b, 2)]}; s.bake(a, b, cam.pos)
+        v = violin(); hold(v, a, b, lambda f, s=s: s.M[f] @ Matrix.Translation((.085, -.07, .255)) @ Matrix.Rotation(math.radians(98), 4, 'Y') @ Matrix.Scale(.95, 4)); w = bow(); hold(w, a, b, lambda f, s=s: Matrix.Translation(s.HW[-1][f] + Vector((0, -.05, 0))) @ Matrix.Rotation(math.radians(BA * play(f) + 172 * (1 - play(f))), 4, 'Y') @ Matrix.Scale(.80, 4)); grip(s, 1, a, b, v, .05); grip(s, -1, a, b, w, .05); P.append(s)
     return P
 
 
@@ -63,7 +69,7 @@ def hall(a, b, cam, jump, faces, hopt=None, rows=((1.95, 0, .0), (2.75, 4, .28))
 def p17a(a, b):
     """a singer in a big gown takes his shoulders and turns him round, step by step: back, side, face; the baton keeps beating until he sees them"""
     warm(); stage(3.0); podium((-.08, .97, 0), 1.0, .62, .20); tu = T.at(17, 'turned'); cam = Cam().shot(a, b, [(a, (.10, -1.75, 1.34), (.06, 1.1, 1.16), 32), (tu, (.08, -1.60, 1.34), (.05, 1.1, 1.18), 32), (tu + 12, (.18, -1.36, 1.36), (.19, 1.1, 1.20), 32, 'out'), (b, (.18, -1.28, 1.36), (.19, 1.1, 1.21), 32)]); play = lambda f: 0; P = orchestra(a, b, cam, play, lambda i: [(a, ('side_eye', 'nervous', 'worried', 'skeptical')[i]), (tu + 6, 'happy')])
-    s = beet(body='tails', back=[(a, tu + 1)]); s.back = 1; s.set(x=[(a, -.18)], y=[(a, .95)], z=[(a, .20)], yaw=[(a, 180), (tu + 1, -45), (tu + 6, 0)], face=[(a, 'squeeze'), (tu + 1, 'determined'), (tu + 6, 'surprise'), (tu + 13, 'shock')], lean=[(a + 8 * i, (10 if i % 2 else -10)) for i in range(max(1, (tu - a) // 8 + 1))] + [(tu + 2, -8), (tu + 7, 4, 'over'), (tu + 14, 0)], hip=[(a, 0), (tu + 1, -.03), (tu + 7, .02, 'over')]); c = conduct(a, tu - 1, 8); s.arm = {k: [q for q in c[k] if q[0] < tu - 1] + [(tu + 5, ('at', k * .27, .30), 6), (tu + 15, ('at', k * .22, .12), 8)] for k in (1, -1)}; s.bake(a, b, cam.pos); s.back = 0; baton(s, 1, a, b)
+    s = beet(body='tails', back=[(a, tu + 1)]); s.back = 1; s.set(x=[(a, -.18)], y=[(a, .95)], z=[(a, .20)], yaw=[(a, 180), (tu + 1, -45), (tu + 6, 0)], face=[(a, 'squeeze'), (tu + 1, 'determined'), (tu + 6, 'surprise'), (tu + 13, 'shock')], lean=[(a + 8 * i, (10 if i % 2 else -10)) for i in range(max(1, (tu - a) // 8 + 1))] + [(tu + 2, -8), (tu + 7, 4, 'over'), (tu + 14, 0)], hip=[(a, 0), (tu + 1, -.03), (tu + 7, .02, 'over')]); c = conduct(a, tu - 1, 8); s.arm = {k: [q for q in c[k] if q[0] < tu - 1] + [(tu + 5, ('at', k * .20, .20), 6), (tu + 15, ('at', k * .22, .12), 8)] for k in (1, -1)}; s.bake(a, b, cam.pos); s.back = 0; baton(s, 1, a, b)
     g = Actor('sng', 'customer', 'gown', size=1.08); g.set(x=[(a, 1.35), (tu - 4, .42, 'lin'), (tu + 6, .42), (tu + 14, .47)], y=[(a, .58)], yaw=[(a, -45)], face=[(a, 'smile'), (tu + 6, 'happy')], lean=[(a, -4), (tu - 4, -8), (tu + 5, 4), (tu + 13, 0)]); g.walk(a, tu - 4, 5, 1); sh = lambda k: (lambda f: s.M[f] @ Vector((k * .10, -.08, .24))); g.arm = {-1: [(a, ('at', -.12, .14)), (tu - 2, ('w', sh(-.4)), 7), (tu + 6, ('w', sh(1.0)), 6), (tu + 18, ('at', -.20, .34), 8)], 1: [(a, ('at', .08, .12)), (tu - 1, ('w', sh(1.0)), 7), (tu + 9, ('at', .16, .34), 7)]}; g.far = [(-1, a, b)]; g.bake(a, b, cam.pos)
     fan = ball3(.02, mats.flat('b_heart', (.80, .04, .08), .4)); hold(fan, a, b, lambda f: g.HM[f] @ Matrix.Translation((.16, -.05, .36)) @ Matrix.Diagonal((.05, .02, .05, 1))); cam.bake()
 
@@ -74,7 +80,7 @@ def p17b(a, b):
     warm(); hallside(3.6); rk.boards('stageb', 9, 6.4, paint('stagew', (.36, .18, .075), 'wood', tone=.24), .19, .03, loc=(0, 1.0, 0), along='y', lens=1.7); jp = T.at(17, 'jumping'); hv = T.at(17, 'hats'); cam = Cam().shot(a, b, [(a, (.0, -2.2, 1.45), (.0, 2.2, 1.28), 30), (jp, (.0, -1.75, 1.45), (.0, 2.2, 1.34), 30), (b, (.0, -1.45, 1.45), (.0, 2.2, 1.42), 30)])
     J = lambda i: [(a - 5 + (i * 7) % 19 + n * (27 + (i * 5) % 6), .15 + .03 * (i % 4), 13) for n in range(-1, 4)]; hall(a, b, cam, J, lambda h, i: [(a, 'happy' if h == 'customer' else ('laugh', 'beam_open', 'shout', 'cry_laugh', 'happy')[i % 5]) if h != 'mum' else (a, 'happy')])
     for z, k0 in ((1.75, 2), (3.15, 5)):
-        for i in range(6): n, h, bd, sz = AUD[(i + k0) % 8]; o = Actor(f'bk{k0}{i}', h, bd, size=.62); o.set(x=[(a, -2.0 + .80 * i)], y=[(a, 3.77)], z=[(a, z + .03)], face=[(a, 'happy')]); o.hops = [(t, h * .6, 11) for t, h, _ in J(i * 2)]; o.nolegs = [(a, b)]; o.arm = {k: [(a + 6 * j + i % 3, ('at', k * .26, .60 if (j + i) % 2 else .40), 5) for j in range(14)] for k in (1, -1)}; o.bake(a, b, cam.pos)
+        for i in range(6): n, h, bd, sz = AUD[(i + k0) % 8]; o = Actor(f'bk{k0}{i}', h, bd, size=.62); o.set(x=[(a, -2.0 + .80 * i + (.30 if i == 1 else 0))], y=[(a, 3.77)], z=[(a, z + .03)], face=[(a, 'happy')]); o.hops = [(t, h * .6, 11) for t, h, _ in J(i * 2)]; o.nolegs = [(a, b)]; o.arm = {k: [(a + 6 * j + i % 3, ('at', k * .26, .60 if (j + i) % 2 else .40), 5) for j in range(14)] for k in (1, -1)}; o.bake(a, b, cam.pos)
     R = random.Random(6); names = ('tophat', 'cap', 'bicorne', 'tophat', 'matelot'); W = (.50, .46, .52, .50, .44)
     for i in range(16):
         nm = names[i % 5]; p = [q for q in (os.path.join(k, 'hats', nm + '.png') for k in KITS) if os.path.exists(q)][0]; im = bpy.data.images.load(p, check_existing=True); w = W[i % 5] * .62; h = quad('hat%d' % i, w, w * im.size[1] / im.size[0], cardmat(p, 0, 1, (0, 0, .2, .2)), coll('CAST')); f0 = a + 3 + int(i * 3.6); x, y = -1.24 + .62 * ((i * 3 + 1) % 5), 2.12 + .02 * i;      # thrown from behind that person's head, comes down behind it

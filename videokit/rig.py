@@ -146,7 +146,7 @@ def thick(p, px=9):
     q = os.path.join(KITS[0], 'thick', os.path.basename(p))
     if not os.path.exists(q):
         from PIL import Image, ImageFilter
-        im = Image.open(p).convert('RGBA'); a = im.getchannel('A'); g = a.filter(ImageFilter.MaxFilter(2 * px + 1)).filter(ImageFilter.GaussianBlur(1.6)); o = Image.new('RGBA', im.size, (46, 30, 38, 0)); o.putalpha(g); o.alpha_composite(im); o.putalpha(g); os.makedirs(os.path.dirname(q), exist_ok=True); o.save(q + '.tmp.png'); os.replace(q + '.tmp.png', q)
+        im = Image.open(p).convert('RGBA'); a = im.getchannel('A'); g = a.filter(ImageFilter.MaxFilter(2 * px + 1)).filter(ImageFilter.GaussianBlur(1.6)); o = Image.new('RGBA', im.size, (46, 30, 38, 0)); o.putalpha(g); o.alpha_composite(im); o.putalpha(g); os.makedirs(os.path.dirname(q), exist_ok=True); o.save(q + '.%d.tmp.png' % os.getpid()); os.replace(q + '.%d.tmp.png' % os.getpid(), q)
     return q
 
 
@@ -293,7 +293,7 @@ class Actor:
             n = ks[i + 1]; d = n[2] if len(n) > 2 else min(9, n[0] - ks[i][0]); u = (f - (n[0] - d)) / float(d)
             if u > 0:
                 u = sm(u); H1 = s.target(k, n[1], f, yaw, S, W, cam); a0, a1 = H - S, H1 - S; r = a0.length + (a1.length - a0.length) * u; q = a0.lerp(a1, u); y = q.y; H = S + (q.normalized() * (q.length * .45 + r * .55) if q.length > .02 else q); H.y = S.y + y
-        D = H - S; dist = math.hypot(D.x, D.z); mx = armrule.LONGEST * 1.06
+        D = H - S; dist = math.hypot(D.x, D.z); mx = armrule.LONGEST * .95
         if dist > mx: s.warn.append((f, 'arm', k, round(dist, 2))); H = S + D * (mx / dist); H.y = S.y + D.y; D = H - S; dist = mx
         fr = yaw in (0, 180); nr = 0 if fr else (-1 if yaw > 0 else 1); out = Vector((k if fr else (-1 if yaw > 0 else 1) * .5, 0, -.9)); pr = Vector((-D.z, 0, D.x)).normalized() if dist > 1e-4 else Vector((k, 0, 0))
         if nr and k == nr and D.z > -.12: out = Vector((0, 0, -1))

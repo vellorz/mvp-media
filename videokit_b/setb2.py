@@ -70,7 +70,7 @@ def front(y, lit=()):
 
 def hangsign_(p, rz, kind='note'):
     """a treble note cut from sheet brass on an iron arm: the house of a composer"""
-    e = empty('SHOPSIGN', p); e.rotation_euler = (0, 0, rz); ir = rk.IRON(); tube([(0, 0, .16), (0, -.62, .16)], .014, ir, e, order=2); tube([(0, 0, -.10), (0, -.22, -.02), (0, -.40, .16)], .010, ir, e); [tube([(0, y, .16), (0, y, .02)], .005, ir, e, order=2) for y in (-.18, -.54)]; n = note(1, (.62, .36, .06)); n.parent = e; n.location = (0, -.52, -.24); n.rotation_euler = (0, 0, math.pi / 2); n.scale = (2.4, 2.4, 1.8); return e
+    e = empty('SHOPSIGN', p); e.rotation_euler = (0, 0, rz); ir = rk.IRON(); tube([(0, 0, .16), (0, -.62, .16)], .014, ir, e, order=2); tube([(0, 0, -.10), (0, -.22, -.02), (0, -.40, .16)], .010, ir, e); [tube([(0, y, .16), (0, y, .02)], .005, ir, e, order=2) for y in (-.18, -.54)]; tube([(0, -.18, .02), (0, -.36, -.03), (0, -.54, .02)], .006, ir, e, order=2); tube([(0, -.36, -.03), (0, -.40, -.10)], .006, ir, e, order=2); n = note(1, (.62, .36, .06)); n.parent = e; n.location = (0, -.52, -.24); n.rotation_euler = (0, 0, math.pi / 2); n.scale = (2.4, 2.4, 1.8); return e
 
 
 def flagsn(y, night=False):
@@ -313,7 +313,7 @@ def canal():
     st = paint('quayst', (.62, .57, .48), 'stone', tone=.20); Q = Pieces(6); [Q.add((.58 + .03 * (i % 3), .26, .14), (-6 + .62 * i, 1.99, -.02), bev=.022, jit=.005) for i in range(20)]; Q.make('quay', st); rk.wall('quaywall', 12, .5, st, (), .2, (.2, .24), (.4, .7), loc=(-6, 2.08, -.60)); ground((60, 5.4), mats.water('b_wat', (.02, .13, .17), (.10, .30, .32)), (0, 4.7, -.24)); boat((1.5, 3.25, -.36), .22, 1.0); boat((-2.7, 5.6, -.36), -.12, 1.0)
     rk.wall('farquay', 40, .75, st, (), .3, (.25,), (.5, .9), loc=(-20, 7.2, -.45), seed=5); ground((90, 50), rk.turf('bank_turf', dark=(.045, .11, .012), mid=(.12, .25, .02), light=(.32, .44, .06)), (0, 32.3, .28), 8); fw = Pieces(5); [fw.add((.09, .09, .70), (-10 + 1.2 * i, 7.8, .60), bev=.016, axis=2) for i in range(18)]; [fw.add((1.24, .05, .08), (-9.4 + 1.2 * i, 7.75, z), bev=.014, jit=.01) for i in range(17) for z in (.58, .84)]; fw.make('fence', paint('ladw', (.46, .24, .09), 'wood', tone=.12))
     H = settings.houses(False, 'wien'); [rk.place(H[(i * 2 + 1) % 5], (x, 11.4 + .8 * (i % 2), .28), .12 * (i % 3 - 1), 1.25) for i, x in enumerate((-8.6, -4.9, -.4, 3.5, 7.4, 11.2))]; [settings.laundry((x, 9.6, 2.4), (x + 2.6, 9.4, 2.5), i) for i, x in enumerate((-3.4, 1.6))]
-    for i, (x, y, s) in enumerate(((-6.6, 9.2, 1.5), (-2.6, 9.6, 1.3), (1.7, 9.0, 1.5), (5.4, 9.4, 1.4), (9.3, 9.0, 1.5))): tube([(x, y, .2), (x + .05, y, 1.0), (x, y, 1.9)], .10, rk.OAKR(), None, 'trunk'); o = link(bpy.data.objects.new('ft', rick_tree.far_tree_mesh(i))); o.location = (x, y, 1.6 + s * .8); o.scale = (s,) * 3
+    for i, (x, y, s) in enumerate(((-6.6, 9.2, 1.5), (-2.6, 9.6, 1.3), (1.7, 9.0, 1.5), (5.4, 9.4, 1.4), (9.3, 9.0, 1.5))): tube([(x - .06, y, -.4), (x + .05, y, .9), (x, y, 1.5 + s * .8)], .17, rk.OAKR(), None, 'trunk'); o = link(bpy.data.objects.new('ft', rick_tree.far_tree_mesh(i))); o.location = (x, y, 1.6 + s * .8); o.scale = (s,) * 3
     from scenes_city import church; church(Vector((-1.8, 27, .3)), .15, 1.1); rk.hills('ch1', 48, 170, 13, 3, ((.05, .13, .04), (.20, .32, .08)), k=.25, z0=0); rk.hills('ch2', 100, 320, 27, 7, ((.05, .12, .06), (.16, .27, .12)), k=.5, z0=0)
 
 

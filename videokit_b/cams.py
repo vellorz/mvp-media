@@ -1,6 +1,6 @@
 """camera plan of the Beethoven film. ORBIT = degrees the lens stands off the wall's straight view (plus = from the right)"""
 from camplan import table
-ORBIT = dict(p01a=10, p01b=16, p02a=14, p02b=-20, p03=-20, p04a=-12, p04b=-16, p05=-8, p06a=16, p07=-24, p08=-14, p09a=-14, p09b=-14, p10a=-14, p10b=0, p11a=14, p11b=0, p12=-14, p13=14, p14a=-18, p15=-12, p16a=12, p16b=-12, p17a=-12, p17b=-14, p18a=10, p18b=-12, p19=-14, p20=-10)
+ORBIT = dict(p01a=10, p01b=16, p02a=14, p02b=-20, p03=-20, p04a=-12, p04b=-16, p05=-8, p06a=5, p07=-24, p08=-14, p09a=-14, p09b=-14, p10a=-14, p10b=0, p11a=14, p11b=0, p12=-14, p13=14, p14a=-18, p15=-12, p16a=12, p16b=-12, p17a=-12, p17b=-14, p18a=10, p18b=-12, p19=-14, p20=-10)
 EXTRA = {}
 JOINS = [
     ('p01a', 'p01b', 'mid', 'mid', 12, 0), ('p01b', 'p02a', 'in', 'in', 9, .9), ('p02a', 'p02b', 'right', 'left', 12, .8), ('p02b', 'p03', 'mid', 'mid', 11, 0),

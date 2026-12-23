@@ -2,7 +2,7 @@
 | # | Gap | Until then | Who |
 |---|---|---|---|
 | 1 | videokit lacks the Lisbon set, plant, prop, costume and arm tools as one command per setting; they are in the kit (`setlook`, `sets`, `motion`) but not tried on a videokit scene | builder calls them by hand, look 1 decides | mock-run thread |
-| 2 | No lap shape for sitting women, food has no example in Rick's newest videos | sit women behind something; look 2 for food | gap thread |
+| 2 | No skirt for a woman sitting seen from the front, food has no example in Rick's newest videos | turn her or put a table in front; look 2 for food | gap thread |
 | 3 | Acting page: first version, passed by the independent viewer, not by the owner. The owner liked how its sample matched acting to the words and rejected its pace and voice | pace only from Rick's numbers | research thread |
 | 4 | No video has been finished on this playbook yet | finalize after Lisbon, balloon and Beethoven | playbook thread |
 | 5 | Nobody on our side can hear a mix; only the Lisbon monk and shop man voices are approved | numbers and V1-V5; say so to the owner | owner |

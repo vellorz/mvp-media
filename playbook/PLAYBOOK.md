@@ -23,6 +23,7 @@ Narrator speaks every line. A character's own voice only after the owner approve
 | 7 | A picture idea per line, 3 options each; one running object, one loose object with a consequence | `$PB/lead/IDEA_PASS.md` | in step 9 | LEAD |
 | 8 | Scene plan, a row per shot, no blank cell: who wants what; why each person moves (background too); Rick moment it copies, or INFERRED; every action as its real steps in order; what each action needs (clothes, props, marks) and one small detail; hands, face, look, camera, first and last frame | [ACTING.md](ACTING.md); model `$PB/lead/plans_v3/FINAL_PLAN.md` | `$R doc plan FILE` | CHECKER |
 | 9 | Numbers of the plan against Rick | `$R run plan_checks -- python3 $PB/checks/plan_checks.py plan.json --media MVP_MEDIA --bridge $PB/.bridge --looks looks.json --ideas ideas.json` (formats: top of each script in `$PB/plan`; example `$PB/camfollow/plan/camera_plan.json`) | all six PASS | LEAD |
+| 9b | Cast and sets: only Rick-traced people in role-right clothes, no noses, no sets repeated from the last video | a new face, costume or set: sheet beside 2 Rick frames, line by line | sheet PASS; the owner sees only new faces and costumes | CHECKER |
 | 10 | Scenes into the ledger | `$R init NAME LAST_FRAME S01:0-112 S02:113-271 ...` | no gap between scenes | LEAD |
 
 ## C. Build, scene by scene

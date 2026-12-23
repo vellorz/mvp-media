@@ -148,7 +148,10 @@ class Hand(dict):
     """hand positions per frame. Asking for a hand whose arm is hidden behind the body is a FLOATING PROP: reported when the blend is saved (HIDDEN)"""
     LOG = {}
 
+    ASK = None      # hold() listens here: every hand a prop asks for on a frame is a hand that holds it
+
     def __getitem__(s, f):
+        if Hand.ASK is not None: Hand.ASK.add(s.tag)
         if f not in s.on: Hand.LOG.setdefault(s.tag, set()).add(f)
         return dict.__getitem__(s, f)
 
@@ -239,7 +242,7 @@ class Actor:
         if t == 'hang':
             sw = 0.0
             for (w0, w1, per, lead, end) in s.walks:
-                if w0 <= f <= w1: sw = -.15 * k * lead * math.cos((f - w0) / float(per) * math.pi) * (1 if yaw >= 0 else -1) * min(1, (f - w0) / 3., (w1 - f) / 4. + .3)
+                if w0 <= f <= w1: sw = .15 * k * lead * math.cos((f - w0) / float(per) * math.pi) * (1 if yaw >= 0 else -1) * min(1, (f - w0) / 3., (w1 - f) / 4. + .3)
             return Vector((S.x + k * (.075 + abs(sw) * .3), S.y, S.z - .325)) if fr else Vector((S.x + k * .035 + sw, S.y, S.z - .345 + abs(sw) * .25))
         if t == 'hip': return Vector((S.x + k * .055, S.y, S.z - .235)) if fr else Vector((S.x + fwd * .04, S.y, S.z - .225))
         if t == 'at': return Vector((sp[1], S.y, sp[2]))
@@ -336,6 +339,10 @@ class Actor:
             for x0, x1, v_ in getattr(s, 'side', {}).get(k, ()): sd.update({f: v_ for f in sd if x0 <= f < x1})      # s.side = {arm: [(from, to, +1/-1)]} pins the elbow to one side
             for f, (S, h, _, _) in RAW[k].items():
                 D = h - S; pr = Vector((-D.z, 0, D.x)); pr = pr.normalized() if pr.length > 1e-4 else Vector((k, 0, 0)); S, q1, q2, h = s.elbow(S, D, h, pr, sd[f]); arms[k][f] = [s.M[f] @ p for p in (S, q1, q2, h)]; e = h - q2; HA[k][f] = (0, math.atan2(-e.x, -e.z), 0)
+        for f in fr:      # s.behind = [(from, to)]: seen from the back, both arms work on the far side of the body
+            if any(x <= f < y for x, y in getattr(s, 'behind', ())):
+                o_ = s.M[f].to_3x3() @ Vector((0, .085, 0))
+                for k in (1, -1): arms[k][f] = [p + o_ for p in arms[k][f]]; H[k][f] = (H[k][f][0], H[k][f][1] + .085, H[k][f][2]); s.HW[k][f] = Vector(dict.__getitem__(s.HW[k], f)) + o_
         keyxyz(s.root, 'location', rt); keyxyz(s.root, 'rotation_euler', rr); s.root.scale = (s.size,) * 3; keyxyz(s.lean, 'location', ll); keyxyz(s.lean, 'rotation_euler', lr); keyxyz(s.hp, 'location', hl); keyxyz(s.hp, 'rotation_euler', hr)
         if len(T['turn']) > 1 or T['turn'][0][1]: keyxyz(s.root, 'rotation_euler', {f: (0, 0, rr[f][2]) for f in fr}); s.root.rotation_mode = 'YXZ'; put(fcs(s.root, 'rotation_euler', 3)[1], {f: math.radians(track(T['turn'], f)) for f in fr})
         s.AP, s.LP, s.AON, s.on = arms, legs, armon, on; ACT.append(s)
@@ -375,20 +382,64 @@ class Actor:
         for v, fs in B.items():
             o = quad(f'{s.n}_btop_y{v}', .80, 1.128, cardmat(find('bodycards', f'{s.bk}_btop_y{v}.png'), 0.0, 1.0, (0, .20, .15, .24)), s.c); o.parent = s.lean; o.location = (0, 0, -.075); o.scale = (s.girth, 1, 1); show(o, fs & on, a, b)
         for k in (1, -1):
-            o = quad(f'{s.n}_hand{k:+d}', .226, .508, cardmat(find('bodycards', f'{s.bk}_{s.hand[k]}{"_L" if k < 0 else ""}.png'), 0.0), s.c); o.parent = s.h[k]; o.location = (0, 0, 0); q = s._empty(f'hr{k:+d}', s.h[k]); o.parent = q; o.location = (0, -.002, .148); keyxyz(s.h[k], 'location', H[k]); keyxyz(q, 'rotation_euler', HA[k]); show(o, armon[k] & on, a, b)
+            o = quad(f'{s.n}_hand{k:+d}', .226, .508, cardmat(find('bodycards', f'{s.bk}_{s.hand[k]}{"_L" if k < 0 else ""}.png'), 0.0), s.c); s.hcard = getattr(s, 'hcard', {}); s.hcard[k] = o; o.parent = s.h[k]; o.location = (0, 0, 0); q = s._empty(f'hr{k:+d}', s.h[k]); o.parent = q; o.location = (0, -.002, .148); keyxyz(s.h[k], 'location', H[k]); keyxyz(q, 'rotation_euler', HA[k]); show(o, armon[k] & on, a, b)
 
     def has(s, k, F, f):
         try: find('face2cards', f'{s.hk}_h_{k}@{VIEW[step(s.T["yaw"], f)][0]}.png'); return True
         except FileNotFoundError: return False
 
 
-def hold(o, a, b, fn):
-    """key a prop on every frame: fn(f) -> world matrix"""
-    o.rotation_mode = 'QUATERNION'; L, Q, S, p = {}, {}, {}, None
+CONTACTS = {}      # (prop, person, side) -> frames, filled by hold()
+
+
+def contacts(shot):
+    """who holds what, for limbchecks.sh: written into the blend as scene property gate_contacts"""
+    E = []
+    for (prop, n, k), F in CONTACTS.items():
+        s = next((x for x in ACT if x.n == n), None); F = sorted(f for f in F if s and f in s.on and f in s.AON[k]); r = []
+        for f in F:
+            if r and f == r[-1][1] + 1: r[-1][1] = f
+            else: r.append([f, f])
+        E += [dict(shot=shot, char=n, hand='h3%d' % k, prop=prop, grab=x, release=y, kind='hold', far=any(q == k and p <= x < z for q, p, z in s.far)) for x, y in r if y - x >= 2]
+    one = {}      # a cover and its pages, a picture and its board: one hand, one thing
+    for e in E: one.setdefault((e['char'], e['hand'], e['grab'], e['release']), e)
+    return list(one.values())
+
+
+def corners(o):
+    """bounding corners of a prop and everything parented to it, in its own space"""
+    C, st = [], [(o, Matrix())]
+    while st:
+        q, m = st.pop()
+        if q.type in ('MESH', 'CURVE') and q.data: C += [m @ Vector(c) for c in q.bound_box]
+        st += [(c, m @ c.matrix_parent_inverse @ c.matrix_basis) for c in q.children]
+    return C
+
+
+def fists(o, M, G, far=.12):
+    """the mitten is drawn in front of what it holds: each holding hand's card moves toward the lens until it clears the front of the prop ; a prop further off than `far`, or not at the hand any more (dropped, thrown), moves nothing"""
+    C = corners(o)
+    for (n, k), F in G.items():
+        s = next((x for x in ACT if x.n == n), None)
+        if not C or not s or k not in getattr(s, 'hcard', {}): continue
+        K = s.__dict__.setdefault('fk', {}).setdefault(k, {}); c = s.hcard[k]
+        for f in F:
+            if f not in s.M: continue
+            y = (s.M[f].to_3x3() @ Vector((0, 1, 0))).normalized(); h = dict.__getitem__(s.HW[k], f); x = (s.M[f].to_3x3() @ Vector((1, 0, 0))).normalized(); P = [M[f] @ v - h for v in C]
+            d = -min(v.dot(y) for v in P); u = [v.dot(x) for v in P]; w = [v.z for v in P]
+            if d > far or max(min(u), -max(u), min(w), -max(w)) > .05: continue
+            K[f] = min(K.get(f, -.002), -(max(0, d) + .012) / s.size)
+        T_ = range(s.a, s.b); keyxyz(c, 'location', {f: (0, K.get(f, -.002), .148) for f in T_})
+
+
+def hold(o, a, b, fn, fist=True):
+    """key a prop on every frame: fn(f) -> world matrix. fist=False: the hand stays behind (it only touches or carries from below); fist=.4: a prop held that far in front"""
+    o.rotation_mode = 'QUATERNION'; L, Q, S, p = {}, {}, {}, None; MM, G = {}, {}
     for f in range(a, b):
-        l, q, s = fn(f).decompose()
+        Hand.ASK = set(); MM[f] = fn(f); l, q, s = MM[f].decompose(); [G.setdefault(t, set()).add(f) for t in Hand.ASK]; [CONTACTS.setdefault((o.name, *t), set()).add(f) for t in Hand.ASK]; Hand.ASK = None
         if p and p.dot(q) < 0: q = -q
         L[f], Q[f], S[f], p = l, q, s, q
+    if fist and G: fists(o, MM, G, .12 if fist is True else fist)
     keyxyz(o, 'location', L); keyxyz(o, 'scale', S)
     for i, c in enumerate(fcs(o, 'rotation_quaternion', 4)): put(c, {f: q[i] for f, q in Q.items()})
 

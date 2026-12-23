@@ -1,0 +1,54 @@
+--- a/rig.py	2026-12-23 01:17:52.849924944 +0000
++++ b/rig.py	2026-12-23 01:20:26.147265064 +0000
+@@ -148,7 +148,10 @@
+     """hand positions per frame. Asking for a hand whose arm is hidden behind the body is a FLOATING PROP: reported when the blend is saved (HIDDEN)"""
+     LOG = {}
+ 
++    ASK = None      # hold() listens here: every hand a prop asks for on a frame is a hand that holds it
++
+     def __getitem__(s, f):
++        if Hand.ASK is not None: Hand.ASK.add(s.tag)
+         if f not in s.on: Hand.LOG.setdefault(s.tag, set()).add(f)
+         return dict.__getitem__(s, f)
+ 
+@@ -382,11 +385,28 @@
+         except FileNotFoundError: return False
+ 
+ 
++CONTACTS = {}      # (prop, person, side) -> frames, filled by hold()
++
++
++def contacts(shot):
++    """who holds what, for limbchecks.sh: written into the blend as scene property gate_contacts"""
++    E = []
++    for (prop, n, k), F in CONTACTS.items():
++        s = next((x for x in ACT if x.n == n), None); F = sorted(f for f in F if s and f in s.on and f in s.AON[k]); r = []
++        for f in F:
++            if r and f == r[-1][1] + 1: r[-1][1] = f
++            else: r.append([f, f])
++        E += [dict(shot=shot, char=n, hand='h3%d' % k, prop=prop, grab=x, release=y, kind='hold', far=any(q == k and p <= x < z for q, p, z in s.far)) for x, y in r if y - x >= 2]
++    one = {}      # a cover and its pages, a picture and its board: one hand, one thing
++    for e in E: one.setdefault((e['char'], e['hand'], e['grab'], e['release']), e)
++    return list(one.values())
++
++
+ def hold(o, a, b, fn):
+     """key a prop on every frame: fn(f) -> world matrix"""
+     o.rotation_mode = 'QUATERNION'; L, Q, S, p = {}, {}, {}, None
+     for f in range(a, b):
+-        l, q, s = fn(f).decompose()
++        Hand.ASK = set(); l, q, s = fn(f).decompose(); [CONTACTS.setdefault((o.name, *t), set()).add(f) for t in Hand.ASK]; Hand.ASK = None
+         if p and p.dot(q) < 0: q = -q
+         L[f], Q[f], S[f], p = l, q, s, q
+     keyxyz(o, 'location', L); keyxyz(o, 'scale', S)
+--- a/run.py	2026-12-23 01:17:52.852136213 +0000
++++ b/run.py	2026-12-23 01:20:26.147726945 +0000
+@@ -12,7 +12,7 @@
+     print('BUILT', n, a, b, round(time.time() - t, 1), flush=True); out = f'{H}/out/{n}'; os.makedirs(out, exist_ok=True)
+     for t_, fr in rig.Hand.LOG.items(): print('FLOATING PROP: arm hidden behind the body', t_, min(fr), max(fr), len(fr), flush=True)
+     bad = [i.name for i in bpy.data.images if i.source == 'FILE' and (not i.has_data and not i.size[0])]; print('BAD IMAGE', bad, flush=True) if bad else None
+-    if mode == 'save': bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=f'{out}/{n}.blend', compress=True); sys.stdout.flush(); os._exit(0)
++    if mode == 'save': import json; sc['gate_contacts'] = json.dumps(rig.contacts(n)); bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=f'{out}/{n}.blend', compress=True); sys.stdout.flush(); os._exit(0)
+     F = [int(x) if not x.startswith('+') else a + int(x) for x in r] if mode == 'still' else [a + round((b - 1 - a) * i / (int(r[0]) - 1)) for i in range(int(r[0]))] if mode == 'sheet' else range(int(r[0]), int(r[1]))
+     sc.render.image_settings.file_format = 'JPEG' if low else 'PNG'; ps = []
+     for f in F:

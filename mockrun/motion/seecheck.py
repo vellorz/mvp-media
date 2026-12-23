@@ -15,10 +15,12 @@ import numpy as np
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rigread as rr
 W, H = 240, 426; PX = W * H; FACE, HEAD, SMALL, ARM, OUT, NEAR = .06, .018, .0025, .002, .45, .7      # shares: face, wider face, thing in the picture, limb in the picture; head widths; metres
-FOOD = re.compile('tart|cake|bread|spoon|cup|mug|apple|fork', re.I)      # eaten or tasted: a NOTE, look whether it is
+FOOD = re.compile('drum(?!mer)|chicken|carrot|tart|cake|bread|spoon|cup|mug|apple|fork', re.I)      # eaten or tasted: a NOTE, look whether it is
 FX = re.compile(r'(^|_)fx_|_SHW$|shadow|steam|smoke|flame|glow|halo|beam|bubble|thought|puff|dust|flour|crumb|spark|burst|motes|ember|cloud|tear|sweat|_count\d|drop|confetti|glass|_gap|keyhole|cavity|sunlight|sky|_fill$|sunray|flash|trail|streak|pov_|^S\d+_whip', re.I)
 FIXED = re.compile(r'door|leaf|gate|lid|hasp|hinge|barrel|shackle|curtain|sign|banner|flag|leaves|tree|bush|cart|wheel|tram|pendul|clock|BOX_|bolt|_chain|cord|lantern|lamp|plank|wall|floor|shutter|window|awning', re.I)
 RIG = re.compile(r'_(btop|oldtop|contact\d|body|arm-?1|h-?1|h3-?1|n3|noodle|head|hat|under|d|shadow|sleeve|wleg|actleg|actfoot|eye|mouth|brow)(?=[_\W\d]|$)|cap-?1$')      # a person's own parts; anything else with their name is a thing they carry
+KITFX = re.compile(r'^(mask|straws?h?|kick|minip|fatp|pennant|napline|eyering)(\.\d+)?$')      # videokit: smoke, straw, bunting, the edge of a thought cloud
+HEADGEAR, BIRD = re.compile('hat|cap|helmet|beret|kepi', re.I), re.compile('bird|pigeon|gull|dove', re.I)
 def sampler(V, T, n):
     """fixed places on the triangles, so a mesh that bends keeps its points"""
     A = V[T]; w = np.linalg.norm(np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]), axis=1); r = np.random.default_rng(1)
@@ -51,14 +53,14 @@ def main():
     def alive(o): return any(x.animation_data and (x.animation_data.action or len(x.animation_data.drivers)) or len(x.constraints) or x.name in names for x in up(o))
     allm = [o for o in O if o.type == 'MESH' and '_SHW' not in o.name and rr.ever(o)]
     mine = lambda o: o.name.startswith(ppl) and bool(RIG.search(o.name))
-    T = [o for o in allm if not mine(o) and not FX.search(o.name) and max(o.dimensions) < .8 and len(o.data.polygons) and alive(o)]
+    kit = bool(rr.kitrig.ALIAS) or any(m.name.startswith(('vk_', 'RKC_')) for m in bpy.data.materials); T = [o for o in allm if not mine(o) and not FX.search(o.name) and not ((kit or not names) and KITFX.search(o.name)) and max(o.dimensions) < .8 and len(o.data.polygons) and alive(o)]
     def fam(o):
         r = o
         while r.parent and (r.parent in TS or r.parent.type == 'EMPTY' and not owner(r.parent.name + '_') and not re.search('ROOT|SET', r.parent.name) and not FIXED.search(r.parent.name) and sum(x.type == 'MESH' for x in r.parent.children_recursive) <= 14): r = r.parent
         k = re.sub(r'(_act\w*|_S\d+|[._]\d+)+$', '', r.name); return (r.parent.name if r.parent else '') + '|' + re.sub(r'_(bit|bow|shaft|rim|top|cup)\w*$', '', k) if r.parent and owner(r.parent.name + '_') else r.name
-    TS = set(T); G = {}
+    TS = set(T); G = {}; hatoff = lambda o, f: (lambda c: c.evaluate(f) > .5 if c else o.hide_render)(o.animation_data and o.animation_data.action and o.animation_data.action.fcurves.find('hide_render')); HATS = [o for o in O if kit and re.search(r'_hat\d+_', o.name)]      # the kit draws a worn hat as a card and swaps it for a solid one when it comes off
     for o in T: G.setdefault(fam(o), []).append(o)
-    label = {k: min((o.name for o in v), key=len) for k, v in G.items()}; still = [o for o in allm if o not in TS and not mine(o) and not re.search(r'(^|_)fx_|shadow|motes|glow|beam|sky|cloud|glass|bubble|steam|smoke|pov_|halo|fog|haze|volume', o.name, re.I) and len(o.data.polygons)]
+    label = {k: k if kit and k in O and O[k].type == 'EMPTY' else min((o.name for o in v), key=len) for k, v in G.items()}; still = [o for o in allm if o not in TS and not mine(o) and not re.search(r'(^|_)fx_|shadow|motes|glow|beam|sky|cloud|glass|bubble|steam|smoke|pov_|halo|fog|haze|volume', o.name, re.I) and len(o.data.polygons)]
     parts = {}
     for n in names:
         kids = [o for o in O if o.name.startswith(n + '_') and o.type in ('MESH', 'CURVE') and '_SHW' not in o.name]; P = parts[n] = dict(body=[], head=[], hand={}, arm={}, face=[])
@@ -109,7 +111,7 @@ def main():
         """share of points P (world) that the set hides from the camera"""
         P = P[:: max(1, len(P) // 24)]; C = V['C']; lo, hi = np.minimum(P.min(0), C), np.maximum(P.max(0), C); B = [o for o in still if (SB[o.name][0] < hi).all() and (SB[o.name][1] > lo).all() and rr.shown(o) and rr.solid(o) and o.visible_camera]
         return float(rr.blocks(C, P, B, .01).mean()) if len(P) and B else 0.
-    seenf = {}; log, prev, tested, last, FM = {}, None, 0, {}, {}; track = {}
+    seenf = {}; log, prev, tested, last, FM, FN = {}, None, 0, {}, {}, {}; track = {}
     def rec(kind, thing, who, f, v=0.): log.setdefault((kind, thing, who), {})[f] = v
     vis = lambda D, Z: np.isfinite(D) & (D <= Z + .004)
     for f in range(f0, f1 + 1):
@@ -126,7 +128,7 @@ def main():
                     D = card(o, V)
                     if np.isfinite(D).any(): L[(key, n)] = Q[key] = D
                     if key == 'face' and np.isfinite(D).sum() > .0015 * PX:
-                        im = rr.beancard.image_of(o); FM.setdefault(im.name, person_marks(o)); s = next((s for s, v in S.items() if v[0] <= f < v[1]), '')
+                        im = rr.beancard.image_of(o); FN[n] = im.name; FM.setdefault(im.name, person_marks(o)); s = next((s for s, v in S.items() if v[0] <= f < v[1]), '')
                         if FM[im.name] is not None: seenf[(n, f)] = D; track.setdefault((n, s), {})[f] = (im.name, FM[im.name])
             for sd in ('1', '-1'):
                 A = [splat(bendy(o, dg), V) for o in P['arm'].get(sd, []) if rr.shown(o)]; A = [x for x in A if np.isfinite(x).any()]; h = next((o for o in P['hand'].get(sd, []) if rr.shown(o)), None); h = card(h, V) if h else None
@@ -150,6 +152,7 @@ def main():
                 for key in (('arm', n, sd), ('hand', n, sd)):
                     if key in L: m |= vis(L[key], Z)
                 if m.any(): mask[('limb', n, sd)] = m; area[('limb', n, sd)] = m.sum() / PX
+        OTH = {n: np.min([D for k, D in L.items() if k[0] != 'thing' and k[1] != n], axis=0) for n in names if any(k[0] != 'thing' and k[1] != n for k in L)}      # everybody else, as distances
         flat_ = set()
         for n in names:                                            # a face more than half behind somebody doesn't count
             D = seenf.pop((n, f), None)
@@ -159,7 +162,7 @@ def main():
             for n in names:
                 b = person[n]['body']
                 if b is not None and (m & np.isfinite(b)).sum() > .9 * m.sum() and abs(np.median(D[m & np.isfinite(b)] - b[m & np.isfinite(b)])) < .03 and all(o.parent and (owner(o.parent.name + '_') or o.parent in TS) for o in G[g]): flat_.add(g)
-        now = dict(cam=cam.name, C=V['C'], R=R[:, 2], mask={k: v for k, v in mask.items() if k[1] not in flat_}, area=area, PT=PT, V=V, person=person, POV={k: np.isfinite(q) for k, q in PV.items()})
+        now = dict(cam=cam.name, C=V['C'], R=R[:, 2], mask={k: v for k, v in mask.items() if k[1] not in flat_}, area=area, PT=PT, V=V, person=person, POV={k: np.isfinite(q) for k, q in PV.items()}, hats={o.name for o in HATS if not hatoff(o, f)})
         # things that come and go
         if not cut and not any(abs(f - x) <= 2 for v in [*S.values(), tab.get('scene_starts', [])] for x in v):      # a shot starts and ends in a blend of a few frames
             for A, B, kind in ((now, prev, 'POPIN'), (prev, now, 'POPOUT')):
@@ -179,6 +182,7 @@ def main():
                         by, bx = np.nonzero(np.isfinite(bd)); hw = np.ptp(np.nonzero(np.isfinite(fc))[1]) if fc is not None else np.ptp(bx) * 1.5; q = np.c_[xs, ys]; far = float(np.sqrt(((q[:, None] - np.c_[bx, by][None, ::7]) ** 2).sum(2)).min(1).max() / max(hw, 1))
                         if far < OUT: continue
                     if key[0] == 'thing' and any(np.pad(q, 4)[4 + dy:4 + dy + H, 4 + dx:4 + dx + W][m].any() and B['POV'].get(k, np.zeros(1)).sum() < .4 * q.sum() for k, q in A['POV'].items() for dy in (-4, 0, 4) for dx in (-4, 0, 4)): continue      # a hand of our own eyes brings it in, or takes it out
+                    if key[0] == 'thing' and B['hats'] - A['hats'] and HEADGEAR.search(label[key[1]]): continue
                     if key[0] == 'thing' and hid(A['PT'][key[1]], A['V']) > .6: continue
                     if key[0] == 'limb' and key[2] in ('1', '-1') and any(q[0] == 'limb' and q[1] == key[1] for q in gone): continue
                     rec(kind, label[key[1]] if key[0] == 'thing' else 'arm ' + key[2], '' if key[0] == 'thing' else key[1], f, A['area'][key])
@@ -202,7 +206,7 @@ def main():
             for n in names:
                 Q = person[n]
                 for part, E in [('sleeve', x) for x in Q['cloth'].values()] + [('body', Q['body']), ('head', Q['face'])]:
-                    if E is None: continue
+                    if E is None or part == 'head' and re.search('@B|_back', FN.get(n, '')): continue      # aiming, seen from behind: the head hides the butt
                     b = m & np.isfinite(E); w = b.sum()
                     if w < max(18, .15 * m.sum()): continue
                     df = np.full((H, W), np.nan); df[b] = D[b] - E[b]; fro, beh = np.nan_to_num(df, nan=9.) < -.003, np.nan_to_num(df, nan=-9.) > .003
@@ -219,10 +223,10 @@ def main():
             ys, xs = np.nonzero(mask[key]); held = False
             for n in names:
                 for sd, h in list(person[n]['hand'].items()) + ([('pov', POV)] if POV is not None and n == names[0] else []):
-                    hv = np.isfinite(h) & (vis(h, Z) | (np.isfinite(D) & (D < h)))      # the hand in sight, or behind the thing it holds
-                    sl = person[n]['arm'].get(sd); hv &= ~(sl < h - .001) if sl is not None else True
-                    hy, hx = np.nonzero(hv); was = held
-                    if len(hy) >= 2 and len(xs): q = np.c_[hx, hy][::3]; r = np.c_[xs, ys][:: max(1, len(xs) // 300)]; held |= np.sqrt(((q[:, None] - r[None]) ** 2).sum(2)).min() < .02 * W and abs(np.median(h[hv]) - np.median(D[m])) < .5
+                    hv = np.isfinite(h) & (vis(h, Z) | (np.isfinite(D) & (D < h)) | (OTH[n] < h - .004 if n in OTH else False))      # the hand in sight, behind the thing it holds, or behind somebody else
+                    sl = person[n]['arm'].get(sd); hv &= ~(sl < h - .001) if sl is not None and not kit else True
+                    hy, hx = np.nonzero(hv); was = held; ys, xs = np.nonzero(mask[key] if (hv & vis(h, Z)).any() else m)      # a hand behind somebody else: near any part of the thing will do
+                    if len(hy) >= 2 and len(xs): q = np.c_[hx, hy][::3]; r = np.c_[xs, ys][:: max(1, len(xs) // 300)]; held |= np.sqrt(((q[:, None] - r[None]) ** 2).sum(2)).min() < .02 * W and abs(np.median(h[hv]) - np.median(D[m])) < (1. if kit else .5)      # the kit's hand covers the thing for the lens, wherever the thing is
                     if held and not was and sd in person[n]['sleeved']:
                         E = person[n]['arm'][sd]; u = (m & np.isfinite(E) & (D > E + .003) & (E <= Z + .004)).sum() / m.sum()
                         if .35 < u < .97 and not re.search('collar|belt|strap|loop', label[g]): rec('SUNK' if any(e.get('char') == n and str(e.get('hand')) == 'h3' + sd and e['grab'] <= f <= e['release'] and any(x.name.startswith(str(e.get('prop'))) for o in G[g] for x in up(o)) for e in EV) else 'NOTE sunk', label[g], 'sleeve of ' + n, f, u)
@@ -238,7 +242,7 @@ def main():
                 for h in ok & set(PT):
                     if h != g and (B0[g][0] < B0[h][1] + .02).all() and (B0[h][0] < B0[g][1] + .02).all(): air.remove(g); ok.add(g); break
         for g in air:
-            if area[('thing', g)] > SMALL * .6 and hid(PT[g], V) < .5: rec('NOHAND', label[g], '', f, area[('thing', g)])
+            if area[('thing', g)] > SMALL * .6 and hid(PT[g], V) < .5: rec('NOTE bird in the air' if BIRD.search(label[g]) else 'NOHAND', label[g], '', f, area[('thing', g)])
         prev = now
     # falling freely: no hand needed
     for (k, t, w), F in list(log.items()):
@@ -258,7 +262,7 @@ def main():
     for (k, t, w), F in sorted(log.items()):
         r = {f: v for f, v in F.items()}; runs = []
         for f in sorted(r): runs.append([f]) if not runs or f > runs[-1][-1] + 1 else runs[-1].append(f)
-        need = {'NOTE sunk': 3, 'NOTE back edge in the coat': 3, 'NOTE at the mouth': 3, **dict(NOHAND=4, OVERFACE=3, ARMFACE=4, THROUGH=2, SUNK=3)}.get(k, 1); fr_ = [f for q in runs if len(q) >= need for f in q]
+        need = {'NOTE sunk': 3, 'NOTE back edge in the coat': 3, 'NOTE at the mouth': 3, 'NOTE bird in the air': 4, **dict(NOHAND=4, OVERFACE=3, ARMFACE=4, THROUGH=2, SUNK=3)}.get(k, 1); fr_ = [f for q in runs if len(q) >= need for f in q]
         free = [x for x in OK if all(x.get(z) for z in ('kind', 'thing', 'who', 'frames', 'why')) and x['kind'] == k and re.search(x['thing'], t + ' ' + w)]; left = [f for f in fr_ if not any(x['frames'][0] <= f <= x['frames'][1] for x in free)]
         if len(left) < len(fr_): waived.append((k, t, w, rr.spans(sorted(set(fr_) - set(left))), free[0]['why']))
         if left: rows.append(dict(kind=k, thing=t, who=w, frames=left, worst=round(float(max(r[f] for f in left)), 3), at=max(left, key=lambda f: r[f])))

@@ -9,7 +9,7 @@ import bpy, re, sys, os, json
 import numpy as np
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rigread as rr
-SINK, CUT, GR = float(os.environ.get('SINK', .015)), float(os.environ.get('CUT', .15)), re.compile(r'curb|kerb|pavement|sidewalk|street|road|step|stair|floor|coping|cobble|quay_top|stage|ground', re.I); _PX = {}
+SINK, CUT, GR = float(os.environ.get('SINK', .015)), float(os.environ.get('CUT', .15)), re.compile(r'curb|kerb|pavement|sidewalk|street|road|step|stair|floor|coping|cobble|quay_top|stage|ground|(^|_)(land|lawn|hill|cityfloor)(\.\d+)?$', re.I); _PX = {}
 def footpts(c):
     """two feet as world points [heel..toe and the ankle above], from the leg card's own pixels or the walk legs"""
     out = []

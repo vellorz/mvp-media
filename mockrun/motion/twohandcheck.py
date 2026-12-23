@@ -10,11 +10,11 @@ Per frame, for every prop named in the contacts file (and what is given with --p
 import bpy, sys, os, re, json
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import beancard, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import beancard, kitrig, numpy as np; kitrig.adopt()
 a = sys.argv[sys.argv.index('--') + 1:]; CJ, OUTJ = a[:2]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 REACH, COAST = float(os.environ.get('REACH', .3)), int(os.environ.get('COAST', 8)); O = bpy.data.objects; sc = bpy.context.scene
-ev = json.load(open(CJ)); ev = ev.get('events', ev) if isinstance(ev, dict) else ev; ev = [e for e in ev if e.get('prop') and 'grab' in e]
+ev = json.load(open(CJ)); ev = kitrig.full(ev.get('events', ev) if isinstance(ev, dict) else ev); ev = [e for e in ev if e.get('prop') and 'grab' in e]
 shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {}); al = re.compile(arg('--also', '(?!x)x'))
 P = {}
 for e in ev:

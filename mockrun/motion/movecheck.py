@@ -42,8 +42,8 @@ PROPS = {o.name for o in O if o.type == 'MESH' and MOV.search(o.name) and not NO
 MOVER = {}
 for n in sorted(PROPS, key=lambda n: (n not in {e.get('prop') for e in EV}, len(n))): m = animated(O[n]) or O[n]; MOVER.setdefault(m.name, n)      # parts that move as one are tested once, under the name the contacts use
 PROPS = {n: O[m] for m, n in MOVER.items()}
-CH = {c.name for S in SH for c in R.chars(S)}; MINE = {k.name for n in CH for k in O[n].children_recursive}
-SKIP = re.compile(r'_SHW|^fx|^FX|shadow|_n3|_wleg|_noodle|armcap|^SHT|bubble|steam|smoke|dust', re.I)
+CH = {c.name for S in SH for c in R.chars(S)}; MINE = {k.name for n in CH for k in O[n].children_recursive} | {o.name for o in O if re.search(r'_act(leg|foot)[+-]1', o.name)}
+SKIP = re.compile(r'^(basket|sandbag|bag)|^gr(ass)?(\.\d+)?$|_SHW|^fx|^FX|shadow|_n3|_wleg|_noodle|armcap|^SHT|bubble|steam|smoke|dust', re.I)
 def ground(C, p, root, vd, hw):
     """the surface the camera sees where the sole is drawn; people, effects and furniture standing in front of the person are looked past"""
     dg = bpy.context.evaluated_depsgraph_get(); C = Vector(C); d = (p - C).normalized(); o = C.copy()

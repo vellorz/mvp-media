@@ -31,3 +31,10 @@ The old set check (setmatch) gives both films no FAIL: it measures how busy the 
 
 ## Limits
 rickland was judged by eye beside frames 22 f1885, 34 f1160, 34 f275, 24 f221. Close grass is not in it: use the foliage parts. Rick's older video 10 (toon style) fails setfilm on level lines.
+
+## The far end of a street (added Dec 23, owner on Lisbon 0:42: "you can see where the terrain ends")
+Rick, 26 wide pictures in 12 videos (study N1): no end by accident. The ground runs on behind the last big thing for 9 to 25 % of the picture's height, then houses, a hill, a bend or haze close it. One bare horizon in 96 scenes, and there the emptiness is the joke.
+- **Streets:** `closer.street_end(loc, rot, width, kind, seed, houses)` where the street stops: `bend`, `square` (with a tower), `steps`, `gate`. Its ground lies on from yours, hills stand behind the roofs. Another kind, seed and colours in every video.
+- **Open land:** `rickland.valley`. **Haze** in the colour of the sky at the horizon: `closer.veil`.
+- `closer.house(...)` is one painted front with real window reveals, shutters, sills, tiles, chimney; near the camera give it `px=300`.
+- Look at the frame where the camera turns furthest, not only at the first: that is where the Lisbon street showed its end. Then `viewcheck.py` of the check kit.

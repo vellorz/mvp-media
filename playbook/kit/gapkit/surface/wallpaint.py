@@ -144,10 +144,10 @@ def _image(name, a, data=False):
     p = os.path.join(tempfile.mkdtemp(prefix='wp_'), name + '.png'); cv2.imwrite(p, a[..., ::-1] if a.ndim == 3 else a); i = bpy.data.images.load(p); i.name = name; i.pack(); i.colorspace_settings.name = 'Non-Color' if data else 'sRGB'; return i
 
 
-def material(kind, w=6.0, h=4.0, base=None, seed=0, bump=.35, wear=1.0, accent=None, rough=.86, name=None, uv=False):
-    "uv=False: laid on by the object's own metres on every side (walls, boxes, floors); True: the mesh has its own UV map"
+def material(kind, w=6.0, h=4.0, base=None, seed=0, bump=.35, wear=1.0, accent=None, rough=.86, name=None, uv=False, px=PX):
+    "uv=False: laid on by the object's own metres on every side (walls, boxes, floors); True: the mesh has its own UV map. px: pixels per metre, 300 for a wall near the camera, 110 is enough far away"
     import bpy
-    a, b = paint(kind, w, h, base, seed, wear=wear, accent=accent); nm = name or f'wp_{kind}_{seed}'
+    a, b = paint(kind, w, h, base, seed, px, wear=wear, accent=accent); nm = name or f'wp_{kind}_{seed}'
     m = bpy.data.materials.new(nm); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; P = N['Principled BSDF']; P.inputs['Roughness'].default_value = rough
     if 'Specular IOR Level' in P.inputs: P.inputs['Specular IOR Level'].default_value = .25
     t, u = N.new('ShaderNodeTexImage'), N.new('ShaderNodeTexImage'); t.image = _image(nm, a); u.image = _image(nm + '_h', (b * 255).astype(np.uint8), True)
@@ -214,7 +214,7 @@ def wall(kind, w, h, loc=(0, 0, 0), rot=0.0, thick=.22, base=None, seed=0, foot=
                 q = me.vertices[me.loops[li].vertex_index].co + o.location; uv.data[li].uv = ((q.x + (q.y if abs(p.normal.x) > .7 else 0)) / max(w, 2) + .5, (q.z + (q.y if abs(p.normal.z) > .7 else 0)) / max(h, 2))
     b = np.array(base or (150, 140, 128), np.float32); tc = trim or tuple(float(x) for x in np.clip(b * .62 + 18, 0, 255)); tk = 'plank' if foot == 'skirting' else 'stone'
     def strip(nm, d, hh, z):
-        q = _box(nm, w + 2 * d, d + .02, hh, (0, -d / 2, z), None, .014); q.parent = E; bpy.context.view_layer.update(); dress(q, tk, tc, seed + len(nm), w=3, h=2, wear=.6); parts.append(q)
+        q = _box(nm, w + 2 * d, d + .02, hh, (0, -d / 2, z), None, .014); q.parent = E; bpy.context.view_layer.update(); dress(q, tk, tc, seed + len(nm), w=3, h=2, wear=.6, px=kw.get('px', PX)); parts.append(q)
     if foot == 'plinth': strip('wall_plinth', .07, min(.38, h * .11), 0)
     if foot == 'skirting': strip('wall_skirting', .035, .16, 0)
     if rail: strip('wall_rail', .05, .07, rail)

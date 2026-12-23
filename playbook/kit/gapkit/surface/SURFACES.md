@@ -12,3 +12,15 @@ Owner, Dec 23 21:05Z: "walls still look bleak", walls, coins, clothes and props 
 2. One shadow or light shape: `wallpaint.shade(...)` or `sets/rickland.shadow`.
 3. One group of hung things (sign, lamp, notice), not spread evenly.
 Kinds: stone, block, brick, plank, plank_v, plaster, tile. Looked at on the Lisbon street (S17 f1240) beside the old wall.
+
+## Coins, coin.py (owner on Lisbon: "coins without texture")
+Rick: outline, a second ring at 80 %, a symbol of 42 % of the coin, three golds (#E69715, #FFC23E, #FFF793), a hard highlight. `coin.coin(r, 'crown')` one, `coin.swap(obj)` puts them in place of flat discs, `coin.pile(n, r)` a heap in which every coin rests on something. Symbol from the story (8 symbols, or 1-3 letters), scratches included.
+
+## Everything stands, stand.py (owner on the Beethoven film: floating trees "must never happen again")
+Rick, 60 feet: a dark strip at the foot, a base, grass or a cast shadow; roots and soil under trees, a shoe under poles.
+1. Build the ground first, with all its hills. 2. Put things roughly in place. 3. **Last building step of every scene:** `stand.settle_all({'ft': 'tree', 'column': 'pillar', 'crate': 'box'})` with the beginnings of your names. It lets each thing down until it rests and gives it its foot (tree: roots, soil, grass; pillar: two slabs, rubble; post: collar of stones; all: pebbles, tufts; `tufts=0` indoors and on paving). No ground under it: it stops with an error.
+4. Moved something afterwards? Settle it again. Then `groundcheck.py`.
+Tried on Beethoven p04b: 5 trees were 1.0 to 1.2 m up; after one call groundcheck went from FAIL 2 to OK.
+
+## Words, letter.py (owner: "2E class" too small, box text across seams)
+`letter.sign(text, w, h, loc, rot, style)` a whole sign (enamel, wood, stone, brass, paper, chalk); `letter.fit(text, thing)` on a door, crate, book, cart. It picks the split into lines with the biggest letters, stays inside the frame, keeps off every gap (planks get a nailed plate) and refuses letters with less than 25 steps of lightness from the board. Never set the size of letters by hand. Give the board the shape of the words: one long word wants a long board. Then `signcheck.py`.

@@ -112,7 +112,7 @@ def rifle(s, cam, a, b, shots=(), aim=None, sight=(.20, .075), up=0.0, drop=.0):
     M.name = 'rifle'; kn = near(s, a); two_hands(s, {kn: GRIP, -kn: FORE}, M, a, b); return M
 
 
-GRIP, FORE = Vector((.150, 0, -.014)), Vector((.345, 0, -.016))
+GRIP, FORE = Vector((.150, 0, -.014)), Vector((.395, 0, -.016))
 
 
 # ---- arm round a soft or big thing ------------------------------------------------------------------------------------------------------------

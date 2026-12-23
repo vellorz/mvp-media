@@ -3,7 +3,7 @@ run.py calls both on every build; a standing thing (STAND) that still hangs in t
 import bpy, time, numpy as np
 from bpy_extras.object_utils import world_to_camera_view as wcv
 from mathutils import Vector, Matrix
-STAND = ('ft', 'poplar', 'column', 'palm', 'tub', 'trunk', 'tree', 'pear', 'post', 'lamp_post', 'barrel', 'bench', 'rock', 'stook', 'hay')
+STAND = ('ft', 'poplar', 'column', 'palm', 'tub', 'trunk', 'tree', 'hedgetree', 'pear', 'post', 'lamp_post', 'barrel', 'bench', 'rock', 'stook', 'hay')
 SKIP = ('cloud', 'sun', 'moon', 'star', 'hill', 'halo', 'sky', 'sea', 'wat', 'land', 'ground', 'grid', 'grass', 'tw', 'meadow', 'note', 'bird', 'gull', 'sail', 'hull', 'boat', 'mast', 'laundry', 'shirt', 'bulb', 'sunstop', 'seal', 'shell', 'ceil', 'beam', 'smoke', 'puff', 'heart', 'spark')
 CARD = ('_d_', '_btop', '_hand', '_hat', '_SH', '_arm', '_leg', '_foot')
 

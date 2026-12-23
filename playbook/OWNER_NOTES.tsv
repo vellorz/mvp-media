@@ -1,36 +1,36 @@
 # The owner's notes of Dec 23 21:05Z on balloon (A), Beethoven (B), Lisbon (L); R = rules for all videos. For future films only.
 # note <TAB> lesson <TAB> words in the build step <TAB> check id or words of the review question <TAB> what the machine check still needs
-R1 far arm hidden on a turned person	lesson	the arm on the far side is drawn behind the body	it shows only past the outline of the body	check: far arm drawn over the body
+R1 far arm hidden on a turned person	lesson	the arm on the far side is drawn behind the body	it shows only past the outline of the body	use.audit (FAR ARM) at the build; check on the finished scene file coming
 R2 arms, hands, legs, props pass through things	lesson	Nothing passes through anything	limbchecks	check: every pair, every frame
-R3 grip like a real person, held things turn with the arm	lesson	Hold it as a real person would, and it turns with the hand	Held things turn with the arm	check: angle of prop to forearm
+R3 grip like a real person, held things turn with the arm	lesson	Hold it as a real person would, and it turns with the hand	Held things turn with the arm	use.audit (LOOSE GRIP, BENT WRIST) at the build; check on the finished scene file coming
 R4 trees, pillars and everything else on the ground	lesson	Nothing floats: trees, pillars, posts, houses and props stand in the ground	a gap or missing foot shadow	check: lowest point against the ground
 R5 lettering fills its sign, never over a seam	lesson	Lettering fills its sign	never over a seam or gap	check: seam under letters, share of the sign
 R6 grain on walls, coins, clothing, props	lesson	No bare wall: grain, joints, stains	A bare wall without grain, joints or stains	check: detail per surface; Rick's numbers wanted
 R7 terrain and set never end in the picture	lesson	The set never ends in the picture	the ground or the street ends in view	check: ground edge in the camera's view
-R8 locks, latches, telescopes, pens work step by step	lesson	the way the real object works	does the thing work as the real one does	steps table per object
-R9 more and better first-person shots	lesson	one or more first-person views	a first-person view that starts and ends in first person	count in the plan; povcheck
+R8 locks, latches, telescopes, pens work step by step	lesson	the way the real object works	does the thing work as the real one does	steps per thing in HANDS.md, ready moves in use.py
+R9 more and better first-person shots	lesson	one or more first-person views	a first-person view that starts and ends in first person	Pov in use.py; count in the plan
 A 0:02 man holds the balloon down wrongly, far arm through his body	lesson	Hold it as a real person would, and it turns with the hand	it shows only past the outline of the body	R1 R3
-A 0:21 telescope: wrong hand while he closes it	lesson	telescope: one hand on each tube	does the thing work as the real one does	R3 R8
+A 0:21 telescope: wrong hand while he closes it	lesson	telescope: one hand on each tube	does the thing work as the real one does	use.Telescope
 A 0:26 sailor's arm through the book	lesson	Nothing passes through anything	limbchecks	R2
-A 0:30 soldiers' firing stance	lesson	rear hand at the trigger, front hand under the barrel	A gun is held with both hands, eye behind the sights	stance from the research thread
+A 0:30 soldiers' firing stance	lesson	rear hand at the trigger, front hand under the barrel	A gun is held with both hands, eye behind the sights	use.rifle (feet and kick INFERRED)
 A 0:39 apron badly designed	lesson	an apron has a bib, straps, a tied bow	An apron shows bib, straps, pocket, folds	drawn part wanted
 A 0:40 '2E class' doesn't fill the sign, box text over the seams	lesson	never over a seam, gap, board edge or fold	never over a seam or gap	R5
-A 0:44 stopwatch held wrongly	lesson	Hold it as a real person would, and it turns with the hand	Does the grip sit where a person holds it	R3
+A 0:44 stopwatch held wrongly	lesson	Hold it as a real person would, and it turns with the hand	Does the grip sit where a person holds it	use.watch
 A 0:44 pillars hover	lesson	Nothing floats: trees, pillars, posts, houses and props stand in the ground	a gap or missing foot shadow	R4
-A 0:45 telescope view: all in first person	lesson	his hands bring the telescope up, turn it sharp, then we look through it	a first-person view that starts and ends in first person	R9
-A 0:54 drumstick doesn't turn with the arm	lesson	a drumstick that points up with the arm bent down points down with the arm bent up	Held things turn with the arm	R3
-A 0:58 writes from the bottom up	lesson	written from top to bottom, ink appears behind the nib	writing from top to bottom, ink behind the nib	R8
+A 0:45 telescope view: all in first person	lesson	his hands bring the telescope up, turn it sharp, then we look through it	a first-person view that starts and ends in first person	use.Pov + Telescope, irisjoin
+A 0:54 drumstick doesn't turn with the arm	lesson	a drumstick that points up with the arm bent down points down with the arm bent up	Held things turn with the arm	use.in_hand
+A 0:58 writes from the bottom up	lesson	written from top to bottom, ink appears behind the nib	writing from top to bottom, ink behind the nib	use.Ink
 B 0:04 arms through the picture frames, awkward grip	lesson	Nothing passes through anything	limbchecks	R2 R3
 B sign 'Back in 5 minutes' wrong on the handle and through Beethoven	lesson	Nothing passes through anything	limbchecks	R2 R8
 B hat woman: hands through the pane, pane through the flowers	lesson	lamp and sign, open window and flowers	limbchecks	R2, set against set
 B 0:14 floating trees, one of the biggest mistakes	lesson	Nothing floats: trees, pillars, posts, houses and props stand in the ground	a gap or missing foot shadow	R4, must block
 B 0:20 legs through the thing at the window	lesson	Nothing passes through anything	limbchecks	R2
-B arm starts from the pillow	lesson	A held soft thing covers the place where the arm begins	coming out of a held thing	R1
+B arm starts from the pillow	lesson	A held soft thing covers the place where the arm begins	coming out of a held thing	use.hug
 B 0:39 candle man's far arm through his body	lesson	the arm on the far side is drawn behind the body	it shows only past the outline of the body	R1
 B policeman's far hand shows the thing	lesson	What must be seen goes into the near hand	it shows only past the outline of the body	R1
 L 0:03 DO MORE: door handle breaks off and rolls past the monk	lesson	At least one new one like it in every video	one thing that breaks or comes loose with a consequence	idea step 7
 L 0:42 terrain and set end in the picture	lesson	The set never ends in the picture	the ground or the street ends in view	R7
 L bare walls, coins without texture	lesson	a coin has a rim, a head or number and worn edges	Coins, cloth and wood show grain	R6
-L 0:47 closed latch goes through the slot	lesson	open shackle through the slot, close the shackle, turn the key	a closed lock goes through the slot	R8
+L 0:47 closed latch goes through the slot	lesson	open shackle through the slot, close the shackle, turn the key	a closed lock goes through the slot	use.Padlock
 L 0:54 arms in the line, above all the person with the camera	lesson	Hold it as a real person would, and it turns with the hand	limbchecks	R1 R3
 L 0:54 lamp runs into the blue sign	lesson	Nothing in the set runs into anything else	limbchecks	set against set

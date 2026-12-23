@@ -8,7 +8,7 @@ Why it is this strict: on Dec 23 two films with about 40 faults passed 18 checks
 - Prop: the second reviewer names every prop from its crop BEFORE reading the words. A wrong name = build it again. Right way up, all parts joined (wheels, heads), lettering readable and worth reading, frames not empty.
 - Hands: closed round the thing. "Beside it" = FAIL. Count the hands on every held prop.
 - Far arm: on a turned person it shows only past the outline of the body. Lying over the chest or coming out of a held thing = FAIL.
-- Held things turn with the arm: compare the first and the last frame of the arm move. A gun is held with both hands, eye behind the sights.
+- Held things turn with the arm: look at every 3rd frame of every use of a thing, beside its steps in [HANDS.md](kit/hands/HANDS.md). A gun is held with both hands, eye behind the sights.
 - Lettering fills its sign and lies on one piece, never over a seam or gap. Coins, cloth and wood show grain. An apron shows bib, straps, pocket, folds.
 - Bodies: none ends in the air at a window, desk or edge. Soft things look soft: a dent or fold where they are held, no lumps.
 - Arms, both, in every pose: the curve goes away from the body or down. Bent inward, or both the same way = FAIL.

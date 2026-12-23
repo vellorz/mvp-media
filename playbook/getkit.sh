@@ -27,7 +27,7 @@ for d in charfix sets; do [ -d "$PB/$d/" ] || miss "assets $d"; done
 "$P" -c "import sherpa_onnx, shapely" 2>/dev/null || "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check sherpa-onnx shapely
 [ -s "$MD/sherpa-onnx-whisper-small.en/small.en-tokens.txt" ] && [ -s "$MD/wespeaker_en_voxceleb_resnet34_LM.onnx" ] || miss "speech models"
 "$P" -c "import bpy,cv2,scipy,soundfile,soxr,pyloudnorm,librosa,sherpa_onnx,shapely" 2>/dev/null || miss "python packages in $PB/bpyenv"
-for x in ffmpeg bc rubberband; do command -v $x >/dev/null || { x2=$x; [ $x = rubberband ] && x2=rubberband-cli; (apt-get update -q; apt-get install -y -q $x2) >/dev/null 2>&1; }; command -v $x >/dev/null || miss "program $x"; done
+for x in ffmpeg bc rubberband tesseract; do command -v $x >/dev/null || { x2=$x; [ $x = rubberband ] && x2=rubberband-cli; [ $x = tesseract ] && x2=tesseract-ocr; (apt-get update -q; apt-get install -y -q $x2) >/dev/null 2>&1; }; command -v $x >/dev/null || miss "program $x"; done
 # the tools were written with their builders' own folders: point them at this one
 grep -rlE "/home/user/(vk|bpyenv|w/cf/charfix|w/oc/mockrun-sets|tools/mockrun|mvp-media/mockrun-2026)|/mnt/project-files/sfx-catalog" "$PB" --include=*.py --include=*.sh --exclude-dir=bpyenv --exclude-dir='.*' 2>/dev/null | xargs -r sed -i -E "s#/home/user/vk#$PB/videokit#g; s#/home/user/bpyenv#$PB/bpyenv#g; s#/home/user/w/cf/charfix#$PB/charfix#g; s#/home/user/w/oc/mockrun-sets#$PB/sets#g; s#/home/user/(tools|mvp-media)/mockrun-2026-12-19/audio/rickaudio#$PB/rickaudio#g; s#/mnt/project-files/sfx-catalog#$PB/sfx/full#g"
 sed -i "s#^F = '/mnt/project-files/[^']*'#F = os.environ['FARM'].rstrip('/') + '/'#" "$PB/videokit/mkqueue.py"

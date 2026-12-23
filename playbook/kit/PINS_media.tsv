@@ -1,4 +1,4 @@
-motion	media	8fea9adea7a08a8a47b70b58e5ce0a3e2a521f9d	mockrun/motion
+motion	media	27e919dc5810bf22169a62a6f800a3b7e5112fc5	mockrun/motion
 legs	media	8cbb37664bb0b7b72554eb0a050f41d55b2e7334	mockrun/motion/legs
 acting	media	8cbb37664bb0b7b72554eb0a050f41d55b2e7334	mockrun/motion/acting
 camfollow	media	a13040c716e617fbbb718de78a81efaad2cdc4eb	camfollow
@@ -8,5 +8,5 @@ videokit_b	media	d46b99a83f73931590002aefdfc2d39c22550e73	videokit_b
 sound	media	d46b99a83f73931590002aefdfc2d39c22550e73	videokit_sound
 lead	media	f15989e915136d247dcf1f6f95da20dd8b4ea332	mockrun-2026-12-19/lead
 setlook	media	7bdba4d9d33482342255767bea520b4654ac6cde	rick-set-look
-gapkit	media	9153d5d2f89a6ca511bf4c0d265c24b6be57c478	gapkit
+gapkit	media	0f555cac6b5e80f772c49803e6db7cf5cf330d57	gapkit
 story	media	86c7b3d1d0647281185588e25d44b54262d75dc8	live-docs/research/rick-style-spec

@@ -2,6 +2,7 @@
 Each painted card (body, head) is a flat plane: the line where a set piece cuts that plane is worked out exactly, and only the part that lies on painted skin or cloth AND is seen by the camera counts.
   BODY   a set piece cuts through a body or a head            LIMB  an arm or leg goes in one side of a set piece (not the last bit at the hand or the sole)
   SUNK   a seated body goes more than SINK of its height into its seat   FLOAT  a seated body hangs more than GAP over whatever is under it, or nothing is under it
+  STUB   a leg that slants more than 22 degrees (thrown, kneeling, sitting) ends in the short foot that is made for standing straight on: it reads as a badly shaped foot
   PROP   a loose or put-together thing (its own empty) goes visibly more than DEEP into another thing that isn't its own part
 All meshes and curves of the scene are looked at, no names are skipped but clouds, smoke, shadows and lights. A row that is meant (a hand in a pocket of the set, a stake in the ground) needs a waiver with a reason:
 hay and straw may go into each other; one line per pair of things.
@@ -13,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R
 kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects
 STEP = next((int(x[5:]) for x in sys.argv if x.startswith('step=')), 3); SINK, GAP, DEEP, LINE = .13, .07, .05, 4      # LINE: seen points, 1.5 cm apart on a body of normal size
-SKIP = re.compile(r'(_SHW|cloud|smoke|puff|shadow|sky|glow|spark|steam|star|dust|flame|seg|light)', re.I); SOFT = re.compile(r'(hay|straw)', re.I); CLEAR = re.compile(r'(glass|pane|dome|water|seine)', re.I)
+SKIP = re.compile(r'(_SHW|cloud|smoke|puff|shadow|sky|glow|spark|steam|star|dust|flame|seg|light|beam|smear|spots)', re.I); SOFT = re.compile(r'(hay|straw)', re.I); CLEAR = re.compile(r'(glass|pane|dome|water|seine)', re.I)
 OKS = [w for w in json.loads(sc.get('clip_ok2', '[]')) if all(k in w for k in ('a', 'b', 'f0', 'f1', 'why'))]
 sh = R.shots(); PEOPLE = {c: s for s in sh for c in R.chars(s)}; NM = tuple(c.name + '_' for c in PEOPLE)
 def top(o):
@@ -93,6 +94,7 @@ def rim(p, q, T):
             if h[0] is not None: out.append(tuple(q.o.matrix_world @ h[0]))
     return out
 def waived(a, b, f): return any(w['f0'] <= f <= w['f1'] and any(a.startswith(w[i]) and b.startswith(w[j]) for i, j in ('ab', 'ba')) for w in OKS)
+_T = sc.get('gate_touch'); HELD = {str(e.get('prop')) for e in R.events_in()} | {t['object'] for t in (json.loads(_T) if isinstance(_T, str) else []) if t.get('kind') in ('grip', 'press') and t.get('object')}
 HIT, tested = {}, 0
 def add(kind, a, b, f, v): HIT.setdefault((kind, a, b), {})[f] = round(float(v), 3)
 def main():
@@ -100,7 +102,7 @@ def main():
     for S, (f0, f1) in sh.items():
         a, b = max(f0, sc.frame_start), min(f1, sc.frame_end + 1); sc.frame_set(a); dg = bpy.context.evaluated_depsgraph_get(); PC = []
         for o in list(sc.objects):
-            if o.type in ('MESH', 'CURVE', 'FONT') and R.ever(o) and not SKIP.search(o.name) and not o.name.startswith(NM):
+            if o.type in ('MESH', 'CURVE', 'FONT') and R.ever(o) and not SKIP.search(o.name) and not o.name.startswith(NM) and top(o).name + '_' not in NM:
                 p = Piece(o, dg)
                 if p.V is not None and len(p.T): PC.append(p)
         ppl = [c for c, s in PEOPLE.items() if s == S]; still = {}
@@ -143,11 +145,18 @@ def main():
                     X = r.mean(1); X = X[int(len(X) * .06):int(len(X) * (.86 if 'n3' in q else .90))]; X = X[::max(1, len(X) // 24)]; rad = np.linalg.norm(r[0] - r[0].mean(0), axis=1).mean(); lo, hi = X.min(0), X.max(0)
                     for i in np.nonzero((A < hi).all(1) & (B > lo).all(1))[0]:
                         p = on[i]; J = []
-                        if p.o.type == 'CURVE': continue
+                        if p.o.type == 'CURVE' or 'n3' in q and any(p.o.name.startswith(n) or p.t.startswith(n) for n in HELD): continue      # an arm over the thing it holds is judged by gripcheck and touchcheck
                         for u, w in zip(X, X[1:]):
                             s, e = p.Mi @ Vector(u), p.Mi @ Vector(w); h = p.tree().ray_cast(s, (e - s).normalized(), (e - s).length)
                             if h[0] is not None: J.append(np.array(p.o.matrix_world @ h[0]))
                         if J and seen(C, np.array(J), solidp, allc, 2.2 * rad).any() and R.inframe(np.array(J), sc.camera).any(): add('LIMB', c.name + ' ' + ('arm' if 'n3' in q else 'leg') + ' ' + re.sub(r'.*(n3|leg)\+?', '', q), p.o.name, f, len(J))
+                for sd in ('+1', '-1'):
+                    F_, L_ = O.get(c.name + '_actfoot' + sd), O.get(c.name + '_actleg' + sd)
+                    if not F_ or not L_ or not R.shown(F_) or not R.shown(L_): continue
+                    x, y = R.tube(F_, dg), R.tube(L_, dg)
+                    if x is None or y is None or len(y) < 4: continue
+                    I = np.array(sc.camera.matrix_world.normalized().inverted()); pj = lambda P: (lambda q: q[:, :2] / -q[:, 2:])(P @ I[:3, :3].T + I[:3, 3]); X, Y = pj(x.mean(1)), pj(y.mean(1)); wd = np.linalg.norm(pj(y[len(y) // 2]) - Y[len(y) // 2], axis=1).max() * 2; sk = Y[-1] - Y[len(Y) // 2]; tilt = np.degrees(np.arctan2(abs(sk[0]), -sk[1]))
+                    if np.linalg.norm(X[-1] - X[0]) < 1.95 * wd and tilt > 22 and R.inframe(x.mean(1), sc.camera).all() and seen(C, x.mean(1)[1::2], solidp, allc, 3 * np.linalg.norm(y[0] - y[0].mean(0), axis=1).mean()).any(): add('STUB', c.name, 'foot ' + sd, f, tilt)
                 # seat: knees bent well and the body still
                 kb = [k for k in L if '_btop' in k.o.name]; legs = [O.get(c.name + q) for q in ('_actleg+1', '_actleg-1')]; bend = 180
                 for o in legs:
@@ -163,8 +172,8 @@ def main():
                                     s = p.Mi @ Vector((at[0] + dx, at[1] + dy, hi)); e = p.Mi @ Vector((at[0] + dx, at[1] + dy, hi - 9)); h = p.tree().ray_cast(s, (e - s).normalized())
                                     if h[0] is not None: g = min(g, lo - (p.o.matrix_world @ h[0]).z, key=abs)
                         s = hi - lo
-                        soles = [np.array(R.tube(o, dg).mean(1)[-1]) for o in legs if o and R.shown(o)]; foot = any(p.a[0] < z[0] < p.b[0] and p.a[1] < z[1] < p.b[1] and (h := p.tree().find_nearest(p.Mi @ Vector(z)))[0] is not None and (p.o.matrix_world @ h[0] - Vector(z)).length < .12 * s / .45 for z in soles for p in on)
-                        if g > GAP * s / .45 and not (g > .75 * s and foot) and seen(C, at[None] + (0, 0, .1 * s), solidp, [k for k in allc if k is not kb[0]], .05).any(): add('FLOAT', c.name, 'its seat', f, g / s)
+                        soles = [np.array(R.tube(o, dg).mean(1)[-1]) for o in legs if o and R.shown(o)]; foot = any(p.a[0] < z[0] < p.b[0] and p.a[1] < z[1] < p.b[1] and (h := p.tree().find_nearest(p.Mi @ Vector(z)))[0] is not None and (p.o.matrix_world @ h[0] - Vector(z)).length < .045 * s / .45 for z in soles for p in on)
+                        if g > GAP * s / .45 and not (g > .75 * s and foot) and seen(C, np.concatenate([at[None] + (0, 0, .1 * s)] + [R.tube(o, dg).mean(1)[-6::2] for o in legs if o and R.shown(o)]), solidp, [k for k in allc if k is not kb[0]], .05).any(): add('FLOAT', c.name, 'its seat', f, g / s)
                         elif g < -SINK * s: add('SUNK', c.name, 'its seat', f, -g / s)
             # things
             for i, p in enumerate(on):
@@ -181,7 +190,7 @@ def main():
                     Z = np.array(rim(p, q, {x for x, _ in ov}) + rim(q, p, {x for _, x in ov})).reshape(-1, 3); Z = Z[R.inframe(Z, sc.camera)]
                     if len(Z) and seen(C, Z, solidp, allc, .03).any(): SEENP.add((p.o.name, q.o.name)); add('PROP', p.t, q.t, f, d[0])
 SEENP = set(); main()
-F = [dict(kind=k, a=a, b=b, frames=sorted(L), most=max(L.values())) for (k, a, b), L in HIT.items() for L in [{f: v for f, v in L.items() if not waived(a, b, f)}] if len(L) >= 2 or L and k == 'PROP']
+F = [dict(kind=k, a=a, b=b, frames=sorted(L), most=max(L.values())) for (k, a, b), L in HIT.items() for L in [{f: v for f, v in L.items() if not waived(a, b, f)}] if len(L) >= 2 and k != 'STUB' or L and k == 'PROP' or k == 'STUB' and any(all(f + i * STEP in L for i in range(4)) for f in L)]      # a short foot in a jump of a few frames is not seen
 F.sort(key=lambda x: (x['kind'], x['a'], -len(x['frames'])))
 R.finish('SETCLIP', F, tested, '%d cards looked at on every %d. frame, %d faults' % (tested, STEP, len(F)))
 for x in F: print('  ', x['kind'], x['a'], '<>', x['b'], 'f%d-%d' % (x['frames'][0], x['frames'][-1]), '%d looks' % len(x['frames']), x['most'])

@@ -48,3 +48,11 @@ Thresholds marked INFERRED are replaced by track Q's Rick bands (Q3, Q5, Q9a/b) 
 - seecheck POPIN / POPOUT: a thing that is still there but outside the picture, because the camera swings, no longer counts.
   Proven on the acting page's two samples: 3 of 3 and 6 of 6 answers found; built again without the reactions, all 9 fail. It sees that he answers, not whether the answer fits. "NOTE away" = he answers but not towards the cause: right for refusing, lying, shame.
 - A throw, fall or pop listed under "flights" (6 frames or longer) is judged by propfly only: selfmove and twohandcheck skip those frames. The same thing unlisted still fails as UNHELD.
+- **Dec 23, balloon and Beethoven notes: six more checks (20 to 25), 25 in one command.** Each fails on the films the owner saw, at the places he named, and was run on 5 Lisbon blends for false alarms. All read the 3D scene, not the names of a shot plan; text at the top of each file explains every line it prints.
+  - `armbend.py` INWARD, SAMEWAY, KINK: direction of the elbow in the picture (Rick: 3 of 127 inward). Waiver `arm_ok`.
+  - `facehold.py` STALE over 87 frames, FROZEN over 75; `python3 facehold.py --film A.json B.json ...` judges a whole film (FACEFILM). Waiver `face_ok`.
+  - `setclip.py` BODY, LIMB, PROP through anything visible; SUNK, FLOAT on seats; STUB short front foot on a slanting leg. Waiver `clip_ok2`.
+  - `partjoin.py` LOOSE parts of one thing that don't touch, AIR things that touch nothing. Waiver `join_ok`.
+  - `touchcheck.py` BESIDE, NOROW, GLOVE, IDLE, KEYSTEPS and the rows of scene property `gate_touch`. Waiver `touch_ok`.
+  - `signcheck.py` SMALL, FILL, UPSIDE, MIRROR lettering, empty FRAME, EYES behind dark glasses. Needs `tesseract` for words inside pictures (apt-get install tesseract-ocr). Waiver `sign_ok`.
+  Every waiver needs a "why". Limits set by eye, not measured from Rick: letter size 2 % of the height, fill 72 % / 45 %, seat 13 %, the 34 frames of FACEFILM (Rick's middle is 30).

@@ -49,6 +49,7 @@ A new version gets all three looks on every part, not only on changed frames. Mu
 | Camera cuts inside one place, dead camera | linkcheck, travelcheck, camplan, camgate; if a travel makes sense: eyes | the same |
 | Missing words or quotation marks in captions | capcheck | capcheck |
 | Another narrator voice, raw take, pace | narratorcheck, pace | the same |
-| Arms inward, both arms the same way; body in chair, table, window; loose grip; face held too long; loose wheels or heads; upside-down or empty lettering | **eyes only until the checks in [OPEN.md](OPEN.md) row 1 arrive** (look 2) | the same |
+| Arms inward or both alike, folded, too long, two people in one pose | armcheck, armbend | armbend |
+| Body or prop in chair, table, window; loose wheels or heads; loose grip; face held too long; small, upside-down or empty lettering and frames; eyes past dark glasses | setclip, partjoin, touchcheck, facehold, signcheck; if it reads right: eyes (look 2) | the same |
 | Funny? A new ending? | payoffcheck compares with earlier ones; funny: **eyes** (15) | the same |
 | No reason to move, not like Rick, dull or odd acting | **eyes only** (1, 2) | **eyes only** (1, 2) |

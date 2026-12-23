@@ -28,3 +28,9 @@ Hats and swinging skirts have their own tools, see the last section.
 - **Long skirts: `skirt.py`** on a finished scene: `python3.11 -I skirt.py IN.blend OUT.blend WHO=R,G,B[:knee|lap]`. Rick's widow and neighbour are a bean on a plain cone, as tall as the bean, two or three straight folds, one side darker. Legs are never seen, the walk is told by the hem that lags and swings back. Knee length keeps the legs. Sitting seen from the side or three-quarter: `lap` (flat over the thighs, fold at the knee, straight down, feet stay; tried on one sitting person). Sitting seen from the front isn't solved: `long` hangs behind the stool, so turn her or put a table in front.
 - Women in stories before 1920 wear the long one. A row of stick legs under every woman was one of our tells.
 
+
+## Work apron and cloth grain (added Dec 23, owner: "the apron is badly designed and needs much more detail", clothes need visible grain)
+- `Outfit.workapron(col, bind, stripes=, tools=(..), stain=, patch=)`: straps, bib with a dark binding, stitched sides, waist tie with a bow behind, two pockets with a tool sticking out, stain, folds, hem. Modelled on Rick's two clear aprons (17 f1320 smith, 04 f330 chef). The plain `apron()` is only for people far away. Other cloth, binding and tools for each trade, and the apron is **used** in the scene: a tool comes out, hands get wiped.
+- `Outfit.cloth('linen' | 'canvas' | 'wool' | 'twill' | 'leather' | 'knit')`: last line of every outfit, so no garment is one smooth colour. Rick shows weave only now and then; on every garment is the owner's wish.
+- A napkin tied round the neck is not an apron: no blank white shape on a body.
+- Repaired: areas that run round the body no longer get cut off in a straight line in the three-quarter views.

@@ -9,5 +9,6 @@ videokit_b	media	5dea636a07ac62793b733557a58ffe36f493f41d	videokit_b
 sound	media	5dea636a07ac62793b733557a58ffe36f493f41d	videokit_sound
 lead	media	f15989e915136d247dcf1f6f95da20dd8b4ea332	mockrun-2026-12-19/lead
 setlook	media	7bdba4d9d33482342255767bea520b4654ac6cde	rick-set-look
-gapkit	media	20337e0062ea67878067c92d5dba2667888e6281	gapkit
+gapkit	media	bc615ec021f94ffc7b5a8626b308af944df37877	gapkit
 story	media	86c7b3d1d0647281185588e25d44b54262d75dc8	live-docs/research/rick-style-spec
+szlook	media	22a5a4ea84ba66f731806b256f02a3fe82abcc00	segment-zero-look

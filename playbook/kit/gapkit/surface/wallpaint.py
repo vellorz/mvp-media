@@ -147,7 +147,7 @@ def _image(name, a, data=False):
 def material(kind, w=6.0, h=4.0, base=None, seed=0, bump=.35, wear=1.0, accent=None, rough=.86, name=None, uv=False, px=PX):
     "uv=False: laid on by the object's own metres on every side (walls, boxes, floors); True: the mesh has its own UV map. px: pixels per metre, 300 for a wall near the camera, 110 is enough far away"
     import bpy
-    a, b = paint(kind, w, h, base, seed, px, wear=wear, accent=accent); nm = name or f'wp_{kind}_{seed}'
+    a, b = paint(kind, w, h, base, seed, px, wear=wear, accent=accent); nm = name or f'wp_{kind}{dict(block="stone", tile="_claytile").get(kind, "")}_{seed}'       # the look pass picks the wear by the word in the name
     m = bpy.data.materials.new(nm); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; P = N['Principled BSDF']; P.inputs['Roughness'].default_value = rough
     if 'Specular IOR Level' in P.inputs: P.inputs['Specular IOR Level'].default_value = .25
     t, u = N.new('ShaderNodeTexImage'), N.new('ShaderNodeTexImage'); t.image = _image(nm, a); u.image = _image(nm + '_h', (b * 255).astype(np.uint8), True)

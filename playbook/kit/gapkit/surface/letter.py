@@ -91,7 +91,8 @@ def _largest(M):
 
 def flat(o, facing=None, n=90, step=.002):
     "the written side of a thing: matrix of the biggest flat part without a gap, its w, h, and the same for the whole side (matrix, w, h)"
-    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); nn, up, rt = _front(o, facing); L = [q for q in [o] + list(o.children_recursive) if q.type == 'MESH']; P = np.vstack([np.array([(q.matrix_world @ Vector(c))[:] for c in q.bound_box]) for q in L]); B = np.array([rt[:], up[:], nn[:]]); q = P @ B.T; lo, hi = q.min(0), q.max(0); w, h = hi[0] - lo[0], hi[1] - lo[1]; nx, ny = (n, max(12, int(n * h / w))) if w > h else (max(12, int(n * w / h)), n); D = np.full((ny, nx), np.nan); I = [(k.evaluated_get(dg), k.matrix_world.inverted()) for k in L]
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); nn, up, rt = _front(o, facing); L = [q for q in [o] + list(o.children_recursive) if q.type == 'MESH' and not q.name.startswith(('foot_', 'coin'))]        # not the grass and stones that stand.py put at its foot
+    P = np.vstack([np.array([(q.matrix_world @ Vector(c))[:] for c in q.bound_box]) for q in L]); B = np.array([rt[:], up[:], nn[:]]); q = P @ B.T; lo, hi = q.min(0), q.max(0); w, h = hi[0] - lo[0], hi[1] - lo[1]; nx, ny = (n, max(12, int(n * h / w))) if w > h else (max(12, int(n * w / h)), n); D = np.full((ny, nx), np.nan); I = [(k.evaluated_get(dg), k.matrix_world.inverted()) for k in L]
     for j in range(ny):
         for i in range(nx):
             p = Vector(B.T @ np.array([lo[0] + w * (i + .5) / nx, lo[1] + h * (j + .5) / ny, hi[2] + .05]))

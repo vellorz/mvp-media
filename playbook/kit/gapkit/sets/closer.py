@@ -47,7 +47,7 @@ def _roof(w, z, d, hgt, par, seed, base):
         y0, y1, z0, z1 = -.32 + d * i / n, -.32 + d * (i + 1.25) / n, z + hgt * i / n, z + hgt * (i + 1.25) / n
         for j in range(m):
             x0 = -w / 2 - .15 + (w + .3) * j / m + (.11 if i % 2 else 0); x1 = x0 + (w + .3) / m * .94; k = len(V); t = .05 + R.uniform(0, .018); V += [(x0, y0, z0 + t), (x1, y0, z0 + t), (x1, y1, z1), (x0, y1, z1), (x0, y0, z0 - .01), (x1, y0, z0 - .01)]; F += [(k, k + 1, k + 2, k + 3), (k + 4, k + 5, k + 1, k)]
-    me = bpy.data.meshes.new('cl_roof'); me.from_pydata(V, [], F); c = [_plain('cl_tile_%d_%d' % (seed % 5, q), [min(255, x * f) for x in base], .9) for q, f in enumerate((.82, 1.0, 1.16))]; [me.materials.append(x) for x in c]
+    me = bpy.data.meshes.new('cl_roof'); me.from_pydata(V, [], F); c = [_plain('cl_claytile_%d_%d' % (seed % 5, q), [min(255, x * f) for x in base], .9) for q, f in enumerate((.82, 1.0, 1.16))]; [me.materials.append(x) for x in c]
     for a in range(0, len(F), 2): q = R.choice((0, 1, 1, 2)); me.polygons[a].material_index = me.polygons[a + 1].material_index = q
     o = bpy.data.objects.new('cl_roof', me); bpy.context.scene.collection.objects.link(o); o.parent = par; return o
 

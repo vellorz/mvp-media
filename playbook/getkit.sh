@@ -37,9 +37,15 @@ mkdir -p "$PB/videokit/fonts"; cp "$PB"/join/fonts/* "$PB/videokit/fonts/" 2>/de
 (cd "$PB/videokit" && PYTHONPATH="$PB/join" "$P" -c "import captions_rick as c, xfade; from PIL import Image; c.draw(Image.new('RGB', (270, 480)), 'test')") >/dev/null 2>&1 || miss "join tool (captions or their font)"
 # draw the kit's own people, clothes, hats and signs once (about 45 s), so the first scene builds
 [ -s "$PB/videokit/cards/bodycards/pruss_btop_y+045.png" ] || (cd "$PB/videokit" && "$P" mkcards.py && "$P" mkpics.py && "$P" costume.py && "$P" draincards.py) >/dev/null 2>&1; [ -s "$PB/videokit/cards/bodycards/pruss_btop_y+045.png" ] || miss "drawn people and clothes (mkcards.py, costume.py in videokit)"
+# videokit_b shares everything it doesn't have itself; its drawn pictures and people lie in the same cards folder. Its own old nightcaps must not replace the newer ones
+for x in "$PB"/videokit/*; do n=$(basename "$x"); case $n in out|logs|scenes|__pycache__) ;; *) [ -e "$PB/videokit_b/$n" ] || ln -s "../videokit/$n" "$PB/videokit_b/$n";; esac; done
+grep -q "posters/Vienna" "$PB/videokit_b/mkcards_b.py" && sed -i -E "s#^im = I_\.open\('[^']*posters/Vienna[^']*'\).*pics/poster_vienna\.png'\); #\#&\n#" "$PB/videokit_b/mkcards_b.py"
+[ -s "$PB/videokit/cards/pics/portrait.png" ] && [ -s "$PB/videokit/cards/bodycards/statue_hand.png" ] || (cd "$PB/videokit_b" && "$P" mkcards_b.py) > "$PB/.mkcards_b.txt" 2>&1; cp "$H"/kit/videokit/cards/hats/*.png "$PB/videokit/cards/hats/"
 grep -q gate_contacts "$PB/videokit/run.py" || patch -s -p1 -d "$PB/videokit" < "$PB/motion/videokit_contacts.patch"; grep -q gate_contacts "$PB/videokit/run.py" && grep -q "def contacts" "$PB/videokit/rig.py" || miss "who-holds-what patch for videokit"
 cp "$PB"/hands/{use.py,irisjoin.py,dancing-script.woff} "$PB/videokit/" 2>/dev/null; (cd "$PB/videokit" && "$P" -c "import use; use.rifle, use.two_hands, use.Pov, use.audit") >/dev/null 2>&1 || miss "ready moves for holding things (hands/use.py)"
 "$P" "$PB/own/pipeline/onecaptionheight.py" "$PB/videokit/joinv.py" || miss "one height per caption in joinv.py"
 for x in "surface/test_surface.py:SURFACETEST OK" "sets/test_sets.py:SETSTEST OK"; do "$P" -I "$PB/gapkit/${x%%:*}" 2>/dev/null | grep -q "^${x#*:}" || miss "wall, coin, sign and street parts (gapkit/${x%%:*})"; done
+"$P" -I "$PB/szlook/test_szlook.py" 2>/dev/null | grep -q "^SZLOOKTEST OK" || miss "realistic look of the settings (szlook/test_szlook.py)"
+python3 "$PB/own/pipeline/kitscenes.py" "$PB" | grep -vE "^KITSCENES (OK|FAIL [0-9]+$)" | sed "s/^KITSCENES FAIL /MISSING /"; [ "${PIPESTATUS[0]}" = 0 ] || bad=1
 rm -f "$PB/story/STORY_UNIQUENESS_GATE.md"   # replaced by searchproof/SEARCH_EVIDENCE_GATE.md (it asked for signed-in searches)
 [ $bad = 0 ] && echo "KIT READY in $PB" || { echo "KIT NOT READY"; exit 1; }

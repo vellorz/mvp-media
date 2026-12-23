@@ -63,7 +63,7 @@ def materials(symbol, metal, seed):
     import bpy
     k = (symbol, metal, seed)
     if k in _M and _M[k][0].name in bpy.data.materials: return _M[k]
-    a, b = paint(symbol, metal, seed); nm = f'coin_{metal}_{symbol}_{seed}'; m = bpy.data.materials.new(nm); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; P = N['Principled BSDF']; P.inputs['Roughness'].default_value = .38; P.inputs['Metallic'].default_value = .25
+    a, b = paint(symbol, metal, seed); nm = f'coin_{metal}{"_copper" if metal == "bronze" else ""}_{symbol}_{seed}'; m = bpy.data.materials.new(nm); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; P = N['Principled BSDF']; P.inputs['Roughness'].default_value = .38; P.inputs['Metallic'].default_value = .25
     t, u, c, B = N.new('ShaderNodeTexImage'), N.new('ShaderNodeTexImage'), N.new('ShaderNodeUVMap'), N.new('ShaderNodeBump'); c.uv_map = 'UVMap'; t.image = wp._image(nm, a); u.image = wp._image(nm + '_h', (b * 255).astype(np.uint8), True); K.new(c.outputs[0], t.inputs[0]); K.new(c.outputs[0], u.inputs[0]); B.inputs['Strength'].default_value = .5; B.inputs['Distance'].default_value = .004; K.new(u.outputs[0], B.inputs['Height']); K.new(B.outputs[0], P.inputs['Normal']); K.new(t.outputs[0], P.inputs['Base Color'])
     e = bpy.data.materials.new(nm + '_edge'); e.use_nodes = True; Q = e.node_tree.nodes['Principled BSDF']; Q.inputs['Base Color'].default_value = (*[(x / 255) ** 2.2 for x in METAL[metal][0]], 1); Q.inputs['Roughness'].default_value = .4; Q.inputs['Metallic'].default_value = .25
     d = bpy.data.materials.new(nm + '_groove'); d.use_nodes = True; d.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*[(x / 255) ** 2.2 for x in METAL[metal][3]], 1)

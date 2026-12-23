@@ -40,7 +40,8 @@ def dark_crate():
         C = bpy.data.objects.new('crate', None); bpy.context.scene.collection.objects.link(C)
         for i in range(3): q = wp._box('plank', .8, .5, .2, (0, 0, i * .23), None); bpy.context.view_layer.update(); wp.dress(q, 'plank', base, seed=i, w=2, h=2); q.parent = C
         if side: q = wp._box('batten', .06, .54, .7, (-side, 0, 0), None); q.parent = C
-        r = letter.fit('FRAGILE', C, facing=(0, -1, 0)); bpy.context.view_layer.update(); x = [(r.matrix_world @ Vector(c)).x for c in r.bound_box]; assert abs(max(x) + min(x)) < .05, x
+        g = wp._box('foot_grass_tuft', 1.6, 1.6, .1, (0, 0, -.1), None); g.parent = C
+        r = letter.fit('FRAGILE', C, facing=(0, -1, 0)); bpy.context.view_layer.update(); x = [(r.matrix_world @ Vector(c)).x for c in r.bound_box]; assert abs(max(x) + min(x)) < .05 and max(x) - min(x) < .8, x
         P = any(q.name.startswith('plate') for q in C.children); c = [min(255, q ** (1 / 2.2) * 255) for q in r.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value[:3]]; b = (238, 224, 186) if P else letter._colour(C, r.matrix_world); assert abs(letter._L(c) - letter._L(b)) >= 25, (c, b)
         print('  crate', base, side, 'plate' if P else 'no plate')
 

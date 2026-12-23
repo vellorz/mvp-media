@@ -15,9 +15,10 @@ for c in $(grep -ohE "'media', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev
 for c in $(grep -ohE "'bridge', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev/null | cut -d"'" -f4 | sort -u); do git -C "$B" fetch -q --depth 1 --filter=blob:none origin $c || miss "plan check commit $c"; done
 # cast cards, sets and Blender side by side (about 2 minutes the first time)
 P=$PB/bpyenv/bin/python; [ -x "$P" ] || { python3.11 -m venv "$PB/bpyenv" && "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check bpy==4.2.0 "numpy<2" pillow opencv-python-headless==4.11.0.86 scipy soundfile soxr pyloudnorm librosa yt-dlp; } &
-grep -P '\tasset\t' "$H/SOURCES.tsv" | while IFS=$'\t' read -r dir _ branch path _; do (
+while IFS=$'\t' read -r dir _ branch path _; do (
   A=$PB/.asset_$dir; [ -d "$A/.git" ] || git clone -q --depth 1 --filter=blob:none --sparse -b "$branch" "$(git -C "$M" remote get-url origin)" "$A"
-  git -C "$A" sparse-checkout set "$path" && git -C "$A" pull -q --ff-only; [ -d "$A/$path" ] && { rm -rf "${PB:?}/$dir"; ln -s "$A/$path" "$PB/$dir"; } ) & done; wait
+  git -C "$A" sparse-checkout set "$path" && git -C "$A" pull -q --ff-only; [ -d "$A/$path" ] && { rm -rf "${PB:?}/$dir"; ln -s "$A/$path" "$PB/$dir"; } ) & done < <(grep -P '\tasset\t' "$H/SOURCES.tsv")
+wait
 for d in charfix sets; do [ -d "$PB/$d/" ] || miss "assets $d"; done
 "$P" -c "import bpy,cv2,scipy,soundfile,soxr,pyloudnorm,librosa" 2>/dev/null || miss "python packages in $PB/bpyenv"
 for x in ffmpeg bc rubberband; do command -v $x >/dev/null || { x2=$x; [ $x = rubberband ] && x2=rubberband-cli; (apt-get update -q; apt-get install -y -q $x2) >/dev/null 2>&1; }; command -v $x >/dev/null || miss "program $x"; done

@@ -2,9 +2,11 @@
 
     python3.11 -I ownface.py FOLDER_OF_BLENDS          (all scenes of ONE film, videokit people: cards named <who>_d_<face>~<view>)
 
-Rick's lead wears one family of faces 40 to 97 % of the time and leaves it on the story's big words; ours changed mood at every phrase (33 and 39 faces).
+ADVICE, NOT A GATE: it prints NOTE lines and ends OK. It never asks for fewer or longer faces; how long a face may stay is facehold.py's job (owner's point 7).
+Rick's lead comes back to one family of faces 40 to 97 % of the time (by eye) and leaves it on the story's big words; ours had no home face.
+The number of faces is only printed: ours counts every card name, Rick's 2 to 9 was counted by eye in coarse groups, so the two can't be compared.
 Talking mouths and blinks count as the face they sit on. A lead = anyone with at least 15 % of all the frames in which a face is seen.
-Last line OWNFACE OK / OWNFACE FAIL n / OWNFACE NOT RUN why."""
+Last line OWNFACE OK / OWNFACE NOT RUN why."""
 import sys, os, re, glob, json, collections
 L = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'limits_faces.json'))); FAM = {f: k for k, v in L['families'].items() for f in v}
 
@@ -39,7 +41,6 @@ def judge(C):
         t = len(R); fam, k = F.most_common(1)[0]; few = sum(1 for v in N.values() if v >= 6); a, b = R[0][0], R[-1][0]
         out.append(f'{who}: {t} frames, {few} different faces, most often {fam} {100 * k / t:.0f} %  ' + ' '.join(f'{x} {100 * v / t:.0f}' for x, v in F.most_common()))
         if k / t < L['lead_family_min']: bad.append(f'{who}: no face of their own, commonest family {fam} only {100 * k / t:.0f} % (Rick 40-97, limit {100 * L["lead_family_min"]:.0f}) (frames {a}-{b})')
-        if few > L['lead_faces_max']: bad.append(f'{who}: {few} different faces in one film (Rick 2-9, limit {L["lead_faces_max"]}) (frames {a}-{b})')
     return out, bad
 
 
@@ -51,5 +52,5 @@ if __name__ == '__main__':
     if not C: end('OWNFACE NOT RUN no videokit faces found', 2)
     out, bad = judge(C); print('\n'.join(out))
     if not out: end('OWNFACE NOT RUN nobody has enough frames to be a lead', 2)
-    for b in bad: print('OWNFACE FAIL', b)
-    end(f'OWNFACE FAIL {len(bad)}' if bad else 'OWNFACE OK', 1 if bad else 0)
+    for b in bad: print('NOTE', b)
+    end('OWNFACE OK', 0)

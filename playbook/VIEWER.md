@@ -26,7 +26,7 @@ A new version gets all three looks on every part, not only on changed frames. Mu
 | 7 | Leg openings the same on every frame? | a stub or hole shows and goes |
 | 8 | Does a small flying or falling prop strain, snap, arc, bounce, settle in view? | it drops stiffly or disappears |
 | 9 | Do arms bend outward and naturally, no two mirrored, none frozen over 1 s? | elbow flips, a hand moves in a straight line, arm glued to the chest |
-| 10 | Does the face fit the word, change a little as often as Rick's, and stay the same person with one own face? | a new mood on every phrase; nothing changes for over a second and it isn't the joke; moustache or features change; mouth shut on a spoken quote |
+| 10 | Does the face fit the word, change as often as Rick's (about every 21 frames), and stay the same person? Side people too | one expression stays on for 2 seconds or more without a reason; a side person is frozen; moustache or features change; mouth shut on a spoken quote |
 | 11 | Do clothes, dirt and props carry on from the scene before? | they change without a cause |
 | 12 | Does the picture show what the words say at that word? | it contradicts them, or lands late |
 | 13 | Which idea of its own does this scene have? | you can't name it, or it was in the scene before or in an earlier video |

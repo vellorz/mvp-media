@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """capcheck.py SCRIPT.txt FILM.captions.txt : every spoken word is in the captions, in order, and every line a character says keeps its quotation marks (owner, Dec 23).
-FILM.captions.txt is written by joinv.py: the captions as drawn, one a line. A caption that holds part of a quote may be split; the first and the last word of the quote carry the marks."""
+FILM.captions.txt is written by joinv.py: the captions as drawn, one a line (start, end, text, tab separated). A caption that holds part of a quote may be split; the first and the last word of the quote carry the marks."""
 import re, sys
 flat = lambda t: t.replace('\u201c', '"').replace('\u201d', '"').replace('\u2019', "'").replace('\u2018', "'")
 def words(t):
@@ -12,7 +12,7 @@ def words(t):
             inside = not inside; first = inside
         else: o.append([x.lower().replace(',', ''), inside and first, False]); first = False
     return o
-S = words(open(sys.argv[1], encoding='utf-8').read()); C = words(' '.join(open(sys.argv[2], encoding='utf-8').read().splitlines())); bad = []
+S = words(open(sys.argv[1], encoding='utf-8').read()); C = words(' '.join(l.split('\t')[-1] for l in open(sys.argv[2], encoding='utf-8').read().splitlines())); bad = []
 if not S or not C: print('CAPCHECK NOT RUN empty script or captions'); sys.exit(1)
 a, b = [x[0] for x in S], [x[0] for x in C]
 if a != b:

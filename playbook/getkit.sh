@@ -25,4 +25,5 @@ for x in ffmpeg bc rubberband; do command -v $x >/dev/null || { x2=$x; [ $x = ru
 # the tools were written with their builders' own folders: point them at this one
 grep -rlE "/home/user/(vk|bpyenv|w/cf/charfix|w/oc/mockrun-sets|tools/mockrun|mvp-media/mockrun-2026)|/mnt/project-files/sfx-catalog" "$PB" --include=*.py --include=*.sh --exclude-dir=bpyenv --exclude-dir='.*' 2>/dev/null | xargs -r sed -i -E "s#/home/user/vk#$PB/videokit#g; s#/home/user/bpyenv#$PB/bpyenv#g; s#/home/user/w/cf/charfix#$PB/charfix#g; s#/home/user/w/oc/mockrun-sets#$PB/sets#g; s#/home/user/(tools|mvp-media)/mockrun-2026-12-19/audio/rickaudio#$PB/rickaudio#g; s#/mnt/project-files/sfx-catalog#$PB/sfx/full#g"
 sed -i "s#^F = '/mnt/project-files/[^']*'#F = os.environ['FARM'].rstrip('/') + '/'#" "$PB/videokit/mkqueue.py"
+sed -i "s#= 1080, 1920, 100\$#= *map(int, os.environ.get('SIZE', '1080x1920').split('x')), 100#" "$PB/videokit/farm.py"; grep -q "'SIZE'" "$PB/videokit/farm.py" || miss "render size switch in farm.py"
 [ $bad = 0 ] && echo "KIT READY in $PB" || { echo "KIT NOT READY"; exit 1; }

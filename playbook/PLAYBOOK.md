@@ -39,9 +39,12 @@ A changed scene file cancels its checks and both reviews. The owner sees no prev
 Scenes built in the older Lisbon rig use `$R run limbchecks S01 -- env NEEDS=needs.json STEPS=steps.json RUN="$P $PB/motion/bpyrun.py --" bash $PB/motion/limbchecks.sh X.blend CONTACTS.json` instead of step 12, with this video's own two tables (models `needs_lisbon.json`, `steps_lisbon.json`).
 
 ## D. Render, sound, film
+**Split rule (owner, Dec 23): use PC and cloud at the same time, whichever split finishes everything soonest; when one side is idle or backed up, move waiting scenes over at once, without asking.** Hours left = frames x seconds / helpers / 3600; give the next scene to the side that would finish it first; look again after every finished scene; a scene is never rendered twice. One video = one size and one sample count on both sides (PC reachable: 1440x2560, else 1080x1920); compare one frame from each side before mixing.
+Measured seconds a frame: PC 7.4-7.5 (1440x2560, 32 samples, + 3 min start per job). One cloud helper, 4 samples: 6-10 at 1080x1920, 11.5 at 1440x2560; 8 helpers together about 1.5 at 1080x1920. Cloud at 32 samples is far slower: 2 frames were not done in 115 s, so scenes at 32 samples stay on the PC unless it is off.
+
 | # | Do | Command or file | Must pass | Who |
 |---|---|---|---|---|
-| 16 | Full-size render, only passed scenes | first `$R gate render S01 ...`. PC on: 1440x2560, `$PB/pcjobs/README.md`. PC off: 1080x1920, copy `farm.py` to a shared FOLDER and each passed scene to `FOLDER/blends/NAME/PART.blend`, `FARM=FOLDER $P mkqueue.py NAME`, `python3 FOLDER/farm.py HELPER` until ALL DONE | GO; frames within 10 minutes | LEAD |
+| 16 | Full-size render, only passed scenes, split between PC and cloud (rule below) | first `$R gate render S01 ...`. PC: `$PB/pcjobs/README.md`. Cloud: copy `farm.py` to a shared FOLDER and each passed scene to `FOLDER/blends/NAME/PART.blend`, `FARM=FOLDER $P mkqueue.py NAME`, `SIZE=1440x2560 python3 FOLDER/farm.py HELPER` until ALL DONE (every helper the same SIZE; default 1080x1920) | GO; frames within 10 minutes | LEAD |
 | 17 | Sound: hits on the frame, music minor, voice on top | `$PB/sound/sndkit.py` (model `balloon.py`; its music and special sounds are per video), rules `$PB/rickaudio/RICK_AUDIO_BLUEPRINT.md` | in step 19 | LEAD |
 | 18 | Join | in videokit: `PYTHONPATH=$PB/join $P joinv.py . FRAMES MIX.wav FILM.mp4`, then `$R file film FILM.mp4` | refuses missing frames | LEAD |
 | 19 | Film checks, each as `$R run ID -- ...` | `$P $PB/film/hookgate.py FILM`, `$P $PB/film/rickcam.py FILM`, `$P -I $PB/camfollow/viewcheck.py FILM`, `$P $PB/camfollow/cutrate.py FILM`; in `$PB/rickaudio`: `audiogate.py MIXDIR`, `premium.py x MIX.wav`, `knockcheck.py MIXDIR` | each PASS | LEAD |

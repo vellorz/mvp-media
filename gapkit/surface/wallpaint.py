@@ -4,7 +4,7 @@
     import wallpaint as wp
     wp.wall('stone', 6, 4, loc=(0, 3, 0), base=(112, 114, 122), seed=5, foot='plinth')       # a new wall, stands on z, faces -y
     wp.dress(bpy.data.objects['bld2_wall'], 'plaster', base=(214, 160, 92), seed=9)           # an existing wall, floor or box: keeps its shape
-    wp.shade('window', wall, size=1.8)                                                       # the one big light or shadow shape across it
+    wp.shade('blinds', wall, size=1.8)                                                       # the one big light or shadow shape across it
 
 kinds: stone, block (big painted blocks), brick, plank (boards lie; plank_v: boards stand), plaster, tile. A new seed and base colour for every place in every video.
 Without Blender: python3 wallpaint.py stone out.png  draws the picture only. Needs numpy, cv2."""
@@ -184,7 +184,8 @@ def _box(name, w, d, h, loc, mat, bev=.012):
     import bpy, bmesh
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1)
     for v in bm.verts: v.co = (v.co.x * w, v.co.y * d, (v.co.z + .5) * h)
-    if bev: bmesh.ops.bevel(bm, geom=bm.edges[:], offset=min(bev, .3 * min(w, d, h)), segments=2, affect='EDGES'); me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.location = loc
+    if bev: bmesh.ops.bevel(bm, geom=bm.edges[:], offset=min(bev, .3 * min(w, d, h)), segments=2, affect='EDGES')
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.location = loc
     if mat: me.materials.append(mat)
     return o
 
@@ -222,12 +223,12 @@ def wall(kind, w, h, loc=(0, 0, 0), rot=0.0, thick=.22, base=None, seed=0, foot=
 
 
 def shade(kind, target, sun=None, size=1.6, at=(.5, .55), seed=0):
-    """one big shadow across the wall, thrown by something outside the picture (Rick: sun wedge 35 % of the wall, slats, leaves). Uses rickland.shadow. kind: 'window', 'blinds', 'tree', 'wedge' as there."""
+    """one big shadow across the wall, thrown by something outside the picture (Rick: slats, beams, leaves). Uses rickland.shadow. kind: 'blinds', 'beams', 'tree'. sun: the sun lamp (None: found by itself)."""
     import bpy
     from mathutils import Vector
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sets')); import rickland
     s = sun or next(o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'SUN'); obs = [target] + list(target.children_recursive); P = [o.matrix_world @ Vector(c) for o in obs if o.type == 'MESH' for c in o.bound_box]
-    lo, hi = Vector((min(p[i] for p in P) for i in range(3))), Vector((max(p[i] for p in P) for i in range(3))); q = Vector((lo.x + (hi.x - lo.x) * at[0], (lo.y + hi.y) / 2, lo.z + (hi.z - lo.z) * at[1])); return rickland.shadow(kind, q, s, size=size, seed=seed)
+    lo, hi = Vector((min(p[i] for p in P) for i in range(3))), Vector((max(p[i] for p in P) for i in range(3))); q = Vector((lo.x + (hi.x - lo.x) * at[0], (lo.y + hi.y) / 2, lo.z + (hi.z - lo.z) * at[1])); return rickland.shadow(kind, q, s.matrix_world.to_3x3() @ Vector((0, 0, 1)), size=size, seed=seed)
 
 
 if __name__ == '__main__':

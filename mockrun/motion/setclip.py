@@ -173,6 +173,7 @@ def main():
                                     if h[0] is not None: g = min(g, lo - (p.o.matrix_world @ h[0]).z, key=abs)
                         s = hi - lo
                         soles = [np.array(R.tube(o, dg).mean(1)[-1]) for o in legs if o and R.shown(o)]; foot = any(p.a[0] < z[0] < p.b[0] and p.a[1] < z[1] < p.b[1] and (h := p.tree().find_nearest(p.Mi @ Vector(z)))[0] is not None and (p.o.matrix_world @ h[0] - Vector(z)).length < .045 * s / .45 for z in soles for p in on)
+                        if g > .75 * s and not any(seen(C, R.tube(o, dg).mean(1)[-3:], solidp, [k for k in allc if k is not kb[0]], .05).any() for o in legs if o and R.shown(o)): continue      # he stands behind a desk, his feet are out of sight
                         if g > GAP * s / .45 and not (g > .75 * s and foot) and seen(C, np.concatenate([at[None] + (0, 0, .1 * s)] + [R.tube(o, dg).mean(1)[-6::2] for o in legs if o and R.shown(o)]), solidp, [k for k in allc if k is not kb[0]], .05).any(): add('FLOAT', c.name, 'its seat', f, g / s)
                         elif g < -SINK * s: add('SUNK', c.name, 'its seat', f, -g / s)
             # things

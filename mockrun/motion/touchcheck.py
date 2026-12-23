@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R
 kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects
 ON, REACH, NEAR, RUN = .8, .12, 3.2, 8
-SKIP = re.compile(r'(_SHW|cloud|smoke|puff|shadow|sky|glow|spark|steam|star|dust|flame|moon|leaf|leaves|clump|grass|Grid|land|glass|pane|seg)', re.I)
+SKIP = re.compile(r'(_SHW|cloud|smoke|puff|shadow|sky|glow|spark|steam|star|dust|flame|moon|leaf|leaves|clump|grass|^ink\d|writing|Grid|land|glass|pane|seg)', re.I)
 TOOL = re.compile(r'(^|_)(pen|quill|feather|spoon|fork|knife|hammer|brush|bow|spy|tele|saw|broom|baton)(\b|_|\.|$)', re.I); KEYS = re.compile(r'^(key|lock|padlock|gate|lid|bolt)(\b|_|\.|$)', re.I)
 T = sc.get('gate_touch'); T = kitrig.full(json.loads(T)) if isinstance(T, str) else []; W = [w for w in json.loads(sc.get('touch_ok', '[]')) if w.get('kind') and w.get('a') and w.get('why')]
 CON = R.events_in(); HELD = {}; F, tested = [], 0
@@ -31,6 +31,7 @@ for t in T:
 def top(o):
     while o.parent: o = o.parent
     return o
+ONE = re.compile(r'(pen|quill|brush|chalk|spoon|fork|watch|coin|key|match|cigar|drum)', re.I)      # held with one hand
 def moving(o):
     if o.type == 'CURVE' and o.data.animation_data and o.data.animation_data.action or o.modifiers and o.type == 'CURVE': return True
     while o:
@@ -123,6 +124,7 @@ for S, (f0, f1) in R.shots().items():
             fr = [f for f in range(x, y + 1) if f in L]; off = np.array([L[f][2] for f in fr]); stay = np.median([np.ptp(off[i:i + RUN], axis=0).max() for i in range(0, max(1, len(off) - RUN + 1), 4)]) < .035; n = sum(f in on for f in fr); lab = sum(cov(f) or n and any(x <= f <= y for x, y, _ in HELD.get((c, s), [])) for f in fr) > .5 * len(fr)
             if not stay: continue
             if n < .25 * len(fr) and np.median([L[f][3] for f in fr]) > 45 and not all(o.type == 'CURVE' for o in THG[g]): continue      # a balloon or a wall of bars next to a hand is no missed grip
+            if n < .25 * len(fr) and ONE.search(g) and any((c, q, g) in D and sum(D[c, q, g].get(f, (9,))[0] <= NEAR for f in fr) > .5 * len(fr) or any(p.startswith(g) or g.startswith(p) for _, _, p in HELD.get((c, q), [])) for q in ('1', '-1') if q != s): continue      # a pen takes one hand, the other may lie beside it
             if n < .25 * len(fr): add('BESIDE', c + ' ' + s, g, x, y, '%.1f hand widths away' % np.median([L[f][0] for f in fr])); BAD.add((c, g))
             elif not lab and g not in BAG and (c, g) not in BAD: BAG.add(g); add('NOROW', c + ' ' + s, g, x, y, 'touches it, not listed')
         gl = runs([f for f, v in L.items() if v[4] and 1.1 < v[3] < 5.2], 16)

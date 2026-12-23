@@ -1,0 +1,28 @@
+{
+  "source": "Rick 04, 10, 12, 22, 24, 34, 35: 127 arms by three readers (curve side, size) and 70 people cut out at full size (pairs)",
+  "inward_or_up_arms": "3 of 127",
+  "pairs_two_arms_visible": {
+    "mirrored, each bows outward": 15,
+    "two different jobs": 18,
+    "side by side, both hands on one thing, body turned": 9,
+    "crossed": 1,
+    "side by side without one shared thing": 0
+  },
+  "one_arm_visible_of_70": 21,
+  "elbow_deg_p10_median_p90": [
+    65,
+    117,
+    152
+  ],
+  "elbow_min_deg": 45,
+  "hands_apart": 0.12,
+  "twin_deg": 22,
+  "share_dist": 0.035,
+  "min_frames": 4,
+  "share_frames": 15,
+  "length_head_widths_p10_median_max": [
+    0.62,
+    0.77,
+    1.07
+  ]
+}

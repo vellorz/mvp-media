@@ -10,7 +10,7 @@ kind: 'bend'    the street turns away: a house front stands across, turned, its 
       'steps'   the street climbs: a flight of steps between two walls, a house on top
       'gate'    an arch over the street with more street and a hill behind it
 rot: the direction in which you look down the street, in degrees (0 = along +y, 90 = along -x). Light things (lamps, washing, people) come on top; the closer itself is background."""
-import bpy, math, os, sys, random
+import bpy, bmesh, math, os, sys, random
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'surface')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wallpaint as wp
@@ -70,6 +70,9 @@ def house(w=6, h=9, loc=(0, 0, 0), rot=0, base=None, seed=0, wall='plaster', lit
                 sx = x + q * (a / 2 + .10 + a * .25); B('cl_shutter', a * .48, .05, b, (sx, -.055, z), sm)
                 for k in range(6): B('cl_slat', a * .36, .02, b * .05, (sx, -.085, z + b * (.10 + .14 * k)), dk, 0)
     B('cl_cornice', w + .24, .34, .20, (0, -.12, h), st); B('cl_band', w + .04, .07, .10, (0, -.03, fh), st)
+    for q in (-1, 1):                                                       # side walls up to the slope of the roof: where the neighbour is lower, a house is seen and not a front
+        x0, x1 = q * (w / 2 - .10), q * (w / 2 + .004); S = [(.02, 0), (2.25, 0), (2.25, h + 1.62), (.02, h + .22)]; V = [(x, y, z) for x in (x0, x1) for y, z in S]; me = bpy.data.meshes.new('cl_side'); me.from_pydata(V, [], [(0, 1, 2, 3), (7, 6, 5, 4)] + [(i, i + 4, (i + 1) % 4 + 4, (i + 1) % 4) for i in range(4)]); me.validate()
+        o = bpy.data.objects.new('cl_side', me); bpy.context.scene.collection.objects.link(o); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); wp.dress(o, wall, base, seed=seed + 3, w=3, h=h + 2, px=px); o.parent = E
     _roof(w, h + .2, 2.4, 1.5, E, seed, roof); cx = R.uniform(-.3, .3) * w; c = wp.wall('brick', .7, 1.7, loc=(cx, 1.1, h + .75), seed=seed, foot=None, thick=.6, px=FAR); c.parent = E; B('cl_cap', .86, .76, .12, (cx, 1.4, h + 2.45), st)
     _join(E); return E
 

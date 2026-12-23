@@ -9,7 +9,7 @@
   release.py run ID [S01|PLACE|sample] -- COMMAND...     run a check (film checks: "sample" = on the sample, nothing = on the film) and keep its output; PASS only by the check's own words and exit code
   release.py look S01|PLACE|sample|film first|second --who NAME --frames 0-112 --verdict PASS|FAIL --proof CROPS.png --why "who wants what, and why each person moves" --rick "the Rick moment it is staged after, or INFERRED: ..." [--idea "the idea of its own", scenes only]
                                             PROOF = the enlarged crops you judged, saved, at least 700 pixels wide. A setting has no frames
-  release.py gaps sample|film GAPS.tsv      every fault anybody still sees or found in this file, one a line, tab separated: what and where <TAB> fixed|kept <TAB> what catches it next time: a check's id, or 3 or more words copied from PLAYBOOK.md, VIEWER.md or ACTING.md. Nothing there yet = write it on the page first. fixed = repaired and rendered again, the normal way; kept = this version stays to save time, then <TAB> why. Nothing found at all = the line NONE and who looked
+  release.py gaps sample|film GAPS.tsv      every fault anybody still sees or found in this file, one a line, tab separated: what and where <TAB> fixed|lesson <TAB> 3 or more words copied from the build step (PLAYBOOK 1-16 or ACTING.md) that makes the next video right <TAB> what catches it: a check's id, or 3 or more words from the pages. Nothing there yet = write it on the page first. A sample takes only fixed; lesson = found after the full-size render. Nothing found at all = the line NONE and who looked
   release.py waive ID [S01] --line "the failing line" --who NAME --frames 12-40 --why "..."      by somebody who looked, never the builder
   release.py owner voice|sample|film "their own words" --at 2026-12-24T18:00Z [--fix S03,S07]      only what the owner wrote about THIS file.  --fix = scenes they want changed while approving the rest of the sample
   release.py gate voice|build|sample|render|deliver|post [S01 ...]      GO (exit 0) or REFUSED with every gap (exit 1)"""
@@ -39,19 +39,23 @@ def width(p):
         if b[i + 1] in (0xC0, 0xC1, 0xC2): return int.from_bytes(b[i + 7:i + 9], 'big')
         i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
     return 0
-def gaps(p):
-    """faults in the list that the playbook would not catch next time"""
+def gaps(p, what='film'):
+    """faults in the list that the next video would make again"""
     H = os.path.dirname(os.path.abspath(__file__)); flat = lambda t: re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip()
-    page = ' '.join(flat(open(os.path.join(H, x), encoding='utf-8').read()) for x in ('PLAYBOOK.md', 'VIEWER.md', 'ACTING.md') if os.path.isfile(os.path.join(H, x)))
-    if not page: return ['PLAYBOOK.md is not beside release.py, run getkit.sh']
+    T = {x: open(os.path.join(H, x), encoding='utf-8').read() for x in ('PLAYBOOK.md', 'VIEWER.md', 'ACTING.md') if os.path.isfile(os.path.join(H, x))}
+    if 'PLAYBOOK.md' not in T: return ['PLAYBOOK.md is not beside release.py, run getkit.sh']
+    cut = re.search(r'^\| 17 \|', T['PLAYBOOK.md'], re.M)
+    build = flat(T['PLAYBOOK.md'][:cut.start() if cut else None] + ' ' + T.get('ACTING.md', '')); page = flat(' '.join(T.values()))
+    said = lambda s, where: len(flat(s).split()) >= 3 and f' {flat(s)} ' in f' {where} '
     rows = [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip() and l[0] != '#']; bad = []
     if len(rows) == 1 and rows[0][0].strip().upper() == 'NONE': return [] if len(''.join(rows[0][1:]).strip()) > 2 else ['NONE needs who looked']
     if not rows: return ['the list is empty: write NONE and who looked']
     for r in rows:
-        r = [x.strip() for x in r] + ['', '', '']; ref = flat(r[2])
-        if r[1] not in ('fixed', 'kept'): bad.append(f'"{r[0][:70]}": fixed or kept?')
-        elif r[1] == 'kept' and len(r[3].split()) < 4: bad.append(f'"{r[0][:70]}": kept, but why is it not repaired and rendered again?')
-        elif r[2] not in ALL and (len(ref.split()) < 3 or f' {ref} ' not in f' {page} '): bad.append(f'"{r[0][:70]}": nothing in the playbook catches it yet, add the check or the reviewer question now')
+        r = [x.strip() for x in r] + ['', '', '']; n = f'"{r[0][:70]}"'
+        if r[1] not in ('fixed', 'lesson'): bad.append(n + ': fixed or lesson?')
+        elif r[1] == 'lesson' and what == 'sample': bad.append(n + ': repair it, a sample goes out with no known fault')
+        elif not said(r[2], build): bad.append(n + ': no build step (1-16) or ACTING.md tells the builder how to do it right, write it there now')
+        elif r[3] not in ALL and not said(r[3], page): bad.append(n + ': no check or reviewer question catches it, add it now')
     return bad
 def die(m): sys.exit('REFUSED: ' + m)
 def rng(t): m = re.fullmatch(r'(\d+)-(\d+)', t or ''); return (int(m[1]), int(m[2])) if m else die('frames must look like 0-112')
@@ -91,7 +95,7 @@ def main():
         d['docs'][a[0]] = dict(file=os.path.abspath(a[1]), sha=sha(a[1]), at=now())
     elif cmd == 'gaps':
         if len(a) != 2 or a[0] not in ('sample', 'film') or not sha(d['files'].get(a[0])) or not sha(a[1]): die('gaps sample|film GAPS.tsv, after release.py file')
-        g = gaps(a[1])
+        g = gaps(a[1], a[0])
         if g: die(f'{len(g)} known faults without a home:\n  ' + '\n  '.join(g))
         d.setdefault('gaps', {})[a[0]] = dict(file=os.path.abspath(a[1]), sha=sha(a[1]), of=sha(d['files'][a[0]]), at=now())
     elif cmd == 'file':
@@ -170,7 +174,7 @@ def main():
             g = d.get('gaps', {}).get(what)
             if not g: bad.append(f'{what}: no list of known faults (release.py gaps)')
             elif g['of'] != sha(d['files'].get(what)) or sha(g['file']) != g['sha']: bad.append(f'{what}: the list of known faults is for another file, or was changed')
-            else: bad.extend(f'{what} gaps: {x}' for x in gaps(g['file']))
+            else: bad.extend(f'{what} gaps: {x}' for x in gaps(g['file'], what))
         docs(DOCS)
         ev = open(d['docs']['evidence']['file'], encoding='utf-8').read() if 'evidence' in d['docs'] and os.path.isfile(d['docs']['evidence']['file']) else ''
         if ev and not re.search(r'TikTok and Instagram:? not searched in the apps', ev, re.I): bad.append('evidence: say it plainly, "TikTok and Instagram: not searched in the apps", with what the web search showed')

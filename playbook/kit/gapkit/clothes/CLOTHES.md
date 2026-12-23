@@ -22,3 +22,9 @@
 
 ## Limits
 Hats aren't in the tool yet. A skirt covers the upper legs; look at walking frames, it doesn't swing.
+
+## Hats and skirts (added Dec 23, 07:00Z)
+- **Hats: `hatter.py`**, 11 kinds (nightcap, flat cap, peaked cap, helmet, tin helmet, tricorn, wide brim, chef, bandana, bonnet, straw), drawn with light from one side, seams, a trim and one badge. Change colour, trim and badge for every person; `actor.hat(name, w)` puts it on; widths tried on a head of normal size: peaked .36, nightcap .38, tricorn .48, wide brim .52. The old kit hats (cap, nightcaps, matelot) are flat one-colour shapes: don't use them in a new film. A hat reaches down to the brows, is at least as wide as the head, sits a little askew.
+- **Long skirts: `skirt.py`** on a finished scene: `python3.11 -I skirt.py IN.blend OUT.blend WHO=R,G,B[:knee]`. Rick's widow and neighbour are a bean on a plain cone, as tall as the bean, two or three straight folds, one side darker. Legs are never seen, the walk is told by the hem that lags and swings back. Knee length keeps the legs. Sitting people are refused: they need a lap shape, not built yet.
+- Women in stories before 1920 wear the long one. A row of stick legs under every woman was one of our tells.
+

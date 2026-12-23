@@ -2,7 +2,7 @@
 Every still thing of the set is tied to what it touches, from the ground up: trunk to earth, crown to trunk, sign to wall. What is left over hangs in the air.
   HOVER   a thing (or a group that only touches itself) with no way down to the ground, and the camera sees the gap under it
   NOBASE  an upright thing (trunk, pillar, post, barrel, crate) that is held up only by something beside or above it, while its foot, in the picture, ends over a gap
-  HANG    a small thing (under 70 cm) more than a metre up with nothing that holds it: string lights, chandelier drops, fruit. A look, not a stop
+  HANG    a small thing (under 70 cm) or one wider than high (awning, washing line) more than a metre up with nothing that holds it: string lights, chandelier drops, fruit. A look, not a stop
 A gap counts when it is more than PIX pixels high in the finished picture (1920 high), at the distance where the thing stands. A big thing (over 1 m) whose foot is hidden is named too, from twice that gap on: the owner read such a pillar as hovering. Movement counts against the ground, so a street rolling past the camera is looked at too. People: feet are checked by movecheck and setclip.
 Left out by name: sky, clouds, smoke, birds, music notes, balloons, lights, leaves that fall; and all that moves (propfly and seecheck look at those).
 Why it was missed before: setclip only looked at things that go INTO each other and at seated people; nothing asked whether a thing stands on anything.
@@ -13,13 +13,19 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R
 kitrig.adopt(); sc = bpy.context.scene; PIX = float(os.environ.get('PIX', 6)); LOOKS, SIDE = 5, .12
-AIR = re.compile(r'(_SHW|SHWL|contact\d|cloud|smoke|puff|sky|horizon|sun|moon|star|bird|gull|note|glow|halo|spark|steam|dust|flame|fire|light|beam|smear|spot|shadow|fx_|FX_|motes|rain|snow|curtain_|btn|BAL$|envelope|string|rope|guy)', re.I)
+AIR = re.compile(r'(_SHW|SHWL|contact\d|cloud|smoke|puff|sky|horizon|sun|moon|star|bird|gull|note|glow|glint|halo|spark|steam|dust|flame|fire|light|beam|smear|spot|shadow|fx_|FX_|motes|rain|snow|curtain_|btn|BAL$|envelope|string|rope|guy)', re.I)
 FLAT = re.compile(r'(^|_)(Grid|land|ground|terrain|floor|paving|street|road|pavement|kerb|quay|water|sea|river|lawn|grass|field|yard|deck|plaza|path|rails?)', re.I); POST = re.compile(r'(trunk|tree|column|pillar|post|barrel|crate|lamp|pole|statue|milestone|bench|table|chair|pump|tub)', re.I)
 BLOOM = re.compile(r'(flower|blossom|petal|daisy|poppy|bloom)', re.I)
 OKS = [w for w in json.loads(sc.get('ground_ok', '[]')) if w.get('a') and w.get('why')]
 def top(o):
     while o.parent: o = o.parent
     return o
+def acted(o, stop):
+    """it or something it hangs on is animated or tied to something, up to the ground's own parents"""
+    while o and o.name not in stop:
+        if o.animation_data and (o.animation_data.action or o.animation_data.drivers) or o.constraints: return True
+        o = o.parent
+    return False
 class T:
     """one still thing in world space"""
     def __init__(s, o, dg):
@@ -50,7 +56,11 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
     for f in FR:
         sc.frame_set(f); GO.append(np.array(GR.o.matrix_world)[:3, 3] if GR else np.zeros(3)); M = sc.camera.matrix_world.normalized().copy(); M.translation -= Vector(GO[-1] - GO[0]); CAM.append((f, M, sc.camera.data.lens / 36. * 1920, sc.camera))      # a street that rolls past the camera stands still, the camera moves
         for t in L: WAY[t.n].append(np.array(t.o.matrix_world)[:3, 3] - GO[-1])
-    for t in L: t.mv = np.ptp(WAY[t.n], axis=0).max() > .05      # a tree that only sways in the wind stays where it is
+    UP = set()      # what the ground itself hangs on
+    o = GR and GR.o
+    while o: UP.add(o.name); o = o.parent
+    for t in L:      # a tree that only sways in the wind stays where it is; a rifle, a picture or a lantern is in somebody's hand, also when he keeps still
+        e = t.hi - t.lo; t.mv = np.ptp(WAY[t.n], axis=0).max() > .05 or acted(t.o, UP) and not (e[2] > 1.5 and e[2] > .8 * e[:2].max())
     def px(P):
         """pixels per metre at P on the frame where it is nearest, and that frame"""
         z = [(k / max(.05, -(M.inverted() @ Vector(P)).z), f) for f, M, k, _ in CAM if (M.inverted() @ Vector(P)).z < 0]; return max(z, default=(1., a))
@@ -109,11 +119,12 @@ for S, (f0, f1) in (R.shots() or {'S': (sc.frame_start, sc.frame_end + 1)}).item
             if w_ < .15: return
             extra += ', its foot is hidden from the camera'; hid = 2
         g = gap(foot, own); k = px(foot.mean(0))[0]
-        size = max(np.ptp(np.concatenate([t.V for t in L if t.n in own]), axis=0))
+        ext = np.ptp(np.concatenate([t.V for t in L if t.n in own]), axis=0); size = max(ext)
+        if hid == 2 and (g > 30 or ext[2] < .8 * ext[:2].max()): return      # its foot is in the ground; or it lies or hangs
         if size < .7:      # a small loose thing lies on something when its middle does (a sheet on a stack, corners over the edge)
             C = np.concatenate([t.V[t.t].mean(1) for t in L if t.n in own]); C = C[C[:, 2] < C[:, 2].min() + .05]
             if min((gap(c[None], own) for c in C[:: max(1, len(C) // 12)]), default=9.) * k < PIX: return
-        if kind == 'HOVER' and g > 1. and size < .7: kind = 'HANG'
+        if kind == 'HOVER' and g > 1. and (size < .7 or ext[2] < ext[:2].max()): kind = 'HANG'
         if g * k >= hid * PIX: F.append(dict(kind=kind, a=name, f=f, px=round(min(9999, g * k)), gap=round(g, 3), v=('nothing under it' if g > 30 else '%.0f cm over what is under it, %d pixels in the picture' % (100 * g, g * k)) + extra))
     for r, I in G.items():
         if r == rt: continue

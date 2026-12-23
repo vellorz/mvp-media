@@ -10,7 +10,7 @@ O=logs/limb_$(basename "$1" .blend); mkdir -p "$O"; C=${4:-$O/contacts.json}
 "$P" -c "
 import bpy, sys, json
 bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); s = bpy.context.scene; T = [(k, json.loads(s[k]) if isinstance(s[k], str) else [str(s[k])]) for k in s.keys() if k.endswith(('_ok', '_ok2'))]
-T += [('see_ok', json.load(open(p)).get('see_ok', [])) for p in sys.argv[2:4] if isinstance(json.load(open(p)), dict)]
+T += [('see_ok', [r for r in json.load(open(p)).get('see_ok', []) if r['frames'][0] <= s.frame_end and r['frames'][-1] >= s.frame_start]) for p in sys.argv[2:4] if isinstance(json.load(open(p)), dict)]
 for k, L in T:
     for r in (L if isinstance(L, list) else [L]): print('EXCEPTION FAIL', k, json.dumps(r, sort_keys=True))
 " "$1" "$2" "$3" 2>/dev/null | grep "^EXCEPTION" | sort -u

@@ -406,30 +406,54 @@ def contacts(shot):
     return list(one.values())
 
 
-def corners(o):
-    """bounding corners of a prop and everything parented to it, in its own space"""
-    C, st = [], [(o, Matrix())]
+def solid(o):
+    """a prop and everything parented to it as one ray-castable shape in its own space (real mesh points: the bounding box of a new mesh is stale)"""
+    from mathutils.bvhtree import BVHTree
+    V, T, st = [], [], [(o, Matrix())]
     while st:
         q, m = st.pop()
-        if q.type in ('MESH', 'CURVE') and q.data: C += [m @ Vector(c) for c in q.bound_box]
+        if q.type in ('MESH', 'CURVE') and q.data:
+            me = q.data if q.type == 'MESH' else q.to_mesh(); n = len(V); V += [m @ v.co for v in me.vertices]; T += [[n + i for i in p.vertices] for p in me.polygons]
+            if q.type == 'CURVE': q.to_mesh_clear()
         st += [(c, m @ c.matrix_parent_inverse @ c.matrix_basis) for c in q.children]
-    return C
+    return BVHTree.FromPolygons(V, T) if T else None
 
 
 def fists(o, M, G, far=.12):
-    """the mitten is drawn in front of what it holds: each holding hand's card moves toward the lens until it clears the front of the prop ; a prop further off than `far`, or not at the hand any more (dropped, thrown), moves nothing"""
-    C = corners(o)
+    """hand AND forearm are drawn in front of the handle they hold. One side for the whole hold: a wide prop (book, sheet, tray) keeps the hand behind it on every frame, a narrow one gets the hand and the last piece of the arm in front on every frame. `far` = the most the arm may come forward; only explicit numbers force a wide prop"""
+    B = solid(o); force = far != .12
+    if not B: return
     for (n, k), F in G.items():
         s = next((x for x in ACT if x.n == n), None)
-        if not C or not s or k not in getattr(s, 'hcard', {}): continue
-        K = s.__dict__.setdefault('fk', {}).setdefault(k, {}); c = s.hcard[k]
+        if not s or k not in getattr(s, 'hcard', {}): continue
+        D, wide, seen = {}, 0, 0
         for f in F:
             if f not in s.M: continue
-            y = (s.M[f].to_3x3() @ Vector((0, 1, 0))).normalized(); h = dict.__getitem__(s.HW[k], f); x = (s.M[f].to_3x3() @ Vector((1, 0, 0))).normalized(); P = [M[f] @ v - h for v in C]
-            d = -min(v.dot(y) for v in P); u = [v.dot(x) for v in P]; w = [v.z for v in P]
-            if d > far or max(min(u), -max(u), min(w), -max(w)) > .05: continue
-            K[f] = min(K.get(f, -.002), -(max(0, d) + .012) / s.size)
-        T_ = range(s.a, s.b); keyxyz(c, 'location', {f: (0, K.get(f, -.002), .148) for f in T_})
+            R = s.M[f].to_3x3(); x, y = (R @ Vector((1, 0, 0))).normalized(), (R @ Vector((0, 1, 0))).normalized(); h = Vector(dict.__getitem__(s.HW[k], f)); I = M[f].inverted_safe(); I3 = I.to_3x3()
+            def hit(u, w):
+                p = h + (x * u + Vector((0, 0, w))) * s.size - y * .6; d = I3 @ y; r = B.ray_cast(I @ p, d.normalized())
+                return .6 - (M[f] @ r[0] - p).dot(y) if r[0] else None
+            near = [hit(u, w) for u, w in ((0, 0), (.035, 0), (-.035, 0), (0, .035), (0, -.035))]; ring_ = [hit(.10 * math.cos(q * .785), .10 * math.sin(q * .785)) for q in range(8)]
+            near = [v for v in near if v is not None and -.05 < v <= far]
+            if near: seen += 1; D[f] = max(near); wide += sum(v is not None for v in ring_) >= 7
+        if seen < 3 or (wide > .5 * seen and not force): continue
+        K = s.__dict__.setdefault('fk', {}).setdefault(k, {}); Fs = sorted(f for f in F if f in s.M)
+        E = {f: max([0.] + [D[g] for g in range(f - 6, f + 7) if g in D]) + .03 * s.size for f in Fs}      # .03 = the arm's own thickness
+        for f in Fs:
+            if f not in D and not any(g in D for g in range(f - 6, f + 7)): E[f] = 0.
+        E = {f: sum(E.get(f + q, E[f]) for q in range(-2, 3)) / 5. for f in Fs}
+        for f in Fs: K[f] = max(K.get(f, 0.), E[f])
+        forward(s, k, K)
+
+
+def forward(s, k, K):
+    """bring the hand card and the forearm toward the lens by K[f] metres; the shoulder stays where it is"""
+    T_ = range(s.a, s.b); keyxyz(s.hcard[k], 'location', {f: (0, -.002 - K.get(f, 0.) / s.size, .148) for f in T_})
+    fc = bpy.data.objects[f'{s.n}_arm{k:+d}'].data.animation_data.action.fcurves; base = s.__dict__.setdefault('armbase', {})
+    n = 4; w = (0., .55, 1., 1.)
+    if k not in base: base[k] = {(j, c): {f: fc.find(f'splines[0].points[{j}].co', index=c).evaluate(f) for f in T_} for j in range(n) for c in range(3)}
+    for j in range(1, n):
+        for c in range(3): put(fc.find(f'splines[0].points[{j}].co', index=c), {f: v - K.get(f, 0.) * w[j] * (s.M[f].to_3x3() @ Vector((0, 1, 0))).normalized()[c] for f, v in base[k][j, c].items()})
 
 
 def hold(o, a, b, fn, fist=True):

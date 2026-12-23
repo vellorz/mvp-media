@@ -1,4 +1,5 @@
 import sys; from sndkit import *
+import os
 L = Lay(space=.44); H, C, d, k, steps = L.H, L.C, L.d, L.k, L.steps
 # p01 bars, corridor
 k('B/bars.mp3', 3, -7, align='start', max_s=.9); d('A/hay2.mp3', 14, -16, max_s=.4); H('big_gate_3', 30, -7, max_s=.6); d('det_rattle_2', 40, -14); k('B/bars.mp3', 47, -12, align='start', max_s=.5)
@@ -15,7 +16,7 @@ steps(381, 474, 9, -16); k('B/ducks.mp3', 398, -13, align='start', max_s=.8); d(
 steps(476, 492, 7, -17); k('B/growl.mp3', 503, -5, align='start', max_s=1.0, fade=.4); d('pop_expression_1', 522, -15); d(CL, 534, -16); d('put_down_wood_7', 545, -14); d('pop_expression_3', 554, -14)
 # p06 windows, dinner
 steps(562, 578, 6, -16); H('big_dough_1', 586, -8, max_s=.4); steps(596, 606, 5, -16); H('big_dough_1', 611, -10, max_s=.35)
-d('put_down_tray_metal_2', 634, -16, max_s=.3); d('lay_bite_0', 650, -14, max_s=.25); d('A/wind.mp3', 662, -18, max_s=.35); d('lay_bite_0', 678, -15, max_s=.25); d('pop_expression_2', 696, -12); d('put_down_wood_3', 706, -12); H('big_whoosh_3', 717, -8, max_s=.45); C('lay_iron_1', 723, -16)
+d('put_down_tray_metal_2', 634, -16, max_s=.3); d('lay_bite_0', 650, -14, max_s=.25); d('A/wind.mp3', 662, -18, max_s=.35); d('lay_bite_0', 678, -15, max_s=.25); d('pop_expression_2', 696, -12); d('put_down_wood_3', 710, -12); d('drop_cloth_cloth_2', 717, -17); H('big_whoosh_3', 717, -8, max_s=.45); C('lay_iron_1', 723, -16)
 # p07 grab, p08 announce
 steps(731, 746, 6, -15); H('big_whoosh_2', 749, -8, max_s=.4); d('drop_cloth_cloth_2', 753, -11); d('det_run_0', 755, -15, align='start', max_s=.4)
 d(CL, 768, -15); H('pop_bubbly_1', 781, -9, max_s=.3); d('det_bubble_1', 792, -15)
@@ -55,4 +56,4 @@ H('big_scroll_3', 1945, -10, max_s=.5); steps(1955, 1982, 7, -17); k('A/pigeon.m
 # p20 band, sign
 d('det_chime_2', 2022, -14, max_s=.7); k('B/ducks.mp3', 2030, -14, align='start', max_s=.6); H('det_rattle_2', 2043, -10, max_s=.35); d('A/creak.mp3', 2050, -13, max_s=.4); H('impact_wood_1', 2079, -7, max_s=.4); d('put_down_wood_3', 2087, -15, max_s=.2); d('B/ducks.mp3', 2084, -13, max_s=.5)
 if __name__ == '__main__':
-    go(W + 'B/mix/v9', '/home/user/voB/vo.wav', 2095 / 30, W + 'B/mus3.mp3', L, bed_eq=BX[:9] + [[4000, 7], [8000, 6], [12000, 5], [16000, 2]], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=3.5))
+    go(W + 'B/mix/' + os.environ.get('NAME', 'v10'), os.environ.get('VO', '/home/user/voB/vo.wav'), 2095 / 30, W + 'B/mus3.mp3', L, bed_eq=BX[:9] + [[4000, 7], [8000, 6], [12000, 5], [16000, 2]], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=3.5))

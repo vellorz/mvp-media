@@ -1,4 +1,5 @@
 import sys; from sndkit import *
+import os
 L = Lay(space=.42); H, C, d, k, steps = L.H, L.C, L.d, L.k, L.steps; T = [L.d]
 # p01 basket and jump
 d('det_wobble_1', 8, -15); d(CL, 20, -16); d(SW, 52, -12); H('A/creak.mp3', 65, -5, max_s=.8, fade=.4); C('lay_debris_0', 66, -16); d('put_down_wood_3', 67, -12); k('det_wobble_0', 80, -14, max_s=.5); d('page_1', 98, -14); d('det_wobble_2', 108, -16)
@@ -44,4 +45,4 @@ H('thud_book_1', 1896, -4, max_s=.45); C('impact_wood_1', 1896, -14); L.a('lay_b
 # p15 poster and cloud
 d(SW, 2016, -15); d('det_chime_2', 2026, -14, max_s=.8); d('pop_bubbly_2', 2046, -10); k('A/rain.mp3', 2055, -10, align='start', max_s=1.0, fade=.4); d('pop_expression_3', 2064, -14); d('det_bubble_2', 2076, -13)
 if __name__ == '__main__':
-    go(W + 'A/mix/v3', '/home/user/vo/vo.wav', 2094 / 30, W + 'A/mus1.mp3', L, bed_eq=[[40, 2]] + BX[1:], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=3.5))
+    go(W + 'A/mix/' + os.environ.get('NAME', 'v3'), os.environ.get('VO', '/home/user/vo/vo.wav'), 2094 / 30, W + 'A/mus1.mp3', L, bed_eq=[[40, 2]] + BX[1:], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=3.5))

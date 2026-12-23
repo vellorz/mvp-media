@@ -21,10 +21,10 @@
 - `outfitcheck.py FOLDER`: front cards of the cast; fails one-pattern casts and outfits with fewer than 7 drawn pieces. The 7 is our own limit: Rick's cards can't be measured alone.
 
 ## Limits
-Hats and swinging skirts have their own tools, see the last section. No skirt for sitting women yet.
+Hats and swinging skirts have their own tools, see the last section.
 
 ## Hats and skirts (added Dec 23)
 - **Hats: `hatter.py`**, 11 kinds (nightcap, flat cap, peaked cap, helmet, tin helmet, tricorn, wide brim, chef, bandana, bonnet, straw), drawn with light from one side, seams, a trim and one badge. Change colour, trim and badge for every person; `actor.hat(name, w)` puts it on; widths tried on a head of normal size: peaked .36, nightcap .38, tricorn .48, wide brim .52. The old kit hats (cap, nightcaps, matelot) are flat one-colour shapes: don't use them in a new film. A hat reaches down to the brows, is at least as wide as the head, sits a little askew.
-- **Long skirts: `skirt.py`** on a finished scene: `python3.11 -I skirt.py IN.blend OUT.blend WHO=R,G,B[:knee]`. Rick's widow and neighbour are a bean on a plain cone, as tall as the bean, two or three straight folds, one side darker. Legs are never seen, the walk is told by the hem that lags and swings back. Knee length keeps the legs. Sitting people are refused: they need a lap shape, not built yet.
+- **Long skirts: `skirt.py`** on a finished scene: `python3.11 -I skirt.py IN.blend OUT.blend WHO=R,G,B[:knee|lap]`. Rick's widow and neighbour are a bean on a plain cone, as tall as the bean, two or three straight folds, one side darker. Legs are never seen, the walk is told by the hem that lags and swings back. Knee length keeps the legs. Sitting seen from the side or three-quarter: `lap` (flat over the thighs, fold at the knee, straight down, feet stay; tried on one sitting person). Sitting seen from the front isn't solved: `long` hangs behind the stool, so turn her or put a table in front.
 - Women in stories before 1920 wear the long one. A row of stick legs under every woman was one of our tells.
 

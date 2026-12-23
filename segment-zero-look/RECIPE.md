@@ -1,6 +1,6 @@
 # Segment Zero's realistic settings, and how we build them in Blender (Dec 23 2026)
 Scope: SETTINGS ONLY. Rick stays the model for people, acting, pace and camera. Style is copied, never his footage, sets, lines or music.
-STATUS: PROPOSAL. Playbook and checks stay unchanged until the owner says yes.
+STATUS: APPROVED by the owner, Dec 23 22:35Z ("Yes, with soft backgrounds"). How to use the tool: LOOK.md. The text below is the research and the first version (Vienna street); numbers in the recipe part are of that version.
 
 ## How he makes them
 - He says on his channel page that he builds every Short in code with Claude. His sales pages (codedshorts.com, read through a stored copy) name the engine: three.js + Remotion. No AI video generator, no Blender.
@@ -51,5 +51,5 @@ night now 3 fail 6 warn, new look 3 fail 3 warn (grain too low, soft edges, warm
 So the new look sits no further from Rick on this check than what we have. The real clashes are background blur and the strong warm/blue split, plus the taste rule on wear.
 
 ## Not done
-- Only the Vienna street (night and day). Rooms, landscapes, vehicles, water and snow still need the same treatment.
+- Done since: rooms, land, city wall, trees, sea, theatre, jail, sunset, eclipse (43 of the 59 scenes of both films looked at as test stills, covering every kind of place in them). Snow, rain and modern vehicles are not covered: no scene of ours has them yet.
 - Time per frame at 1080x1920 on a 4-core cloud machine: 90 to 100 s at 20 samples, against 58 to 64 s now at 16.

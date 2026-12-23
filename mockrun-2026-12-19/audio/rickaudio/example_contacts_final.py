@@ -4,7 +4,7 @@ subprocess.run([sys.executable,'mkc.py'],check=True)
 from plan5 import V2,RANGE
 P='../lisbon/contacts_v3.json'; e=json.load(open(P))
 N=dict(S01=[(60,'impact','gate','impact_gate_wood','wood',dict(hero=True)),(88,'press','key','press_key_metal','metal',{})],
- S02=[(183,'step','boots','step_stone','stone',{}),(249,'impact','hammer','put_down_wood','wood',dict(gain_db=-3))],
+ S02=[(195,'step','boots','step_stone','stone',{}),(249,'impact','hammer','put_down_wood','wood',dict(gain_db=-3))],
  S03=[(340,'impact','soup bubble','pop_bubbly','',dict(gain_db=-4))],
  S04=[(392,'impact','spoon on head','impact_head_wood','wood',dict(hero=True))],
  S05=[(425,'paper','recipe out','paper','paper',{}),(458,'grab','recipe away','grab','',{})],
@@ -20,7 +20,7 @@ N=dict(S01=[(60,'impact','gate','impact_gate_wood','wood',dict(hero=True)),(88,'
  S18=[(1354,'drop','cloth','drop_cloth_cloth','cloth',dict(hero=True))],
  S19=[(1366,'grab','oven bar','grab','',{}),(1382,'door','oven door','door_door_metal','metal',{})],
  S20=[(1425,'door','box lid','thud_crate','wood',dict(hero=True)),(1434,'press','lock snaps','press_key_metal','metal',dict(gain_db=2.)),(1444,'press','key turns','press_key_metal','metal',{})],
- S21=[(1516,'grab','tart','grab','',{})],
+ S21=[],
  S23=[(1729,'door','private door','door_door_metal','metal',{}),(1772,'press','bolt','press_key_metal','metal',dict(gain_db=-2))],
  S24=[(1803,'press','dough','press_dough_metal','metal',{}),(1819,'press','dough','press_dough_metal','metal',dict(gain_db=-5)),(1831,'press','dough','press_dough_metal','metal',dict(gain_db=-5)),(1838,'put_down','tray','put_down_tray_metal','metal',{})],
  S25=[(1922,'impact','landing','thud_book','wood',dict(gain_db=-5))])

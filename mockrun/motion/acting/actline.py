@@ -11,7 +11,7 @@ import json, sys, os, random, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from acttable import R, CLOCK
 # hand spots of the near arm: x forward from the body axis, z above the lean pivot (perf.py space; shoulder .285, chin .36, head centre .40)
 SPOT = dict(hang=None, hip=None, chest=(.19, .17), half=(.27, .24), palm=(.31, .20), offer=(.35, .27), point=(.42, .30), fist=(.26, .46), high=(.27, .52), up=(.17, .64), mouth=(.17, .37), eyes=(.25, .40),
-            pocket=(.08, .13), belly=(.11, .10), guard=(.10, .20), behind=(-.17, .03), cheek=(.13, .41))
+            pocket=(.06, .03), belly=(.11, .10), guard=(.10, .20), behind=(-.17, .03), cheek=(.13, .41))
 HOLD = dict(snap=7, say=13, show=19, sink=24, hold=20, work=6)
 def merge(old, keys, base, w):
     """append a beat to a track: it starts from whatever value the person has at that moment"""
@@ -131,6 +131,11 @@ Written by `actline.py page` from acttable.py, change it there. Rick column = vi
 - The boss takes space and moves less. The small one bends, waits, looks up.
 - Hands full: the thing makes the gesture. Hand on a person or fixed thing: arm spot `('w', fn)`.
 - Same row twice: change the thing or the body part, not only the timing.
+- **Seen first, then felt**: a face reacts only after its cause is visible in the picture, not when the word falls.
+- **Contact in plain sight**: a bite at the open mouth, a grab at the hand. A held thing never covers the eyes of the one who acts.
+- **From somewhere, to somewhere**: a small thing comes out of a pocket or from the table and goes back there.
+- **A new view on each beat**: no framing over 3 s. Close on the thing that decides the joke, wide for the answer.
+- **Words and picture agree**: no line the picture disproves, no half sign or cut-off word in view.
 - Lines and crowds: `$PB/own/LINES_AND_CROWDS.md`.
 
 ## 4. Commands
@@ -143,13 +148,14 @@ Written by `actline.py page` from acttable.py, change it there. Rick column = vi
 | Rule | Caught by |
 |---|---|
 | change, why and thing per line; a job or a reason for everyone; answer after its cause; no row twice running; one joke; things stay with their holder | actline.py check |
-| nobody freezes over 24 frames, no arm moves alone or stays put over 48, steps not hops, elbows, leg openings, held things, nothing through a body | limbchecks.sh |
+| nobody freezes over 24 frames, no arm moves alone or stays put over 48, steps not hops, elbows, leg openings, held things, nothing through a body | limbchecks.sh (it also times the answers in the blend) |
 | every step of a job is there | stepcheck.py (STEPS table) |
 | "No sound, no plan: what does this person want and why do they move?" Every person. No sentence, or another one than the line = FAIL | viewer |
 | "Next to the nearest Rick moment, what would he not do here?" Who acts, where they face, how many at once = FAIL; small pose differences are notes | viewer |
 | the one who reacts looks at the cause; a thing from one shot is still there in the next | viewer |
+| the five bold rules of section 3 | viewer, first on stills of every contact, then on every 4th frame |
 
-Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all six pass."""]
+Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all seven pass."""]
     return '\n'.join(o)
 if __name__ == '__main__':
     if sys.argv[1] == 'page': print(page())

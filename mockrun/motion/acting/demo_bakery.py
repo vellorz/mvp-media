@@ -3,7 +3,10 @@ import bpy, sys, os, math, random, json, zlib
 from mathutils import Vector, Matrix
 HERE = os.environ.get('ACT', '/home/user/mvp-media/mockrun/motion/acting'); sys.path.insert(0, HERE)
 import perf; from perf import track, put, curves, sm; from props2 import *; import actline
-OUT = sys.argv[-1]; Z = 2000; A, B = Z + 1, Z + 446; sc = bpy.context.scene; O = bpy.data.objects; cam = O['cam_S19']
+OUT = sys.argv[-1]; Z = 2000; A, B = Z + 1, Z + 463; BL, BH, BX = 12, .0, .07; sc = bpy.context.scene; O = bpy.data.objects
+gone = [n for n in ('cam_S19', 'S19_baker1', 'S19_shopman', 'S19_sign_board') if n not in O]
+if gone: sys.exit('demo_bakery.py needs the finished S19-S20 Lisbon blend (journey J5, ez6d2b), this one has no ' + ', '.join(gone))
+cam = O['cam_S19']
 # ---- the set stands still at f1362, only the fire lives
 sc.frame_set(1362); keep = ('S19_baker1', 'S19_shopman', 'S19_baker2', 'cam_S19')
 for o in list(O):
@@ -22,25 +25,31 @@ for q in ('gate_contacts', 'details'):
     if q in sc: del sc[q]
 # ---- the plan: one entry per action, words from the voice
 P = {'chars': {'baker': dict(rig='S19_baker1', kind='baker1', dir=1, x=1.30, y=2.03, girth=1.18, arm='half', face='happy'), 'boss': dict(rig='S19_shopman', kind='shopman', dir=-1, x=2.75, y=1.96, face='neutral')},
-     'props': {'loaf': 'baker', 'coin': 'boss'}, 'lines': [
-  dict(text='This baker just made the perfect loaf.', w=Z + 50, type='show_off', who='baker', thing='loaf', why='he loves his loaf, so he smells it and holds it up to the light', rest={'boss': 'not in the picture yet'},
-       tune={'who': dict(arm=[(-34, 'cheek', 11), (-9, 'half', 7), (8, 'high', 13), (42, 'half', 10)], face=[(-34, 'content'), (-9, 'happy'), (3, 'quiet_pride')])}),
-  dict(text='His boss wants it.', w=Z + 108, type='want', who='boss', other='baker', thing='loaf', why='he is hungry for the loaf, so he comes in and reaches for it'),
+     'props': {'loaf': 'baker', 'coin': 'boss'}, 'objects': {'loaf': ['acd_bread0', 'acd_bread1'], 'coin': ['acd_coin']}, 'shot': 'S19', 'lines': [
+  dict(text='This baker is very proud of his loaf.', w=Z + 47, type='show_off', who='baker', thing='loaf', why='he loves his loaf, so he smells it and holds it up to the light', rest={'boss': 'not in the picture yet'},
+       tune={'who': dict(arm=[(-31, ('at', .262, .275), 11), (-9, 'half', 7), (8, 'high', 13), (42, 'half', 10)], face=[(-31, 'content'), (-9, 'happy'), (3, 'quiet_pride')])}),
+  dict(text='His boss wants it.', w=Z + 106, type='want', who='boss', other='baker', thing='loaf', why='he is hungry for the loaf, so he comes in and reaches for it'),
   dict(text='He offers one whole coin.', w=Z + 166, type='offer', who='boss', other='baker', thing='coin', why='he wants the loaf cheap, so he shows a coin as if it were a lot', joke='one tiny coin held up like a treasure',
-       tune={'who': dict(arm=[(-16, 'pocket', 9), (-6, 'pocket'), (10, ('at', -.24, .30), 12), (20, ('at', -.265, .30), 5)])}),
-  dict(text='The baker says no.', w=Z + 229, type='refuse', who='baker', other='boss', thing='loaf', why='one coin is an insult, so he shuts his eyes and turns the loaf away', tune={'other': dict(arm=[(14, ('at', -.265, .30)), (28, 'pocket', 9), (40, 'hang', 8)])}),
-  dict(text='So the boss just takes a bite.', w=Z + 302, type='take', who='boss', other='baker', thing='loaf', why='he will not pay, so he bites it while the baker looks away', joke='he bites it right out of the baker\'s hand',
-       tune={'who': dict(lean=[(-26, 2), (-14, 5), (-9, 4), (-4, -8), (1, 31), (8, 31), (16, -3)], hip=[(-9, 0), (-4, -.03), (1, -.045), (8, -.045), (16, 0)], head=[(-4, -5), (1, 10), (7, 10), (15, 0), (19, 5), (23, -2), (27, 5), (31, -2), (35, 5), (39, -2)], arm=[(-27, 'chest', 9), (-8, 'hang', 8), (24, 'belly', 11)], step=[(-22, .10)], face=[(-40, 'side_eye'), (-24, 'sly'), (-4, 'determined'), (0, 'shout_teeth|angry_teeth'), (3, 'closed_annoyed'), (17, 'smug'), (23, 'happy'), (29, 'smug'), (35, 'happy')]),
-             'other': dict(lean=[(-34, -6), (-22, -3), (5, -3), (9, -11), (24, -5)], arm=[(-14, 'half', 16)], face=[(-40, 'closed_annoyed'), (6, 'shock')])}),
-  dict(text="And that's how he found out", w=Z + 352, type='realise', who='boss', other='baker', thing='loaf', why='it tastes old, so he stops chewing', tune={'other': dict(head=[(4, 0), (12, 9)], face=[(-9, 'annoyed'), (6, 'look_down')])}),
-  dict(text='it was three weeks old.', w=Z + 397, type='hurt', who='boss', other='baker', thing='belly', why='he ate mould, so his stomach turns', joke='the baker turns the loaf, sees the mould and turns the good side back to the front',
-       tune={'other': dict(lean=[(5, 0), (12, -7)], head=[(-17, 9), (-7, 9), (10, -8)], arm=[(20, 'guard', 10)], face=[(-10, 'surprise'), (6, 'side_eye'), (14, 'whistle|innocent')])})]}
+       tune={'who': dict(arm=[(-16, 'pocket', 9), (-4, 'pocket'), (10, ('at', -.24, .30), 12), (20, ('at', -.265, .30), 5)])}),
+  dict(text='The baker says no.', w=Z + 231, type='refuse', who='baker', other='boss', thing='loaf', why='one coin is an insult, so he shuts his eyes and lifts the loaf out of reach',
+       tune={'who': dict(lean=[(-4, 0), (4, -11), (30, -6)], arm=[(5, ('at', .24, .60), 7)]), 'other': dict(head=[(9, 0), (15, -9), (24, -8), (31, 3)], face=[(9, 'look_up'), (24, 'annoyed')], arm=[(14, ('at', -.265, .30)), (22, ('at', -.265, .30)), (35, 'pocket', 10), (46, 'hang', 8)])}),
+  dict(text='So the boss just takes a bite.', w=Z + 305, type='take', who='boss', other='baker', thing='loaf', why='he will not pay, so he bites it while the baker is busy being proud', joke='he bites it right off the baker\'s hand',
+       tune={'who': dict(lean=[(-30, 2), (-14, 5), (-9, 4), (-4, -7), (1, BL), (8, BL), (15, -3)], hip=[(-9, 0), (-4, -.02), (1, BH), (8, BH), (15, 0)], head=[(-4, -5), (1, 4), (8, 4), (15, 0), (19, 5), (23, -2), (27, 5), (31, -2), (37, 4), (43, 0)], arm=[(-30, 'chest', 9), (-8, 'hang', 8), (24, 'belly', 11)],
+                              step=[(-31, .09), (-17, BX), (17, -.13)], face=[(-40, 'side_eye'), (-28, 'sly'), (-4, 'determined'), (0, 'shout_teeth|angry_teeth'), (3, 'closed_annoyed'), (16, 'smug'), (22, 'happy'), (28, 'smug'), (34, 'happy')]),
+             'other': dict(lean=[(-34, -7), (-22, -5), (5, -5), (9, -13), (24, -5)], head=[(-34, -8), (5, -8), (9, -10), (24, 0)], arm=[(-14, ('at', .30, .30), 20)], face=[(-36, 'quiet_pride'), (6, 'shock')])}),
+  dict(text="And that's how he found out", w=Z + 349, type='realise', who='boss', other='baker', thing='loaf', why='it tastes odd, so he chews slower and looks at the loaf', joke='the baker turns the loaf round: mould',
+       tune={'who': dict(face=[(-4, 'deadpan'), (7, 'skeptical'), (24, 'look_down'), (41, 'stunned')], head=[(-4, 0), (4, 4), (10, 0), (24, 8), (38, 8), (44, -5)], lean=[(-2, 0), (24, 7), (38, 7), (45, -6)], arm=[(16, 'guard', 9), (40, 'chest', 6)]),
+             'other': dict(head=[(6, 0), (14, 9), (40, 9)], lean=[(6, -4), (16, 3)], arm=[(18, ('at', .29, .30), 12)], face=[(-10, 'annoyed'), (6, 'look_down'), (42, 'surprise')])}),
+  dict(text='it was three weeks old.', w=Z + 408, type='hurt', who='boss', other='baker', thing='belly', why='he ate mould, so his stomach turns', joke='the baker turns the good side back to the front',
+       tune={'who': dict(face=[(-1, 'wince_o'), (12, 'squeeze'), (22, 'wince_o'), (34, 'squeeze')], arm=[(3, 'mouth', 6), (22, 'belly', 8), (40, ('at', -.15, .06), 7)]), 'other': dict(lean=[(5, 0), (12, -7)], head=[(5, 9), (12, -6), (30, -6), (39, -9), (47, -3)], arm=[(22, 'guard', 10), (44, 'half', 8)], face=[(6, 'side_eye'), (16, 'whistle|innocent')])})]}
 bad, note = actline.check(P); print('ACTLINE', bad, note); assert not bad
 T = actline.tracks(P, A, B); t = T['boss']; t['x'] = [(A, 2.75), (Z + 74, 2.75), (Z + 98, 2.08)] + [(f, x - .67) for f, x in t['x'][1:]]; t['walks'] = [(Z + 74, Z + 98, 7, -1, {1: .06, -1: -.06})]
 S = actline.perform(P, T, cam, A, B); S['boss'].show = [(Z + 70, B)]
 from bpy_extras.object_utils import world_to_camera_view
 V = lambda f, c, d, l: (Z + f, (c, -.34, 1.02), (c, 2.2, d), l)
-camkeys(cam, [V(1, 1.38, .95, 35), V(62, 1.38, .99, 38), V(92, 1.68, .95, 30), V(140, 1.68, .95, 31), V(176, 1.69, .96, 34), V(235, 1.68, .96, 34), V(282, 1.68, .96, 34), V(304, 1.62, .97, 37.5), V(330, 1.62, .97, 37), V(372, 1.68, .96, 37), V(410, 1.66, .94, 33), V(446, 1.66, .94, 32.5)], A, B, put, curves)
+# a new view on each beat, fast pushes instead of cuts: loaf, both, coin, the no, the bite, both, the mould, both
+camkeys(cam, [V(1, 1.40, .98, 39), V(62, 1.40, 1.02, 43), V(66, 1.41, 1.02, 43), V(90, 1.68, .96, 31), V(158, 1.68, .97, 32), V(172, 1.68, 1.02, 41), V(214, 1.68, 1.02, 42), V(228, 1.66, 1.04, 36), V(268, 1.66, 1.04, 37), V(284, 1.66, 1.04, 38), V(298, 1.57, 1.07, 43), V(316, 1.56, 1.07, 43), V(328, 1.62, 1.02, 39), V(366, 1.62, 1.02, 40),
+              V(377, 1.65, 1.02, 43), V(400, 1.66, 1.02, 44), V(412, 1.67, .97, 35), V(462, 1.62, .96, 35)], A, B, put, curves)
 for s in S.values(): s.bake()
 # ---- the baker's hat: shown again, and it lags behind the head and hops (spring on the head's own movement)
 hp, hat = O['S19_baker1_hp'], O['S19_baker1_hat']; on = set(range(A, B)); W = {}
@@ -53,6 +62,7 @@ for f in range(A, B):
     rot[f], zz[f] = max(-.22, min(.22, r)), min(.045, z)
 b0 = tuple(hat.location); c = curves(hat, 'location', 3); put(c[0], {f: b0[0] for f in on}, A, B); put(c[1], {f: b0[1] for f in on}, A, B); put(c[2], {f: .3225 + zz[f] for f in on}, A, B); put(curves(hat, 'rotation_euler', 3)[1], {f: rot[f] for f in on}, A, B)
 print('HAT', max(zz.values()), max(map(abs, rot.values())))
+for n in ('S19_sign_board', 'S19_sign_text'): bpy.data.objects.remove(O[n])       # half a sign reads as a mistake
 # ---- props
 CR, CU, GR, INK, GO = flat('acd_crust', (.52, .22, .055)), flat('acd_crumb', (.93, .76, .46)), flat('acd_mould', (.17, .42, .16)), flat('acd_ink', (.012, .008, .006)), flat('acd_gold', (.95, .58, .06), .12, .35)
 def outline(o, w):
@@ -68,9 +78,9 @@ def outline(o, w):
     for a in ('visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission'): setattr(q, a, False)
     return q
 RX, RY, RZ = .150, .105, .088
-def loaf(bit):
+def loaf(bit, nu=300, nv=170, name='acd_bread%d'):
     def fn(bm):
-        la = bm.verts.layers.int.new('b'); bmesh.ops.create_uvsphere(bm, u_segments=300, v_segments=170, radius=1)
+        la = bm.verts.layers.int.new('b'); bmesh.ops.create_uvsphere(bm, u_segments=nu, v_segments=nv, radius=1)
         for v in bm.verts:
             x, y, z = v.co; z = z if z > 0 else z * .55; v.co = (x * RX, y * RY, z * RZ)
         bites = [Vector((RX + .012, -.045, .035)), Vector((RX + .004, -.03, -.03)), Vector((RX - .012, -.075, .0))]; R = .062
@@ -91,22 +101,23 @@ def loaf(bit):
                         w = (Vector((-.02, .02, 0)) - b).normalized(); k = d.dot(w); v.co += w * (-k + math.sqrt(max(0, k * k - d.length_squared + R * R))); v[la] = 1
             for f in bm.faces:
                 if all(v[la] for v in f.verts): f.material_index = 1
-    o = mesh('acd_bread%d' % bit, [CR, CU, GR], fn); return o
-BITE = Z + 303; hand = O['S19_baker1_h3-1']; root = O['S19_baker1']; turn = [(A, 0), (Z + 375, 0), (Z + 386, 180), (Z + 410, 180), (Z + 421, 360)]
+    o = mesh(name % bit, [CR, CU, GR], fn); return o
+BITE = Z + 306; hand = O['S19_baker1_h3-1']; root = O['S19_baker1']; turn = [(A, 0), (Z + 377, 0), (Z + 387, 180), (Z + 423, 180), (Z + 435, 360)]
 def lm(f):
-    L = O['S19_baker1_lean'].matrix_world; h = hand.matrix_world.translation; r = root.matrix_world.to_3x3().to_4x4(); tilt = track([(A, -4), (Z + 18, -22), (Z + 34, -22), (Z + 42, -4), (Z + 58, 7), (Z + 90, 0), (Z + 300, 0), (Z + 303, 13), (Z + 309, -9), (Z + 318, 0)], f)
-    return Matrix.Translation(h) @ r @ Matrix.Translation((.02, track([(A, -.075), (Z + 286, -.075), (Z + 298, -.15), (Z + 318, -.15), (Z + 330, -.075)], f), .064)) @ Matrix.Rotation(math.radians(tilt), 4, 'Y') @ Matrix.Rotation(math.radians(track(turn, f)), 4, 'Z')
+    L = O['S19_baker1_lean'].matrix_world; h = hand.matrix_world.translation; r = root.matrix_world.to_3x3().to_4x4(); tilt = track([(A, -4), (Z + 16, -8), (Z + 31, -8), (Z + 39, -4), (Z + 55, 7), (Z + 88, 0), (Z + 226, 0), (Z + 236, -8), (Z + 270, -8), (Z + 288, 0), (Z + 303, 0), (Z + 306, 7), (Z + 312, -9), (Z + 320, 0)], f)
+    return Matrix.Translation(h) @ r @ Matrix.Translation((.02, track([(A, -.075), (Z + 288, -.075), (Z + 300, -.15), (Z + 320, -.15), (Z + 332, -.075)], f), .064)) @ Matrix.Rotation(math.radians(tilt), 4, 'Y') @ Matrix.Rotation(math.radians(track(turn, f)), 4, 'Z')
 for i, rng in ((0, (A, BITE)), (1, (BITE, B))):
-    o = loaf(i); q = outline(o, .0048)
+    o = loaf(i); c = loaf(i, 96, 56, 'acd_rough%d'); q = outline(c, .0048); q.name = o.name + '_ink'; q.parent = o; bpy.data.objects.remove(c)      # ink from a rough mesh: on the fine one it breaks up into black specks
     for x in (o, q): vis(x, rng)
     follow(o, *rng, lm)
 def coinf(bm): cyl(bm, .040, .012, Matrix.Rotation(math.pi / 2, 4, 'Z'), 40); cyl(bm, .029, .016, Matrix.Rotation(math.pi / 2, 4, 'Z'), 40)
-cn = mesh('acd_coin', [GO], coinf); q = outline(cn, .0035); C0, C1 = Z + 158, Z + 256
+cn = mesh('acd_coin', [GO], coinf); q = outline(cn, .0035); C0, C1 = Z + 163, Z + 268
 for x in (cn, q): vis(x, (C0, C1))
 bh, br = O['S19_shopman_h31'], O['S19_shopman']
-follow(cn, C0, C1, lambda f: Matrix.Translation(bh.matrix_world.translation) @ br.matrix_world.to_3x3().to_4x4() @ Matrix.Translation((-.035, -.012, .042)) @ Matrix.Rotation(math.radians(track([(C0, 0), (Z + 180, 0), (Z + 190, 360)], f) + 8 * math.sin(f * .3)), 4, 'Z'))
+follow(cn, C0, C1, lambda f: Matrix.Translation(bh.matrix_world.translation) @ br.matrix_world.to_3x3().to_4x4() @ Matrix.Translation((-.035, -.012, .042)) @ Matrix.Rotation(math.radians(track([(C0, 0), (Z + 182, 0), (Z + 192, 360)], f) + 8 * math.sin(f * .3)), 4, 'Z') @ Matrix.Scale(track([(C0, .08), (C0 + 5, 1.), (C1 - 6, 1.), (C1 - 1, .08)], f), 4))
 random.seed(4)                                                                 # crumbs burst from the bite and fall
-sc.frame_set(BITE); p0 = O['acd_bread1'].matrix_world @ Vector((RX - .02, -.09, .01))
+sc.frame_set(BITE); m = O['S19_shopman_hp'].matrix_world @ Vector((-.042, 0, .072)); e = O['acd_bread1'].matrix_world @ Vector((RX - .03, 0, .005)); print('BITE off by', [round(v, 3) for v in (m - e)])
+p0 = O['acd_bread1'].matrix_world @ Vector((RX - .02, -.09, .01))
 for i in range(11):
     r = random.uniform(.006, .013); c = mesh('acd_fx_crumb%d' % i, [CU if i % 3 else CR], lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)); v = Vector((random.uniform(-.5, .5), random.uniform(-.35, -.05), random.uniform(.2, 1.3)))
     def cm(f, v=v):
@@ -116,4 +127,4 @@ for o in list(O):                                                              #
     r = O.get(o.name.replace('_SHW.001', '').replace('_SHW', '')) if '_SHW' in o.name and o.type == 'CURVE' else None
     if r and r != o and r.name.startswith(('S19_baker1', 'S19_shopman')) and r.type == 'CURVE':
         o.data = r.data; fc = curves(r, 'hide_render', 1)[0]; perf.hide(o, {f for f in range(A, B) if fc.evaluate(f) < .5}, A, B)
-P['objects'] = {'loaf': ['acd_bread0', 'acd_bread1'], 'coin': ['acd_coin']}; sc['gate_answers'] = json.dumps(actline.answers(P)); sc.frame_set(A); bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print('SAVED', OUT)
+sc['gate_answers'] = json.dumps(actline.answers(P)); sc.frame_set(A); bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print('SAVED', OUT)

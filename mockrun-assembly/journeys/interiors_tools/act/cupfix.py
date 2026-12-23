@@ -26,7 +26,7 @@ def fresh(o, me, z):
 sc.frame_set(840)
 for i, b in enumerate(PRESS):
     f = FILL[i]; d = O['S10_tin%d_dough' % i]; fresh(d, lathe('hollow%d' % i, [(r, z - ZB) for r, z in SH], bpy.data.materials['S2_dough']), ZB)
-    for g, k in ((b + 1, .76), (b + 2, .84), (b + 4, 1.08), (b + 6, 1.)): d.scale = (1, 1, k); d.keyframe_insert('scale', frame=g)
+    for g, k in ((b + 1, 1.), (b + 2, 1.), (b + 4, 1.08), (b + 6, 1.)): d.scale = (1, 1, k); d.keyframe_insert('scale', frame=g)
     vis(d, [(b + 1, C11)]); vis(O['S10_doughball%d' % i], [(F0, b + 1)])
     c = O['S10_tin%d_cream' % i]; fresh(c, lathe('custard%d' % i, [(1., -.004), (1., -.001), (.96, 0.), (.5, .0005)], bpy.data.materials['S2_cream_bowl']), ZB)
     for g, z, r in ((f, .943, .0325), (f + 1, .952, .0358), (f + 2, .962, .0385), (f + 3, .969, .0402), (f + 5, .970, .0405)):

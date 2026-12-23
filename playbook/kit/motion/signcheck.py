@@ -1,6 +1,8 @@
 """signcheck.py -- OUT.json : lettering, picture frames, dark glasses (owner Dec 23 04:32Z: book upside down, sign letters too small, "fill the sign", barely visible shelf labels, empty picture frames, eyes seen through the sun glasses).
   SMALL   lettering whose capitals are never SIZE (2 %) of the picture's height tall while it is shown; of the words in a picture only the biggest counts (INFERRED limit: about a third of a caption letter)
-  FILL    lettering that covers less than 72 % of its board's width and less than 45 % of its height
+  FILL    lettering that could be GROW (15 %) bigger and still fit on its board with a margin of 6 % all round (owner Dec 23 21:05Z: "fill as much of the sign as possible"; the old limit, 72 % of the width OR 45 % of the height, let "2e CLASSE" through)
+  LOW     lettering that sits off the middle of its board by more than 12 % of the board's height or width
+  SEAM    letters that run over a gap or joint between boards (the thing behind them steps back more than 3 mm, or is another thing). A joint that is only painted is not seen
   UPSIDE  letters (3D text, or the words found in a picture by tesseract) that stand on their head, MIRROR  or read backwards
   FRAME   a frame on a wall with one plain colour in it: no picture
   EYES    a face drawing whose eyes stick out from behind the dark glasses it wears
@@ -9,7 +11,7 @@ import bpy, sys, os, re, json, subprocess, tempfile, shutil, numpy as np
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R, beancard
-kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects; F, tested = [], 0; SIZE, STEP = .020, 3
+kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects; F, tested = [], 0; SIZE, STEP, GROW = .020, 3, 1.15
 OKS = [w for w in json.loads(sc.get('sign_ok', '[]')) if w.get('a') and w.get('why')]
 def add(k, a, f, v):
     if not any(a.startswith(w['a']) for w in OKS): F.append(dict(kind=k, a=a, f=f, v=v))
@@ -96,14 +98,35 @@ for k, b in best.items():
 for k, b in best.items():
     if not b or k[0] not in 'TP': continue
     h, f, t, ex, ey = b[:5]
-    if h < SIZE and (k[0] == 'T' or h == big[k[1]]): add('SMALL', t, f, 'capitals %.1f %% of the picture height at their largest (needs %.1f)' % (100 * h, 100 * SIZE))
+    if h < SIZE and (k[0] == 'T' or len(re.sub(r'[^A-Za-z0-9]', '', t)) > 3) and (k[0] == 'T' or h == big[k[1]]): add('SMALL', t, f, 'capitals %.1f %% of the picture height at their largest (needs %.1f)' % (100 * h, 100 * SIZE))
     if ey[1] < -.35 * np.linalg.norm(ey): add('UPSIDE', t, f, b[7] if len(b) > 7 else '')
     elif ex[0] * ey[1] - ex[1] * ey[0] < 0: add('MIRROR', t, f, b[7] if len(b) > 7 else '')
     if b[5]:
         sc.frame_set(f); q = boardof(b[5], sc.camera, bpy.context.evaluated_depsgraph_get())
         if q:
-            d = sorted(np.array(q.dimensions))[1:]; M = b[5].matrix_world; X, Y = [(M.to_3x3() @ Vector(v)).normalized() for v in ((1, 0, 0), (0, 1, 0))]; V = np.array([(q.matrix_world @ Vector(c))[:] for c in q.bound_box]); bw, bh = np.ptp(V @ np.array(X)), np.ptp(V @ np.array(Y)); same = [x for x in TXT if x is not b[5] and x.parent == b[5].parent and R.shown(x) and abs((x.matrix_world.translation - M.translation).length) < bh]; hs = b[6][1] * (1 + len(same))
-            if bw < 2.5 and b[6][0] / bw < .72 and hs / bh < .45: add('FILL', t, f, 'fills %.0f %% of the width and %.0f %% of the height of its board' % (100 * b[6][0] / bw, 100 * hs / bh))
+            M = b[5].matrix_world; X, Y, Z = [(M.to_3x3() @ Vector(v)).normalized() for v in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]; T3 = np.array([np.array(v) for v in (X, Y, Z)])
+            V = np.array([(q.matrix_world @ Vector(c))[:] for c in q.bound_box]) @ T3.T; same = [x for x in TXT if x is b[5] or x.parent == b[5].parent and R.shown(x) and (x.matrix_world.translation - M.translation).length < np.ptp(V[:, 1])]; W = np.concatenate([w_(x, box(x)) for x in same]) @ T3.T      # all the lines on this board together
+            bw, bh = np.ptp(V[:, 0]), np.ptp(V[:, 1]); tw, th = np.ptp(W[:, 0]), np.ptp(W[:, 1]); k = min(.88 * bw / tw, .88 * bh / th); off = np.abs((W.min(0) + W.max(0)) / 2 - (V.min(0) + V.max(0)) / 2)[:2] / (bw, bh)
+            sign = bw < 4 and np.ptp(V[:, 2]) < .12 and k < 5      # a crate or milestone is no sign, and a number on a door doesn't fill the door
+            if sign and k > GROW and b[5] is same[0]: add('FILL', t, f, 'could be %.0f %% bigger: it covers %.0f %% of the width and %.0f %% of the height of its board (%s)' % (100 * (k - 1), 100 * tw / bw, 100 * th / bh, q.name))
+            if sign and off.max() > .12 and b[5] is same[0]: add('LOW', t, f, 'its middle is %.0f %% off the middle of the board' % (100 * off.max()))
+            # seams: rays straight through the letters onto what is behind them
+            B = box(b[5]); lo, hi = B.min(0), B.max(0); dg = bpy.context.evaluated_depsgraph_get(); nx, ny = 40, 44; D = np.full((ny, nx), np.nan); back = -Z if Z.dot(sc.camera.matrix_world.translation - M.translation) > 0 else Z; WHO = {}; near = [x for x in sc.objects if x.type == 'MESH' and R.shown(x) and x is not b[5] and not x.name.startswith(NMP) and R.solid(x) and (np.array(x.dimensions).max() < 6) and (x.matrix_world @ (sum((Vector(c) for c in x.bound_box), Vector()) / 8) - M.translation).length < 3]
+            e = b[5].evaluated_get(dg); me = e.to_mesh(); me.calc_loop_triangles(); G = [[tuple(me.vertices[i].co[:2]) for i in t_.vertices] for t_ in me.loop_triangles]; e.to_mesh_clear(); G = np.array(G) if len(G) else np.zeros((0, 3, 2))
+            for iy in range(ny):
+                for ix in range(nx):
+                    s0 = M @ Vector((lo[0] + (hi[0] - lo[0]) * (ix + .5) / nx, lo[1] + (hi[1] - lo[1]) * (iy + .5) / ny, (lo[2] + hi[2]) / 2)) - back * .03; best_ = None
+                    for x in near:
+                        I = x.matrix_world.inverted_safe(); a_, b_ = I @ s0, I @ (s0 + back * .3); h_ = R.solid(x).ray_cast(a_, (b_ - a_).normalized(), (b_ - a_).length)
+                        if h_[0] is not None:
+                            d_ = (x.matrix_world @ h_[0] - s0).length
+                            if best_ is None or d_ < best_[0]: best_ = (d_, x.name)
+                    if best_: D[iy, ix] = best_[0]; WHO[iy, ix] = best_[1]
+            if np.isfinite(D).any():
+                md = np.nanmedian(D); bad = ~(np.abs(D - md) < .003); rows_, cols_ = bad.mean(1), bad.mean(0)
+                # a joint is a line: a whole row or column that steps back while both its sides don't
+                R1 = [i for i in range(1, ny - 1) if rows_[i] > .7 and (rows_[:i] < .3).any() and (rows_[i + 1:] < .3).any()]; C1 = [i for i in range(1, nx - 1) if cols_[i] > .7 and (cols_[:i] < .3).any() and (cols_[i + 1:] < .3).any()]
+                if R1 or C1: add('SEAM', t, f, 'a gap between boards runs %s through the letters (%s)' % ('across' if R1 else 'down', q.name))
 # frames
 sc.frame_set((sc.frame_start + sc.frame_end) // 2); dg = bpy.context.evaluated_depsgraph_get(); BX = []
 for o in sc.objects:

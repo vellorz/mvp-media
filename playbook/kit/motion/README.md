@@ -56,3 +56,15 @@ Thresholds marked INFERRED are replaced by track Q's Rick bands (Q3, Q5, Q9a/b) 
   - `touchcheck.py` BESIDE, NOROW, GLOVE, IDLE, KEYSTEPS and the rows of scene property `gate_touch`. Waiver `touch_ok`.
   - `signcheck.py` SMALL, FILL, UPSIDE, MIRROR lettering, empty FRAME, EYES behind dark glasses. Needs `tesseract` for words inside pictures (apt-get install tesseract-ocr). Waiver `sign_ok`.
   Every waiver needs a "why". Limits set by eye, not measured from Rick: letter size 2 % of the height, fill 72 % / 45 %, seat 13 %, the 34 frames of FACEFILM (Rick's middle is 30).
+
+## Learning notes of Dec 23 21:05Z (balloon, Beethoven, Lisbon): seven more files, now 31 checks
+Read `hard.list` first. `hardlist.py OUTDIR` (run by `limbchecks.sh`) prints the findings that stop a release, by themselves; the rest is a look. Why: far arms, grips and the hat in the window had been FOUND on these films, then waived or lost among 30 soft lines. A hard waiver counts only with `"crop"`: the path of the picture the reviewer (not the builder) looked at.
+  - `armthrough.py` PIERCE an arm or leg changes from in front of a thing to behind it in the middle of it (book, picture frame, pillow; held things too, setclip left them out); START an arm begins on top of the held thing; SPLIT a ledge between a body and its own legs; OWNFACE; ROPE over a face (BAR = soft). Waiver `through_ok`.
+  - `setpair.py` CROSS parts of the set through each other: leaf, lamp, sign, plant, box, line (pane in flowers, lamp in awning; setclip leaves out all that hangs on one parent). Waiver `pair_ok`.
+  - `groundcheck.py` HOVER, NOBASE: every still thing needs a way down to the ground, and a tree, pillar or post must stand on its own foot; HANG = soft. Waiver `ground_ok`.
+  - `viewcheck.py` END the ground stops at bare sky (over 300 m away it is a horizon); PLAIN, PROP one smooth colour. Waiver `view_ok`.
+  - `holdturn.py` STIFF the held thing doesn't turn with the lower arm; a gun: ONEHAND, SIGHTS, STOCK; a telescope: PUSH. Finds held things nobody listed. Waiver `turn_ok`.
+  - `inkcheck.py` DRY, STILL, AWAY, UP: ink grows at the tip, top line first. Waiver `ink_ok`.
+  - `signcheck.py`, new: FILL (could be 15 % bigger), LOW (off the middle), SEAM (letters over a gap between boards).
+  - `stepcheck.py`, new: step field `"open": {"obj","of","min"}` and fault SHUT (padlock already closed when it goes in); TEMPLATE = the table itself leaves out a step a padlock or telescope needs.
+  - Clean scenes that pass: `hands/demo_use.py` (branch claude/project-thread-htvdl7) rifle, drumstick, letter, spyglass, pillow, watch. Which note is caught where, and what only eyes can judge: /mnt/project-files/mock-run-2026-12-22/checks_learning/NOTES_TO_CHECKS.md.

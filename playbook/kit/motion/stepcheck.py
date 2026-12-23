@@ -9,10 +9,13 @@ STEP = {"do": .., "obj": REGEX of object names, "what": "words for the report", 
   stretch   obj changes its size by at least "min" (a share, .1)
   extras: "hand": REGEX   a hand of that person (or hand object) is, as the camera sees it, on obj (or on "grip") for at least half of the step          "at_all": REGEX  obj stays near this during the whole step
           "within": N     starts at most N frames after the step before it started (a reaction)     "overlap": true   may start before the step before it has ended
+          "open": {"obj": REGEX, "of": REGEX, "min": N}   while this step happens that part still stands open: at least N degrees or N/100 m from where it is at the end of the action (the shackle while the lock goes into the hasp)
           "slot": true    key: whenever it slides in or out of the hole its bit lies along the slot (20 degrees)      "unseen": true   the step may be hidden, the report says so
 Faults: SKIPPED the step never happens (the most that was measured is shown)     ORDER it happens, but before the step that must come first     NOHAND nobody does it     LATE the reaction comes too late
   COVERED  a painted hand or body hides more than 40 % of a thing while it turns (Q, Dec 22: S23_v4, the hand lay over the key, 46 %; S23_v5 22 %; all other turns 15 % or less)
   UNSEEN  it happens out of the picture, behind something, or smaller than .4 % of the picture's width      ACROSS  the key slides with its bit across the slot
+  SHUT      the part named in "open" has already closed when the thing goes in (Lisbon 0:47: the shackle was shut and still went through the hasp)
+  TEMPLATE  the table itself leaves out a step this kind of thing always needs (TEMPLATES below: padlock, door key, telescope). The list was checked before, nobody checked whether the list was right
   UNLISTED  a key, lock, lid, door, hasp or lever moves in this scene and no action in the table lists it          NOTE other moving props without an action
 It proves the steps, not that they look good. It needs the 3D scene, so it can't run on a Rick video. Result line: STEPCHECK OK / FAIL / NOT RUN."""
 import bpy, re, sys, os, json, math
@@ -21,13 +24,16 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rigread as rr
 SEEPX, MUST = .004, re.compile(r'key(?!hole)|lock(?!plate)|_lid|door|leaf[LR]|hasp|lever|shackle|latch|bolt', re.I); O = bpy.data.objects
 QUIET = re.compile(r'fx_|grit|crumb|puff|dust|steam|smoke|flour|fire|shimmer|bubble|cloud|bush|clump|tuft|bird|tracker|motes|_SHW|SLV_|halo|glow|shadow|light|cam', re.I)
+TEMPLATES = [('padlock', r'padlock|pad_lock|lock_body', [('the open lock goes into the hasp (near, with "open")', lambda s: s['do'] == 'near' and s.get('open')), ('the shackle snaps shut (turn or move of the shackle)', lambda s: s['do'] in ('turn', 'move') and re.search('shackle|swing|bow', s['obj'])),
+    ('the key goes in', lambda s: s['do'] == 'near' and 'key' in s['obj']), ('the key turns', lambda s: s['do'] == 'turn' and 'key' in s['obj']), ('the key comes out', lambda s: s['do'] == 'away' and 'key' in s['obj'])]),
+    ('telescope', r'(^|_|\^)(TB|TELE\w*|SPY\w*|telescope|spyglass)', [('one hand holds the thick tube, the other moves the thin one (move or stretch, with "hand")', lambda s: s['do'] in ('move', 'stretch') and s.get('hand')), ('it comes up to the eye (near an eye or a face)', lambda s: s['do'] == 'near' and re.search('eye|_d_|face|pov', s.get('at', '')))])]
 def ang(a, b): return math.degrees(2 * math.acos(min(1., abs(a.dot(b)))))
 def main():
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]; J = [x for x in a if x.endswith('.json')]; out = J[0]; sc = bpy.context.scene; t = sc.get('gate_steps'); T = json.loads(t) if isinstance(t, str) else json.load(open(J[1])) if len(J) > 1 else {}
     F0, F1 = sc.frame_start, sc.frame_end; ACT = [dict(x, f0=max(F0, x['f0']), f1=min(F1, x['f1'])) for x in T.get('actions', []) if x['f0'] < F1 and x['f1'] > F0 and min(F1, x['f1']) - max(F0, x['f0']) >= .5 * (x['f1'] - x['f0'])]
     ppl = tuple(o.name + '_' for o in O if o.type == 'EMPTY' and (o.get('kind') or O.get(o.name + '_n31'))); body = lambda o: o.name.startswith(ppl) and not re.search(r'key|lock|chain', o.name) if ppl else False
     def match(rx): return [o for o in O if o.type in ('MESH', 'EMPTY', 'CURVE') and '_SHW' not in o.name and re.search(rx, o.name)]
-    V, COVER = {}, {}
+    V, COVER, BADT = {}, {}, []
     def pts(o, n=60):
         if o.name not in V:
             v = np.array([p.co[:] for p in o.data.vertices]) if o.type == 'MESH' and len(o.data.vertices) else np.array(o.bound_box) if o.type == 'CURVE' else np.zeros((1, 3)); V[o.name] = v[np.linspace(0, len(v) - 1, min(n, len(v))).astype(int)]
@@ -80,11 +86,22 @@ def main():
             if o.animation_data or o.constraints or o.data and getattr(o.data, 'animation_data', None) or o.parent_type == 'BONE': return True
             o = o.parent
         return False
-    COVERS = {o.name for o in O if o.type == 'MESH' and o.visible_camera and rr.ever(o) and not body(o) and not QUIET.search(o.name) and not re.search('glass|hand|arm|finger|leaves|blades|grass|tuft', o.name)}; SKIN = [o for o in O if o.type == 'MESH' and '_SHW' not in o.name and body(o) and rr.ever(o) and rr.alpha(o) is not None]; OFF = {o.name: o.hide_viewport for o in O}; rows, tested, log = [], 0, []
+    for A in ACT:
+        text = ' '.join(s['obj'] for s in A['steps'])
+        for kind, rx, need in TEMPLATES:
+            if A.get('kind', kind if re.search(rx, text) else '') != kind: continue
+            i = 0; miss = []
+            for what, ok in need:
+                j = next((k for k in range(i, len(A['steps'])) if ok(A['steps'][k])), None)
+                if j is None: miss.append(what)
+                else: i = j + 1
+            if miss and not A.get('part_of'): BADT.append(dict(kind='TEMPLATE', shot=A['shot'], step=A['action'], why='%s: the table leaves out or misplaces: %s' % (kind, '; '.join(miss))))
+    COVERS = {o.name for o in O if o.type == 'MESH' and o.visible_camera and rr.ever(o) and not body(o) and not QUIET.search(o.name) and not re.search('glass|hand|arm|finger|leaves|blades|grass|tuft', o.name)}; SKIN = [o for o in O if o.type == 'MESH' and '_SHW' not in o.name and body(o) and rr.ever(o) and rr.alpha(o) is not None]; OFF = {o.name: o.hide_viewport for o in O}; rows, tested, log = list(BADT), len(BADT), []
     for A in ACT:
         ST = [dict(s) for s in A['steps']]; FR = list(range(A['f0'], A['f1'] + 1)); D = [{} for _ in ST]
         for s in ST:
             s['O'] = match(s['obj']); s['AT'] = match(s['at']) if s.get('at') else []; s['ALL'] = match(s['at_all']) if s.get('at_all') else []; s['OF'] = (match(s['of']) or [None])[0] if s.get('of') else None; s['G'] = match(s['grip']) if s.get('grip') else s['O']
+            s['OP'] = [match(s['open']['obj'])[:1], match(s['open']['of'])[:1]] if s.get('open') else None
             s['H'] = [o for o in O if o.type == 'MESH' and '_SHW' not in o.name and re.search(r'_h3-?1_hand|pov_hand|mitt|glove', o.name) and re.search(s['hand'], o.name)] if s.get('hand') else []
         use = {o.name for s in ST for k in ('O', 'AT', 'ALL', 'G', 'H') for o in s[k]}; use |= {c.name for n in list(use) for c in O[n].children_recursive}; only(use)
         for f in FR:
@@ -93,6 +110,7 @@ def main():
                 L = [o for o in s['O'] if rr.shown(o)]; vis = [o for o in L if o.type != 'EMPTY']; m = s['O'] or None
                 r = dict(on=bool(vis)); at = [o for o in s['AT'] if o.type == 'EMPTY' or rr.shown(o)]
                 if m is not None: r['pose'] = [(o.name, R.to_quaternion(), np.array(R.to_translation()), np.array(o.matrix_world.to_scale())) for o in s['O'][:12] for R in [s['OF'].matrix_world.inverted() @ o.matrix_world if s['OF'] else o.matrix_world]]
+                if s['OP'] and all(s['OP']): m_ = s['OP'][1][0].matrix_world.inverted() @ s['OP'][0][0].matrix_world; r['open'] = (m_.to_quaternion(), np.array(m_.to_translation()))
                 if at and L: r['d'] = dist(vis or L, at)
                 if s['ALL'] and L: r['all'] = dist(vis or L, [o for o in s['ALL'] if o.type == 'EMPTY' or rr.shown(o)])
                 if s['H']: H = [o for o in s['H'] if rr.shown(o)]; g = [o for o in s['G'] if o.type != 'EMPTY' and rr.shown(o)]; r['h'] = min(grips(H, g, sc.camera), dist(H, g)) if H and g else 9.
@@ -132,6 +150,10 @@ def main():
             w = next((x for x in G if not s['H'] or np.mean([d[k]['h'] <= s.get('hand_dist', .09) for k in range(x[0], min(x[1], FR[-1]) + 1)]) >= .5), None)
             if w is None: w = G[0]; fault('NOHAND', 'f%d-%d, nearest hand %.0f mm away' % (w + (1000 * min(d[k]['h'] for k in range(w[0], min(w[1], FR[-1]) + 1)),)))
             if s.get('within') and w[0] > cur[0] + s['within']: fault('LATE', 'f%d, the step before it starts f%d' % (w[0], cur[0]))
+            if s.get('open'):
+                e = d[FR[-1]].get('open'); x = d[w[0]].get('open')
+                if not e: fault('SKIPPED', 'nothing is called /%(obj)s/ or /%(of)s/' % s['open'])
+                elif max(ang(e[0], x[0]), 100 * np.linalg.norm(e[1] - x[1])) < s['open'].get('min', 15): fault('SHUT', 'f%d, it is already closed when it goes in' % w[0])
             if s.get('slot'):
                 X = [k for k in FR[1:] if min(d[k].get('d', 9.), d[k - 1].get('d', 9.)) <= .03 and 'along' in d[k] and 'along' in d[k - 1] and abs(d[k]['along'] - d[k - 1]['along']) > .004 and d[k - 1].get('slot', 0) > 20]
                 if X: fault('ACROSS', '%s, bit %.0f degrees off the slot' % (rr.spans(X), max(d[k - 1]['slot'] for k in X)))

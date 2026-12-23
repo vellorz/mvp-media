@@ -10,7 +10,7 @@
   release.py look S01|PLACE|sample|film first|second --who NAME --frames 0-112 --verdict PASS|FAIL --proof CROPS.png --why "who wants what, and why each person moves" --rick "the Rick moment it is staged after, or INFERRED: ..." [--idea "the idea of its own", scenes only]
                                             PROOF = the enlarged crops you judged, saved, at least 700 pixels wide. A setting has no frames
   release.py gaps sample|film GAPS.tsv      every fault anybody still sees or found in this file, one a line, tab separated: what and where <TAB> fixed|lesson <TAB> 3 or more words copied from the build step (PLAYBOOK 1-16, 25-27 or ACTING.md) that makes the next video right <TAB> what catches it: a check's id, or 3 or more words from the pages. Nothing there yet = write it on the page first. A sample takes only fixed; lesson = found after the full-size render. Nothing found at all = the line NONE and who looked
-  release.py waive ID [S01] --line "the failing line" --who NAME --frames 12-40 --why "..."      by somebody who looked, never the builder
+  release.py waive ID [S01] --line "the failing line" --who NAME --frames 12-40 --why "..." [--crop PICTURE]      by somebody who looked, never the builder. A line that begins with HARD (limbchecks) is signed one at a time and only with the picture that was looked at, 700 pixels wide or more
   release.py owner voice|sample|film "their own words" --at 2026-12-24T18:00Z [--fix S03,S07]      only what the owner wrote about THIS file.  --fix = scenes they want changed while approving the rest of the sample
   release.py gate voice|build|sample|render|deliver|post [S01 ...]      GO (exit 0) or REFUSED with every gap (exit 1)"""
 import argparse, hashlib, json, os, re, subprocess, sys, time
@@ -21,7 +21,7 @@ PLAN = {'lines': (r'^ACTLINE OK, [1-9]', r'^ACTLINE FAIL'), 'plan_checks': (r'==
 SET = {'setmatch': (r'^set of ([3-9]|\d\d)', r'^ *FAIL ')}
 WHOLE = {'facefilm': (r'^FACEFILM OK', r'^FACEFILM (FAIL|NOT)'), 'propbook': (r'^PROPBOOK OK', r'^PROPBOOK (FAIL|NOT)'), 'campreview': (r'^CAMERA OK', r'^CAMERA (FAIL(?! \d+$)|NOT)')}
 KIT = {'arms': (r'^ARMS OK', r'^ARMS (FAIL(?! \d+$)|NOT)'), 'check': (r'^== ', r'^ +(JUMP|STRETCH|CUT|FACE|THROUGH|ZOOM)\b|FLOATING PROP|BAD IMAGE'), 'armface': (r'^done', r'^ARMFACE'), 'hopcheck': (r'^HOP .* OK [1-9]', r'^HOP .* (FAIL|OK 0)'), 'popcheck': (r'^POPS \S+ 0\b', r'^POPS \S+ [1-9]'), 'socketcheck': (r'^SOCKET .* OK [1-9]', r'^SOCKET .* (FAIL|OK 0)'), 'jump': (r'^JUMP \S+ 0\b', r'^JUMP \S+ [1-9]')}
-LIMB = {'limbchecks': (r'^LIMBCHECKS OK', r'^(?!LIMBCHECKS)[A-Z]+ +FAIL|^(PLANNEEDS|STEPCHECK|SEECHECK|LIMBCHECKS) +NOT RUN'), 'sceneview': (r'^SCENEVIEW OK', r'^SCENEVIEW (FAIL(?! \d+$)|NOT)'), 'setscan': (r'^SETSCAN OK', r'^(BALL|SHEET|FAR|COPLANAR) .*|^SETSCAN NOT')}
+LIMB = {'limbchecks': (r'^LIMBCHECKS OK', r'^(?!LIMBCHECKS|HARDLIST)[A-Z]+ +FAIL|^ +(HARD|WAIVED WITHOUT A PICTURE) |^(PLANNEEDS|STEPCHECK|SEECHECK|LIMBCHECKS|HARDLIST) +NOT RUN'), 'sceneview': (r'^SCENEVIEW OK', r'^SCENEVIEW (FAIL(?! \d+$)|NOT)'), 'setscan': (r'^SETSCAN OK', r'^(BALL|SHEET|FAR|COPLANAR) .*|^SETSCAN NOT')}
 FILM = {'hookgate': (r'', r'FAIL'), 'viewcheck': (r'"verdict": "PASS"', r'"verdict": "FAIL'), 'cutrate': (r'', r'FAIL|NOT RUN'), 'rickcam': (r'', r'FAIL'), 'audiogate': (r'^AUDIOGATE PASS', r'^AUDIOGATE FAIL'), 'premium': (r'^PREMIUM PASS', r'^PREMIUM FAIL'), 'castgate': (r'^CASTGATE PASS', r'^CASTGATE FAIL'), 'knockcheck': (r'^(PASS|NO KNOCKS)', r'^FAIL'), 'captions': (r'^CAPCHECK OK', r'^CAPCHECK (FAIL|NOT)'), 'camera': (r'^CAMERA OK', r'^CAMERA (FAIL(?! \d+$)|NOT)'), 'rickpace': (r'^RICKPACE OK', r'^ +FAIL '), 'props': (r'^PROPS OK', r'^PROPS (FAIL(?! \d+$)|NOT)'), 'setfilm': (r'^SETFILM OK', r'^SETFILM (FAIL(?! \d+$)|NOT)')}
 ALL = {**VOICE, **PLAN, **SET, **WHOLE, **KIT, **LIMB, **FILM}
 now = lambda: time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())
@@ -137,10 +137,12 @@ def main():
     elif cmd == 'waive':
         p = argparse.ArgumentParser(); p.add_argument('id'); p.add_argument('scene', nargs='?')
         for k in ('line', 'who', 'frames', 'why'): p.add_argument('--' + k, required=True)
-        o = p.parse_args(a); rng(o.frames); t, f = target(d, o.id, o.scene) if o.id in ALL else die('unknown check')
+        p.add_argument('--crop'); o = p.parse_args(a); rng(o.frames); t, f = target(d, o.id, o.scene) if o.id in ALL else die('unknown check')
         if o.who == t.get('builder') or len(o.why) < 12 or o.id in ('hopcheck', 'plan_checks', 'narrator', 'propbook', 'captions'): die('not by the builder, not without a reason, and never for hopcheck, plan_checks, narrator, propbook or captions')
         if o.id not in t['results'] or o.line not in open(t['results'][o.id]['log'], encoding='utf-8').read(): die('that line is not in the check output')
-        d['waivers'].append(dict(id=o.id, scene=o.scene, line=o.line, who=o.who, frames=o.frames, why=o.why, sha=sha(f), at=now()))
+        hard = {l.strip() for l in open(t['results'][o.id]['log'], encoding='utf-8') if o.line in l and re.match(r' +(HARD|WAIVED WITHOUT A PICTURE) ', l)} if o.id == 'limbchecks' else set()
+        if hard and (len(hard) > 1 or width(o.crop or '') < 700): die('a HARD line is signed one at a time (--line must fit only that one) and with --crop, the picture you looked at, 700 pixels wide or more')
+        d['waivers'].append(dict(id=o.id, scene=o.scene, line=o.line, who=o.who, frames=o.frames, why=o.why, crop=sha(o.crop) if o.crop else None, sha=sha(f), at=now()))
     elif cmd == 'owner':
         p = argparse.ArgumentParser(); p.add_argument('what', choices=['voice', 'sample', 'film']); p.add_argument('words'); p.add_argument('--at', required=True); p.add_argument('--fix', default=''); o = p.parse_args(a)
         fix = [x for x in o.fix.split(',') if x]

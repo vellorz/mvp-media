@@ -437,3 +437,13 @@ Model: MR/plans_v3/FINAL_PLAN.md, sections A2 and B (column NEW).
 
 ### V11.3 New checks from the owner's Dec 22 notes: NOT PROVEN YET
 Rows 56-65 in MR/OWNER_ISSUE_CHECKS.md: hipover, propprop, handinprop, curbfeet, gripzone, restarms, action needs, prop state, waivers need a name and frames, wear continuity. Until a row there says proven, treat it as a list for the eyes and don't report it as a passed check.
+
+### V11.4 Characters speak their own lines (owner Dec 22 22:14Z; first voices approved Dec 23 00:50Z)
+Every quoted line in the script is spoken by that character in their own voice; the narrator says the rest. Tools and steps: mock-run-2026-12-19/audio/character_voices/ (listen_test.md, RESUME_voices.md, APPROVED.md).
+1. List every quoted line with its scene: place, light, the face and gesture on screen, the mood.
+2. Cast from that scene first, then the type of person. Dry and close, narrator's pace and level. Never an echo, never a dark tone unless the scene is dark. Rejected by the owner: a solemn monk with chapel echo at a sunny shop door.
+3. Many takes (creative_design_voice, the real line in the preview text), then cast json -> fitvoices.py -> castvo.py -> checkvoices.py. checkvoices.py FAILS if the narrator still speaks a quoted line.
+4. Listening test (listen_test.md): a model that hears audio judges one clip at a time, with a known bad voice and the narrator as controls. Pass = no fault, 8 or more on two listens.
+5. New voices go to the owner in the scene, one version only. Into a final only after their yes. No yes = the narrator-only mix.
+
+V11.4 point 5, changed by the owner Dec 23 00:51Z: character voices are now the normal way for spoken dialogue in every video, at least as good as the approved Lisbon two, fitting the scene and stereotypical. A voice that passes point 4 goes into the mix without a separate yes; the owner hears it with the finished video. A line that does not pass stays with the narrator.

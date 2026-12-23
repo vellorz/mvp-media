@@ -17,7 +17,7 @@ VOICE = {'pace': (r'^PACE PASS', r'^PACE FAIL'), 'words': (r'', None), 'voiceche
 PLAN = {'plan_checks': (r'== plan check .*: PASS', r'== plan check .*: (FAIL|NOT RUN)')}
 KIT = {'check': (r'^== ', r'^ +(JUMP|STRETCH|CUT|FACE|THROUGH|ZOOM)\b|FLOATING PROP|BAD IMAGE'), 'hopcheck': (r'^HOP .* OK [1-9]', r'^HOP .* (FAIL|OK 0)'), 'popcheck': (r'^POPS \S+ 0\b', r'^POPS \S+ [1-9]'), 'socketcheck': (r'^SOCKET .* OK [1-9]', r'^SOCKET .* (FAIL|OK 0)')}
 LIMB = {'limbchecks': (r'^LIMBCHECKS OK', r'^(?!LIMBCHECKS)[A-Z]+ +FAIL|^(PLANNEEDS|STEPCHECK|SEECHECK|LIMBCHECKS) +NOT RUN')}
-FILM = {'hookgate': (r'', r'FAIL'), 'viewcheck': (r'"verdict": "PASS"', r'"verdict": "FAIL'), 'cutrate': (r'', r'FAIL|NOT RUN'), 'rickcam': (r'', r'FAIL'), 'audiogate': (r'^AUDIOGATE PASS', r'^AUDIOGATE FAIL'), 'premium': (r'^PREMIUM PASS', r'^PREMIUM FAIL'), 'knockcheck': (r'^(PASS|NO KNOCKS)', r'^FAIL')}
+FILM = {'hookgate': (r'', r'FAIL'), 'viewcheck': (r'"verdict": "PASS"', r'"verdict": "FAIL'), 'cutrate': (r'', r'FAIL|NOT RUN'), 'rickcam': (r'', r'FAIL'), 'audiogate': (r'^AUDIOGATE PASS', r'^AUDIOGATE FAIL'), 'premium': (r'^PREMIUM PASS', r'^PREMIUM FAIL'), 'castgate': (r'^CASTGATE PASS', r'^CASTGATE FAIL'), 'knockcheck': (r'^(PASS|NO KNOCKS)', r'^FAIL')}
 ALL = {**VOICE, **PLAN, **KIT, **LIMB, **FILM}
 now = lambda: time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest() if p and os.path.isfile(p) else None

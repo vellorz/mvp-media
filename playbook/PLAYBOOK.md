@@ -15,7 +15,14 @@ Setup, once per machine: `playbook/getkit.sh` must end with **KIT READY**. Then 
 | 5 | Script: strange act in line 1, doubter, one person with a goal, 2-3 escalations, reveal at 70-90 %, last line lands on the poster | model `$PB/lead/SCRIPT_GATE.md`, `$PB/story/SCRIPT_HUMOUR_RULES.md`, `$P $PB/lead/tools/readgate.py script.txt` | every row PASS: `$R doc script FILE` | CHECKER |
 | 6 | One voice take, finished in one pass | narrator Aq10mIsYczmkxnkgtcvX, eleven_v4; `cd $PB/rickaudio/voice && PYTHONPATH=. $P $PB/videokit/finish.py RAW48.wav TEMPO OUT.wav` | first `$R gate voice`; then `$R file voice OUT.wav`, `$R run pace -- $P $PB/pace.py words.json`, `$R run words -- $P $PB/lead/vo/wordsnap.py OUT.wav words.json`, `$R run voicecheck -- $P $PB/rickaudio/voicecheck.py OUT.wav` | LEAD |
 
-Narrator speaks every line. A character's own voice only after the owner approved that voice: it fits the scene's place, light and mood, dry, no echo.
+**Character voices (owner, Dec 23): every quoted line is spoken by its character, the narrator says the rest.** Bar: at least as good as the approved Lisbon monk and shop man; fits the scene; stereotypical, you know who it is with eyes closed; dry, no echo. Start at 6; V4 needs the finished scene and its sound. Tools in `$PB/own/voices`; the voices never go on a public branch.
+| # | Do | Command or file | Must pass | Who |
+|---|---|---|---|---|
+| V1 | Per quoted line: place, light, face, gesture, mood, then the stereotype | script + scene plan | no blank | LEAD |
+| V2 | 3 takes per character | `creative_design_voice`: the real line 5 times in different moods; "natural human comedy actor, bright, close microphone, dry, no echo" | | LEAD |
+| V3 | Fit into the narrator's slots, so mouths and captions stay right | `$P fitvoices.py CAST.json`, `$P castvo.py lines.json CAST.wav`; CAST.wav goes into the mix | FIT, CASTVO PASS | LEAD |
+| V4 | Listening test, each line in its scene with picture, music and effects, results in LISTEN.md | `listen_test.md`; rows: top of `castgate.py` | known bad voice rejected; every line 8+ on two separate listens | CHECKER |
+| V5 | Still failing after 3 rounds | NARRATOR row in LISTEN.md | the narrator speaks that line | LEAD |
 
 ## B. Plan, before anything is built
 | # | Do | Command or file | Must pass | Who |
@@ -47,7 +54,7 @@ Measured seconds a frame: PC 7.4-7.5 (1440x2560, 32 samples, + 3 min start per j
 | 16 | Full-size render, only passed scenes, split between PC and cloud (rule below) | first `$R gate render S01 ...`. PC: `$PB/pcjobs/README.md`. Cloud: copy `farm.py` to a shared FOLDER and each passed scene to `FOLDER/blends/NAME/PART.blend`, `FARM=FOLDER $P mkqueue.py NAME`, `SIZE=1440x2560 python3 FOLDER/farm.py HELPER` until ALL DONE (every helper the same SIZE; default 1080x1920) | GO; frames within 10 minutes | LEAD |
 | 17 | Sound: hits on the frame, music minor, voice on top | `$PB/sound/sndkit.py` (model `balloon.py`; its music and special sounds are per video), rules `$PB/rickaudio/RICK_AUDIO_BLUEPRINT.md` | in step 19 | LEAD |
 | 18 | Join | in videokit: `PYTHONPATH=$PB/join $P joinv.py . FRAMES MIX.wav FILM.mp4`, then `$R file film FILM.mp4` | refuses missing frames | LEAD |
-| 19 | Film checks, each as `$R run ID -- ...` | `$P $PB/film/hookgate.py FILM`, `$P $PB/film/rickcam.py FILM`, `$P -I $PB/camfollow/viewcheck.py FILM`, `$P $PB/camfollow/cutrate.py FILM`; in `$PB/rickaudio`: `audiogate.py MIXDIR`, `premium.py x MIX.wav`, `knockcheck.py MIXDIR` | each PASS | LEAD |
+| 19 | Film checks, each as `$R run ID -- ...` | `$P $PB/film/hookgate.py FILM`, `$P $PB/film/rickcam.py FILM`, `$P -I $PB/camfollow/viewcheck.py FILM`, `$P $PB/camfollow/cutrate.py FILM`; in `$PB/rickaudio`: `audiogate.py MIXDIR`, `premium.py x MIX.wav`, `knockcheck.py MIXDIR`; `$P $PB/own/voices/castgate.py script.txt lines.json CAST.wav LISTEN.md` (script alone when nobody speaks) | each PASS | LEAD |
 | 20 | Whole film, every join, poster whole with its border for 4 s or more, captions clear of faces | [VIEWER.md](VIEWER.md) | `$R look film first`, `$R look film second` | CHECKER, VIEWER |
 
 ## E. Owner

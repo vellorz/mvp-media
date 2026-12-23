@@ -14,13 +14,18 @@ git -C "$B" fetch -q --depth 1 origin claude/project-thread-fsb6xs && mkdir -p "
 for c in $(grep -ohE "'media', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev/null | cut -d"'" -f4 | sort -u); do git -C "$M" fetch -q --depth 1 --filter=blob:none origin $c || miss "plan check commit $c"; done
 for c in $(grep -ohE "'bridge', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev/null | cut -d"'" -f4 | sort -u); do git -C "$B" fetch -q --depth 1 --filter=blob:none origin $c || miss "plan check commit $c"; done
 # cast cards, sets and Blender side by side (about 2 minutes the first time)
-P=$PB/bpyenv/bin/python; [ -x "$P" ] || { python3.11 -m venv "$PB/bpyenv" && "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check bpy==4.2.0 "numpy<2" pillow opencv-python-headless==4.11.0.86 scipy soundfile soxr pyloudnorm librosa yt-dlp; } &
+MD=$PB/models; U=https://github.com/k2-fsa/sherpa-onnx/releases/download; mkdir -p "$MD"
+[ -s "$MD/sherpa-onnx-whisper-small.en/small.en-tokens.txt" ] || { curl -fsSL "$U/asr-models/sherpa-onnx-whisper-small.en.tar.bz2" | tar -xj -C "$MD" --wildcards '*int8.onnx' '*tokens.txt'; } &
+[ -s "$MD/wespeaker_en_voxceleb_resnet34_LM.onnx" ] || curl -fsSL -o "$MD/wespeaker_en_voxceleb_resnet34_LM.onnx" "$U/speaker-recongition-models/wespeaker_en_voxceleb_resnet34_LM.onnx" &
+P=$PB/bpyenv/bin/python; [ -x "$P" ] || { python3.11 -m venv "$PB/bpyenv" && "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check bpy==4.2.0 "numpy<2" pillow opencv-python-headless==4.11.0.86 scipy soundfile soxr pyloudnorm librosa yt-dlp sherpa-onnx; } &
 while IFS=$'\t' read -r dir _ branch path _; do (
   A=$PB/.asset_$dir; [ -d "$A/.git" ] || git clone -q --depth 1 --filter=blob:none --sparse -b "$branch" "$(git -C "$M" remote get-url origin)" "$A"
   git -C "$A" sparse-checkout set "$path" && git -C "$A" pull -q --ff-only; [ -d "$A/$path" ] && { rm -rf "${PB:?}/$dir"; ln -s "$A/$path" "$PB/$dir"; } ) & done < <(grep -P '\tasset\t' "$H/SOURCES.tsv")
 wait
 for d in charfix sets; do [ -d "$PB/$d/" ] || miss "assets $d"; done
-"$P" -c "import bpy,cv2,scipy,soundfile,soxr,pyloudnorm,librosa" 2>/dev/null || miss "python packages in $PB/bpyenv"
+"$P" -c "import sherpa_onnx" 2>/dev/null || "$PB/bpyenv/bin/pip" -q install --disable-pip-version-check sherpa-onnx
+[ -s "$MD/sherpa-onnx-whisper-small.en/small.en-tokens.txt" ] && [ -s "$MD/wespeaker_en_voxceleb_resnet34_LM.onnx" ] || miss "speech models"
+"$P" -c "import bpy,cv2,scipy,soundfile,soxr,pyloudnorm,librosa,sherpa_onnx" 2>/dev/null || miss "python packages in $PB/bpyenv"
 for x in ffmpeg bc rubberband; do command -v $x >/dev/null || { x2=$x; [ $x = rubberband ] && x2=rubberband-cli; (apt-get update -q; apt-get install -y -q $x2) >/dev/null 2>&1; }; command -v $x >/dev/null || miss "program $x"; done
 # the tools were written with their builders' own folders: point them at this one
 grep -rlE "/home/user/(vk|bpyenv|w/cf/charfix|w/oc/mockrun-sets|tools/mockrun|mvp-media/mockrun-2026)|/mnt/project-files/sfx-catalog" "$PB" --include=*.py --include=*.sh --exclude-dir=bpyenv --exclude-dir='.*' 2>/dev/null | xargs -r sed -i -E "s#/home/user/vk#$PB/videokit#g; s#/home/user/bpyenv#$PB/bpyenv#g; s#/home/user/w/cf/charfix#$PB/charfix#g; s#/home/user/w/oc/mockrun-sets#$PB/sets#g; s#/home/user/(tools|mvp-media)/mockrun-2026-12-19/audio/rickaudio#$PB/rickaudio#g; s#/mnt/project-files/sfx-catalog#$PB/sfx/full#g"

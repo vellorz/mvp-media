@@ -20,7 +20,7 @@ FX = re.compile(r'(^|_)fx_|_SHW$|shadow|steam|smoke|flame|glow|halo|beam|bubble|
 FIXED = re.compile(r'door|leaf|gate|lid|hasp|hinge|barrel|shackle|curtain|sign|banner|flag|leaves|tree|bush|cart|wheel|tram|pendul|clock|BOX_|bolt|_chain|cord|lantern|lamp|plank|wall|floor|shutter|window|awning', re.I)
 RIG = re.compile(r'_(btop|oldtop|contact\d|body|arm-?1|h-?1|h3-?1|n3|noodle|head|hat|under|d|shadow|sleeve|wleg|actleg|actfoot|eye|mouth|brow)(?=[_\W\d]|$)|cap-?1$')      # a person's own parts; anything else with their name is a thing they carry
 KITFX = re.compile(r'^(mask|straws?h?|kick|minip|fatp|pennant|napline|eyering)(\.\d+)?$')      # videokit: smoke, straw, bunting, the edge of a thought cloud
-HEADGEAR, BIRD = re.compile('hat|cap|helmet|beret|kepi', re.I), re.compile('bird|pigeon|gull|dove', re.I)
+HEADGEAR, BIRD = re.compile('hat|cap|helmet|beret|kepi', re.I), re.compile('bird|pigeon|gull|dove|duck|swan|goose|geese|crow|sparrow|bee|butterfl', re.I)
 def sampler(V, T, n):
     """fixed places on the triangles, so a mesh that bends keeps its points"""
     A = V[T]; w = np.linalg.norm(np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]), axis=1); r = np.random.default_rng(1)
@@ -271,7 +271,7 @@ def main():
         if len(left) < len(fr_): waived.append((k, t, w, rr.spans(sorted(set(fr_) - set(left))), free[0]['why']))
         if left: rows.append(dict(kind=k, thing=t, who=w, frames=left, worst=round(float(max(r[f] for f in left)), 3), at=max(left, key=lambda f: r[f])))
     notes = [r for r in rows if r['kind'].startswith('NOTE')]; rows = [r for r in rows if r not in notes]
-    for r in rows + notes: print('  ', r['kind'], r['thing'], r['who'], rr.spans(r['frames']), '' if r['kind'] == 'FACESWAP' else '%.1f %% at f%d' % (100 * r['worst'], r['at']))
+    for r in rows + notes: print('  ', r['kind'], r['thing'], r['who'], rr.spans(r['frames']), '' if r['kind'] == 'FACESWAP' else '%.1f %% at f%d' % (100 * r['worst'], r['at']), '(blown or thrown? then it needs a flights row in STEPS.json)' if r['kind'] == 'NOHAND' else '')
     for x in waived: print('   WAIVED', *x)
     for x in OK:
         if not all(x.get(z) for z in ('kind', 'thing', 'who', 'frames', 'why')): print('   BAD WAIVER (needs kind, thing, who, frames, why)', json.dumps(x))

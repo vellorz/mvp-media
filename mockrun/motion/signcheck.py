@@ -1,6 +1,6 @@
 """signcheck.py -- OUT.json : lettering, picture frames, dark glasses (owner Dec 23 04:32Z: book upside down, sign letters too small, "fill the sign", barely visible shelf labels, empty picture frames, eyes seen through the sun glasses).
   SMALL   lettering whose capitals are never SIZE (2 %) of the picture's height tall while it is shown; of the words in a picture only the biggest counts (INFERRED limit: about a third of a caption letter)
-  FILL    lettering that could be GROW (15 %) bigger and still fit on its board with a margin of 6 % all round (owner Dec 23 21:05Z: "fill as much of the sign as possible"; the old limit, 72 % of the width OR 45 % of the height, let "2e CLASSE" through)
+  FILL    lettering that could be GROW (20 %) bigger and still fit on its board with a margin of 6 % all round, which is emptier than Rick's middle sign (19 %, 235 signs) (owner Dec 23 21:05Z: "fill as much of the sign as possible"; the old limit, 72 % of the width OR 45 % of the height, let "2e CLASSE" through)
   LOW     lettering that sits off the middle of its board by more than 12 % of the board's height or width
   SEAM    letters that run over a gap or joint between boards (the thing behind them steps back more than 3 mm, or is another thing). A joint that is only painted is not seen
   UPSIDE  letters (3D text, or the words found in a picture by tesseract) that stand on their head, MIRROR  or read backwards
@@ -11,7 +11,7 @@ import bpy, sys, os, re, json, subprocess, tempfile, shutil, numpy as np
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R, beancard
-kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects; F, tested = [], 0; SIZE, STEP, GROW = .020, 3, 1.15
+kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects; F, tested = [], 0; SIZE, STEP, GROW = .020, 3, 1.2
 OKS = [w for w in json.loads(sc.get('sign_ok', '[]')) if w.get('a') and w.get('why')]
 def add(k, a, f, v):
     if not any(a.startswith(w['a']) for w in OKS): F.append(dict(kind=k, a=a, f=f, v=v))

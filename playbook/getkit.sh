@@ -39,5 +39,6 @@ mkdir -p "$PB/videokit/fonts"; cp "$PB"/join/fonts/* "$PB/videokit/fonts/" 2>/de
 [ -s "$PB/videokit/cards/bodycards/pruss_btop_y+045.png" ] || (cd "$PB/videokit" && "$P" mkcards.py && "$P" mkpics.py && "$P" costume.py && "$P" draincards.py) >/dev/null 2>&1; [ -s "$PB/videokit/cards/bodycards/pruss_btop_y+045.png" ] || miss "drawn people and clothes (mkcards.py, costume.py in videokit)"
 grep -q gate_contacts "$PB/videokit/run.py" || patch -s -p1 -d "$PB/videokit" < "$PB/motion/videokit_contacts.patch"; grep -q gate_contacts "$PB/videokit/run.py" && grep -q "def contacts" "$PB/videokit/rig.py" || miss "who-holds-what patch for videokit"
 cp "$PB"/hands/{use.py,irisjoin.py,dancing-script.woff} "$PB/videokit/" 2>/dev/null; (cd "$PB/videokit" && "$P" -c "import use; use.rifle, use.two_hands, use.Pov, use.audit") >/dev/null 2>&1 || miss "ready moves for holding things (hands/use.py)"
+"$P" "$PB/own/pipeline/onecaptionheight.py" "$PB/videokit/joinv.py" || miss "one height per caption in joinv.py"
 rm -f "$PB/story/STORY_UNIQUENESS_GATE.md"   # replaced by searchproof/SEARCH_EVIDENCE_GATE.md (it asked for signed-in searches)
 [ $bad = 0 ] && echo "KIT READY in $PB" || { echo "KIT NOT READY"; exit 1; }

@@ -29,7 +29,7 @@ def letter_():
     pv = Pov(cam, 0, n); H = pv.hand(1, lambda f: w.nib(f) + w.off(f), .17, cuff=(.85, .85, .9), root=(1.02, 1.12, .30)); w.pen(q, None, 1, n, hand=H); return cam, n
 
 def spyglass_():
-    n = 80; stage(n, wall=None); cam = Cam().shot(0, n, [(0, (.10, -1.6, 1.0), (.12, 1.0, .86), 34)]); s = Actor('sai', 'extra2', 'extra2'); s.set(x=[(0, 0)], y=[(0, 1.0)], yaw=[(0, 45)], face=[(0, 'neutral'), (40, 'determined')], head=[(0, (0, 0, 0)), (34, (0, 0, 0)), (44, (.01, 0, 4))]); T = Telescope(L=.115); T.opened(0, n, [(0, 0), (12, 0), (26, 1, 'over'), (62, 1), (72, 0)]); B = body(s, cam.pos, -12, n + 12)
+    n = 80; stage(n, wall=None); cam = Cam().shot(0, n, [(0, (.10, -1.6, 1.0), (.12, 1.0, .86), 34)]); s = Actor('sai', 'extra2', 'extra2'); s.set(x=[(0, 0)], y=[(0, 1.0)], yaw=[(0, 45)], face=[(0, 'neutral'), (40, 'determined')], head=[(0, (0, 0, 0)), (34, (0, 0, 0)), (44, (.01, 0, 4))]); T = Telescope(L=.10); T.opened(0, n, [(0, 0), (12, 0), (26, 1, 'over'), (62, 1), (72, 0)]); B = body(s, cam.pos, -12, n + 12)
     def M(f):
         f = max(-12, min(n + 11, f)); W_, H, E, fw = B[f]; U = upright(W_); u = sm((f - 28) / 10.) - sm((f - 54) / 7.); low = W_ @ Vector((.075, -.12, .13)); return Matrix.Translation(low.lerp(E + U.to_3x3() @ Vector((.0, -.05, 0)), u)) @ U @ R_(math.radians(-14 * u - 4), 4, 'Y')
     two_hands(s, {-1: T.near, 1: T.far}, named('telescope', M), 0, n); s.bake(0, n, cam.pos); place(T.o, s, (1, -1), M, 0, n); return cam, n

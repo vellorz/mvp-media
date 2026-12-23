@@ -192,9 +192,9 @@ def flying(o, f, L):
 def covered():
     """(frames of the blend that lie in one of its shots, all its frames): "shots" copied from an older scene makes a check look at the wrong frames"""
     sc = bpy.context.scene; F = range(sc.frame_start, sc.frame_end + 1); S = shots().values(); return sum(any(v[0] <= f <= v[1] for v in S) for f in F), len(F)
-def finish(name, fail, tested, note=''):
+def finish(name, fail, tested, note='', none='nothing of this kind in the blend'):
     """one result line for every check. Nothing measured, or a person skipped, is NOT RUN and never OK"""
-    ok, no = people(); seen, all_ = covered(); st = 'FAIL' if fail else 'NOT RUN' if no or not tested or seen < .9 * all_ else 'OK'; print(name, st, note, '' if tested else '(nothing of this kind in the blend)')
+    ok, no = people(); seen, all_ = covered(); st = 'FAIL' if fail else 'NOT RUN' if no or not tested or seen < .9 * all_ else 'OK'; print(name, st, note, '' if tested else '(%s)' % none)
     if seen < .9 * all_: print('   FRAMES only %d of the %d frames of this blend are in the scene property "shots" %s: the rest was not looked at' % (seen, all_, json.dumps(shots())))
     for c, w in no: print('   SKIPPED', c, w)
     return st

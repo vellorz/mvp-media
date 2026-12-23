@@ -132,10 +132,16 @@ sc.frame_set((sc.frame_start + sc.frame_end) // 2); dg = bpy.context.evaluated_d
 for o in sc.objects:
     if o.type == 'MESH' and R.ever(o) and not o.name.startswith(NMP) and len(o.data.polygons) < 80 and len(o.data.vertices):
         V = w_(o, np.array([v.co[:] for v in o.data.vertices])); lo, hi = V.min(0), V.max(0); s = hi - lo; BX.append((o, lo, hi, s, (lo + hi) / 2))
+def wheel(o):
+    """the iron ring round a hub is no picture frame"""
+    while o:
+        if re.search(r'(wheel|hub|tyre|axle)', o.name, re.I): return True
+        o = o.parent
+    return False
 def plain(o): return beancard.image_of(o) is None
 for o, lo, hi, s, c in BX:
     t = int(s[:2].argmin()); u = 1 - t
-    if not (s[t] < .07 and .10 < s[u] < 1.0 and .10 < s[2] < 1.0): continue
+    if not (s[t] < .07 and .10 < s[u] < 1.0 and .10 < s[2] < 1.0) or wheel(o): continue
     IN = [q for q in BX if q[0] is not o and q[3][t] < .07 and all(abs(q[4][i] - c[i]) < .02 for i in (u, 2)) and all(.5 < q[3][i] / s[i] < .95 for i in (u, 2)) and abs(q[4][t] - c[t]) < .06]
     if len(IN) != 1: continue
     more = [q for q in BX if q[0] not in (o, IN[0][0]) and (q[1] < hi).all() and (q[2] > lo).all() and (q[3] <= s + .02).all()]; tested += 1

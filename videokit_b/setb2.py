@@ -37,7 +37,7 @@ def outwall(w, h, name, loc, rz=0.0, holes=(), col=(.80, .62, .34), shut=(.07, .
                 if zz + hz / 2 < H_: [P.add((ww * .34, .03, hz), (ww * u, -.028, zz), bev=.014, axis=2) for u in (.27, .73)]; [P.add((ww * .22, .02, hz * .66), (ww * u, -.044, zz), bev=.012, axis=2) for u in (.27, .73)]
             P.make('door', dm, D); br = rk.BRASS(); food.blob(.030, br, (ww - .09, -.075, .66), bump=0, par=D); lathe([(.030, 0), (.030, .008), (.012, .012), (.012, .05)], br, (ww - .09, -.02, .66), (math.pi / 2, 0, 0), D, 20); tube([(ww / 2 + .045 * math.cos(t), -.062, 1.08 + .05 * math.sin(t)) for t in (6.283 * k / 20 for k in range(20))], .009, br, D, 'knocker', True); lathe([(0, 0), (.024, 0), (.018, .03), (0, .034)], br, (ww / 2, -.03, 1.13), (math.pi / 2, 0, 0), D, 18); box((.20, .012, .035), br, (ww / 2, -.05, .72), par=D); [tube([(.01, -.03, z), (.24, -.03, z)], .012, rk.IRON(), D, 'hinge', order=2) for z in (.22, H_ - .16)]
             e['door'] = D.name; continue
-        P = Pieces(5 + i); [P.add((.09, .10, hh + .12), (x, -.02, (z0 + z1) / 2), bev=.012, axis=2) for x in (x0 - .025, x1 + .025)]; P.add((ww + .24, .13, .11), (c, -.03, z1 + .05), bev=.014); P.add((ww + .30, .07, .05), (c, -.06, z1 + .125), bev=.012); P.add((ww + .28, .22, .05), (c, -.08, z0 - .02), bev=.012)
+        P = Pieces(5 + i); [P.add((.09, .10, hh + .12), (x, -.02, (z0 + z1) / 2), bev=.012, axis=2) for x in (x0 - .025, x1 + .025)]; di = .007 * (i % 2); P.add((ww + .24, .13 + di, .11 + di), (c, -.03, z1 + .05), bev=.014); P.add((ww + .30, .07 + di, .05 + di), (c, -.06, z1 + .125), bev=.012); P.add((ww + .28, .22 + di, .05 + di), (c, -.08, z0 - .02), bev=.012)      # neighbours never in one plane: that renders black
         if i not in openw: P.add((.035, .035, hh), (c, .05, (z0 + z1) / 2), bev=.006, axis=2); [P.add((ww, .03, .03), (c, .05, z0 + hh * u), bev=.006) for u in (.02, .35, .67, .98)]
         P.make('casing', fr, e)
         if i not in closed: D_ = box((ww, .01, hh), mats.emit('b_lit1', (1, .60, .22), .95) if i in lit else mats.flat('b_dark', (.030, .045, .080), .15), (c, .20 if i in openw else .085, z0), par=e, bev=0)
@@ -45,7 +45,7 @@ def outwall(w, h, name, loc, rz=0.0, holes=(), col=(.80, .62, .34), shut=(.07, .
         for q in (-1, 1):
             cx = c + q * (ww / 2 + .09 + sw / 2)
             if cx - sw / 2 < .02 or cx + sw / 2 > w - .02 or any(j != i and cx - sw / 2 < b and cx + sw / 2 > a and z0 < d and z1 > c_ for j, (a, b, c_, d) in enumerate(holes)): continue
-            [S_.add((.045, .035, hh), (cx + p * (sw / 2 - .022), -.035, (z0 + z1) / 2), bev=.006, axis=2) for p in (-1, 1)]; [S_.add((sw, .035, .05), (cx, -.035, z0 + hh * u), bev=.006) for u in (.03, .5, .97)]; ns = int(hh / .055); [S_.add((sw - .08, .012, .05), Matrix.Translation((cx, -.032, z0 + hh * (k + .5) / ns)) @ Matrix.Rotation(.6, 4, 'X'), bev=.002) for k in range(ns)]
+            [S_.add((.045, .035, hh), (cx + p * (sw / 2 - .022), -.035, (z0 + z1) / 2), bev=.006, axis=2) for p in (-1, 1)]; [S_.add((sw - .006, .029, .05), (cx, -.035, z0 + hh * u), bev=.006) for u in (.03, .5, .97)]; ns = int(hh / .055); [S_.add((sw - .08, .012, .05), Matrix.Translation((cx, -.032, z0 + hh * (k + .5) / ns)) @ Matrix.Rotation(.6, 4, 'X'), bev=.002) for k in range(ns)]
         S_.P and S_.make('shutters', sm_, e)
         if box_ and i not in openw and z0 > base: flowerbox(e, c, z0, ww, seed + i)
     return e

@@ -16,10 +16,9 @@ voice = {norm(t): (int(a), int(b)) for t, a, b in re.findall(r'^VOICE "([^"]+)" 
 back = {norm(t) for t in re.findall(r'^NARRATOR "([^"]+)" 3 rounds: \S.*$', listen, re.M)}
 for q in quoted:
     k = norm(q)
-    if k in back: text = text.replace(q, ' '); continue
+    if k in back: text = re.sub('[\u201c"]' + re.escape(q) + '[\u201d"]', ' ', text); continue
     if k not in voice: bad.append(f'no accepted listening test: "{q}"')
     elif min(voice[k]) < 8: bad.append(f'scored below 8: "{q}"')
-text = re.sub(r'[\u201c"]\s*[\u201d"]', ' ', text)
 if set(map(norm, quoted)) - back:
     with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False, encoding='utf-8') as t: t.write(text)
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'checkvoices.py'), sys.argv[2], sys.argv[3], t.name], capture_output=True, text=True); os.unlink(t.name)

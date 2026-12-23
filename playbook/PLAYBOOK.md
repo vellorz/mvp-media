@@ -41,10 +41,10 @@ Scenes built in the older Lisbon rig use `$R run limbchecks S01 -- env NEEDS=nee
 ## D. Render, sound, film
 | # | Do | Command or file | Must pass | Who |
 |---|---|---|---|---|
-| 16 | Full-size render, only passed scenes | first `$R gate render S01 ...`. PC on: 1440x2560, `$PB/pcjobs/README.md`. PC off: 1080x1920, copy `farm.py` to a shared folder, `FARM=folder $P mkqueue.py V`, `python3 farm.py NAME` | GO; frames within 10 minutes | LEAD |
-| 17 | Sound: hits on the frame, music minor, voice on top | `$PB/sound/sndkit.py` (model `balloon.py`), rules `$PB/rickaudio/RICK_AUDIO_BLUEPRINT.md` | in step 19 | LEAD |
-| 18 | Join | `$P joinv.py KIT FRAMES MIX.wav FILM.mp4`, then `$R file film FILM.mp4` | refuses missing frames | LEAD |
-| 19 | Film checks, each as `$R run ID -- ...` | `$P $PB/film/hookgate.py FILM`, `.../film/rickcam.py FILM`, `$P -I $PB/camfollow/viewcheck.py FILM`, `.../cutrate.py FILM`; in `$PB/rickaudio`: `audiogate.py MIXDIR`, `premium.py x MIX.wav`, `knockcheck.py MIXDIR` | each PASS | LEAD |
+| 16 | Full-size render, only passed scenes | first `$R gate render S01 ...`. PC on: 1440x2560, `$PB/pcjobs/README.md`. PC off: 1080x1920, copy `farm.py` to a shared FOLDER and each passed scene to `FOLDER/blends/NAME/PART.blend`, `FARM=FOLDER $P mkqueue.py NAME`, `python3 FOLDER/farm.py HELPER` until ALL DONE | GO; frames within 10 minutes | LEAD |
+| 17 | Sound: hits on the frame, music minor, voice on top | `$PB/sound/sndkit.py` (model `balloon.py`; its music and special sounds are per video), rules `$PB/rickaudio/RICK_AUDIO_BLUEPRINT.md` | in step 19 | LEAD |
+| 18 | Join | in videokit: `PYTHONPATH=$PB/join $P joinv.py . FRAMES MIX.wav FILM.mp4`, then `$R file film FILM.mp4` | refuses missing frames | LEAD |
+| 19 | Film checks, each as `$R run ID -- ...` | `$P $PB/film/hookgate.py FILM`, `$P $PB/film/rickcam.py FILM`, `$P -I $PB/camfollow/viewcheck.py FILM`, `$P $PB/camfollow/cutrate.py FILM`; in `$PB/rickaudio`: `audiogate.py MIXDIR`, `premium.py x MIX.wav`, `knockcheck.py MIXDIR` | each PASS | LEAD |
 | 20 | Whole film, every join, poster whole with its border for 4 s or more, captions clear of faces | [VIEWER.md](VIEWER.md) | `$R look film first`, `$R look film second` | CHECKER, VIEWER |
 
 ## E. Owner

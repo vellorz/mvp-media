@@ -18,7 +18,7 @@ def chunks(words, max_chars=7):
     out, i = [], 0
     while i < len(words):
         w, s, e = words[i]
-        if i + 1 < len(words) and len(w) + len(words[i + 1][0]) <= max_chars and not w[-1] in ".!?" and words[i + 1][1] - e < 0.12:
+        if i + 1 < len(words) and len(w) + len(words[i + 1][0]) <= max_chars and not w.rstrip("\u201d\u2019")[-1:] in ".!?" and words[i + 1][1] - e < 0.12:
             out.append((w + " " + words[i + 1][0], s, words[i + 1][2])); i += 2
         else:
             out.append((w, s, e)); i += 1

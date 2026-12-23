@@ -7,7 +7,24 @@ import captions_rick as cr, xfade
 kit, src, wav, out = sys.argv[1:5]; arg = lambda k, d: type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 W = arg('--width', 1080); H = W * 16 // 9; FPS = 30; P = json.load(open(os.path.join(kit, 'parts.json'))); J = sorted(a for a, b in P.values() if a > 0); N = max(b for a, b in P.values())
 w = json.load(open(os.path.join(kit, 'words.json'))); w = w if isinstance(w, list) else w['words']; g = lambda x, *k: next(x[q] for q in k if q in x)
-WD = [(re.sub(r'["\u201c\u201d]', '', g(x, 'w', 'word', 'text')), float(g(x, 's', 'start')), float(g(x, 'e', 'end'))) for x in w]; C = cr.chunks(WD); cap = {}
+def quoted(words):
+    """words.json comes from a transcript and may have no quotation marks; script.txt has them. Same words in the same order, so each mark goes back to its word"""
+    clean = lambda t: re.sub(r"[^a-z0-9']", '', t.lower().replace('\u2019', "'")); S = os.path.join(kit, 'script.txt')
+    if not os.path.exists(S): return words
+    T = open(S, encoding='utf8').read().replace('\u201c', '"').replace('\u201d', '"').split(); T = [t for t in T if clean(t)]
+    if [clean(t) for t in T] != [clean(t) for t in words]:
+        import difflib; bad = [(words[i:j], T[k:l]) for o, i, j, k, l in difflib.SequenceMatcher(None, [clean(t) for t in words], [clean(t) for t in T]).get_opcodes() if o != 'equal']; sys.exit(f'REFUSED: words.json and script.txt differ: {bad[:4]}')
+    return T
+RAW = [g(x, 'w', 'word', 'text') for x in w]; TXT = quoted(RAW); assert len(TXT) == len(w); inq = False; Q = []
+for t in TXT:      # curly marks; a caption never ends with an opening mark or starts with a closing one, because the mark is part of its word
+    r = ''
+    for ch in t:
+        if ch == '"': r += '\u201d' if inq else '\u201c'; inq = not inq
+        else: r += ch
+    Q.append(r)
+WD = [(t, float(g(x, 's', 'start')), float(g(x, 'e', 'end'))) for t, x in zip(Q, w)]; C = cr.chunks(WD); cap = {}
+open(out[:-4] + '.captions.txt', 'w', encoding='utf8').write(''.join(f'{s:.3f}\t{e:.3f}\t{t}\n' for t, s, e in C))
+if '--captions-only' in sys.argv: sys.exit(0)
 for i, (t, s, e) in enumerate(C):
     nx = C[i + 1][1] if i + 1 < len(C) else e; end = nx if nx - e < .35 else e
     for f in range(round(s * FPS), max(round(s * FPS) + 1, round(end * FPS))): cap[f] = t

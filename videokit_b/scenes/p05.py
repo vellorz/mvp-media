@@ -25,7 +25,7 @@ def p05(a, b):
     s.arm = {1: [(a, ('hang',)), (hu + 3, ('at', .05, .02), 6), (lo - 1, ('at', .28, .16), 6), (lo + 9, ('hang',), 6), (wr + 8, ('at', .31, .20), 5)], -1: [(a, ('hang',)), (hu + 3, ('at', -.05, .0), 6), (lo - 1, ('hang',), 6), (wr + 8, ('at', -.31, .20), 5)]}; s.bake(a, b, cam.pos)
     for i in range(0):      # growl rings cut: beside his hip they read as something else; the sound, both hands on the belly and the bend tell it
         t = tube([(.10 * math.cos(q), 0, .10 * math.sin(q)) for q in (-.6 + 1.2 * k / 8 for k in range(9))], .009, mats.emit('b_growl', (.95, .90, .80), .9)); noshadow(t); f0 = hu + 3 + 5 * i; hold(t, a, b, lambda f, f0=f0, i=i: Matrix.Translation(s.M[f] @ Vector((.10 + .006 * (f - f0), -.09, .02))) @ Matrix.Scale(max(.01, .6 + .06 * (f - f0)), 4)); show(t, set(range(f0, f0 + 11)), a, b)
-    for i in range(3): d = duck(None); m = .9 if i == 0 else .66; hold(d, a, b, lambda f, i=i, m=m: Matrix.Translation((-.70 - .0 * i + (.0, .20, -.17)[i], 1.02 + (.0, .06, .10)[i], -.045 * m)) @ Matrix.Diagonal((m, m, m * (.90 + .025 * math.sin(f * .12 + i)), 1)))
+    for i in range(3): d = duck(None); m = .9 if i == 0 else .66; hold(d, a, b, lambda f, i=i, m=m: Matrix.Translation((.47 - .0 * i + (.0, .20, -.17)[i], 1.12 + (.0, .06, .10)[i], -.045 * m)) @ Matrix.Diagonal((m, m, m * (.90 + .025 * math.sin(f * .12 + i)), 1)))
     cam.bake()
 
 
@@ -71,7 +71,7 @@ def p06b(a, b):
     def mist(nm, al):      # breath on the glass and the shine of the pane: thin see-through white
         mt = bpy.data.materials.new(nm); mt.use_nodes = True; mt['rick_matched'] = 1; N, L = mt.node_tree.nodes, mt.node_tree.links; o_ = [n for n in N if n.type == 'OUTPUT_MATERIAL'][0]; e_, t_, x_ = N.new('ShaderNodeEmission'), N.new('ShaderNodeBsdfTransparent'), N.new('ShaderNodeMixShader'); e_.inputs[0].default_value = (.86, .92, 1, 1); x_.inputs[0].default_value = al; L.new(t_.outputs[0], x_.inputs[1]); L.new(e_.outputs[0], x_.inputs[2]); L.new(x_.outputs[0], o_.inputs[0]); mt.blend_method = 'BLEND'; return mt
     def pane_(nm, P_, m_): bm = bmesh.new(); bm.faces.new([bm.verts.new((x, 0, z)) for x, z in P_]); o = obj(nm, bm, m_); o.visible_shadow = False; return o
-    for i, (x_, w_) in enumerate(((-.62, .10), (-.44, .035))): pane_('shine', [(x_, .62), (x_ + w_, .62), (x_ + w_ + .46, 2.0), (x_ + .46, 2.0)], mist('shine%d' % i, .13)).location = (0, -.262, 0)
+    for i, (x_, w_) in enumerate(((-.62, .10), (-.44, .035))): pane_('shine', [(x_, .62), (x_ + w_, .62), (x_ + w_ + 1.0, 3.62), (x_ + 1.0, 3.62)], mist('shine%d' % i, .13)).location = (0, -.262, 0)
     cl = lambda f: .20 + .84 * SM(f, cu, 6) + ring(f, cu + 6, .02, 8, 6); n = 60; cm = paint('curtain', (.50, .045, .06), 'cloth', src='obj', light=(.78, .16, .14))
     for q in (-1, 1): bm = bmesh.new(); V = [[bm.verts.new((i / float(n), .030 * math.sin(i * .95), -1.90 * r)) for i in range(n + 1)] for r in (0, 1)]; [bm.faces.new([V[0][i], V[0][i + 1], V[1][i + 1], V[1][i]]) for i in range(n)]; c = obj('curt', bm, cm, smooth=80); hold(c, a, b, lambda f, q=q: Matrix.Translation((q * 1.06, .05, 2.42)) @ Matrix.Diagonal((-q * cl(f), 1, 1, 1)), fist=False)
     for q, nm, h, bd in ((1, 'dadc', 'shopman', 'dadB'), (-1, 'mumc', 'mum', 'mumB')):

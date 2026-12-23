@@ -36,10 +36,12 @@ Thresholds marked INFERRED are replaced by track Q's Rick bands (Q3, Q5, Q9a/b) 
 - FAIL = seen on screen. NOT RUN = nothing of that kind in the blend, or a person the checks could not read. Neither is a pass.
 
 ## Videokit people (rig.py, new videos)
-- All 17 checks read them since Dec 23: `kitrig.py` gives the kit's people the names of the Lisbon rig when a check opens the blend (NAME_root, NAME_arm+1 .. become SHOT_NAME, SHOT_NAME_n31 ..). Nothing is saved.
+- All checks read them since Dec 23: `kitrig.py` gives the kit's people the names of the Lisbon rig when a check opens the blend (NAME_root, NAME_arm+1 .. become SHOT_NAME, SHOT_NAME_n31 ..). Nothing is saved.
   Shot = file name up to the first `_` (p02.blend is shot p02) unless the scene property `shots` says otherwise. Contacts and tables may use the short names (e1) for "char" and "who".
 - Who holds what: apply `videokit_contacts.patch` in the videokit folder (`patch -p1 < videokit_contacts.patch`). hold() then notes which hands a prop follows, and `run.py PART save` writes them into the blend (scene property gate_contacts).
   limbchecks.sh still wants a contacts file: write that property to a file first. A prop that the hands follow (hat taken off, rope pulled) is not noted: add it by hand.
 - Each video still writes its own NEEDS and STEPS tables; without them planneeds and propfly say NOT RUN, and stepcheck only lists things that move without a plan.
 - Proven on the balloon video @d4cf600, the version the independent verifier failed at 21:44Z: telescope on the face f53-74, stamp f532-535, book f961-1011, chicken there at once f1149, watch f1335-1348 and gone f1353, drumstick gone f1640.
   Not seen by seecheck: ropes (curves, not solid things) and what a person holds the wrong way round. Falling paper and paper planes need a line in "flights".
+- `answercheck.py` (18th check, Dec 23): when somebody does something, the other one answers 4 to 24 frames later and turns to it. Needs scene property gate_answers (actline.answers(P) of the acting page writes it), else NOT RUN.
+  Proven on the acting page's two samples: 3 of 3 and 6 of 6 answers found; built again without the reactions, all 9 fail. It sees that he answers, not whether the answer fits. "NOTE away" = he answers but not towards the cause: right for refusing, lying, shame.

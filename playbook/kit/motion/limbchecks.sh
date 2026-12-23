@@ -13,7 +13,8 @@ for k in hipover propclip curbfeet handrules legtop jumpstep; do slot; $RUN "$1"
 slot; $RUN "$1" $MO/planneeds.py $D/planneeds.json "${NEEDS:-$MO/needs_lisbon.json}" > $D/planneeds.txt 2>&1 &
 slot; $RUN "$1" $MO/stepcheck.py $D/stepcheck.json "${STEPS:-$MO/steps_lisbon.json}" > $D/stepcheck.txt 2>&1 &
 slot; $RUN "$1" $MO/seecheck.py $D/seecheck.json "${STEPS:-$MO/steps_lisbon.json}" --contacts "$2" > $D/seecheck.txt 2>&1 &
+slot; $RUN "$1" $MO/answercheck.py $D/answercheck.json > $D/answercheck.txt 2>&1 &
 slot; $RUN "$1" $MO/propfly.py $D/propfly.json "${STEPS:-$MO/steps_lisbon.json}" > $D/propfly.txt 2>&1 &
-wait; cat $D/armlayer.txt $D/armjump.txt $D/movecheck.txt $D/facedir.txt $D/headjoin.txt $D/hands.txt $D/hipover.txt $D/propclip.txt $D/curbfeet.txt $D/handrules.txt $D/planneeds.txt $D/legtop.txt $D/stepcheck.txt $D/jumpstep.txt $D/propfly.txt $D/seecheck.txt | grep -vE "^Read blend|^$"; echo "details: $D"
-n=$(grep -hcE "^(ARMLAYER|ARMJUMP|MOVECHECK|FACEDIR|HEADJOIN|INSERTCHECK|TWOHAND|HIPOVER|PROPCLIP|CURBFEET|HANDRULES|PLANNEEDS|LEGTOP|STEPCHECK|JUMPSTEP|PROPFLY|SEECHECK) " $D/*.txt | paste -sd+ | bc); [ "$n" = 17 ] || { echo "LIMBCHECKS NOT RUN: only $n of 17 checks finished"; exit 2; }
-grep -qhE "^(ARMLAYER|ARMJUMP|MOVECHECK|FACEDIR|HEADJOIN|INSERTCHECK|TWOHAND|HIPOVER|PROPCLIP|CURBFEET|HANDRULES|PLANNEEDS|LEGTOP|STEPCHECK|JUMPSTEP|PROPFLY|SEECHECK) +FAIL" $D/*.txt && { echo "LIMBCHECKS FAIL"; exit 1; }; echo "LIMBCHECKS OK"
+wait; cat $D/armlayer.txt $D/armjump.txt $D/movecheck.txt $D/facedir.txt $D/headjoin.txt $D/hands.txt $D/hipover.txt $D/propclip.txt $D/curbfeet.txt $D/handrules.txt $D/planneeds.txt $D/legtop.txt $D/stepcheck.txt $D/jumpstep.txt $D/propfly.txt $D/seecheck.txt $D/answercheck.txt | grep -vE "^Read blend|^$"; echo "details: $D"
+n=$(grep -hcE "^(ARMLAYER|ARMJUMP|MOVECHECK|FACEDIR|HEADJOIN|INSERTCHECK|TWOHAND|HIPOVER|PROPCLIP|CURBFEET|HANDRULES|PLANNEEDS|LEGTOP|STEPCHECK|JUMPSTEP|PROPFLY|SEECHECK|ANSWERCHECK) " $D/*.txt | paste -sd+ | bc); [ "$n" = 18 ] || { echo "LIMBCHECKS NOT RUN: only $n of 18 checks finished"; exit 2; }
+grep -qhE "^(ARMLAYER|ARMJUMP|MOVECHECK|FACEDIR|HEADJOIN|INSERTCHECK|TWOHAND|HIPOVER|PROPCLIP|CURBFEET|HANDRULES|PLANNEEDS|LEGTOP|STEPCHECK|JUMPSTEP|PROPFLY|SEECHECK|ANSWERCHECK) +FAIL" $D/*.txt && { echo "LIMBCHECKS FAIL"; exit 1; }; echo "LIMBCHECKS OK"

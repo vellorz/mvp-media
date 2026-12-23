@@ -129,4 +129,8 @@ for o in list(O):                                                              #
     r = O.get(o.name.replace('_SHW.001', '').replace('_SHW', '')) if '_SHW' in o.name and o.type == 'CURVE' else None
     if r and r != o and r.name.startswith(('S19_baker1', 'S19_shopman')) and r.type == 'CURVE':
         o.data = r.data; fc = curves(r, 'hide_render', 1)[0]; perf.hide(o, {f for f in range(A, B) if fc.evaluate(f) < .5}, A, B)
+# what limbchecks.sh reads: who answers whom, what flies, who holds what (the loaf is swapped at the bite, the coin leaves the hand for the flip)
+C = {c['prop']: c for c in actline.contacts(P, B)}
+sc['gate_contacts'] = json.dumps([dict(C['acd_bread0'], grab=A, release=BITE - 1), dict(C['acd_bread1'], grab=BITE, release=B - 1), dict(C['acd_coin'], grab=C0 + 5, release=Z + 182), dict(C['acd_coin'], grab=Z + 192, release=C1 - 7)])
+sc['gate_steps'] = json.dumps(dict(video='acting demo', carried=[], actions=[], flights=[dict(shot='S19', prop='^acd_coin$', what='the boss flips the coin', f0=Z + 180, f1=Z + 193, kind='toss', ends='hand')]))
 sc['gate_answers'] = json.dumps(actline.answers(P)); sc.frame_set(A); bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print('SAVED', OUT)

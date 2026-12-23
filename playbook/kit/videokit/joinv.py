@@ -1,4 +1,4 @@
-"""joinv.py KIT_DIR FRAMES_DIR AUDIO.wav OUT.mp4 [--width 1080] [--step N] [--no-captions] [--partial]
+"""joinv.py KIT_DIR FRAMES_DIR AUDIO.wav OUT.mp4 [--width 1080] [--step N] [--no-captions] [--partial] [--low a:b:y,...]
 Joins a videokit video: png/jpg frames fNNNNN by number, 4-frame blends at every part boundary, Rick captions on top, sound muxed.
 Part boundaries and words come from KIT_DIR (scenes/*.py register places.PARTS, words.json). Refuses missing or odd-sized frames unless --partial."""
 import sys, os, json, re, subprocess, concurrent.futures as cf
@@ -12,6 +12,7 @@ for i, (t, s, e) in enumerate(C):
     nx = C[i + 1][1] if i + 1 < len(C) else e; end = nx if nx - e < .35 else e
     for f in range(round(s * FPS), max(round(s * FPS) + 1, round(end * FPS))): cap[f] = t
 if '--no-captions' in sys.argv: cap = {}
+LOW = [(int(a), int(b), float(y)) for a, b, y in (x.split(':') for x in arg('--low', '').split(',') if x)]      # --low 2012:2056:.89 = caption height (share of the frame) on those frames, where the usual height hides a face or the joke
 def path(f):
     for q in (f, f + 1, f - 1) if '--partial' in sys.argv else (f,):
         for x in ('png', 'jpg'):
@@ -36,7 +37,7 @@ def stream():
 part = out[:-4] + '.part.mp4'
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '17', '-preset', arg('--preset', 'medium'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', part], stdin=subprocess.PIPE); n = 0
 for f, raw in enumerate(xfade.fade(stream(), J)):
-    if f in cap: raw = cr.draw(Image.frombytes('RGB', (W, H), raw), cap[f]).tobytes()
+    if f in cap: raw = cr.draw(Image.frombytes('RGB', (W, H), raw), cap[f], next((y for a, b, y in LOW if a <= f <= b), None)).tobytes()
     enc.stdin.write(raw); n += 1
 enc.stdin.close(); assert enc.wait() == 0 and n == N, n
 d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,duration', '-of', 'csv=p=0', part], capture_output=True, text=True).stdout.split(); print(d)

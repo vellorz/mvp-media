@@ -45,3 +45,4 @@ Thresholds marked INFERRED are replaced by track Q's Rick bands (Q3, Q5, Q9a/b) 
   Not seen by seecheck: ropes (curves, not solid things) and what a person holds the wrong way round. Falling paper and paper planes need a line in "flights".
 - `answercheck.py` (18th check, Dec 23): when somebody does something, the other one answers 4 to 24 frames later and turns to it. Needs scene property gate_answers (actline.answers(P) of the acting page writes it), else NOT RUN.
   Proven on the acting page's two samples: 3 of 3 and 6 of 6 answers found; built again without the reactions, all 9 fail. It sees that he answers, not whether the answer fits. "NOTE away" = he answers but not towards the cause: right for refusing, lying, shame.
+- A throw, fall or pop listed under "flights" (6 frames or longer) is judged by propfly only: selfmove and twohandcheck skip those frames. The same thing unlisted still fails as UNHELD.

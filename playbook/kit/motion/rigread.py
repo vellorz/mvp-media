@@ -179,6 +179,16 @@ def people(ev=None):
         if why and all(x.hide_render for x in o.children_recursive if x.type == 'MESH'): continue
         (no.append((o.name, why)) if why else ok.append(o.name))
     return ok, no
+def flights(path=None):
+    """the throws, falls and pops of the steps table that propfly.py judges: [(pattern, first, last)]. A stretch under 6 frames is too short for it and is left out"""
+    t = bpy.context.scene.get('gate_steps'); T = json.loads(t) if isinstance(t, str) else json.load(open(path)) if path and os.path.exists(path) else {}
+    return [(x['prop'], x['f0'], x['f1']) for x in T.get('flights', []) if x['f1'] - x['f0'] >= 5]
+def flying(o, f, L):
+    """the thing, or what it hangs on, is in a listed flight at frame f"""
+    while o:
+        if any(a <= f <= b and re.search(p, o.name) for p, a, b in L): return True
+        o = o.parent
+    return False
 def covered():
     """(frames of the blend that lie in one of its shots, all its frames): "shots" copied from an older scene makes a check look at the wrong frames"""
     sc = bpy.context.scene; F = range(sc.frame_start, sc.frame_end + 1); S = shots().values(); return sum(any(v[0] <= f <= v[1] for v in S) for f in F), len(F)

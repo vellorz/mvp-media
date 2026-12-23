@@ -3,7 +3,7 @@ import bpy, sys, os, math, random, json, zlib
 from mathutils import Vector, Matrix
 HERE = os.environ.get('ACT', '/home/user/mvp-media/mockrun/motion/acting'); sys.path.insert(0, HERE)
 import perf; from perf import track, put, curves, sm; from props2 import *; import actline
-OUT = sys.argv[-1]; Z = 2000; A, B = Z + 1, Z + 463; BL, BH, BX = 12, .0, .07; sc = bpy.context.scene; O = bpy.data.objects
+OUT = sys.argv[-1]; Z = 2000; A, B = Z + 1, Z + 463; BL, BH, BX = 18, .0, .04; sc = bpy.context.scene; O = bpy.data.objects
 gone = [n for n in ('cam_S19', 'S19_baker1', 'S19_shopman', 'S19_sign_board') if n not in O]
 if gone: sys.exit('demo_bakery.py needs the finished S19-S20 Lisbon blend (journey J5, ez6d2b), this one has no ' + ', '.join(gone))
 cam = O['cam_S19']
@@ -20,7 +20,7 @@ for o in list(O):
         n = o.animation_data.action.fcurves[0].modifiers.new('NOISE'); n.scale = 5; n.strength = .5 * z; n.phase = zlib.crc32(o.name.encode()) % 97
 sc.frame_start, sc.frame_end = A, B - 1
 for m in list(sc.timeline_markers): sc.timeline_markers.remove(m)
-sc.camera = cam; sc['move_hold'] = json.dumps([['S19_shopman', '1', Z + 108, Z + 150]]); sc['arm_rest'] = json.dumps([['S19_shopman', 1, Z + 104, Z + 160, 'reach']]); sc['shots'] = json.dumps({'S19': [A, B - 1]})
+sc.camera = cam; sc['move_hold'] = json.dumps([['S19_shopman', '1', Z + 108, Z + 150]]); sc['arm_rest'] = json.dumps([['S19_shopman', 1, Z + 104, Z + 160, 'reach'], ['S19_shopman', 1, Z + 180, Z + 194, 'tosses the coin']]); sc['shots'] = json.dumps({'S19': [A, B - 1]})
 for q in ('gate_contacts', 'details'):
     if q in sc: del sc[q]
 # ---- the plan: one entry per action, words from the voice
@@ -35,10 +35,10 @@ P = {'chars': {'baker': dict(rig='S19_baker1', kind='baker1', dir=1, x=1.30, y=2
        tune={'who': dict(lean=[(-4, 0), (4, -11), (30, -6)], arm=[(5, ('at', .24, .60), 7)]), 'other': dict(head=[(9, 0), (15, -9), (24, -8), (31, 3)], face=[(9, 'look_up'), (24, 'annoyed')], arm=[(14, ('at', -.265, .30)), (22, ('at', -.265, .30)), (35, 'pocket', 10), (46, 'hang', 8)])}),
   dict(text='So the boss just takes a bite.', w=Z + 305, type='take', who='boss', other='baker', thing='loaf', why='he will not pay, so he bites it while the baker is busy being proud', joke='he bites it right off the baker\'s hand',
        tune={'who': dict(lean=[(-30, 2), (-14, 5), (-9, 4), (-4, -7), (1, BL), (8, BL), (15, -3)], hip=[(-9, 0), (-4, -.02), (1, BH), (8, BH), (15, 0)], head=[(-4, -5), (1, 4), (8, 4), (15, 0), (19, 5), (23, -2), (27, 5), (31, -2), (37, 4), (43, 0)], arm=[(-30, 'chest', 9), (-8, 'hang', 8), (24, 'belly', 11)],
-                              step=[(-31, .09), (-17, BX), (17, -.13)], face=[(-40, 'side_eye'), (-28, 'sly'), (-4, 'determined'), (0, 'shout_teeth|angry_teeth'), (3, 'closed_annoyed'), (16, 'smug'), (22, 'happy'), (28, 'smug'), (34, 'happy')]),
-             'other': dict(lean=[(-34, -7), (-22, -5), (5, -5), (9, -13), (24, -5)], head=[(-34, -8), (5, -8), (9, -10), (24, 0)], arm=[(-14, ('at', .30, .30), 20)], face=[(-36, 'quiet_pride'), (6, 'shock')])}),
+                              step=[(-31, .09), (-17, BX), (17, -.13)], face=[(-40, 'side_eye'), (-28, 'sly'), (-4, 'determined'), (0, 'shout_teeth|angry_teeth'), (6, 'closed_annoyed'), (16, 'smug'), (22, 'happy'), (28, 'smug'), (34, 'happy')]),
+             'other': dict(lean=[(-34, -7), (-22, -5), (5, -5), (9, -13), (24, -5)], head=[(-34, -8), (5, -8), (9, -10), (24, 0)], arm=[(-14, ('at', .25, .27), 20)], face=[(-36, 'quiet_pride'), (6, 'shock')])}),
   dict(text="And that's how he found out", w=Z + 349, type='realise', who='boss', other='baker', thing='loaf', why='it tastes odd, so he chews slower and looks at the loaf', joke='the baker turns the loaf round: mould',
-       tune={'who': dict(face=[(-4, 'deadpan'), (7, 'skeptical'), (24, 'look_down'), (41, 'stunned')], head=[(-4, 0), (4, 4), (10, 0), (24, 8), (38, 8), (44, -5)], lean=[(-2, 0), (24, 7), (38, 7), (45, -6)], arm=[(16, 'guard', 9), (40, 'chest', 6)]),
+       tune={'who': dict(face=[(-4, 'deadpan'), (7, 'skeptical'), (24, 'look_down'), (41, 'stunned')], head=[(-4, 0), (4, 4), (10, 0), (24, 8), (38, 8), (44, -5)], lean=[(-2, 0), (24, 11), (38, 11), (45, 7), (55, 6)], arm=[(16, 'guard', 9), (40, 'chest', 6)]),
              'other': dict(head=[(6, 0), (14, 9), (40, 9)], lean=[(6, -4), (16, 3)], arm=[(18, ('at', .29, .30), 12)], face=[(-10, 'annoyed'), (6, 'look_down'), (42, 'surprise')])}),
   dict(text='it was three weeks old.', w=Z + 408, type='hurt', who='boss', other='baker', thing='belly', why='he ate mould, so his stomach turns', joke='the baker turns the good side back to the front',
        tune={'who': dict(face=[(-1, 'wince_o'), (12, 'squeeze'), (22, 'wince_o'), (34, 'squeeze')], arm=[(3, 'mouth', 6), (22, 'belly', 8), (40, ('at', -.15, .06), 7)]), 'other': dict(lean=[(5, 0), (12, -7)], head=[(5, 9), (12, -6), (30, -6), (39, -9), (47, -3)], arm=[(22, 'guard', 10), (44, 'half', 8)], face=[(6, 'side_eye'), (16, 'whistle|innocent')])})]}
@@ -48,8 +48,8 @@ S = actline.perform(P, T, cam, A, B); S['boss'].show = [(Z + 70, B)]
 from bpy_extras.object_utils import world_to_camera_view
 V = lambda f, c, d, l: (Z + f, (c, -.34, 1.02), (c, 2.2, d), l)
 # a new view on each beat, fast pushes instead of cuts: loaf, both, coin, the no, the bite, both, the mould, both
-camkeys(cam, [V(1, 1.40, .98, 39), V(62, 1.40, 1.02, 43), V(66, 1.41, 1.02, 43), V(90, 1.68, .96, 31), V(158, 1.68, .97, 32), V(172, 1.68, 1.02, 41), V(214, 1.68, 1.02, 42), V(228, 1.66, 1.04, 36), V(268, 1.66, 1.04, 37), V(284, 1.66, 1.04, 38), V(298, 1.57, 1.07, 43), V(316, 1.56, 1.07, 43), V(328, 1.62, 1.02, 39), V(366, 1.62, 1.02, 40),
-              V(377, 1.65, 1.02, 43), V(400, 1.66, 1.02, 44), V(412, 1.67, .97, 35), V(462, 1.62, .96, 35)], A, B, put, curves)
+camkeys(cam, [V(1, 1.40, .98, 39), V(62, 1.40, 1.02, 43), V(66, 1.41, 1.02, 43), V(90, 1.68, .96, 31), V(158, 1.68, .97, 32), V(172, 1.68, 1.02, 41), V(214, 1.68, 1.02, 42), V(228, 1.66, 1.00, 32), V(268, 1.66, 1.00, 32), V(284, 1.66, 1.02, 36), V(298, 1.57, 1.07, 43), V(316, 1.56, 1.07, 43), V(328, 1.62, 1.02, 39), V(366, 1.62, 1.02, 40),
+              V(376, 1.65, 1.05, 50), V(402, 1.67, 1.05, 51), V(412, 1.69, .97, 34), V(462, 1.62, .96, 35)], A, B, put, curves)
 for s in S.values(): s.bake()
 # ---- the baker's hat: shown again, and it lags behind the head and hops (spring on the head's own movement)
 hp, hat = O['S19_baker1_hp'], O['S19_baker1_hat']; on = set(range(A, B)); W = {}
@@ -83,7 +83,8 @@ def loaf(bit, nu=300, nv=170, name='acd_bread%d'):
         la = bm.verts.layers.int.new('b'); bmesh.ops.create_uvsphere(bm, u_segments=nu, v_segments=nv, radius=1)
         for v in bm.verts:
             x, y, z = v.co; z = z if z > 0 else z * .55; v.co = (x * RX, y * RY, z * RZ)
-        bites = [Vector((RX + .012, -.045, .035)), Vector((RX + .004, -.03, -.03)), Vector((RX - .012, -.075, .0))]; R = .062
+        # through the whole end, so the bite is still there when the loaf turns round
+        bites = [Vector((RX + .012, -.045, .035)), Vector((RX + .004, -.03, -.03)), Vector((RX - .012, -.075, .0))]; bites += [Vector((b.x, -b.y, b.z)) for b in bites]; R = .062
         for f in bm.faces:
             c = f.calc_center_median(); f.smooth = True; f.material_index = 0
             for i, sx in enumerate((-.075, -.01, .055)):                       # three cuts in the crust, front and back
@@ -98,7 +99,7 @@ def loaf(bit, nu=300, nv=170, name='acd_bread%d'):
                 for b in bites:
                     d = v.co - b
                     if d.length < R:
-                        w = (Vector((-.02, .02, 0)) - b).normalized(); k = d.dot(w); v.co += w * (-k + math.sqrt(max(0, k * k - d.length_squared + R * R))); v[la] = 1
+                        w = (Vector((-.02, -math.copysign(.02, b.y), 0)) - b).normalized(); k = d.dot(w); v.co += w * (-k + math.sqrt(max(0, k * k - d.length_squared + R * R))); v[la] = 1
             for f in bm.faces:
                 if all(v[la] for v in f.verts): f.material_index = 1
     o = mesh(name % bit, [CR, CU, GR], fn); return o
@@ -113,8 +114,9 @@ for i, rng in ((0, (A, BITE)), (1, (BITE, B))):
 def coinf(bm): cyl(bm, .040, .012, Matrix.Rotation(math.pi / 2, 4, 'Z'), 40); cyl(bm, .029, .016, Matrix.Rotation(math.pi / 2, 4, 'Z'), 40)
 cn = mesh('acd_coin', [GO], coinf); q = outline(cn, .0035); C0, C1 = Z + 163, Z + 268
 for x in (cn, q): vis(x, (C0, C1))
+toss = lambda f: 4.9 * max(0, (f - Z - 182) * (Z + 192 - f)) / 900        # one flip in the air, true falling speed, back into the same fingers
 bh, br = O['S19_shopman_h31'], O['S19_shopman']
-follow(cn, C0, C1, lambda f: Matrix.Translation(bh.matrix_world.translation) @ br.matrix_world.to_3x3().to_4x4() @ Matrix.Translation((-.035, -.012, .042)) @ Matrix.Rotation(math.radians(track([(C0, 0), (Z + 182, 0), (Z + 192, 360)], f) + 8 * math.sin(f * .3)), 4, 'Z') @ Matrix.Scale(track([(C0, .08), (C0 + 5, 1.), (C1 - 6, 1.), (C1 - 1, .08)], f), 4))
+follow(cn, C0, C1, lambda f: Matrix.Translation(bh.matrix_world.translation) @ br.matrix_world.to_3x3().to_4x4() @ Matrix.Translation((-.035, -.012, .042 + toss(f))) @ Matrix.Rotation(math.radians(8 * math.sin(f * .3)), 4, 'Z') @ Matrix.Rotation(math.radians(track([(C0, 0), (Z + 182, 0), (Z + 192, 360)], f)), 4, 'X') @ Matrix.Scale(track([(C0, .08), (C0 + 5, 1.), (C1 - 6, 1.), (C1 - 1, .08)], f), 4))
 random.seed(4)                                                                 # crumbs burst from the bite and fall
 sc.frame_set(BITE); m = O['S19_shopman_hp'].matrix_world @ Vector((-.042, 0, .072)); e = O['acd_bread1'].matrix_world @ Vector((RX - .03, 0, .005)); print('BITE off by', [round(v, 3) for v in (m - e)])
 p0 = O['acd_bread1'].matrix_world @ Vector((RX - .02, -.09, .01))

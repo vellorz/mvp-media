@@ -410,3 +410,10 @@ The video, a note-by-note list (done / not done / does a script catch it), and e
 5. Fast zooms: 36.5 a minute in version 2, Rick's highest is 34.2.
 6. 2D people inside a tight 3D space (car, tram) is studied but not built.
 7. The open rows of MR/PIPELINE_LESSONS.md.
+
+### V10.7 Added Dec 23 from the final Lisbon round (lead)
+1. **Sense test, before any movement check and already in the plan.** One line per person, background people included: what they want here, why they move. No reason = no move. Then find the nearest Rick moment; crowds and lines follow mock-run-2026-12-19/motion/staging/LINES_AND_CROWDS.md. New details go through the same test: a detail that needs explaining is cut.
+2. **Every object action is written as steps before building** (key in, turn, bolt, back, out) and checked with stepcheck.
+3. **Two people must pass every scene on the same commit:** the gate thread and a fresh viewer who hasn't read the plan. Small props get one crop at full size before the pass.
+4. **Clothes that an action needs exist from the first scene** (sleeves.py), and marks stay the same from shot to shot.
+5. **Leg steps, in order:** hipsocket, standsocket, hem_clean last. Nobody hops or changes place on painted standing legs.

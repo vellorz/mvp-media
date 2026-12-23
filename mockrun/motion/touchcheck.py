@@ -9,7 +9,7 @@ Without a row:
   GLOVE    a round thing hardly bigger than the hand hides it for more than half a second: it reads as a hand of another colour
   IDLE     a tool made for the hand (pen, quill, spoon, fork, hammer, brush, bow, telescope ...) lies within reach of a person and nobody touches it in the whole shot
   KEYSTEPS a key, lock, gate or lid moves and the scene has no steps table (gate_steps): the order put in, turn, lock reacts, take out is unproven
-The hand's place is the middle of its painted fist. BESIDE leaves out things more than 45 hand widths wide.
+The hand's place is the middle of its painted fist. BESIDE leaves out things more than 45 hand widths wide, but not ropes. Balls of the hand's own ink colour are fists, not things.
 Waiver: touch_ok = [{"kind","a","why"}] (a = beginning of the person's or thing's name). Result line: TOUCHCHECK OK / FAIL / NOT RUN."""
 import bpy, sys, os, re, json, numpy as np
 from mathutils import Vector
@@ -22,7 +22,9 @@ SKIP = re.compile(r'(_SHW|cloud|smoke|puff|shadow|sky|glow|spark|steam|star|dust
 TOOL = re.compile(r'(^|_)(pen|quill|feather|spoon|fork|knife|hammer|brush|bow|spy|tele|saw|broom|baton)(\b|_|\.|$)', re.I); KEYS = re.compile(r'^(key|lock|padlock|gate|lid|bolt)(\b|_|\.|$)', re.I)
 T = sc.get('gate_touch'); T = kitrig.full(json.loads(T)) if isinstance(T, str) else []; W = [w for w in json.loads(sc.get('touch_ok', '[]')) if w.get('kind') and w.get('a') and w.get('why')]
 CON = R.events_in(); HELD = {}; F, tested = [], 0
-for e in CON: HELD.setdefault((e['char'] if not e['char'] in kitrig.ALIAS else kitrig.ALIAS[e['char']], re.sub('^h3', '', e['hand'])), []).append((e['grab'], e['release'], str(e.get('prop'))))
+for e in CON:
+    if 'hand' not in e or 'grab' not in e: continue
+    HELD.setdefault((e['char'] if not e['char'] in kitrig.ALIAS else kitrig.ALIAS[e['char']], re.sub('^h3', '', e['hand'])), []).append((e['grab'], e['release'], str(e.get('prop'))))
 for t in T:
     if t.get('kind') in ('grip', 'press'):
         for s in (('1', '-1') if t.get('part') in ('both', None) else (re.sub(r'^(h3|hand)\+?', '', t['part']),)): HELD.setdefault((t['who'], s), []).append((t['f0'], t['f1'], t['object']))
@@ -80,7 +82,7 @@ for S, (f0, f1) in R.shots().items():
     a, b = max(f0, sc.frame_start), min(f1, sc.frame_end + 1); C = R.chars(S); NM = tuple(c.name + '_' for c in C)
     THG = {}
     for o in sc.objects:
-        if o.type in ('MESH', 'CURVE') and not o.name.startswith(NM) and not SKIP.search(o.name) and not SKIP.search(top(o).name) and R.ever(o) and (moving(o) or TOOL.search(o.name) or TOOL.search(top(o).name) or any(t.get('object') and (o.name.startswith(t['object']) or top(o).name.startswith(t['object'])) for t in T)): THG.setdefault(top(o).name if o.parent else o.name, []).append(o)
+        if o.type in ('MESH', 'CURVE') and not o.name.startswith(NM) and top(o).name + '_' not in NM and not SKIP.search(o.name) and not SKIP.search(top(o).name) and R.ever(o) and not (o.material_slots and all(m.material and m.material.name.startswith('RK_ink') for m in o.material_slots)) and (moving(o) or TOOL.search(o.name) or TOOL.search(top(o).name) or any(t.get('object') and (o.name.startswith(t['object']) or top(o).name.startswith(t['object'])) for t in T)): THG.setdefault(top(o).name if o.parent else o.name, []).append(o)
     D, POS = {}, {}      # (person, side, thing) -> {frame: (distance in the picture in hand widths, depth gap, offset of the hand in the thing's nearest point, hidden)}
     seen_tool, touch_tool = {}, set()
     for f in range(a, b):
@@ -96,7 +98,7 @@ for S, (f0, f1) in R.shots().items():
                 h = O.get('%s_h3%s_hand' % (c.name, s)); arm = O.get('%s_n3%s' % (c.name, s))
                 if not h or not R.shown(h) or not arm or not R.shown(arm): continue
                 q = R.Card(h).points(5).mean(0); q = I[:3, :3] @ q + I[:3, 3]; r = R.headw(c) * abs(c.matrix_world.to_scale().x) * .105
-                if q[2] > -.05 or abs(q[0] / q[2]) * k0 > .30 or abs(q[1] / q[2]) * k0 > .53 or r / -q[2] * k0 < .004: continue
+                if q[2] > -.05 or abs(q[0] / q[2]) * k0 > .52 or abs(q[1] / q[2]) * k0 > .92 or r / -q[2] * k0 < .004: continue
                 tested += 1; m = q[:2] / -q[2]; u = r / -q[2]
                 for g, p in PP.items():
                     d = np.hypot(p[:, 0] - m[0], p[:, 1] - m[1]) / u; i = int(d.argmin())
@@ -120,7 +122,7 @@ for S, (f0, f1) in R.shots().items():
         for x, y in runs(on | nx, RUN):
             fr = [f for f in range(x, y + 1) if f in L]; off = np.array([L[f][2] for f in fr]); stay = np.median([np.ptp(off[i:i + RUN], axis=0).max() for i in range(0, max(1, len(off) - RUN + 1), 4)]) < .035; n = sum(f in on for f in fr); lab = sum(cov(f) or n and any(x <= f <= y for x, y, _ in HELD.get((c, s), [])) for f in fr) > .5 * len(fr)
             if not stay: continue
-            if n < .25 * len(fr) and np.median([L[f][3] for f in fr]) > 45: continue      # a balloon or a wall of bars next to a hand is no missed grip
+            if n < .25 * len(fr) and np.median([L[f][3] for f in fr]) > 45 and not all(o.type == 'CURVE' for o in THG[g]): continue      # a balloon or a wall of bars next to a hand is no missed grip
             if n < .25 * len(fr): add('BESIDE', c + ' ' + s, g, x, y, '%.1f hand widths away' % np.median([L[f][0] for f in fr])); BAD.add((c, g))
             elif not lab and g not in BAG and (c, g) not in BAD: BAG.add(g); add('NOROW', c + ' ' + s, g, x, y, 'touches it, not listed')
         gl = runs([f for f, v in L.items() if v[4] and 1.1 < v[3] < 5.2], 16)

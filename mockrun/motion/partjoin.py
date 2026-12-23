@@ -1,5 +1,5 @@
 """partjoin.py -- OUT.json : the parts of one thing touch each other (owner Dec 23 04:32Z: cannon wheels "partly not connected", the vehicle's wheels, the cat's head).
-Every thing put together under one empty is a chain of parts that must touch (gap under GAP of the thing's size, at least 6 mm). Loose lone pieces must touch something too.
+Every thing put together under one empty is a chain of parts that must touch (gap under GAP of the thing's size, at least 6 mm). Whole sets (over 9 m) are left out. Loose lone pieces must touch something too.
   LOOSE  part(s) of a thing that touch none of its other parts, with the gap in metres and as a share of the thing     AIR  a lone piece, or a whole thing, that never moves and has nothing within 4 cm
 Looked at on three frames of the time the thing is shown, only things in the picture and over MINPX of its width. Hanging things that are meant (stars, a wheel shown flying off) need a waiver:
 scene property join_ok = [{"a","why"}] (a: the thing's or part's name or beginning). Not judged: whether the wheel sits where an axle would be; parts that touch but look glued on. Result line: PARTJOIN OK / FAIL / NOT RUN."""
@@ -9,7 +9,7 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R
 kitrig.adopt(); sc = bpy.context.scene
-GAP, MINPX = .012, .012; SKIP = re.compile(r'(_SHW|cloud|smoke|puff|shadow|sky|glow|spark|steam|star|dust|flame|flare|sun|moon|rain|snow|seg|light|leaf|leaves|clump|grass|straw|confetti|ray|beam|panel|pane)', re.I)
+GAP, MINPX = .012, .012; SKIP = re.compile(r'(_SHW|cloud|smoke|puff|shadow|sky|glow|spark|steam|star|dust|flame|flare|sun|moon|rain|snow|seg|light|leaf|leaves|clump|grass|straw|confetti|ray|beam|panel|pane|smear|spots|decal)', re.I)
 OKS = [w for w in json.loads(sc.get('join_ok', '[]')) if w.get('a') and w.get('why')]; NM = tuple(c.name + '_' for S in R.shots() for c in R.chars(S)); F, tested = [], 0
 def top(o):
     while o.parent: o = o.parent
@@ -60,7 +60,7 @@ for S, (f0, f1) in R.shots().items():
             A, B = np.min([w['a'] for w in L], 0), np.max([w['b'] for w in L], 0); size = float(np.linalg.norm(B - A)); V = np.concatenate([w['P'] for w in L])
             if done.get(g, 0) >= 2 or not R.inframe(V, cam).any() or width(V, cam) < 4 * MINPX: continue
             done[g] = done.get(g, 0) + 1; tested += 1; tol = max(.006, GAP * min(size, 1.5))
-            if len(L) > 1 and len(L) < 400:
+            if len(L) > 1 and size < 9. and not g.startswith('SETROOT'):
                 left, comps = set(range(len(L))), []
                 while left:
                     q = [left.pop()]; c = set(q)

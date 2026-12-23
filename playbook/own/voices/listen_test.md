@@ -15,3 +15,4 @@ Casting: start from the scene (weather, face, gesture, mood), dry and close, no 
 - What failed: whispering or trembling ("horror"), gravel and shouting low ("brute"), deadpan ("flat"), an American accent close to the narrator ("he just raised his voice"). What passed: bright, punchy, one clear stereotype.
 - Second question: "You rejected a voice last week because it sounded like an evil man in a cave. Anything weird, cut off, dark, echoing or mismatched? Accept, yes or no? Score, worst thing."
 - One take can hold two different-sounding lines: test every line, not every character.
+- A short line can pass two listens by luck (9, 9, then 5). For the final pick, fix the bar first, then take three strict listens. If it is called deep or boomy, compare 120-300 Hz against 400-1250 Hz with an accepted line of the same voice and lower the excess with a low shelf.

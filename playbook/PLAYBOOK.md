@@ -21,7 +21,7 @@ Setup, once per machine: `playbook/getkit.sh` must end with **KIT READY**. Then 
 | V1 | Per quoted line: place, light, face, gesture, mood, then the stereotype | script + scene plan | no blank | LEAD |
 | V2 | 3 takes per character | `creative_design_voice`: the real line 5 times in different moods; "natural human comedy actor, bright, close microphone, dry, no echo" | | LEAD |
 | V3 | Fit into the narrator's slots, so mouths and captions stay right | `$P fitvoices.py CAST.json`, `$P castvo.py lines.json CAST.wav`; CAST.wav goes into the mix | FIT, CASTVO PASS | LEAD |
-| V4 | Listening test, each line in its scene with picture, music and effects, results in LISTEN.md | `listen_test.md`; rows: top of `castgate.py` | known bad voice rejected; every line 8+ on two separate listens | CHECKER |
+| V4 | Listening test, each line in its scene with picture, music and effects, results in LISTEN.md | `listen_test.md`; rows: top of `castgate.py` | known bad voice rejected; every line 8+ on two separate listens, a line of one or two words on three | CHECKER |
 | V5 | Still failing after 3 rounds | NARRATOR row in LISTEN.md | the narrator speaks that line | LEAD |
 
 ## B. Plan, before anything is built

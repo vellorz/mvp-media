@@ -152,8 +152,11 @@ for n, rows in D.items():
                     last = g + 6; W = range(f - 4, g + 5); body = max(np.ptp(np.stack([rows[k][p] for k in W]), axis=0).max() for p in ('head', 'chest', 'hip')) / rows[f]['hw']; U = np.stack([rows[k]['up'] for k in W]); tilt = math.degrees(math.acos(min(1, (U @ U.T).min())))
                     INFO.setdefault('arm_moves', []).append((n, s, f, round(float(body), 3), round(tilt, 1)))
                     if body < .05 and tilt < 2: bad('wholebody', 'ARMONLY', n + ' arm ' + s, range(f, g + 1), 'body %.2f HW, tilt %.1f deg' % (body, tilt))
+    # jointed legs are called 'walk' all the time: a walk is only the frames within 6 frames of a foot that moves, not the standing in between
+    moved = [f for f in vis if f + 1 in rows and rows[f]['legs'] == 'walk' == rows[f + 1]['legs'] and max(np.linalg.norm(np.array(p[2]) - np.array(q[2])) for p, q in zip(rows[f]['feet'], rows[f + 1]['feet'])) > .02 * rows[f]['hw']]
+    going = [f for f in vis if rows[f]['legs'] == 'walk' and any(abs(f - g) <= 6 for g in moved)]
     if 'armswing' in WANT:
-        for w in runs([f for f in vis if rows[f]['legs'] == 'walk']):
+        for w in runs(going):
             if len(w) < 3: continue
             if len(w) < 12 or np.linalg.norm(rows[w[-1]]['root'] - rows[w[0]]['root']) / rows[w[0]]['hw'] < .8: continue
             d = rows[w[-1]]['root'] - rows[w[0]]['root']; d[2] = 0; d /= np.linalg.norm(d); y = np.median([rows[f]['yaw'] for f in w]); far = ('1' if y > 0 else '-1') if 22 <= abs(y) <= 158 else None
@@ -166,7 +169,7 @@ for n, rows in D.items():
                 if amp < .25: bad('armswing', 'FLOATARM', n + ' arm ' + s, q, 'swing %.2f HW' % amp)
                 elif r_ > .2: bad('armswing', 'INPHASE', n + ' arm ' + s, q, 'corr with own leg %.2f' % r_)
     if 'walkbounce' in WANT:
-        for w in runs([f for f in vis if rows[f]['legs'] == 'walk']):
+        for w in runs(going):
             if len(w) < 3: continue
             hw = rows[w[0]]['hw']; x = np.array(w, float); S2 = np.array([[np.array(t[2]) for t in rows[f]['feet']] for f in w]); go = np.linalg.norm(np.diff(S2, axis=0), axis=2) > .02 * hw
             steps = sum(int(np.sum(~go[:-1, i] & go[1:, i])) for i in (0, 1)) + int(go[0].any())

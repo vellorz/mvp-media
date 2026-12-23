@@ -64,6 +64,11 @@ Clock (frames): **snap** in 3-6, hold 7, out 6; **say** in 6-8, hold 13, out 5; 
 - The boss takes space and moves less. The small one bends, waits, looks up.
 - Hands full: the thing makes the gesture. Hand on a person or fixed thing: arm spot `('w', fn)`.
 - Same row twice: change the thing or the body part, not only the timing.
+- **Seen first, then felt**: a face reacts only after its cause is visible in the picture, not when the word falls.
+- **Contact in plain sight**: a bite at the open mouth, a grab at the hand. A held thing never covers the eyes of the one who acts.
+- **From somewhere, to somewhere**: a small thing comes out of a pocket or from the table and goes back there.
+- **A new view on each beat**: no framing over 3 s. Close on the thing that decides the joke, wide for the answer.
+- **Words and picture agree**: no line the picture disproves, no half sign or cut-off word in view.
 - Lines and crowds: `$PB/own/LINES_AND_CROWDS.md`.
 
 ## 4. Commands
@@ -76,10 +81,11 @@ Clock (frames): **snap** in 3-6, hold 7, out 6; **say** in 6-8, hold 13, out 5; 
 | Rule | Caught by |
 |---|---|
 | change, why and thing per line; a job or a reason for everyone; answer after its cause; no row twice running; one joke; things stay with their holder | actline.py check |
-| nobody freezes over 24 frames, no arm moves alone or stays put over 48, steps not hops, elbows, leg openings, held things, nothing through a body | limbchecks.sh |
+| nobody freezes over 24 frames, no arm moves alone or stays put over 48, steps not hops, elbows, leg openings, held things, nothing through a body | limbchecks.sh (it also times the answers in the blend) |
 | every step of a job is there | stepcheck.py (STEPS table) |
 | "No sound, no plan: what does this person want and why do they move?" Every person. No sentence, or another one than the line = FAIL | viewer |
 | "Next to the nearest Rick moment, what would he not do here?" Who acts, where they face, how many at once = FAIL; small pose differences are notes | viewer |
 | the one who reacts looks at the cause; a thing from one shot is still there in the next | viewer |
+| the five bold rules of section 3 | viewer, first on stills of every contact, then on every 4th frame |
 
-Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all six pass.
+Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all seven pass.

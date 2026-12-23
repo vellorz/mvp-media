@@ -9,7 +9,7 @@
   release.py run ID [S01|PLACE|sample] -- COMMAND...     run a check (film checks: "sample" = on the sample, nothing = on the film) and keep its output; PASS only by the check's own words and exit code
   release.py look S01|PLACE|sample|film first|second --who NAME --frames 0-112 --verdict PASS|FAIL --proof CROPS.png --why "who wants what, and why each person moves" --rick "the Rick moment it is staged after, or INFERRED: ..." [--idea "the idea of its own", scenes only]
                                             PROOF = the enlarged crops you judged, saved, at least 700 pixels wide. A setting has no frames
-  release.py gaps sample|film GAPS.tsv      every fault anybody still sees or found in this file, one a line, tab separated: what and where <TAB> fixed|lesson <TAB> 3 or more words copied from the build step (PLAYBOOK 1-16 or ACTING.md) that makes the next video right <TAB> what catches it: a check's id, or 3 or more words from the pages. Nothing there yet = write it on the page first. A sample takes only fixed; lesson = found after the full-size render. Nothing found at all = the line NONE and who looked
+  release.py gaps sample|film GAPS.tsv      every fault anybody still sees or found in this file, one a line, tab separated: what and where <TAB> fixed|lesson <TAB> 3 or more words copied from the build step (PLAYBOOK 1-16, 25-27 or ACTING.md) that makes the next video right <TAB> what catches it: a check's id, or 3 or more words from the pages. Nothing there yet = write it on the page first. A sample takes only fixed; lesson = found after the full-size render. Nothing found at all = the line NONE and who looked
   release.py waive ID [S01] --line "the failing line" --who NAME --frames 12-40 --why "..."      by somebody who looked, never the builder
   release.py owner voice|sample|film "their own words" --at 2026-12-24T18:00Z [--fix S03,S07]      only what the owner wrote about THIS file.  --fix = scenes they want changed while approving the rest of the sample
   release.py gate voice|build|sample|render|deliver|post [S01 ...]      GO (exit 0) or REFUSED with every gap (exit 1)"""
@@ -19,7 +19,7 @@ L = 'RELEASE.json'; DOCS = ['place', 'unique', 'evidence', 'shown', 'script']; P
 VOICE = {'pace': (r'^PACE PASS', r'^PACE FAIL'), 'words': (r'', None), 'voicecheck': (r'^PASS', r'^FAIL'), 'narrator': (r'^NARRATORCHECK OK', r'^NARRATORCHECK FAIL')}
 PLAN = {'lines': (r'^ACTLINE OK, [1-9]', r'^ACTLINE FAIL'), 'plan_checks': (r'== plan check .*: PASS', r'== plan check .*: (FAIL|NOT RUN)'), 'links': (r'^LINKS OK', r'^LINKS (FAIL(?! \d+$)|NOT)'), 'zooms': (r'^CAMERA OK', r'^CAMERA (FAIL(?! \d+$)|NOT)'), 'view': (r'^VIEW OK', r'^VIEW (FAIL(?! \d+$)|NOT)'), 'camplan': (r'^camplan_check: PASS', r'FAIL$'), 'outfits': (r'^OUTFITS OK', r'^OUTFITS (FAIL(?! \d+$)|NOT)'), 'payoff': (r'^PAYOFFCHECK OK', r'^PAYOFFCHECK FAIL')}
 SET = {'setmatch': (r'^set of ([3-9]|\d\d)', r'^ *FAIL ')}
-WHOLE = {'facefilm': (r'^FACEFILM OK', r'^FACEFILM (FAIL|NOT)'), 'propbook': (r'^PROPBOOK OK', r'^PROPBOOK (FAIL|NOT)')}
+WHOLE = {'facefilm': (r'^FACEFILM OK', r'^FACEFILM (FAIL|NOT)'), 'propbook': (r'^PROPBOOK OK', r'^PROPBOOK (FAIL|NOT)'), 'campreview': (r'^CAMERA OK', r'^CAMERA (FAIL(?! \d+$)|NOT)')}
 KIT = {'arms': (r'^ARMS OK', r'^ARMS (FAIL(?! \d+$)|NOT)'), 'check': (r'^== ', r'^ +(JUMP|STRETCH|CUT|FACE|THROUGH|ZOOM)\b|FLOATING PROP|BAD IMAGE'), 'armface': (r'^done', r'^ARMFACE'), 'hopcheck': (r'^HOP .* OK [1-9]', r'^HOP .* (FAIL|OK 0)'), 'popcheck': (r'^POPS \S+ 0\b', r'^POPS \S+ [1-9]'), 'socketcheck': (r'^SOCKET .* OK [1-9]', r'^SOCKET .* (FAIL|OK 0)'), 'jump': (r'^JUMP \S+ 0\b', r'^JUMP \S+ [1-9]')}
 LIMB = {'limbchecks': (r'^LIMBCHECKS OK', r'^(?!LIMBCHECKS)[A-Z]+ +FAIL|^(PLANNEEDS|STEPCHECK|SEECHECK|LIMBCHECKS) +NOT RUN'), 'sceneview': (r'^SCENEVIEW OK', r'^SCENEVIEW (FAIL(?! \d+$)|NOT)'), 'setscan': (r'^SETSCAN OK', r'^(BALL|SHEET|FAR|COPLANAR) .*|^SETSCAN NOT')}
 FILM = {'hookgate': (r'', r'FAIL'), 'viewcheck': (r'"verdict": "PASS"', r'"verdict": "FAIL'), 'cutrate': (r'', r'FAIL|NOT RUN'), 'rickcam': (r'', r'FAIL'), 'audiogate': (r'^AUDIOGATE PASS', r'^AUDIOGATE FAIL'), 'premium': (r'^PREMIUM PASS', r'^PREMIUM FAIL'), 'castgate': (r'^CASTGATE PASS', r'^CASTGATE FAIL'), 'knockcheck': (r'^(PASS|NO KNOCKS)', r'^FAIL'), 'captions': (r'^CAPCHECK OK', r'^CAPCHECK (FAIL|NOT)'), 'camera': (r'^CAMERA OK', r'^CAMERA (FAIL(?! \d+$)|NOT)'), 'rickpace': (r'^RICKPACE OK', r'^ +FAIL '), 'props': (r'^PROPS OK', r'^PROPS (FAIL(?! \d+$)|NOT)'), 'setfilm': (r'^SETFILM OK', r'^SETFILM (FAIL(?! \d+$)|NOT)')}
@@ -44,8 +44,8 @@ def gaps(p, what='film'):
     H = os.path.dirname(os.path.abspath(__file__)); flat = lambda t: re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip()
     T = {x: open(os.path.join(H, x), encoding='utf-8').read() for x in ('PLAYBOOK.md', 'VIEWER.md', 'ACTING.md') if os.path.isfile(os.path.join(H, x))}
     if 'PLAYBOOK.md' not in T: return ['PLAYBOOK.md is not beside release.py, run getkit.sh']
-    cut = re.search(r'^\| 17 \|', T['PLAYBOOK.md'], re.M)
-    build = flat(T['PLAYBOOK.md'][:cut.start() if cut else None] + ' ' + T.get('ACTING.md', '')); page = flat(' '.join(T.values()))
+    steps = re.sub(r'^\| (17|18|19|20|21|22|23|24|28|29|30|31|32|33) \|.*$', '', T['PLAYBOOK.md'], flags=re.M)      # what is left says how to make it, not how to check it
+    build = flat(steps + ' ' + T.get('ACTING.md', '')); page = flat(' '.join(T.values()))
     said = lambda s, where: len(flat(s).split()) >= 3 and f' {flat(s)} ' in f' {where} '
     rows = [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip() and l[0] != '#']; bad = []
     if len(rows) == 1 and rows[0][0].strip().upper() == 'NONE': return [] if len(''.join(rows[0][1:]).strip()) > 2 else ['NONE needs who looked']
@@ -54,7 +54,7 @@ def gaps(p, what='film'):
         r = [x.strip() for x in r] + ['', '', '']; n = f'"{r[0][:70]}"'
         if r[1] not in ('fixed', 'lesson'): bad.append(n + ': fixed or lesson?')
         elif r[1] == 'lesson' and what == 'sample': bad.append(n + ': repair it, a sample goes out with no known fault')
-        elif not said(r[2], build): bad.append(n + ': no build step (1-16) or ACTING.md tells the builder how to do it right, write it there now')
+        elif not said(r[2], build): bad.append(n + ': no build or render step (1-16, 25-27) or ACTING.md tells the builder how to do it right, write it there now')
         elif r[3] not in ALL and not said(r[3], page): bad.append(n + ': no check or reviewer question catches it, add it now')
     return bad
 def die(m): sys.exit('REFUSED: ' + m)

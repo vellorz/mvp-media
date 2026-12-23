@@ -193,4 +193,4 @@ or is swapped on the join frame (`plan["fades"]` is for those). Plan keys: `trav
 
 ## Dec 23 2026: blurred swings refused, picture size
 - `swingcheck.py VIDEO`: refuses blurred sideways camera swings (whip pans). 7 of 7 Rick videos pass, the Lisbon film fails at its six. `camgate.py check VIDEO` runs it by itself, so `cameracheck.py film` does too.
-- `camgate.py` measures at 1080 wide; a file under 1080 can read up to 4.5 fast zooms a minute too high, says so and gets that much room.
+- `camgate.py` measures at 1080 wide. The fast-zoom count also moves with the OpenCV version (Rick 34: 36.0 on 5.1, 39.6 on 4.11), so its limit has 4.5 a minute of room. The playbook's `cameracheck.py` limits decide.

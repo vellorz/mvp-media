@@ -25,7 +25,7 @@ def fatcloud():
 @seg('p11b', CL, C3)
 def p11b(a, b):
     """first person through the telescope: a sliver of sun left, then one fat cloud rolls in, brakes and settles"""
-    africa(a, b, moon=[(a, -.42), (BL + 8, -.14, 'lin'), (b, -.10)]); P0 = Vector((0, 1.3, 1.5)); D = (SUNP - P0).normalized(); wob = lambda f: Vector((.010 * math.sin(f / 5.), 0, .008 * math.sin(f / 7. + 1))); cam = Cam(); cam.shot(a, b, [(f, tuple(P0), tuple(P0 + (D + wob(f)) * 10), 74) for f in range(a, b, 3)] + [(b, tuple(P0), tuple(P0 + D * 10), 74)])
+    africa(a, b, moon=[(a, -.42), (BL + 8, -.14, 'lin'), (b, -.10)]); P0 = Vector((0, 1.3, 1.5)); D = (SUNP - P0).normalized(); wob = lambda f: Vector((.010 * math.sin(f / 5.), 0, .008 * math.sin(f / 7. + 1))); LN = lambda f: 74 + 9 * sm((f - a - 14) / 24.) + 9 * sm((f - a - 40) / 18.); cam = Cam(); cam.shot(a, b, [(f, tuple(P0), tuple(P0 + (D + wob(f)) * 10), LN(f)) for f in range(a, b, 3)] + [(b, tuple(P0), tuple(P0 + D * 10), LN(b))])
     e = fatcloud()
     q = (SUNP - P0).to_track_quat('Y', 'Z').to_matrix().to_4x4(); C = P0 + (SUNP - P0) * .55; s0 = 5.0; on = BL
     def M(f):

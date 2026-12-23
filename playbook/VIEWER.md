@@ -6,7 +6,8 @@ Why it is this strict: on Dec 23 two films with about 40 faults passed 18 checks
 **1. Setting, before anything moves.** Full-size still beside 2-3 newest Rick frames of the same kind of place (`$PB/.bridge` branch claude/project-thread-08p9yu, reference/rick-new; private). Compare one by one: ground, walls, wood, plants, far background, food, main prop, clothes. Poorer in one = FAIL. Also look for: a smooth empty hill; another ground or wall than the same place has in its other scenes; clean even paving; flat blue water; flowers that are coloured lumps; a blank wall over most of the picture; grey nothing behind an open door or window; a material that reads as another one (wood as rust). Put all scenes of one place side by side: ground, walls and materials are the same. Good numbers don't replace the look.
 **2. Objects and people, a full-size crop of each.**
 - Prop: the second reviewer names every prop from its crop BEFORE reading the words. A wrong name = build it again. Right way up, all parts joined (wheels, heads), lettering readable and worth reading, frames not empty.
-- Hands: closed round the thing. "Beside it" = FAIL.
+- Hands: closed round the thing. "Beside it" = FAIL. Count the hands on every held prop.
+- Bodies: none ends in the air at a window, desk or edge. Soft things look soft: a dent or fold where they are held, no lumps.
 - Arms, both, in every pose: the curve goes away from the body or down. Bent inward, or both the same way = FAIL.
 - Chair, table, window, box, plants, water: look at the edge where they touch. Sunk in or passing through = FAIL. Sitting = ON the seat.
 - Shelf and background things too: pans have handles, books have spines, sacks are tied, dough has folds and flour, burnt spots are flat marks and not loose lumps.
@@ -30,12 +31,12 @@ A new version gets all three looks on every part, not only on changed frames. Mu
 | 8 | Does a small flying or falling prop strain, snap, arc, bounce, settle in view? | it drops stiffly or disappears |
 | 9 | Do arms bend outward and naturally, no two mirrored, none frozen over 1 s? | elbow flips, a hand moves in a straight line, arm glued to the chest |
 | 10 | Does the face fit the word, change as often as Rick's (about every 21 frames), and stay the same person? Side people too | one expression stays on for 2 seconds or more without a reason; a side person is frozen; moustache or features change; mouth shut on a spoken quote |
-| 11 | Do clothes, dirt and props carry on from the scene before? | they change without a cause; the same food, mark or street looks different in another scene |
+| 11 | Do clothes, dirt, props and people carry on from the scene before? The same crowd from the other side has the same people | they change without a cause; the same food, mark or street looks different in another scene |
 | 12 | Does the picture show what the words say at that word? | it contradicts them, or lands late |
 | 13 | Which idea of its own does this scene have? | you can't name it, or it was in the scene before or in an earlier video |
 | 14 | Why is each person there, how did he get there, is the reason still true now? A gag shown again has a new reason | he only stands beside the thing; the first joke is over |
 | 15 | Animals walk with all legs, vehicles have parts that work, windows show life, lettering adds something | a cat hops; a sign repeats the narrator |
-| 16 | Is each joke understood at phone size without explaining? | it can be read as a mistake (upside-down book) |
+| 16 | Is each joke understood at phone size without explaining? Is the main person clear of heads and props for the whole joke? | it can be read as a mistake (upside-down book) |
 | 17 | Sample and film: every join, sign, caption; is the ending funny and new? | cut inside one place; a blurred swing; the poster hangs in a place we used before; the payoff is cut short, or nothing at all moves in it; no quotation marks on a spoken line; caption on a face; poster cut or under 4 s; a head over its lettering, also while the camera arrives |
 
 ## Who catches what

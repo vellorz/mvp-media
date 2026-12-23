@@ -546,6 +546,8 @@ class Cam:
             if u <= 0: continue
             if not isinstance(to, str): e = u * u * (3 - 2 * u) if k == 1.0 else u * u; P, A, z = P.lerp(Vector(to[0]), e), A.lerp(Vector(to[1]), e), z + (to[2] - z) * e; continue
             e = u * u; d = P - A; L = d.length; rt = Vector((-d.y, d.x, 0)).normalized()
+            if '+' in to:      # 'in+right': toward the next place and past the one it leaves, the way Rick's flights go; counts as a travel in depth
+                to, sd = to.split('+'); v = rt * (.40 if sd == 'right' else -.40) * k * L * e; P, A = P + v * .5, A + v; d = P - A
             if to == 'in': P = A + d * (1 - .55 * k * e)
             elif to == 'out': P = A + d * (1 + 1.1 * k * e)
             else: v = {'up': Vector((0, 0, 1)), 'down': Vector((0, 0, -1)), 'left': -rt, 'right': rt}[to] * .55 * k * L * e; P, A = P + v * .5, A + v

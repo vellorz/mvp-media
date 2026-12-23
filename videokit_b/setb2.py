@@ -345,17 +345,24 @@ def coach():
     return C, B, WH, RR
 
 
+def squash(o, dent=(.02, 0, .0), depth=.075, sag=.10):
+    """a pillow somebody hugs: a deep dent under the arm, the ends droop, the outline gets uneven"""
+    me = o.data; W = max(abs(v.co.x) for v in me.vertices); D_ = max(abs(v.co.y) for v in me.vertices)
+    for v in me.vertices:
+        x, y, z = v.co; u = x / W; g = math.exp(-((z - dent[2] - .10 * u) / .055) ** 2) * math.exp(-(u / .75) ** 4)
+        v.co.y += (depth if y < 0 else 0) * g * min(1, abs(y) / (.35 * D_)); v.co.z += -sag * u * u + .022 * math.sin(7 * u + 1) * abs(z) / .2 + (.028 * (1 - g) * math.copysign(1, z) * abs(z) / .2); v.co.x *= 1 - .10 * g
+
+
 def plume(par, loc, s=1.0):
-    """horse's parade plume: three red ostrich feathers in a gold cup"""
-    e = empty('PLUME', loc, par); e.scale = (s,) * 3; m = [paint('plumer%d' % i, c, 'cloth', src='obj', light=(1, .34, .22)) for i, c in enumerate(((.66, .03, .04), (.80, .07, .05)))]; qm = mats.flat('quillr', (.95, .80, .62)); lathe([(0, -.02), (.030, -.02), (.034, .0), (.024, .03), (.040, .075), (.034, .075), (0, .05)], gilt(), par=e, seg=18, name='plumecup')
-    for n, (q, h) in enumerate(((-1, .20), (1, .20), (0, .30))):      # three ostrich feathers: a quill that bends over at the tip and dozens of fine soft barbs
-        C = [Vector((q * (.012 + .13 * u ** 1.7) + (.05 * u ** 4 if q == 0 else 0), -.012 * (q == 0), .06 + h * (u - .30 * u ** 5))) for u in [k / 40. for k in range(41)]]; tube(C[::4], .004, qm, e, 'quill')
-        for sd in (-1, 1):
-            for z in (0, 1):
-                bm = bmesh.new()
-                for k in range(1 + z, 41, 2):
-                    u = k / 40.; w = .050 * math.sin(math.pi * min(1, .22 + .72 * u)) ** .7 * (1 + .10 * math.sin(k * 2.3)) + .004; t = (C[k] - C[k - 1]).normalized(); nm = Vector((t.z, 0, -t.x)) * sd; p = C[k]; y = Vector((0, -.0008 * k - .001 * z, 0)); L_ = [p - t * .006, p + nm * w * .5 + t * .008, p + nm * w * .9 + t * .002, p + nm * w - t * .012, p + nm * w * .8 - t * .014, p + nm * w * .4 - t * .006, p - t * .012]; bm.faces.new([bm.verts.new(v + y) for v in L_])
-                obj('barb', bm, m[(z + n) % 2], par=e)
+    """a parade horse's plume: one tall ostrich feather in a gold cup that curls over at the tip, two short ones beside it; each feather is one soft leaf with a notched edge and a pale quill"""
+    e = empty('PLUME', loc, par); e.scale = (s,) * 3; m = [paint('plumer%d' % i, c, 'cloth', src='obj', light=(1, .34, .22)) for i, c in enumerate(((.62, .025, .035), (.80, .07, .05)))]; qm = mats.flat('quillr', (.95, .80, .62)); lathe([(0, -.02), (.030, -.02), (.034, .0), (.024, .03), (.040, .075), (.034, .075), (0, .05)], gilt(), par=e, seg=18, name='plumecup')
+    for n, (q, h, w0, cu) in enumerate(((-.05, .23, .050, .10), (.045, .20, .046, -.06), (0, .47, .072, .17))):
+        P = lambda u: Vector((q * u - cu * max(0, u - .45) ** 2 * 2.6, -.010 * n, .06 + h * (math.sin(min(1.32, u * 1.32) * math.pi / 2 * .93) if u < 1 else .9))); N = 34; L, R = [], []
+        for k in range(N + 1):
+            u = k / N; t = (P(min(1, u + .02)) - P(max(0, u - .02))).normalized(); nm = Vector((t.z, 0, -t.x)); w = w0 * math.sin(math.pi * (.10 + .86 * u)) ** .6 * (1 if k % 3 else .80); dn = t * (-.018 if k % 3 else .0); L.append(P(u) - nm * w + dn); R.append(P(u) + nm * w + dn)
+        bm = bmesh.new(); VL, VC, VR = [[bm.verts.new(p + Vector((0, y, 0))) for p in Q] for Q, y in ((L, 0), ([P(k / N) for k in range(N + 1)], -.016), (R, 0))]
+        for A_, B_ in ((VL, VC), (VC, VR)): [bm.faces.new((A_[k], B_[k], B_[k + 1], A_[k + 1])) for k in range(N)]
+        o = obj('feather', bm, m[n % 2], par=e, smooth=60); md = o.modifiers.new('S', 'SOLIDIFY'); md.thickness = .010; tube([P(k / 10.) + Vector((0, -.022, 0)) for k in range(10)], .0035, qm, e, 'quill')
     return e
 
 

@@ -23,6 +23,12 @@ def director(name='dir', body='pyj0', size=1.0, k=0):
     s = Actor(name, 'crowd6', body, size=size, seed='dir'); s.hat('nightcap_b' if k == 0 else 'nightcap_w', .50, .27, stiff=.12, damp=.80); return socks(s)
 
 
+def lift(o):
+    """the hugged pillow faces the shadow side of the corridor: give its own cloth copy a little light of its own, so it stays the same white and blue pillow as in the cell"""
+    m = o.data.materials[0].copy(); o.data.materials[0] = m; nt = m.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None); print('LIFT', [n.type for n in nt.nodes])
+    if b and b.inputs['Base Color'].links: nt.links.new(b.inputs['Base Color'].links[0].from_socket, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .42
+
+
 @seg('p11a', S[11], C1)
 def p11a(a, b):
     """middle of the night: the guard, eyes like saucers, pushes his pillow case onto the broom, lifts it and waves it: they give up; the prisoner conducts his own yelling"""
@@ -48,7 +54,7 @@ def p11b(a, b):
     g = Actor('gd', 'soldier', 'soldier'); g.set(x=[(f, X(f) + .33) for f in range(a, b)], y=[(a, .55)], yaw=[(a, 45)], face=[(a, 'determined'), (a + 34, 'effort')], lean=[(f, 15 + 4 * math.sin((f - a) * .52)) for f in range(a, b)], head=[(a, (0, -.01, -6))]); g.walk(a, b + 20, 6, 1); g.far = [(-1, a, b), (1, a, b)]; s = director(); s.set(x=[(f, X(f - 2) - .17) for f in range(a, b)], y=[(a, .62)], yaw=[(a, 45)], z=[(a, 0)], hip=[(a, -.10)], face=[(a, 'asleep'), (T.at(11, 'dragged') + 4, 'shock'), (T.at(11, 'man') + 4, 'annoyed'), (T.at(11, 'towns') if ('towns' in [w[0] for w in T.L[10]]) else T.at(11, 'music') - 2, 'worried')], lean=[(f, -17 + 5 * math.sin((f - a) * .52 - 1)) for f in range(a, b)], head=[(f, (-.01, 0, 5 * math.sin((f - a) * .52 - 2))) for f in range(a, b, 2)])
     s.legpose = [(f, f + 1, {1: ((.20, -.02, .32), (.36, -.02, .035 + .012 * abs(math.sin(f * .8))), (.55, 0, .75)), -1: ((.13, .02, .30), (.25, .02, .035 + .012 * abs(math.cos(f * .8))), (.55, 0, .75))}) for f in range(a, b)]; mid = lambda f: Vector((X(f) + .09, .55, .84 + .015 * math.sin((f - a) * .52)))
     g.arm = {-1: [(a, ('w', mid))], 1: [(a, ('at', .20, .10)), (a + 6, ('at', .24, .18))]}; s.arm = {1: [(a, ('w', mid))], -1: [(a, ('at', .07, .13))]}; s.far = [(1, a, b)]; g.bake(a, b, cam.pos); s.bake(a, b, cam.pos)
-    pl = setb2.pillow('pillow', w=.44, h=.36, d=.20, puff=.8, col=(.95, .92, .82)); hold(pl, a, b, lambda f: Matrix.Translation(s.HW[-1][f] + Vector((-.09, .03, .01))) @ Matrix.Rotation(.35 + .05 * math.sin((f - a) * .52), 4, 'Y') ); grip(s, -1, a, b, 'pillow', .20); dm = mats.flat('c_dust', (.60, .55, .50), .9)
+    pl = setb2.pillow('pillow', w=.44, h=.36, d=.20, puff=.8, col=(1.0, .99, .95), stripe=(.12, .28, .62)); lift(pl); hold(pl, a, b, lambda f: Matrix.Translation(s.HW[-1][f] + Vector((-.09, .03, .01))) @ Matrix.Rotation(.35 + .05 * math.sin((f - a) * .52), 4, 'Y') ); setb2.squash(pl); grip(s, -1, a, b, 'pillow', .20); dm = mats.flat('c_dust', (.60, .55, .50), .9)
     for i in range(12): f0 = a + 5 * i; d = ball3(.03, dm, seg=10); d.visible_shadow = False; hold(d, a, b, lambda f, f0=f0, i=i: Matrix.Translation((X(f0) - .06, .55 + .05 * (i % 3), .03 + .006 * max(0, f - f0))) @ Matrix.Scale(max(.001, .045 * math.sin(math.pi * min(1, max(0, f - f0) / 12.))), 4)); show(d, set(range(f0, min(b, f0 + 12))), a, b)
     cam.bake()
 

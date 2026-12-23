@@ -7,7 +7,7 @@ def p02(a, b):
     """the enemy camp at dawn: rifles snap up one after the other, the last man is late and knocks his neighbour's helmet"""
     siege(avoid=[(-2.3, 1.0, -1.2, 2.0)], path=.35, cityx=5.5, seed=3); up = T.at(1, 'shoot') - 8
     campfire((-1.75, 1.5, 0), .9); crate((.6, .4, .34), (2.15, 2.0, 0), .3); barrel((2.75, 2.3, 0))
-    cam = Cam().shot(a, b, [(a, (-1.5, -2.9, .60), (-.75, .8, .98), 34), (up, (-.2, -2.75, .62), (.05, .8, 1.0), 34), (b, (.35, -2.45, .66), (.30, .8, 1.06), 34)]); aimd = Vector((.62, 0, 1)).normalized()
+    cam = Cam().shot(a, b, [(a, (-.95, -3.1, .60), (-.45, .8, .98), 34), (up, (-.2, -2.75, .62), (.05, .8, 1.0), 34), (b, (.35, -2.45, .66), (.30, .8, 1.06), 34)]); aimd = Vector((.62, 0, 1)).normalized()
     for i, (n, h, bd, x, y, sz) in enumerate((('e1', 'crowd6', 'enemy', -.95, .95, 1.0), ('e2', 'shopman', 'enemy', -.45, .35, 1.06), ('e3', 'crowd4', 'enemy', .50, 1.0, .96), ('e4', 'boyL', 'enemy', .99, .40, .88))):
         t = up + i * 4 + (9 if i == 3 else 0); hit = up + 29; s = Actor(n, h, bd, size=sz); s.hat('spike', .50, .255)
         fc = [[(a, 'sleepy'), (t - 4, 'startle'), (t + 6, 'angry')], [(a, 'stern'), (t, 'angry_teeth')], [(a, 'look_up'), (t, 'determined'), (hit, 'squeeze'), (hit + 8, 'annoyed')], [(a, 'whistle'), (t - 9, 'panic'), (t + 2, 'effort' if False else 'determined'), (hit + 3, 'innocent')]][i]

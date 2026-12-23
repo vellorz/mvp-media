@@ -49,7 +49,7 @@ def p03b(a, b):
     c = carrotdome((0, .92, .80)); cam = Cam().shot(a, b, [(a, (.05, -1.75, 1.12), (0, .95, 1.10), 36), (b, (.0, -.85, 1.12), (0, .95, 1.06), 36)]); lick = T.at(2, 'food')
     for i, (n, h, bd, x, y, yw, fc, sz) in enumerate((('g1', 'soldier', 'soldier', -.47, 1.62, 45, [(a, 'stern'), (a + 9, 'side_eye'), (lick, 'tongue')], 1.0), ('g2', 'mum', 'mum', .56, 1.66, -45, [(a, 'starstruck'), (lick + 3, 'lick')], 1.02), ('g4', 'boyL', 'boyL', .10, 1.78, 0, [(a, 'hope'), (lick, 'sad')], .95))):
         s = Actor(n, h, bd, size=sz); s.set(x=[(a, x)], y=[(a, y)], yaw=[(a, yw)], face=fc, lean=[(a, 0), (a + 20, [6, -10, 2][i])], head=[(a, (0, 0, 0)), (a + 22, [(.02, -.02, 7), (-.02, -.03, -8), (0, .01, 0)][i])]); s.arm = {k: [(a, ('at', k * .16, .06))] for k in (1, -1)}
-        if i == 0: s.arm = {-1: [(a, ('at', -.10, .10))], 1: [(a, ('at', -.05, .36))]}; s.far = [(1, a, b)]
+        if i == 0: s.arm = {-1: [(a, ('at', -.215, .25))], 1: [(a, ('hip',))]}; s.far = [(1, a, b)]
         s.bake(a, b, cam.pos)
-        if i == 0: r = rifle(); hold(r, a, b, between(s, -1, 1, .42))
+        if i == 0: r = rifle(); hold(r, a, b, lambda f: Matrix.Translation(s.HW[-1][f] + Vector((0, -.03, 0))) @ Matrix.Rotation(math.radians(-4), 4, 'Y') @ Matrix.Translation((0, 0, -.55)))      # upright beside him, not in front of his face
     cam.bake()

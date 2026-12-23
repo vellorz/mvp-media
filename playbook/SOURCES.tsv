@@ -5,7 +5,7 @@ legs	media	claude/project-thread-htvdl7	mockrun/motion/legs	\.(py|md|json)$	pyca
 acting	media	claude/project-thread-htvdl7	mockrun/motion/acting	\.(py|md|json)$	pycache
 camfollow	media	claude/project-thread-nomqq7	camfollow	^camfollow/[^/]*\.(py|md)$|^camfollow/(rick7|rick35)/.*\.(json|csv)$|^camfollow/plan/camera_plan.json$	/out/
 rickaudio	media	claude/project-thread-uo0yy6	mockrun-2026-12-19/audio/rickaudio	\.(py|sh|md|json|npz)$	final_takes|example_
-videokit	media	claude/project-thread-b1ly67	videokit	\.(py|json|txt|md)$	/t[01]\.py$|j1_test
+videokit	media	claude/project-thread-b1ly67	videokit	\.(py|json|txt|md)$|cards/pics/passblank\.png$	/t[01]\.py$|j1_test
 videokit_b	media	claude/project-thread-b1ly67	videokit_b	\.(py|json|txt|md)$	NONE
 sound	media	claude/project-thread-b1ly67	videokit_sound	\.(py|sh)$	NONE
 lead	media	claude/project-thread-rnzi6r	mockrun-2026-12-19/lead	(IDEA_PASS\.md|SCRIPT_GATE\.md|wordsnap\.py|readgate\.py|plans_v2/SCENE_PLANS_v2\.md|plans_v3/FINAL_PLAN\.md)$	STORY_GATE/

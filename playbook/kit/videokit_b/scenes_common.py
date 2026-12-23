@@ -35,5 +35,5 @@ def openwin(e, pane, ww, hh, cx, y, zz):
         d = c.dimensions; 
         if c is not pane and ((d.x < .035 and d.z > hh * .8) or (d.z < .035 and d.x > ww * .9)): bpy.data.objects.remove(c)
     for q in (-1, 1):
-        l = empty('LEAF', (cx + q * ww / 2, y - .06, zz)); w = ww * .50; l.rotation_euler = (0, 0, q * math.radians(-138)); box((w, .012, hh - .02), gl, (q * w / 2, 0, .01), par=l, bev=0); [box((.03, .03, hh - .02), fr, (q * x, 0, .01), par=l, bev=0) for x in (.015, w - .015)]; [box((w, .03, .03), fr, (q * w / 2, 0, z), par=l, bev=0) for z in (.01, hh * .56, hh - .04)]
+        l = empty('LEAF', (cx + q * ww / 2, y - .06, zz)); w = ww * .50; l.rotation_euler = (0, 0, q * math.radians(-12)); box((w, .012, hh - .02), gl, (q * w / 2, 0, .01), par=l, bev=0); [box((.03, .03, hh - .02), fr, (q * x, 0, .01), par=l, bev=0) for x in (.015, w - .015)]; [box((w, .03, .03), fr, (q * w / 2, 0, z), par=l, bev=0) for z in (.01, hh * .56, hh - .04)]
     box((ww * .98, .15, .17), mats.flat('b_box', (.40, .16, .06), .8), (cx, y - .20, zz - .04)); [ball3(.036, mats.flat('b_fl%d' % (q % 3), ((.78, .06, .08), (.12, .34, .06), (.90, .50, .60))[q % 3], .8), (cx + (-.40 + .8 * q / 9.) * ww, y - .20, zz + .15 + .02 * (q % 2)), None, seg=8) for q in range(10)]

@@ -14,5 +14,5 @@ def p02(a, b):
         t = up + i * 4 + (9 if i == 3 else 0); hit = up + 29; s = Actor(n, h, bd, size=sz); s.hat('spike', .50, .255)
         fc = [[(a, 'sleepy'), (t - 4, 'startle'), (t + 6, 'angry')], [(a, 'stern'), (t, 'angry_teeth')], [(a, 'look_up'), (t, 'determined'), (hit, 'squeeze'), (hit + 8, 'annoyed')], [(a, 'whistle'), (t - 9, 'panic'), (t + 2, 'effort' if False else 'determined'), (hit + 3, 'innocent')]][i]
         s.set(x=[(a, x)], y=[(a, y)], yaw=[(a, 45)], face=fc, hip=[(t - 6, 0), (t - 1, -.07), (t + 5, 0, 'over')], lean=[(a, [-7, 0, -3, 3][i]), (t - 4, 6), (t + 5, -13, 'over'), (b, -9)], head=[(a, (0, -.02 if i == 0 else 0, 8 if i == 0 else 0)), (t - 3, (0, 0, 0)), (t + 5, (-.015, .0, -10))] + ([(hit, (0, 0, -8)), (hit + 2, (.02, -.035, 12), 'out'), (hit + 9, (0, 0, -6))] if i == 2 else []))
-        s.arm = {-1: [(a, ('at', .09, .15)), (t + 5, ('at', .10, .20), 9)], 1: [(a, ('at', .135, .34)), (t + 5, ('at', .245, .40), 9)]}; s.far = [(1, a, b)]; s.bake(a, b, cam.pos); r = rifle(); hold(r, a, b, between(s, -1, 1, .27))
+        s.arm = {-1: [(a, ('at', .22, .08)), (t + 5, ('at', .10, .20), 9)], 1: [(a, ('at', .25, .30)), (t + 5, ('at', .245, .40), 9)]}; s.far = [(1, a, b)]; s.bake(a, b, cam.pos); r = rifle(); hold(r, a, b, between(s, -1, 1, .27))
     cam.bake()

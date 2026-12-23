@@ -6,7 +6,8 @@ A0, C1_, A1 = T.line(11)[0] - 4, T.at(11, 'took') - 4, T.line(12)[0] - 4
 def napkin(s, a, b, on):
     """white napkin tucked under the chin"""
     m = mats.emit('vk_nap', (.93, .92, .90), 1.0); bm = bmesh.new(); bm.faces.new([bm.verts.new(p) for p in ((-.13, 0, .0), (0, 0, -.24), (.13, 0, .0), (0, 0, .03))]); o = obj('napkin', bm, m); noshadow(o); e = tube([(-.13, -.004, 0), (0, -.004, -.24), (.13, -.004, 0)], .008, flatmat('RK_ink', INK), name='napline', closed=True, order=2); noshadow(e)
-    for q in (o, e): hold(q, a, b, lambda f: s.M[f] @ Matrix.Translation((.02, -.035, .30))); show(q, on, a, b)
+    u_ = lambda f: min(1, (f - min(on)) / 5. + .2)      # shaken open, not there at once
+    for q in (o, e): hold(q, a, b, lambda f: s.M[f] @ Matrix.Translation((.02, -.035, .30)) @ Matrix.Diagonal((max(.12, u_(f)), 1, max(.12, u_(f)), 1))); show(q, on, a, b)
 
 
 def site(a, b):

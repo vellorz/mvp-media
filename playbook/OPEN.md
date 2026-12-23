@@ -9,5 +9,4 @@
 | 6 | Limits marked "by eye" in the scripts are not measured on Rick | a reviewer decides on doubt | checks thread |
 | 7 | Nobody on our side can hear a mix | numbers only, say so to the owner | |
 | 8 | TikTok and Instagram can't be searched without a login | the owner waives per video | owner |
-| 9 | The videokit draws no fist on a held prop: the hand ends behind it, and GRIPCHECK (HANDHID) rightly fails on every one | fix in rig.py: the holding hand's card nearer the lens than the prop; until then no scene with a held prop renders | builder of the balloon video |
-| 10 | On a walk in the videokit the arm swings together with its own leg (rig.py, 'hang': -.15 should be +.15) | reviewer looks at every walk | builder of the balloon video |
+| 9 | Long slanted props (rifle, p02) still hide the holding hand: hold() skips the hand when the prop's box reaches further forward than .12 | GRIPCHECK HANDHID catches it; `fist=.4` for that prop, then look | builder of the balloon video |

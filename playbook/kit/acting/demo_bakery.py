@@ -116,4 +116,4 @@ for o in list(O):                                                              #
     r = O.get(o.name.replace('_SHW.001', '').replace('_SHW', '')) if '_SHW' in o.name and o.type == 'CURVE' else None
     if r and r != o and r.name.startswith(('S19_baker1', 'S19_shopman')) and r.type == 'CURVE':
         o.data = r.data; fc = curves(r, 'hide_render', 1)[0]; perf.hide(o, {f for f in range(A, B) if fc.evaluate(f) < .5}, A, B)
-sc.frame_set(A); bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print('SAVED', OUT)
+P['objects'] = {'loaf': ['acd_bread0', 'acd_bread1'], 'coin': ['acd_coin']}; sc['gate_answers'] = json.dumps(actline.answers(P)); sc.frame_set(A); bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print('SAVED', OUT)

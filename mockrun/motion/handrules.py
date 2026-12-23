@@ -35,7 +35,7 @@ def main():
     def pts(o):
         """points spread evenly over a surface (a long pole has corners only at its ends)"""
         if o.name not in SP:
-            me = o.data; me.calc_loop_triangles(); V = np.array([v.co[:] for v in me.vertices]); T = np.array([t.vertices[:] for t in me.loop_triangles])
+            me = o.data if o.type == 'MESH' else bpy.data.meshes.new_from_object(o); me.calc_loop_triangles(); V = np.array([v.co[:] for v in me.vertices]); T = np.array([t.vertices[:] for t in me.loop_triangles])
             if len(T): A = V[T]; w = np.linalg.norm(np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]), axis=1) + 1e-12; g = np.random.default_rng(1); k = g.choice(len(T), 400, p=w / w.sum()); u = np.sort(g.random((400, 2)), axis=1); V = A[k, 0] * u[:, :1] + A[k, 1] * (u[:, 1:] - u[:, :1]) + A[k, 2] * (1 - u[:, 1:])
             SP[o.name] = V
         M = np.array(o.matrix_world); return SP[o.name] @ M[:3, :3].T + M[:3, 3]

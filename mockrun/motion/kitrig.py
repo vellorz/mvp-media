@@ -6,9 +6,22 @@ SHOT is the first shot of the scene property "shots", or else the file name up t
 import bpy, os, re, json
 ALIAS = {}      # e1 -> p02_e1
 def kit_people(): O = bpy.data.objects; return [o.name[:-5] for o in O if o.type == 'EMPTY' and o.name.endswith('_root') and all(O.get(o.name[:-5] + x) for x in ('_lean', '_hp', '_arm+1', '_arm-1', '_h+1', '_h-1'))]
+def kit_steps(sc):
+    """the kit writes gate_steps as a short list [{"kind": "key"|"drop", "key", "who", "steps": {name: frame}}]; in the open copy it becomes the table stepcheck.py and propfly.py read"""
+    t = sc.get('gate_steps'); L = json.loads(t) if isinstance(t, str) else None
+    if not isinstance(L, list): return
+    A, F = [], []
+    for x in L:
+        k, s = '^%s$' % re.escape(x['key']), x['steps']
+        if x['kind'] == 'key': hole = '^key(hole|slot)$'; A.append(dict(shot='', action='turn the key', f0=s['in_lock'] - 12, f1=s['out'] + 4, steps=[
+            dict(do='near', obj=k, at=hole, dist=.12, what='key in the lock'), dict(do='turn', obj=k, min=60, at_all=hole, all_dist=.12, what='it turns'),
+            dict(do='move', obj='^bolt$', min=.02, within=14, what='the bolt reacts'), dict(do='away', obj=k, at=hole, dist=.12, what='key out again')]))
+        if x['kind'] == 'drop': F.append(dict(shot='', prop=k, what='falling ' + x['key'].lower(), kind='drop', ends='rest', f0=s['slides_off'] - 4, f1=s['lies_still'])); A.append(dict(shot='', action='the keys fall', f0=s['slides_off'] - 2, f1=s['lands'] + 2, steps=[dict(do='move', obj=k, min=.4, what='they fall to the floor')]))
+    sc['gate_steps'] = json.dumps(dict(actions=A, flights=F, carried=['^GATE$']))
 def adopt():
     """rename the kit's people, once; returns {short name: full name}"""
     sc, O = bpy.context.scene, bpy.data.objects; P = kit_people()
+    kit_steps(sc)
     for o in O:      # swaying grass and smoke are worked out again on every frame (0.3 s each) and no check looks at them: off in the open copy
         for m in list(o.modifiers):
             if m.type == 'NODES' and m.node_group and re.match('rk_sway|FX_', m.node_group.name): o.modifiers.remove(m)

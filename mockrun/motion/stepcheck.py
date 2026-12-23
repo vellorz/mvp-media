@@ -136,10 +136,10 @@ def main():
                 X = [k for k in FR[1:] if min(d[k].get('d', 9.), d[k - 1].get('d', 9.)) <= .03 and 'along' in d[k] and 'along' in d[k - 1] and abs(d[k]['along'] - d[k - 1]['along']) > .004 and d[k - 1].get('slot', 0) > 20]
                 if X: fault('ACROSS', '%s, bit %.0f degrees off the slot' % (rr.spans(X), max(d[k - 1]['slot'] for k in X)))
             K = [k for k in range(w[0], min(w[1], FR[-1]) + 1)]; K = K if len(K) < 13 else [K[int(x)] for x in np.linspace(0, len(K) - 1, 12)]; z = []; COVER.clear()
-            for k in K: sc.frame_set(k); z.append(seen([o for o in s['O'] if o.type != 'EMPTY' and rr.shown(o)] or [o for o in s['O'][0].children_recursive if o.type == 'MESH' and rr.shown(o)], sc.camera))
+            for k in K: sc.frame_set(k); z.append(seen([o for o in s['O'] if o.type != 'EMPTY' and rr.shown(o)] or [o for o in s['O'][0].children_recursive if o.type in ('MESH', 'CURVE') and rr.shown(o)], sc.camera))
             if do == 'turn' and not s.get('unseen'):
                 only(None); hid = []
-                for k in K: sc.frame_set(k); hid.append(under([o for o in s['O'] if o.type != 'EMPTY' and rr.shown(o)] or [o for o in s['O'][0].children_recursive if o.type == 'MESH' and rr.shown(o)], sc.camera))
+                for k in K: sc.frame_set(k); hid.append(under([o for o in s['O'] if o.type != 'EMPTY' and rr.shown(o)] or [o for o in s['O'][0].children_recursive if o.type in ('MESH', 'CURVE') and rr.shown(o)], sc.camera))
                 only(COVERS | use); log.append(('NOTE cover', A['shot'], name, 'hands and bodies hide %.0f %% of it' % (100 * np.median(hid))))
                 if np.median(hid) > .4: fault('COVERED', 'f%d-%d, a hand or body hides %.0f %% of it while it turns' % (w + (100 * np.median(hid),)))
             sh = [x[0] for x in z]; xy = [x[1] for x in z if x[1] is not None]; size = max([float(np.ptp(x, axis=0).max()) for x in xy] or [0.]); shift = max([float(np.linalg.norm((x - x.mean(0)) - (xy[0] - xy[0].mean(0)), axis=1).max() + np.linalg.norm(x.mean(0) - xy[0].mean(0))) for x in xy if x.shape == xy[0].shape] or [0.])

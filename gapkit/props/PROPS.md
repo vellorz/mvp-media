@@ -11,7 +11,7 @@
 ## Rules
 1. **Second and third material that contrasts hard:** yellow box with black iron, white cup with yellow sleeve and black band, blue-grey post with rust and straw-coloured strap. Never brown on brown.
 2. **Show how it is held together:** bolts, straps, bands, hinges, stitching, a dark gap between boards. 3 of the same fastener or more.
-3. **Calm surfaces.** 79 % of Rick's props have no wear. The detail is in parts, not in dirt.
+3. **Calm surfaces.** 79 % of Rick's props have no wear. The detail is in parts, not in dirt. (Since Dec 23 the settings look, segment-zero-look/LOOK.md, adds wear to set props at the very end, with the owner's yes: build them clean, the look does the rest.)
 4. **It works:** crank, trigger, lid, wheel. The part that the story uses is the clearest one.
 5. **Small loose things** of the same trade lie round the big one: shells, bolts, chips, a tool.
 6. **New design for every story.** These are building pieces; never carry a finished prop over because it is there (owner, Dec 23). At least one prop per video is a joke in itself.

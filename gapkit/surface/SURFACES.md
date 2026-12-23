@@ -29,3 +29,7 @@ Tried on Beethoven p04b: 5 trees were 1.0 to 1.2 m up; after one call groundchec
 `python3.11 -I graincheck.py SCENE.blend OUT.json` (or through bpyrun.py), about 20 seconds a picture, no people, no blur. BARE: a wall, floor or other big thing where more than 60 % has no visible grain (Rick's plainest measured wall 52 %, middle one 12 %). COIN: a coin's face with less than 16 steps of lightness. CLOTH: more than 60 % of a garment is one even colour (INFERRED, the owner's wish). viewcheck PLAIN only asks whether a pattern exists.
 It fails the Lisbon kitchen wall (80 % bare), house front (85 %) and three plain coats in the queue; the parts on this page pass. Not proved on Lisbon's own coins: in that scene file they lie hidden.
 Smooth on purpose: scene property grain_ok with a reason.
+
+## With the realistic settings look (owner's yes, Dec 23 22:35Z; segment-zero-look/LOOK.md)
+These parts stay the way a set is built; `szlook.py` runs after them, last. Tried on a scene with a house front, sign, crate, coins, trees and grass from here: all kept their shape, words readable. Its material words are in our names (stone, claytile, plank, shut, copper). Soft backgrounds and wear on things of the SET are right with that look; people and their clothes stay as Rick draws them. Run graincheck.py before the look.
+Order: build, stand.settle_all, letter.fit, checks, look.

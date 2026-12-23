@@ -107,6 +107,9 @@ def main():
         if z.max() < .02: return False
         if z.min() < .02: return True
         x, y = q[:, 0] / z / V['kx'], q[:, 1] / z / V['ky']; return x.max() > -1 and x.min() < 1 and y.max() > -1 and y.min() < 1
+    def out_(P, V):
+        """share of points P (world) outside the picture"""
+        q = P @ V['Q'][:3, :3].T + V['Q'][:3, 3]; z = np.maximum(-q[:, 2], 1e-6); return float(((np.abs(q[:, 0] / z / V['kx']) > 1) | (np.abs(q[:, 1] / z / V['ky']) > 1) | (q[:, 2] > 0)).mean())
     def hid(P, V, L=None):
         """share of points P (world) that the set hides from the camera"""
         P = P[:: max(1, len(P) // 24)]; C = V['C']; lo, hi = np.minimum(P.min(0), C), np.maximum(P.max(0), C); B = [o for o in still if (SB[o.name][0] < hi).all() and (SB[o.name][1] > lo).all() and rr.shown(o) and rr.solid(o) and o.visible_camera]
@@ -184,6 +187,7 @@ def main():
                     if key[0] == 'thing' and any(np.pad(q, 4)[4 + dy:4 + dy + H, 4 + dx:4 + dx + W][m].any() and B['POV'].get(k, np.zeros(1)).sum() < .4 * q.sum() for k, q in A['POV'].items() for dy in (-4, 0, 4) for dx in (-4, 0, 4)): continue      # a hand of our own eyes brings it in, or takes it out
                     if key[0] == 'thing' and B['hats'] - A['hats'] and HEADGEAR.search(label[key[1]]): continue
                     if key[0] == 'thing' and hid(A['PT'][key[1]], A['V']) > .6: continue
+                    if key[0] == 'thing' and any(rr.shown(o) for o in G[key[1]]) and out_(A['PT'][key[1]], B['V']) > .5: continue      # the camera swings away from it, or onto it
                     if key[0] == 'limb' and key[2] in ('1', '-1') and any(q[0] == 'limb' and q[1] == key[1] for q in gone): continue
                     rec(kind, label[key[1]] if key[0] == 'thing' else 'arm ' + key[2], '' if key[0] == 'thing' else key[1], f, A['area'][key])
         # things in the hands, over faces, through people

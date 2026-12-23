@@ -4,7 +4,7 @@
 cd /home/user; p=$1; export SHOTS=$2 PYTHONDONTWRITEBYTECODE=1; J=/home/user/mvp-media/mockrun-assembly/journeys/J4; O4=${OUT:-/home/user/mt/j4}; B=${B:-$O4/chain_$p/out.blend}; CT=$O4/j4$p.contacts.json; PL=$J/camplan_j4$p.json; O=$O4/gates_$p
 mkdir -p $O; PY=/home/user/bpyenv/bin/python; MO=${MOW:-w/8no9kp_m3}/mockrun/motion; CF=w/8lsacm_c2/charfix; RP=w/40i0lc/rick-pop; H=mvp-media/mockrun-assembly; L=w/rnzi6r/mockrun-2026-12-19/lead; RUN="$PY $MO/bpyrun.py --"
 C=$L/plan/lisbon_cues_lead.json; W=$L/vo/take2_final.words.json; HJ="$3,$(cat $O4/chain_$p/mann_cues.json.spans)"; HJ=${HJ%,}; HJ=${HJ#,}
-g(){ n=$1; shift; "$@" > $O/$n.log 2>&1; echo "$n: $(grep -aE 'PASS|FAIL|OK|faults|flags|found|Error' $O/$n.log | tail -1 | cut -c1-230)"; }
+g(){ n=$1; shift; [[ " ${SKIP:-} " = *" $n "* ]] && return; "$@" > $O/$n.log 2>&1; echo "$n: $(grep -aE 'PASS|FAIL|OK|faults|flags|found|Error' $O/$n.log | tail -1 | cut -c1-230)"; }
 n=0; for c in $4; do n=$((n+1)); $RUN $B $J/charshard.py cut $O/s$n.blend $c > $O/cut$n.log 2>&1 & done
 $RUN $B $J/notray.py $O/notray.blend > $O/notray.log 2>&1 & wait
 JOBS=()

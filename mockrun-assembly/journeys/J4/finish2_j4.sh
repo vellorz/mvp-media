@@ -70,4 +70,5 @@ s fxclean $RUN $F $J/fxclean.py $F
 s hemclean $PY $J/hem_clean.py $F $T/hc.blend; [ -s $T/hc.blend ] && cp $T/hc.blend $F      # leg stubs painted into the coats (Q)
 s passlimit $RUN $F $J/passlimit.py $F
 s embed $RUN $F ${EMBED:?} $CT $J/camplan_j4$p.json
+s blisterdown $PY $J/blisterdown.py $F $T/bd.blend; [ -s $T/bd.blend ] && cp $T/bd.blend $F      # burn marks sit on the custard (Q, only visible at 1440)
 echo FINISH2_DONE

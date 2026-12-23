@@ -484,15 +484,18 @@ CONTACTS.append({'shot': 'S17', 'char': 'S12_boy', 'hand': 'h3-1', 'prop': tbb.n
 # ---- the line. One row per person: place, [(frame, yaw)], [(frame, face)]. Outfit and head come from queuecast.CAST (bl_queue.py) ----
 #   yaw < 0 looks to the door (screen left), > 0 down the street, 180 = his back to us. Only the first one looks at the monk (owner).
 # the line stands on the street: the cards face the camera, so a foot reaches up to .2 m towards the kerb (it starts at y 1.52). Nobody nearer than y 1.27 (owner Dec 22: legs clipped into the kerb)
+# Everybody wants a tart, so everybody looks to the door and nobody leaves the line or takes a step (owner Dec 23 00:24Z). Copied from Rick's own line, video 10 f1178-1208
+# (motion/staging/LINES_AND_CROWDS.md): one file on a gentle curve, all turned 3/4 to the front, feet planted, the same thing in every hand, fed-up faces, the camera glides along.
+# The first one stands on the doorstep of the open door; the line goes out the door, over the kerb and down the street.
 QUEUE = [
- ((0.90, 1.02), [(a17, -40)], [(a17, 'eager'), (1234, 'happy'), (1262, 'eager'), (1284, 'happy')]),
- ((1.68, 1.27), [(a17, 10), (1262, 10), (1268, -10)], [(a17, 'neutral'), (1220, 'hmm_curly'), (1232, 'blink'), (1235, 'neutral'), (1262, 'skeptical'), (1278, 'blink'), (1281, 'neutral')]),
- ((2.46, 1.27), [(a17, 15)], [(a17, 'look_up'), (1229, 'surprise'), (1242, 'look_up'), (1262, 'skeptical'), (1284, 'annoyed')]),
- ((3.24, 1.27), [(a17, 45)], [(a17, 'talk_D'), (1216, 'talk_o'), (1220, 'happy'), (1226, 'talk_D'), (1231, 'talk_teeth'), (1236, 'talk_o'), (1241, 'happy'), (1250, 'talk_D'), (1255, 'talk_o'), (1259, 'laugh'), (1276, 'talk_D'), (1281, 'talk_o'), (1286, 'happy')]),
- ((4.02, 1.05), [(a17, -45)], [(a17, 'content'), (1222, 'closed_O'), (1240, 'happy'), (1258, 'laugh_squeeze'), (1284, 'content')]),
- ((4.80, 1.05), [(a17, 15)], [(a17, 'look_down'), (1236, 'hmm_curly'), (1244, 'look_down'), (1270, 'annoyed'), (1282, 'look_down')]),
- ((5.70, 1.05), [(a17, 180)], [(a17, 'neutral')]),
- ((6.55, 1.27), [(a17, 60)], [(a17, 'neutral'), (1240, 'blink'), (1243, 'neutral')])]
+ ((0.86, 1.85), [(a17, -40)], [(a17, 'eager'), (1230, 'blink'), (1233, 'eager'), (1262, 'happy'), (1300, 'neutral')]),        # next in line: happy, coin ready
+ ((1.40, 1.92), [(a17, -20)], [(a17, 'neutral'), (1240, 'annoyed'), (1275, 'blink'), (1278, 'annoyed')]),                      # has waited long enough
+ ((1.75, 1.27), [(a17, -35)], [(a17, 'neutral'), (1262, 'side_eye'), (1288, 'skeptical')]),                                   # leans his head out to see how long it takes
+ ((2.40, 1.20), [(a17, -30)], [(a17, 'neutral'), (1264, 'look_down'), (1284, 'neutral')]),                                    # checks that his coin is still there
+ ((3.12, 1.10), [(a17, -45)], [(a17, 'neutral'), (1282, 'closed_O'), (1296, 'neutral')]),                                     # tired, yawns
+ ((3.90, 1.05), [(a17, -20)], [(a17, 'look_down'), (1290, 'neutral')]),                                                      # counts his coins
+ ((4.90, 1.05), [(a17, -35)], [(a17, 'skeptical'), (1270, 'blink'), (1273, 'skeptical')]),
+ ((6.55, 1.27), [(a17, -30)], [(a17, 'neutral'), (1240, 'blink'), (1243, 'neutral')])]
 KINDS = ['crowd1', 'crowd2', 'crowd3', 'crowd4', 'crowd5', 'crowd6', 'crowd1', 'crowd2']   # body cards; bl_queue.py swaps head and outfit
 for i, ((x, y), ys, fs) in enumerate(QUEUE):
     ch = add_char(f'S12_crowd{i + 1}', KINDS[i], 'S12', G(x, y), sorted({k for _, k in fs}) + ['back', 'blink'])
@@ -505,6 +508,20 @@ for k, (dx, dz) in enumerate(((-0.036, 0.036), (0.0, 0.044), (0.036, 0.036))):
     for c in list(c_.users_collection): c.objects.unlink(c_)
     col12.objects.link(c_); hold(c_, bpy.data.objects['S12_crowd6_h3-1'], (dx, -0.012, dz), (math.radians(70), 0, math.radians(20 * k - 20))); key_hide(c_, [(a17, b18)])
     CONTACTS.append({'shot': 'S17', 'char': 'S12_crowd6', 'hand': 'h3-1', 'prop': c_.name, 'grab': a17, 'release': b18 - 1, 'kind': 'hold'})
+# everybody holds the same thing, as in Rick's line: the coin for the tart
+for k, n in enumerate((1, 2, 3, 4, 5, 7), 3):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.034, depth=0.010); c_ = bpy.context.object; c_.name = f'J4_coin{k}'
+    c_.data.materials.append(mat('J4_gold', (0.90, 0.62, 0.12), 0.35))
+    for c in list(c_.users_collection): c.objects.unlink(c_)
+    col12.objects.link(c_); hold(c_, bpy.data.objects[f'S12_crowd{n}_h31'], (-0.014, -0.012, 0.050), (math.radians(80), 0, math.radians(-15))); key_hide(c_, [(a17, b18)])
+    CONTACTS.append({'shot': 'S17', 'char': f'S12_crowd{n}', 'hand': 'h31', 'prop': c_.name, 'grab': a17, 'release': b18 - 1, 'kind': 'hold'})
+# the right leaf of the shop door stands open, into the lit shop
+leaf = M('shop_doorR'); bpy.context.view_layer.update(); bb = [leaf.matrix_world @ Vector(c) for c in leaf.bound_box]; x0, x1, ly = min(v.x for v in bb), max(v.x for v in bb), leaf.matrix_world.translation.y
+hinge = bpy.data.objects.new('shop_doorR_hinge', None); leaf.users_collection[0].objects.link(hinge); hinge.location = (x1, ly, 0); bpy.context.view_layer.update()
+swing = [leaf] + [o for o in bpy.data.objects if o is not leaf and o.type == 'MESH' and o.name.split('.')[0] in ('door_panel', 'door_mould', 'shop_knocker', 'shop_pullR', 'shop_ring') and x0 - .01 <= o.matrix_world.translation.x <= x1 + .01 and abs(o.matrix_world.translation.y - ly) < .15]
+MW = {o: o.matrix_world.copy() for o in swing}
+for o in swing: o.parent = hinge; o.matrix_parent_inverse = hinge.matrix_world.inverted(); o.matrix_world = MW[o]
+hinge.rotation_euler.z = math.radians(-95); print('DOOR_OPEN', x0, x1, len(swing))
 qt = bpy.data.objects.new('queue_tracker', None); col12.objects.link(qt)
 for f, i in ((a17, 0), (a17 + 5, 0), (b17 - 5, 7), (b18, 7)): kloc(qt, f, G(*QUEUE[i][0]) + Vector((0, 0, 0.9)))
 

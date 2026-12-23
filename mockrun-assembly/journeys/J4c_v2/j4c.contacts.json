@@ -28,15 +28,6 @@
  },
  {
   "shot": "S17",
-  "char": "S12_boy",
-  "hand": "h3-1",
-  "prop": "J4_tart_boy_bitten",
-  "grab": 1211,
-  "release": 1356,
-  "kind": "hold"
- },
- {
-  "shot": "S17",
   "char": "S12_crowd6",
   "hand": "h3-1",
   "prop": "J4_coin0",
@@ -58,6 +49,60 @@
   "char": "S12_crowd6",
   "hand": "h3-1",
   "prop": "J4_coin2",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_crowd1",
+  "hand": "h31",
+  "prop": "J4_coin3",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_crowd2",
+  "hand": "h31",
+  "prop": "J4_coin4",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_crowd3",
+  "hand": "h31",
+  "prop": "J4_coin5",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_crowd4",
+  "hand": "h31",
+  "prop": "J4_coin6",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_crowd5",
+  "hand": "h31",
+  "prop": "J4_coin7",
+  "grab": 1211,
+  "release": 1356,
+  "kind": "hold"
+ },
+ {
+  "shot": "S17",
+  "char": "S12_crowd7",
+  "hand": "h31",
+  "prop": "J4_coin8",
   "grab": 1211,
   "release": 1356,
   "kind": "hold"

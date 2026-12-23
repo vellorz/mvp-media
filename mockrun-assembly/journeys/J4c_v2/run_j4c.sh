@@ -18,7 +18,7 @@ FACEDIR=$KIT/face2cards BODYDIR=$KIT/bodycards CARDPY=$PY s queue $RUN $D/chain/
 $PY - $D/stance.json <<'P'
 import json, sys; p = json.load(open(sys.argv[1]))
 p.update({'S12_monk': [[1211, ['tired', 'down', 'down']]], 'S12_shopman': [[1211, ['planted', 'hip', 'hip']]], 'S12_boy': [[1211, ['close', 'down', 'down']]]})
-for n, legs in zip(range(1, 9), ('hipshot', 'crossed', 'attention', 'easy', 'bowed', 'close', 'planted', 'plain')): p[f'S12_crowd{n}'][0][1][0] = legs
+for n, legs in zip(range(1, 9), ('easy', 'plain', 'attention', 'easy', 'bowed', 'plain', 'planted', 'plain')): p[f'S12_crowd{n}'][0][1][0] = legs
 json.dump(p, open(sys.argv[1], 'w'))
 P
 BODYDIRS=$KIT/bodycards:$CF/views19 s stance $RUN $D/q.blend $CF/bl_stance.py $D/st.blend $D/stance.json; fi
@@ -37,16 +37,16 @@ s foliage $PY $W/kqj95e/rick-foliage/foliage_pass.py $D/cl.blend $D/fo.blend    
 s light $RUN $D/fo.blend $J/lightpass.py $S/lightonchar_pass.py $D/li.blend
 s shadow $PY $S/shadowfix.py $D/li.blend $D/sh.blend
 CARDPY=$PY s coat $RUN $D/sh.blend $N/reoutfit.py $D/co.blend $CF $KIT/bodycards mustardcoat navy     # mustard coat + red waistcoat read as a hot dog
-s offstage $RUN $D/co.blend $J/offstage.py $D/of.blend S12_crowd8:1211:1357 S12_monk:1211:1357 S12_boy:1211:1357      # 8 stands exactly behind 7; monk and boy have no part here and stood before the board
+s offstage $RUN $D/co.blend $J/offstage.py $D/of.blend S12_crowd8:1211:1357 S12_boy:1211:1357      # 8 stands behind 7; the boy ran home with his family
 s pass $RUN $D/of.blend $J/passlimit.py $D/pa.blend
 W8=$W/8no9kp_new PY=$PY s lastfix bash $N/lastfix.sh $D/pa.blend $D/act.contacts.json $D/lf      # weight shifts, far arm, elbow jumps, mittens, cloth
-HL=$W/8no9kp_new/mockrun/motion; s steps $RUN $D/lf/h7.blend $N/steps.py $D/steps.blend      # jointed legs: real steps, bent knees
-s hat $PY $HL/bpyrun.py -- $D/steps.blend $HL/worn.py $D/worn.json --contacts $D/act.contacts.json --fix $D/hat.blend
-s details $RUN $D/hat.blend $N/details_v3.py $D/det.blend      # stepping out of the line, chalk
-s review $RUN $D/det.blend $N/reviewfix.py $D/final.blend      # door light, dusk pool, push-in on the count, S18 widens to the board
+s details $RUN $D/lf/h7.blend $N/details_v3.py $D/det.blend      # chalk, sacks
+s farline $RUN $D/det.blend $N/farline.py $D/far.blend      # places in the line, 14 more people down the street, monk inside at the end
+s review $RUN $D/far.blend $N/reviewfix.py $D/rev.blend      # door light, dusk pool, opening on monk and line, camera down the line, S18 widens to the board
+s sleeves $RUN $D/rev.blend $N/sleeves.py $D/final.blend --roll 1      # his rolled sleeves; the cloth is drawn towards the lens, so after the camera
 $RUN $D/final.blend $CF/bl_facedir.py x --check 2>&1 | grep -aE 'FACEDIR' | tail -1
-$PY - $D/act.contacts.json $D/final.contacts.json <<'P'      # monk and boy are off stage: their contacts go too
-import json, sys; json.dump([e for e in json.load(open(sys.argv[1])) if e['char'] not in ('S12_monk', 'S12_boy')], open(sys.argv[2], 'w'), indent=1)
+$PY - $D/act.contacts.json $D/final.contacts.json <<'P'      # the boy is off stage: his contacts go too
+import json, sys; json.dump([e for e in json.load(open(sys.argv[1])) if e['char'] != 'S12_boy'], open(sys.argv[2], 'w'), indent=1)
 P
 s embed $RUN $D/final.blend $W/bq/checks/embed_inputs.py $D/final.contacts.json $N/camplan_j4c.json; fi
 echo RUN_DONE

@@ -13,7 +13,7 @@ A face that changes mood on every phrase has no character. Rick's 30-frame chang
 ## Method for the plan
 1. **Give each lead one own face, written in the cast list, that IS the joke.** The cook stays bored through storm and pirates. The widow never blinks at the bell. The boss grins while he ruins people. Default if nothing better: half-closed lids, short shut mouth off centre.
 2. **At least half of the lead's time in that family.** Inside it, change something small every 25 to 35 frames: brow, look, blink, mouth, a sweat drop that slides down.
-3. **Leave it 4 to 7 times a film, on the word that turns the story** ("dead", "nobody", "worse"), for 15 to 45 frames, then go back.
+3. **Leave it a handful of times a film (INFERRED: 4 to 7), on the word that turns the story** ("dead", "nobody", "worse"), for 15 to 45 frames, then go back.
 4. **Hold on purpose:** when everyone panics and the lead does not care, keep the same face for 5 to 8 captions with a blink in between. Sign it `face_ok` with that reason.
 5. **Opposites in one picture:** lead flat, the others wide-eyed. Round white eyes are rare, about 1 face in 8 (eye), so they still shock.
 6. **Open mouths belong to whoever speaks or screams.** In a quoted line the mouth changes on every caption. While the narrator talks, mouths stay shut.
@@ -30,9 +30,9 @@ Kinds seen, one or two each, so pick a different one every time:
 | Too late, new proof | the thing everybody hit is gone, somebody hits the leftover |
 | Loser who never finds out | officer fumes, steam from the ears |
 | New habit | the careless driver now sits as straight as a pole |
-Shared by all 7: it happens in the story's own place, the last line gives NEW information, a big face or a big event fills the last picture, the camera still moves in the last 2 seconds in 6 of 7.
+Shared by all 7: it happens in the story's own place, the last line gives NEW information, a big face or a big event fills the last picture, the camera still travels in the last 2 seconds (busiest 10 frames move or zoom 8 to 70 % of the width in 7 of 7; balloon and Beethoven 1) and settles for about the last 20 frames.
 **For our poster:** hang it in the story's own place, whole and readable while the last line is spoken, and let the joke happen in front of it on the last word. Balloon and Beethoven both end on the same beige wall, same two lamps, small people under a poster: never build that picture again.
 
 ## Checks
 - `python3.11 -I ownface.py FOLDER_OF_BLENDS` before the sample: lead under 35 % in one family, or over 14 faces, fails. Fails on balloon and Beethoven. Reads videokit people only.
-- `python3 -I endcheck.py FILM.mp4` on sample and final: over 26 frames after the last caption fails. OK on 7 of 7 Rick films, fails on our three.
+- `python3 -I endcheck.py FILM.mp4` on sample and final: over 26 frames after the last caption, or a camera that stands still for the last 2 seconds, fails. OK on 7 of 7 Rick films, fails on our three.

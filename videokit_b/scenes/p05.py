@@ -49,9 +49,9 @@ def family(a, b, cam, see=None, faces=None):
 @seg('p06a', S6, T.at(6, 'to') + 2)
 def p06a(a, b):
     """from the street: a tall warm window with a whole family at dinner; he shuffles up, plants both hands and presses his face on the glass, slides along to see the roast better; the camera goes past him through the window"""
-    nightsky(); dinnerwall(); rk.grade(.90, 1.05, .40); fa, ag = T.at(6, 'face'), T.at(6, 'against'); pr = fa - 1; mv = ag + 6; x1, x2, y0 = -.40, -.28, -.46; cam = Cam().shot(a, b, [(a, (.40, -2.95, 1.28), (-.30, 1.6, 1.08), 33), (mv, (.46, -2.45, 1.27), (-.86, 1.7, 1.10), 32), (b, (.52, -1.98, 1.25), (-1.12, 2.2, 1.04), 31)]); family(a, b, cam)
+    nightsky(); dinnerwall(); rk.grade(.90, 1.05, .40); fa, ag = T.at(6, 'face'), T.at(6, 'against'); pr = fa - 1; mv = ag + 6; x1, x2, y0 = -.40, -.28, -.57; cam = Cam().shot(a, b, [(a, (.40, -2.95, 1.28), (-.30, 1.6, 1.08), 33), (mv, (.46, -2.45, 1.27), (-.86, 1.7, 1.10), 32), (b, (.52, -1.98, 1.25), (-1.12, 2.2, 1.04), 31)]); family(a, b, cam)
     s = beet(back=[(a, b)]); s.set(x=[(a, x1 - .75), (pr - 7, x1, 'lin'), (mv - 2, x1), (mv + 8, x2, 'lin')], y=[(a, y0 - .30), (pr - 7, y0 - .10), (pr + 3, y0, 'in'), (mv - 3, y0)], yaw=[(a, 180)], hip=[(a, 0), (pr, -.03), (pr + 4, .03, 'out')], lean=[(a, 5), (pr - 7, 3), (pr + 4, -4), (mv + 2, 6), (mv + 10, -3)], head=[(a, (0, 0, 0)), (pr, (0, -.01, -3)), (pr + 4, (0, .02, 4), 'out'), (mv + 10, (0, .02, -6))]); s.walk(a, pr - 7, 6, 1); s.walk(mv - 2, mv + 8, 5, 1)
-    HG = lambda k: ('r', lambda f: Vector((track(s.T['x'], f) + k * .29, -.285, 1.10 + .02 * k))); s.arm = {k: [(a, ('hang',)), (pr + 1, HG(k), 7), (b, HG(k))] for k in (1, -1)}; s.behind = [(a, b)]; s.bake(a, b, cam.pos)
+    HG = lambda k: ('r', lambda f: Vector((track(s.T['x'], f) + k * .29, -.285, (1.10, 1.27)[k == 1]))); s.arm = {k: [(a, ('hang',)), (pr + 1, HG(k), 7), (b, HG(k))] for k in (1, -1)}; s.behind = [(a, b)]; s.bake(a, b, cam.pos)
     for i in range(3): d = duck(None); m = .9 if i == 0 else .66; waddle(d, a, b, lambda f, i=i: (x1 - 1.05 + .013 * (f - a) - .30 * i, -.95, 0), 6, 2 * i); [setattr(c, 'scale', [q * m for q in c.scale]) or setattr(c, 'location', c.location * m) for c in d.children]
     cam.bake()
 

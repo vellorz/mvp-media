@@ -438,7 +438,7 @@ def fists(o, M, G, far=.12):
             if near: seen += 1; D[f] = max(near); wide += sum(v is not None for v in ring_) >= 7
         if seen < 3 or (wide > .5 * seen and not force): continue
         K = s.__dict__.setdefault('fk', {}).setdefault(k, {}); Fs = sorted(f for f in F if f in s.M)
-        E = {f: max([0.] + [D[g] for g in range(f - 6, f + 7) if g in D]) + .03 * s.size for f in Fs}      # .03 = the arm's own thickness
+        E = {f: max([0.] + [D[g] for g in range(f - 6, f + 7) if g in D]) + .045 * s.size for f in Fs}      # .045 = the arm's own thickness and a thicker end of the prop
         for f in Fs:
             if f not in D and not any(g in D for g in range(f - 6, f + 7)): E[f] = 0.
         E = {f: sum(E.get(f + q, E[f]) for q in range(-2, 3)) / 5. for f in Fs}
@@ -450,10 +450,10 @@ def forward(s, k, K):
     """bring the hand card and the forearm toward the lens by K[f] metres; the shoulder stays where it is"""
     T_ = range(s.a, s.b); keyxyz(s.hcard[k], 'location', {f: (0, -.002 - K.get(f, 0.) / s.size, .148) for f in T_})
     fc = bpy.data.objects[f'{s.n}_arm{k:+d}'].data.animation_data.action.fcurves; base = s.__dict__.setdefault('armbase', {})
-    n = 4; w = (0., .55, 1., 1.)
+    n = 4; w = (0., 1., 1., 1.); wf = (0., 0., 0., 1.); farf = {f for q, x, y in getattr(s, 'far', []) if q == k for f in range(x, y)}      # near arm: all of it passes the prop on the lens side; far arm: only the wrist comes round the edge, nothing in front of the coat
     if k not in base: base[k] = {(j, c): {f: fc.find(f'splines[0].points[{j}].co', index=c).evaluate(f) for f in T_} for j in range(n) for c in range(3)}
     for j in range(1, n):
-        for c in range(3): put(fc.find(f'splines[0].points[{j}].co', index=c), {f: v - K.get(f, 0.) * w[j] * (s.M[f].to_3x3() @ Vector((0, 1, 0))).normalized()[c] for f, v in base[k][j, c].items()})
+        for c in range(3): put(fc.find(f'splines[0].points[{j}].co', index=c), {f: v - K.get(f, 0.) * (wf if f in farf else w)[j] * (s.M[f].to_3x3() @ Vector((0, 1, 0))).normalized()[c] for f, v in base[k][j, c].items()})
 
 
 def hold(o, a, b, fn, fist=True):

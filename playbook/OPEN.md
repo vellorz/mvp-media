@@ -9,4 +9,3 @@
 | 6 | Limits marked "by eye" in the scripts are not measured on Rick | a reviewer decides on doubt | checks thread |
 | 7 | Nobody on our side can hear a mix | numbers only, say so to the owner | |
 | 8 | TikTok and Instagram can't be searched without a login | the owner waives per video | owner |
-| 9 | Hands now grip in front of held props. On the raised rifle (p02 f165) the forearm goes behind the butt and comes out again as a dark wedge | ARMLAYER and close crops catch it | builder of the balloon video |

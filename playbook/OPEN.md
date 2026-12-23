@@ -9,4 +9,4 @@
 | 6 | Limits marked "by eye" in the scripts are not measured on Rick | a reviewer decides on doubt | checks thread |
 | 7 | Nobody on our side can hear a mix | numbers only, say so to the owner | |
 | 8 | TikTok and Instagram can't be searched without a login | the owner waives per video | owner |
-| 9 | Long slanted props (rifle, p02) still hide the holding hand: hold() skips the hand when the prop's box reaches further forward than .12 | GRIPCHECK HANDHID catches it; `fist=.4` for that prop, then look | builder of the balloon video |
+| 9 | Rifles (p02) still hide the holding hands: hold() measures the whole prop's box 1.6-1.7 in front of the hand, over its limit of .12, and moves nothing | GRIPCHECK HANDHID catches it on any prop; no render until it is quiet or signed | builder of the balloon video |

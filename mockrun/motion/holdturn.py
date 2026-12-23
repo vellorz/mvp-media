@@ -7,7 +7,7 @@ A gun (RIFLE, MUSKET, GUN, PISTOL) from 12 frames before its first shot (flash o
   STOCK   the butt is not at the shoulder (more than .45 head widths away)
 A telescope:
   PUSH    it gets longer or shorter for 4 frames or more without a hand on each half (a quarter of its length apart)
-INFERRED: Rick shows no such firing stance; the four rules are the usual way to hold a rifle. Contacts written into the blend win. Waiver: turn_ok = [{"kind","who","what","why","crop"}]. Result line: HOLDTURN OK / FAIL / NOT RUN."""
+INFERRED: Rick shows no such firing stance; the four rules are the usual way to hold a rifle. Contacts written into the blend win. Everything held but not measured is listed as NOTE with the reason; the eye has to judge those. Waiver: turn_ok = [{"kind","who","what","why","crop"}]. Result line: HOLDTURN OK / FAIL / NOT RUN."""
 import bpy, sys, os, re, json, numpy as np
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects; TURN, SHARE, WIN =
 LEVEL = re.compile(r'(candle|lamp|lantern|cup|mug|glass|beer|bottle|plate|tray|bucket|basket|sign|note|paper|page|book|pic_|umbrella|watch|rope|line|guy|key)', re.I); GUN = re.compile(r'^(RIFLE|MUSKET|GUN|PISTOL)', re.I); TEL = re.compile(r'^(TB|TELE|SPY|scope)', re.I); SHOT = re.compile(r'^(flash|smoke|muzzle)', re.I)
 a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]; EV = R.events_in() or R.events(a[a.index('--contacts') + 1] if '--contacts' in a else None)
 T = sc.get('gate_touch'); T = kitrig.full(json.loads(T)) if isinstance(T, str) else []; OKS = [w for w in json.loads(sc.get('turn_ok', '[]')) if all(w.get(k) for k in ('kind', 'who', 'what', 'why'))]
-F, tested = [], 0
+F, tested, LEFT = [], 0, {}      # LEFT: held, but not measured, and why
 def top(o):
     while o.parent: o = o.parent
     return o
@@ -61,13 +61,19 @@ def carried():
                     if (t.matrix_world.translation - p).length < .5: P.setdefault((c, s, n), {})[f] = (np.array(q), np.array(p))
     for k, L in P.items():
         fr = [f for f in L if all(f + i in L for i in range(12)) and np.ptp([L[f + i][0] for i in range(12)], axis=0).max() < .05 and np.ptp([L[f + i][1] for i in range(12)], axis=0).max() > .03]
+        near = [f for f in L if all(f + i in L for i in range(12)) and np.ptp([L[f + i][0] for i in range(12)], axis=0).max() < .05]
+        if near and not fr and min(np.linalg.norm(L[f][0]) for f in near) < .25: LEFT[k] = 'the hand keeps still'
         if fr and min(np.linalg.norm(L[f][0]) for f in fr) < .25: ROW.setdefault(k, set()).update(f + i for f in fr for i in range(12))
 carried()
+for o in sc.objects:
+    if re.match(r'pov_hand', o.name) and R.ever(o): LEFT['first person', o.name[8:], 'whatever it holds'] = 'hands seen from inside are not measured'
 lev = {t['object'] for t in T if t.get('level')}
 for (c, s, prop), fr in ROW.items():
     o = body(prop)
-    if not o or c not in O or LEVEL.search(prop) or prop in lev or GUN.search(prop) or any(k[2] == prop and k[:2] != (c, s) for k in ROW): continue
+    why = 'not found in the blend' if not o or c not in O else 'a gun, measured only when aimed' if GUN.search(prop) else 'gate_touch says level' if prop in lev else 'this kind may stay level' if LEVEL.search(prop) else 'held by two hands' if any(k[2] == prop and k[:2] != (c, s) for k in ROW) else ''
+    if why: LEFT[c, s, prop] = why; continue
     fr = sorted(f for f in fr if sc.frame_start <= f <= sc.frame_end); P = {f: pose(c, s, o, f) for f in fr}; P = {f: p for f, p in P.items() if p}; tested += len(P); bad = {}
+    if not P: LEFT[c, s, prop] = 'its arm is never in sight'
     for f in P:
         for g in range(f + 3, f + WIN + 1):
             if g not in P: break
@@ -99,6 +105,7 @@ for S, (f0, f1) in R.shots().items():
             if e is None: return False
             v = Vector(e[1] - e[0]); return abs(v.z) < .57 * v.length and any((Vector(R.Card(h).points(5).mean(0)) - Vector((e[0] + e[1]) / 2)).length < .6 * v.length for c in CH for s in ('1', '-1') for h in [O.get('%s_h3%s_hand' % (c.name, s))] if h and R.shown(h))
         AIM = range(max(f0, first - 12), min(f1, first + 7)) if first is not None else [f for f in range(max(f0, sc.frame_start), min(f1, sc.frame_end + 1)) if level(f)]
+        if len(AIM): LEFT = {k: w for k, w in LEFT.items() if k[2] != g}      # aimed, so measured below
         for f in AIM:
             sc.frame_set(f); e = ends(); dg = bpy.context.evaluated_depsgraph_get(); I = np.array(sc.camera.matrix_world.normalized().inverted())
             if e is None: continue
@@ -139,7 +146,8 @@ for S, (f0, f1) in R.shots().items():
                 ok |= len(on) == 2 and abs(on[0] - on[1]) > .25
             if not ok: bad.append(f)
         if len(bad) >= 4: add('PUSH', S, g, bad, 'it gets longer or shorter without a hand on each half')
-F.sort(key=lambda x: (x['kind'], x['who'])); R.finish('HOLDTURN', F, tested, '%d looks at held things, %d faults' % (tested, len(F)))
+F.sort(key=lambda x: (x['kind'], x['who'])); R.finish('HOLDTURN', F, tested, '%d looks at held things, %d held things not measured, %d faults' % (tested, len({k[2] for k in LEFT}), len(F)), 'things are held, none of them measured: see NOTE' if LEFT else 'no held thing found')
+for (c, s, p), w in sorted(LEFT.items()): print('   NOTE not measured', c, s, '<>', p + ':', w)
 for x in F: print('  ', x['kind'], x['who'], '<>', x['what'], R.spans(x['frames']), x['v'])
 for w in OKS: print('   WAIVED', json.dumps(w))
-json.dump(dict(faults=F, tested=tested), open(next(x for x in a if x.endswith('.json')), 'w'), default=str); sys.stdout.flush(); os._exit(0)
+json.dump(dict(faults=F, tested=tested, left=[(*k, w) for k, w in LEFT.items()]), open(next(x for x in a if x.endswith('.json')), 'w'), default=str); sys.stdout.flush(); os._exit(0)

@@ -63,7 +63,7 @@ Read `hard.list` first. `hardlist.py OUTDIR` (run by `limbchecks.sh`) prints the
   - `setpair.py` CROSS parts of the set through each other: leaf, lamp, sign, plant, box, line (pane in flowers, lamp in awning; setclip leaves out all that hangs on one parent). Waiver `pair_ok`.
   - `groundcheck.py` HOVER, NOBASE: every still thing needs a way down to the ground, and a tree, pillar or post must stand on its own foot; a big thing with a hidden foot counts from 12 pixels of gap on; a street that rolls past the camera is looked at too; HANG = soft. Waiver `ground_ok`.
   - `viewcheck.py` END the ground stops at bare sky (over 300 m away it is a horizon); PLAIN, PROP one smooth colour. Waiver `view_ok`.
-  - `holdturn.py` STIFF the held thing doesn't turn with the lower arm; a gun: ONEHAND, SIGHTS, STOCK; a telescope: PUSH. Finds held things nobody listed. Waiver `turn_ok`.
+  - `holdturn.py` STIFF the held thing doesn't turn with the lower arm; a gun: ONEHAND, SIGHTS, STOCK; a telescope: PUSH. Finds held things nobody listed. Held things it does not measure are listed as NOTE with the reason: judge those by eye. Waiver `turn_ok`.
   - `inkcheck.py` DRY, STILL, AWAY, UP: ink grows at the tip, top line first. Waiver `ink_ok`.
   - `signcheck.py`, new: FILL (could be 20 % bigger, emptier than Rick's middle sign), LOW (off the middle), SEAM (letters over a gap between boards).
   - `stepcheck.py`, new: step field `"open": {"obj","of","min"}` and fault SHUT (padlock already closed when it goes in); TEMPLATE = the table itself leaves out a step a padlock or telescope needs.

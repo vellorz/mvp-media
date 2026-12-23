@@ -3,7 +3,7 @@
 # Needs: this branch checked out, read access to artemiyzakorchemnyy/mvp-bridge. Ends with KIT READY, or KIT NOT READY and one MISSING line per gap.
 set -u; H=$(cd "$(dirname "$0")" && pwd); PB=${1:-/home/user/pb}; M=$(cd "$H/.." && pwd); B=$PB/.bridge; mkdir -p "$PB"; bad=0
 miss() { echo "MISSING $*"; bad=1; }
-cp -r "$H"/kit/. "$PB"/; cp -r "$H"/own "$PB"/; cp -r "$M/engine/searchproof" "$PB"/; cp "$H"/release.py "$H"/pace.py "$PB"/
+cp -r "$H"/kit/. "$PB"/; cp -r "$H"/own "$PB"/; cp -r "$M/engine/searchproof" "$PB"/; cp "$H"/release.py "$H"/pace.py "$H"/PLAYBOOK.md "$H"/VIEWER.md "$H"/ACTING.md "$PB"/
 mkdir -p "$PB/videokit/cards/hats" "$PB/videokit/cards/pics" "$PB/videokit/cards/face2cards" "$PB/videokit/cards/bodycards"
 # private tools
 url=$(git -C "$M" remote get-url origin | sed -E 's#[^/:]+/mvp-media(\.git)?/?$#artemiyzakorchemnyy/mvp-bridge#')

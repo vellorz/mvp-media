@@ -9,6 +9,7 @@
   release.py run ID [S01|PLACE|sample] -- COMMAND...     run a check (film checks: "sample" = on the sample, nothing = on the film) and keep its output; PASS only by the check's own words and exit code
   release.py look S01|PLACE|sample|film first|second --who NAME --frames 0-112 --verdict PASS|FAIL --proof CROPS.png --why "who wants what, and why each person moves" --rick "the Rick moment it is staged after, or INFERRED: ..." [--idea "the idea of its own", scenes only]
                                             PROOF = the enlarged crops you judged, saved, at least 700 pixels wide. A setting has no frames
+  release.py gaps sample|film GAPS.tsv      every fault anybody still sees or found in this file, one a line, tab separated: what and where <TAB> fixed|open <TAB> what catches it next time: a check's id, or 3 or more words copied from PLAYBOOK.md, VIEWER.md or ACTING.md. Nothing there yet = write it on the page first. Nothing found at all = the line NONE and who looked
   release.py waive ID [S01] --line "the failing line" --who NAME --frames 12-40 --why "..."      by somebody who looked, never the builder
   release.py owner voice|sample|film "their own words" --at 2026-12-24T18:00Z [--fix S03,S07]      only what the owner wrote about THIS file.  --fix = scenes they want changed while approving the rest of the sample
   release.py gate voice|build|sample|render|deliver|post [S01 ...]      GO (exit 0) or REFUSED with every gap (exit 1)"""
@@ -38,6 +39,19 @@ def width(p):
         if b[i + 1] in (0xC0, 0xC1, 0xC2): return int.from_bytes(b[i + 7:i + 9], 'big')
         i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
     return 0
+def gaps(p):
+    """faults in the list that the playbook would not catch next time"""
+    H = os.path.dirname(os.path.abspath(__file__)); flat = lambda t: re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip()
+    page = ' '.join(flat(open(os.path.join(H, x), encoding='utf-8').read()) for x in ('PLAYBOOK.md', 'VIEWER.md', 'ACTING.md') if os.path.isfile(os.path.join(H, x)))
+    if not page: return ['PLAYBOOK.md is not beside release.py, run getkit.sh']
+    rows = [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip() and l[0] != '#']; bad = []
+    if len(rows) == 1 and rows[0][0].strip().upper() == 'NONE': return [] if len(''.join(rows[0][1:]).strip()) > 2 else ['NONE needs who looked']
+    if not rows: return ['the list is empty: write NONE and who looked']
+    for r in rows:
+        r = [x.strip() for x in r] + ['', '']; ref = flat(r[2])
+        if r[1] not in ('fixed', 'open'): bad.append(f'"{r[0][:70]}": fixed or open?')
+        elif r[2] not in ALL and (len(ref.split()) < 3 or f' {ref} ' not in f' {page} '): bad.append(f'"{r[0][:70]}": nothing in the playbook catches it yet, add the check or the reviewer question now')
+    return bad
 def die(m): sys.exit('REFUSED: ' + m)
 def rng(t): m = re.fullmatch(r'(\d+)-(\d+)', t or ''); return (int(m[1]), int(m[2])) if m else die('frames must look like 0-112')
 def target(d, cid, scene):
@@ -66,7 +80,7 @@ def main():
         if old and old['video'] != a[0]: die('this folder belongs to ' + old['video'])
         if old: os.replace(L, L + '.' + time.strftime('%Y%m%d%H%M%S'))
         d = dict(video=a[0], last=e, docs={}, files={}, results={}, scenes=sc, places={}, sample=dict(results={}, looks={}), looks={}, waivers=[], owner={})
-        for k in ('docs', 'files', 'owner') + (() if sc and old.get('scenes') else ('places',)): d[k] = old.get(k, {})
+        for k in ('docs', 'files', 'owner', 'gaps') + (() if sc and old.get('scenes') else ('places',)): d[k] = old.get(k, {})
         d['results'] = {k: v for k, v in old.get('results', {}).items() if k in VOICE or k in PLAN and not old.get('scenes')}; json.dump(d, open(L, 'w'), indent=1); print('ledger ready:', len(sc), 'scenes'); return 0
     if not os.path.exists(L): die('no RELEASE.json here, run init first')
     d = json.load(open(L)); code = 0; d.setdefault('places', {}); d.setdefault('sample', dict(results={}, looks={}))
@@ -74,6 +88,11 @@ def main():
         if a[0] not in DOCS + PLANDOCS: die('unknown document ' + a[0])
         if not re.search(r'^\W*VERDICT:\W*PASS\b', open(a[1], encoding='utf-8').read(), re.M): die(a[1] + ' has no line VERDICT: PASS')
         d['docs'][a[0]] = dict(file=os.path.abspath(a[1]), sha=sha(a[1]), at=now())
+    elif cmd == 'gaps':
+        if len(a) != 2 or a[0] not in ('sample', 'film') or not sha(d['files'].get(a[0])) or not sha(a[1]): die('gaps sample|film GAPS.tsv, after release.py file')
+        g = gaps(a[1])
+        if g: die(f'{len(g)} known faults without a home:\n  ' + '\n  '.join(g))
+        d.setdefault('gaps', {})[a[0]] = dict(file=os.path.abspath(a[1]), sha=sha(a[1]), of=sha(d['files'][a[0]]), at=now())
     elif cmd == 'file':
         if a[0] not in ('voice', 'sample', 'film') or not sha(a[1]): die('file voice|sample|film PATH')
         d['files'][a[0]] = os.path.abspath(a[1])
@@ -146,6 +165,11 @@ def main():
                 if not r: bad.append(f'{n}: {w} review missing')
                 elif r['verdict'] != 'PASS': bad.append(f'{n}: {w} review says FAIL')
                 elif r['sha'] != sha(f): bad.append(f'{n}: file changed since the {w} review')
+        def known(what):
+            g = d.get('gaps', {}).get(what)
+            if not g: bad.append(f'{what}: no list of known faults (release.py gaps)')
+            elif g['of'] != sha(d['files'].get(what)) or sha(g['file']) != g['sha']: bad.append(f'{what}: the list of known faults is for another file, or was changed')
+            else: bad.extend(f'{what} gaps: {x}' for x in gaps(g['file']))
         docs(DOCS)
         ev = open(d['docs']['evidence']['file'], encoding='utf-8').read() if 'evidence' in d['docs'] and os.path.isfile(d['docs']['evidence']['file']) else ''
         if ev and not re.search(r'TikTok and Instagram:? not searched in the apps', ev, re.I): bad.append('evidence: say it plainly, "TikTok and Instagram: not searched in the apps", with what the web search showed')
@@ -163,7 +187,7 @@ def main():
             ok = d['owner'].get('sample') or {}
             if ph == 'sample' or not ok:      # after the owner's yes the sample has done its work
                 if not sha(d['files'].get('sample')): bad.append('sample: no joined sample of the whole video')
-                else: res(FILM, 'sample'); looks(d['sample']['looks'], d['files']['sample'], 'sample')
+                else: known('sample'); res(FILM, 'sample'); looks(d['sample']['looks'], d['files']['sample'], 'sample')
             if ph != 'sample':
                 if not ok: bad.append("sample: the owner has not approved it yet")
                 elif ok['sha'] != sha(d['files'].get('sample')): bad.append("sample: the owner's yes was for another file")
@@ -171,7 +195,7 @@ def main():
         if ph in ('sample', 'deliver', 'post') and names: die('a video is judged whole')
         if ph in ('deliver', 'post'):
             if not sha(d['files'].get('film')): bad.append('film: no joined video')
-            else: res(FILM); looks(d['looks'], d['files']['film'], 'film')
+            else: known('film'); res(FILM); looks(d['looks'], d['files']['film'], 'film')
         if ph == 'post' and (d['owner'].get('film') or {}).get('sha') != (sha(d['files'].get('film')) or 'none'): bad.append("film: the owner's yes to this file is missing")
         print('\n'.join(['REFUSED ' + ph] + ['  ' + b for b in bad]) if bad else f'GO {ph} {" ".join(names) or "all"}'); return 1 if bad else 0
     else: die('unknown command, see --help')

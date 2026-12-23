@@ -7,7 +7,7 @@ PLAYBOOK FIRST (owner, Dec 23 2026; WINS over every older line in this prompt or
 6. RICK'S NUMBERS ARE THE STANDARD for pace, scene length, camera, sets, props, clothes, arms and faces, in samples too. Props, sets, costumes, jokes and endings are new for every story; reuse only when the story needs it, never to save time or tokens.
 7. IDEAS. Show for each idea that people search for it, and search YouTube, Rick's titles and the web for videos that already tell it. Never sign in to TikTok or Instagram and don't stop because of them: write "TikTok and Instagram: not searched in the apps" and what the web search showed.
 8. In your first status note give the playbook commit you use, and in the delivery post the output of `gate deliver` in one line.
-9. New owner notes and lessons go into the playbook branch through the project "Marketing Videos", not into this prompt.
+9. A known fault is never only listed. Repair it, and write the check or reviewer question that catches it next time into the playbook before the sample or film is sent; the gate refuses otherwise. New owner notes and lessons go into the playbook branch through the project "Marketing Videos", not into this prompt.
 
 FROM THE OLD PROMPT FILE use only what comes after a finished video (slots, captions, platforms, uploads, reports): /mnt/project-files/modern-vista-social/handoff/2026-11-22_schedule-redesign/thursday-task-prompt.txt. Its steps for choosing, writing, building, rendering and checking a video are replaced by the playbook. If that file can't be read, make and deliver the video, then ask the owner before scheduling.
 

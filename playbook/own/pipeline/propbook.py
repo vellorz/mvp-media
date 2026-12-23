@@ -5,7 +5,7 @@ Owner, Dec 23: "Do never preserve the same props simply because it's easier and 
   propbook.py add VIDEO BLEND...                   when the owner has approved the film: puts its pieces in CATALOG.json
 PROPS.tsv, tab separated, one line per prop or set piece:  name in the scene file <TAB> new|reuse <TAB> what makes it funny or right here <TAB> reuse only: why THIS STORY needs the same one
 Shapes are compared, not names or colours: a repainted or resized copy still counts. People, ground, sky and light don't count; grass, trees and clouds are counted apart (NATURE).
-FAIL: a seen shape without a reuse line; a reason about ease, time or cost; more than a third of the pieces reused (our limit, not measured on Rick); a new video with no line marked new."""
+FAIL: the same piece in three or more settings of this film without a reuse line; a seen shape without a reuse line; a reason about ease, time or cost; more than a third of the pieces reused (our limit, not measured on Rick); a new video with no line marked new."""
 import collections, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); J = os.path.join(H, 'CATALOG.json')
 CHEAP = re.compile(r'\b(easi\w*|easy|cheap\w*|fast\w*|quick\w*|sav(e|es|ing)|tokens?|time|already (have|built|there|made)|effort|cost\w*|convenien\w*|reusable)\b', re.I)
@@ -27,12 +27,13 @@ def scan(path):
         if max(o.dimensions) > 45: continue      # ground, sky and far walls
         G[c[-1].name][shape(o.data, o.dimensions)] += 1
     return {n: s for n, s in G.items() if sum(k[0] * v for k, v in s.items()) >= 30}
+SEEN = {}      # shape -> scene files it stands in
 def pieces(blends):
     """one entry per different piece in the whole video"""
     out = {}
     for b in blends:
         for n, s in scan(b).items():
-            k = tuple(sorted(s.items())); out.setdefault(k, (base(n), os.path.basename(b)))
+            k = tuple(sorted(s.items())); SEEN.setdefault(k, set()).add(os.path.abspath(b)); out.setdefault(k, (base(n), os.path.basename(b)))
     return {k: v for k, v in out.items()}
 def same(a, b):
     """share of parts two pieces have in common"""
@@ -69,6 +70,17 @@ def main():
         if not r or r[1] != 'reuse': bad.append(w + ': no reuse line in ' + os.path.basename(tsv))
         elif len(r[3].split()) < 6: bad.append(w + ': no reason from the story')
         elif CHEAP.search(r[3]): bad.append(w + f': "{r[3]}" is ease or cost, not the story')
+    # the same thing standing in room after room of ONE film (Lisbon: the same jars and sugar cones in nearly every room, 1830s and today)
+    led = json.load(open('RELEASE.json')) if os.path.exists('RELEASE.json') else {}; where = {}
+    for n_, q in led.get('places', {}).items():
+        for s in q['scenes']: where[led['scenes'].get(s, {}).get('blend')] = n_
+    if not where: print('NOTE no settings in RELEASE.json here: the same prop in several rooms was not compared')
+    twice = set()
+    for k, (name, bl) in P.items():
+        R = {where[f] for f in SEEN[k] if f in where}; r = rows.get(name)
+        if len(R) < 3 or NATURE.search(name) or name in twice: continue
+        twice.add(name)
+        if not r or r[1] != 'reuse' or len(r[3].split()) < 6 or CHEAP.search(r[3]): bad.append(f'{name} stands in {len(R)} settings of this film ({", ".join(sorted(R))}): give each its own, or a reuse line with the reason from the story')
     for r in rows.values():
         if len(r[2].split()) < 3: bad.append(f'{r[0]}: what makes it funny or right here is missing')
     if not any(r[1] == 'new' for r in rows.values()): bad.append('nothing in this video is new')

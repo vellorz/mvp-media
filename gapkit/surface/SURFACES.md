@@ -32,4 +32,5 @@ Smooth on purpose: scene property grain_ok with a reason.
 
 ## With the realistic settings look (owner's yes, Dec 23 22:35Z; segment-zero-look/LOOK.md)
 These parts stay the way a set is built; `szlook.py` runs after them, last. Tried on a scene with a house front, sign, crate, coins, trees and grass from here: all kept their shape, words readable. Its material words are in our names (stone, claytile, plank, shut, copper). Soft backgrounds and wear on things of the SET are right with that look; people and their clothes stay as Rick draws them. Run graincheck.py before the look.
+Keep the wp_ at the beginning of material names: the look then adds only a third of its wear.
 Order: build, stand.settle_all, letter.fit, checks, look.

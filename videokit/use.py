@@ -112,7 +112,7 @@ def rifle(s, cam, a, b, shots=(), aim=None, sight=(.20, .075), up=0.0, drop=.0):
     M.name = 'rifle'; kn = near(s, a); two_hands(s, {kn: GRIP, -kn: FORE}, M, a, b); return M
 
 
-GRIP, FORE = Vector((.150, 0, -.014)), Vector((.395, 0, -.016))
+GRIP, FORE = Vector((.150, 0, -.014)), Vector((.380, 0, -.016))
 
 
 # ---- arm round a soft or big thing ------------------------------------------------------------------------------------------------------------
@@ -290,7 +290,7 @@ class Padlock:
 
 
 def watch(r=.055, brass=None, name='watch'):
-    """a pocket or stop watch: origin = lower rim, where the fist closes on it; the dial, the crown and the ring stay free. Use in_hand(..., at=(0, 0, 0)) with the arm bent and the hand at chest height, dial to the lens"""
+    """a pocket or stop watch: origin = lower rim, where the fist closes on it; the dial, the crown and the ring stay free. Use in_hand(..., at=(0, 0, 0)) with a low elbow and the hand at chin height beside the face, dial to the lens (Rick 02 f570-660)"""
     o = grp(name); br = brass or tint('use_brass', (.80, .48, .10), .55, .3); g = grp(name + '_dial'); g.parent = o; g.location = (0, 0, r * 1.02); m = R_(math.pi / 2, 4, 'Z'); q = turned(name + '_case', [(-.012, .0005), (-.012, r * .92), (0, r), (.012, r), (.014, r * .90), (.010, r * .86)], br, g); q.matrix_local = m.inverted(); d = turned(name + '_face', [(.011, .0005), (.011, r * .87)], rig.flatmat('use_dial', (.93, .90, .80)), g, line=False); d.matrix_local = m.inverted(); ink = rig.flatmat('use_dark', (.012, .010, .018))
     for i in range(12): t = i * math.pi / 6; b = block(f'{name}_t{i}', (.0035 if i % 3 else .006, .001, .009), ink, (0, 0, r * .74), g, .0003, False); b.matrix_local = Matrix.Translation((0, -.0125, 0)) @ R_(t, 4, 'Y')
     s = block(name + '_hand', (.004, .001, r * .66), rig.flatmat('use_red', (.75, .05, .03)), (0, 0, r * .28), None, .0003, False); s.parent = g; s.location = (0, -.0145, 0); c = turned(name + '_crown', [(r, .0005), (r, .011), (r + .020, .011), (r + .020, .0005)], br, g); c.matrix_local = R_(-math.pi / 2, 4, 'Y'); return o, s, c

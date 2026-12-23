@@ -1,16 +1,16 @@
 """armbend.py -- OUT.json : the curve of every drawn arm bends the way Rick bends it, as the camera sees it (owner Dec 23 04:32Z, point 4 and 0:22, 0:27, 0:31, 0:35, 0:56 of the
 Beethoven film: "arms are often bent inward or both bent the same way"). Works on the Lisbon people and the videokit people.
 Widest point of the arm against the straight line shoulder to hand, in the picture (the way research/Q18/arm_shape.py read 55 Rick arms):
-  INWARD    the elbow points to the body's own middle line, or up. Turned body: to the side the person faces (an elbow points back or down, never forward). Rick: 3 of 127 arms
+  INWARD    the elbow is on the wrong side of the line shoulder to hand: rule in armrule.py (measured on 70 Rick people, shared with gapkit/arms/armcheck.py; it depends on where the hand is)
   SAMEWAY   both arms are bent and both elbows point to the same side of the picture. Rick: 1 of 14 pairs, and that one slightly
   KINK      the arm is folded sharper than FOLD (40 degrees; the sharpest of 55 Rick arms is 53)
 A fault needs HOLD frames in a row (a gesture may pass through a bad shape). Waiver: scene property arm_ok = [{"who","f0","f1","why"}] with all four fields.
 Limits by eye on Rick's numbers; crossed arms count too, he draws them with the elbows out and down. Result line: ARMBEND OK / FAIL / NOT RUN."""
 import bpy, sys, os, json, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kitrig, rigread as R
+import kitrig, rigread as R, armrule
 from mathutils import Vector
-kitrig.adopt(); O, sc = bpy.data.objects, bpy.context.scene; HOLD, BOW, BOTH, FOLD, SLANT = 6, .10, .12, 40., .6; FAULT, POSE, tested = {}, {}, 0
+kitrig.adopt(); O, sc = bpy.data.objects, bpy.context.scene; HOLD, BOW, BOTH, FOLD = 6, .10, .12, 40.; FAULT, POSE, tested = {}, {}, 0
 OKS = [w for w in kitrig.full(json.loads(sc.get('arm_ok', '[]'))) if all(k in w for k in ('who', 'f0', 'f1', 'why'))]
 def yaw(c):
     """-1 / 1: the side of the picture a turned person faces, 0 front, None back; from the coat that is drawn"""
@@ -49,8 +49,7 @@ for S, (f0, f1) in R.shots().items():
                 if ang < FOLD: k = 'KINK'
                 if bow >= BOW:
                     side = y and -y or np.sign(P[0, 0] / U - cx) or 1                      # where the elbow belongs
-                    if abs(bx) >= SLANT * abs(by) and bx * side < 0: k = 'INWARD'
-                    elif by > abs(bx): k = 'INWARD'
+                    if armrule.wrong(P[0] / U, P[-1] / U, E, side, turned=bool(y)): k = 'INWARD'
                 if k: FAULT.setdefault((k, c.name, 'arm ' + sd), []).append(f); POSE[k, c.name, 'arm ' + sd, f] = '%.2f, %.0f deg' % (bow, ang)
             if len(two) == 2 and all(g[2] >= BOTH and abs(g[0]) >= .09 for g in two.values()) and two['1'][0] * two['-1'][0] > 0: FAULT.setdefault(('SAMEWAY', c.name, 'both arms'), []).append(f)
 F = []

@@ -62,7 +62,7 @@ def perform(P, T, cam, f0, f1, kit=None):
         if not kit:                                            # a face held long still blinks, 2 frames (the videokit does this itself)
             for (a, n), (b, _) in zip(list(face), list(face)[1:] + [(f1, '')]):
                 for q in range(a + 34, b - 8, 47):
-                    if has(v, 'blink', view): face += [(q, 'blink'), (q + 2, n)]
+                    if has(v, n + '+blink', view): face += [(q, n + '+blink'), (q + 2, n)]      # same mouth, brows and cheeks; the plain 'blink' card swaps the whole face for 2 frames. No such card: no blink
         spot = lambda n: ('hang',) if n == 'hang' else ('hip',) if n == 'hip' else ('at', SPOT[n][0] * d, SPOT[n][1]) if isinstance(n, str) else n
         K = life(c, f0, f1); R = range(f0, f1); A = [(a[0] - (a[2] if len(a) > 2 else 7), a[0]) for a in t['arm'][1:]]; tr = perf.track
         push = lambda f: sum(4 * perf.sm((f - p) / 5.) * (1 - perf.sm((f - q - 3) / 9.)) for p, q in A if p <= f <= q + 12)      # no arm moves alone: the trunk goes with it
@@ -135,6 +135,7 @@ Written by `actline.py page` from acttable.py, change it there. Rick column = vi
 - **Contact in plain sight**: a bite at the open mouth, a grab at the hand. A held thing never covers the eyes of the one who acts.
 - **From somewhere, to somewhere**: a small thing comes out of a pocket or from the table and goes back there.
 - **A new view on each beat**: no framing over 3 s. Close on the thing that decides the joke, wide for the answer.
+- **A blink changes the eyes only**: use the `<face>+blink` card, never the plain `blink` (actline.py does this by itself).
 - **Words and picture agree**: no line the picture disproves, no half sign or cut-off word in view.
 - Lines and crowds: `$PB/own/LINES_AND_CROWDS.md`.
 
@@ -153,7 +154,7 @@ Written by `actline.py page` from acttable.py, change it there. Rick column = vi
 | "No sound, no plan: what does this person want and why do they move?" Every person. No sentence, or another one than the line = FAIL | viewer |
 | "Next to the nearest Rick moment, what would he not do here?" Who acts, where they face, how many at once = FAIL; small pose differences are notes | viewer |
 | the one who reacts looks at the cause; a thing from one shot is still there in the next | viewer |
-| the five bold rules of section 3 | viewer, first on stills of every contact, then on every 4th frame |
+| the six bold rules of section 3 | viewer, first on stills of every contact, then on every 4th frame |
 
 Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all seven pass."""]
     return '\n'.join(o)

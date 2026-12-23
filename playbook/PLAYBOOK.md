@@ -37,7 +37,7 @@ Setup, once per machine: `playbook/getkit.sh` must end with **KIT READY**. Then 
 | # | Do | Command or file | Must pass | Who |
 |---|---|---|---|---|
 | 11 | Copy `$PB/videokit`, replace `script.txt`, `words.json`, `parts.json`, `places.py`, `scenes/` | once: `$P mkcards.py`, `$P mkpics.py`; then `$P run.py PART save` | no FLOATING PROP, no BAD IMAGE | BUILDER |
-| 12 | Checks on the scene file | `$R blend S01 out/PART/PART.blend --builder NAME`, then `$R run ID S01 -- $P ID.py ...` for `check`, `armface` (take PART), `hopcheck`, `popcheck`, `socketcheck` (take the blend); then `$R run limbchecks S01 -- $PB/own/limb.sh out/PART/PART.blend needs.json steps.json`: 18 checks, 40 s to 2 min; the scene sets `gate_answers` from LINES.json ([ACTING.md](ACTING.md) section 4) | each PASS, or each line signed: `$R waive` | BUILDER |
+| 12 | Checks on the scene file | `$R blend S01 out/PART/PART.blend --builder NAME`, then `$R run ID S01 -- $P ID.py ...` for `check`, `armface` (take PART), `hopcheck`, `popcheck`, `socketcheck` (take the blend); then `$R run limbchecks S01 -- $PB/own/limb.sh out/PART/PART.blend needs.json steps.json`: 19 checks, 40 s to 2 min; the scene sets `gate_answers` from LINES.json ([ACTING.md](ACTING.md) section 4) | each PASS, or each line signed: `$R waive` | BUILDER |
 | 13 | Moving preview, every frame, with the voice; close crops of hands, feet and small props at 1440 | `$P prev.py PART 1`; `PCT=133 $P run.py PART still F F` | | BUILDER |
 | 14 | First review: plan, owner's notes, real steps in order, reasons | [VIEWER.md](VIEWER.md) | `$R look S01 first --verdict PASS ...` | CHECKER |
 | 15 | Second review, fresh eyes | [VIEWER.md](VIEWER.md) | `$R look S01 second --verdict PASS ...` | VIEWER |

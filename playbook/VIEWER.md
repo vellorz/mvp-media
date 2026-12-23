@@ -26,7 +26,7 @@ You get every frame, the spoken words with their frames, and this page. The seco
 | Straight-leg hops, sliding, stretched legs | hopcheck | jumpstep |
 | Things that pop in or out, flipping elbows | popcheck | seecheck, armjump |
 | Leg openings | socketcheck | legtop |
-| Face covered, body through things | check, armface, seecheck | seecheck, propclip |
+| Face covered, two mouths, body through things | check, armface, seecheck, mouthcheck | seecheck, propclip |
 | Skipped step, missing clothes or prop, flying prop | limbchecks with this video's tables; ropes and props the hands follow by eye (3, 4, 8, 11) | the same |
 | The other person doesn't react in time | limbchecks (answercheck); if the reaction fits: eyes (1) | the same |
 | No reason to move, not like Rick, dull or odd acting | **eyes only** (1, 2) | **eyes only** (1, 2) |

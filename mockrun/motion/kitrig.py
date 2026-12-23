@@ -9,6 +9,9 @@ def kit_people(): O = bpy.data.objects; return [o.name[:-5] for o in O if o.type
 def adopt():
     """rename the kit's people, once; returns {short name: full name}"""
     sc, O = bpy.context.scene, bpy.data.objects; P = kit_people()
+    for o in O:      # swaying grass and smoke are worked out again on every frame (0.3 s each) and no check looks at them: off in the open copy
+        for m in list(o.modifiers):
+            if m.type == 'NODES' and m.node_group and re.match('rk_sway|FX_', m.node_group.name): o.modifiers.remove(m)
     if not P and not sc.get('shots') and not any(o.name.endswith('_whole') for o in O): sc['shots'] = json.dumps({re.sub(r'[^A-Za-z0-9]', '', os.path.basename(bpy.data.filepath).split('.')[0].split('_')[0]) or 'S': [sc.frame_start, sc.frame_end + 1]})      # a view without people is still one shot
     if not P: ALIAS.update(json.loads(sc.get('kit_people', '{}'))); return ALIAS
     if not sc.get('shots'): sc['shots'] = json.dumps({re.sub(r'[^A-Za-z0-9]', '', os.path.basename(bpy.data.filepath).split('.')[0].split('_')[0]) or 'S': [sc.frame_start, sc.frame_end + 1]})

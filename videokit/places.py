@@ -239,10 +239,22 @@ def bmat(B, f): return Matrix.Translation([c.evaluate(f) for c in fcs(B, 'locati
 
 def flash(p, d, f0, a, b, s=1.0):
     """muzzle flash and a puff of smoke at p on frame f0"""
-    p, d = Vector(p), Vector(d).normalized(); o = lathe([(0, 0), (.05, .06), (.03, .16), (0, .30)], mats.emit('vk_fire2', (1, .72, .16), 6.0), seg=8, name='flash', smooth=10); o.visible_shadow = False; hold(o, a, b, lambda f: aim(p, p + d) @ Matrix.Scale(s * (1.0 if f == f0 else .7), 4)); show(o, {f0, f0 + 1}, a, b); m = mats.flat('vk_gsmoke', (.50, .45, .50), .95)
-    for i in range(4):
-        q = lathe([(0, -1)] + [(math.cos(u), math.sin(u)) for u in (-1.5708 + 3.1416 * k / 8 for k in range(1, 8))] + [(0, 1)], m, seg=16, name='smoke', smooth=80); q.visible_shadow = False; dr = Vector((math.sin(i * 2.1) * .05, 0, .05 * i)); on = set(range(f0 + 1, f0 + 19)); show(q, on, a, b)
-        hold(q, a, b, lambda f, i=i, dr=dr: Matrix.Translation(p + d * (.06 + .055 * i) + dr * .5 + Vector((0, 0, .008 * max(0, f - f0)))) @ Matrix.Scale(max(.001, s * (.058 + .010 * i) * min(1.6, .5 + .25 * max(0, f - f0)) * max(0.02, 1 - max(0, f - f0 - 5) / 14.)), 4))
+    p, d = Vector(p), Vector(d).normalized(); o = lathe([(0, 0), (.05, .06), (.03, .16), (0, .30)], mats.emit('vk_fire2', (1, .72, .16), 6.0), seg=8, name='flash', smooth=10); o.visible_shadow = False; hold(o, a, b, lambda f: aim(p, p + d) @ Matrix.Scale(s * (1.0 if f == f0 else .7), 4)); show(o, {f0, f0 + 1}, a, b)
+    # one soft puff per shot: grows, drifts up, thins out
+    R = random.Random(f0 * 7 + int(p.x * 100)); L = [(Vector((0, 0, 0)), 1.0)] + [(Vector((R.uniform(-1, 1), R.uniform(-.6, .6), R.uniform(-.7, .9))).normalized() * .62, R.uniform(.55, .80)) for _ in range(9)]; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1)
+    for v in bm.verts:      # the outline of ten balls melted together
+        n = v.co.normalized(); v.co = n * max((n.dot(c) + math.sqrt(max(0, n.dot(c) ** 2 - c.dot(c) + r * r))) if n.dot(c) ** 2 - c.dot(c) + r * r > 0 else .8 for c, r in L)
+    for _ in range(14): bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    q = obj('smoke', bm, softsmoke(), smooth=180); noshadow(q); T_ = 26; g_ = lambda f: max(0.0, f - f0 - 1); show(q, set(range(f0 + 1, f0 + T_)), a, b); hold(q, a, b, lambda f: Matrix.Translation(p + d * (.10 + .10 * sm(g_(f) / 5.)) + Vector((.006 * g_(f), 0, .011 * g_(f)))) @ Matrix.Rotation(.012 * g_(f), 4, 'Y') @ Matrix.Scale(s * (.045 + .115 * (1 - math.exp(-g_(f) / 4.))), 4))
+    for f in range(a, b): q.color = (1, 1, 1, .92 * (1 - sm((g_(f) - 4) / float(T_ - 6)))); q.keyframe_insert('color', frame=f)
+
+
+def softsmoke():
+    m = bpy.data.materials.get('vk_softsmoke')
+    if m: return m
+    m = bpy.data.materials.new('vk_softsmoke'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; N.clear(); o = N.new('ShaderNodeOutputMaterial'); mx = N.new('ShaderNodeMixShader'); tr = N.new('ShaderNodeBsdfTransparent'); em = N.new('ShaderNodeEmission'); df = N.new('ShaderNodeBsdfDiffuse'); ad = N.new('ShaderNodeAddShader'); oi = N.new('ShaderNodeObjectInfo'); lw = N.new('ShaderNodeLayerWeight'); rp = N.new('ShaderNodeMapRange'); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; gm = N.new('ShaderNodeNewGeometry'); bk = N.new('ShaderNodeMath'); bk.operation = 'SUBTRACT'; bk.inputs[0].default_value = 1; m2 = N.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'
+    df.inputs[0].default_value = (.52, .48, .52, 1); em.inputs[0].default_value = (.40, .36, .42, 1); em.inputs[1].default_value = .55; lw.inputs[0].default_value = .5; rp.inputs[1].default_value = .55; rp.inputs[2].default_value = .98; rp.inputs[3].default_value = 1; rp.inputs[4].default_value = 0
+    K.new(lw.outputs['Facing'], rp.inputs[0]); K.new(rp.outputs[0], mu.inputs[0]); K.new(oi.outputs['Alpha'], mu.inputs[1]); K.new(gm.outputs['Backfacing'], bk.inputs[1]); K.new(mu.outputs[0], m2.inputs[0]); K.new(bk.outputs[0], m2.inputs[1]); K.new(m2.outputs[0], mx.inputs[0]); K.new(tr.outputs[0], mx.inputs[1]); K.new(em.outputs[0], ad.inputs[0]); K.new(df.outputs[0], ad.inputs[1]); K.new(ad.outputs[0], mx.inputs[2]); K.new(mx.outputs[0], o.inputs[0]); return m
 
 
 def bird(par=None, col=(.36, .40, .48)):

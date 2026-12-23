@@ -387,7 +387,8 @@
    "f0": 1002,
    "f1": 1077,
    "kind": "detail",
-   "what": "he taps the tart, black crumbs fall on his apron, he brushes them off"
+   "what": "he taps the tart, black crumbs fall on his apron, he brushes them off",
+   "share": 0.2
   },
   {
    "shot": "S15",
@@ -436,7 +437,8 @@
    "f0": 1509,
    "f1": 1584,
    "kind": "detail",
-   "what": "he blows on his fingers; flake at the corner of his mouth"
+   "what": "he looks proudly at the tart in his hand",
+   "has": "tart_S21"
   },
   {
    "shot": "S22",
@@ -465,7 +467,8 @@
    "f0": 1876,
    "f1": 1974,
    "kind": "detail",
-   "what": "he turns the plate and offers the best tart"
+   "what": "three burnt tarts on the plate he holds out",
+   "has": "S25_plate_tart"
   }
  ]
 }

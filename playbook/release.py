@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """release.py: the gate of the playbook. Nothing is voiced, rendered or delivered until it prints GO. One RELEASE.json per video, in the folder you run it from.
   release.py init VIDEO                     start the ledger, before step 1
-  release.py init VIDEO LAST_FRAME S01:0-112 S02:113-271 ...      when the frames are known: every scene, both ends included. Keeps documents, voice and the owner's words, drops scenes and reviews
+  release.py init VIDEO LAST_FRAME S01:0-112 S02:113-271 ...      when the frames are known: every scene, both ends included. Keeps documents, voice and the owner's words, drops scenes and reviews; changed frames also drop the plan checks
   release.py doc ID FILE                    a written gate: the file must hold the line  VERDICT: PASS  (ids: place unique evidence shown script plan)
   release.py file voice|film PATH           the finished voice / the joined video. A new file cancels its old results
   release.py blend S01 PATH --builder NAME [--oldrig]  the scene file (--oldrig = built with the Lisbon people, not the videokit). A changed file cancels the scene's checks and both reviews
@@ -14,7 +14,7 @@ import argparse, hashlib, json, os, re, subprocess, sys, time
 L = 'RELEASE.json'; DOCS = ['place', 'unique', 'evidence', 'shown', 'script']
 # id: (words that mean PASS, words that never pass). The exit code must be 0 too, unless the script has none
 VOICE = {'pace': (r'^PACE PASS', r'^PACE FAIL'), 'words': (r'', None), 'voicecheck': (r'^PASS', r'^FAIL')}
-PLAN = {'plan_checks': (r'== plan check .*: PASS', r'== plan check .*: (FAIL|NOT RUN)')}
+PLAN = {'lines': (r'^ACTLINE OK, [1-9]', r'^ACTLINE FAIL'), 'plan_checks': (r'== plan check .*: PASS', r'== plan check .*: (FAIL|NOT RUN)')}
 KIT = {'check': (r'^== ', r'^ +(JUMP|STRETCH|CUT|FACE|THROUGH|ZOOM)\b|FLOATING PROP|BAD IMAGE'), 'hopcheck': (r'^HOP .* OK [1-9]', r'^HOP .* (FAIL|OK 0)'), 'popcheck': (r'^POPS \S+ 0\b', r'^POPS \S+ [1-9]'), 'socketcheck': (r'^SOCKET .* OK [1-9]', r'^SOCKET .* (FAIL|OK 0)')}
 LIMB = {'limbchecks': (r'^LIMBCHECKS OK', r'^(?!LIMBCHECKS)[A-Z]+ +FAIL|^(PLANNEEDS|STEPCHECK|SEECHECK|LIMBCHECKS) +NOT RUN')}
 FILM = {'hookgate': (r'', r'FAIL'), 'viewcheck': (r'"verdict": "PASS"', r'"verdict": "FAIL'), 'cutrate': (r'', r'FAIL|NOT RUN'), 'rickcam': (r'', r'FAIL'), 'audiogate': (r'^AUDIOGATE PASS', r'^AUDIOGATE FAIL'), 'premium': (r'^PREMIUM PASS', r'^PREMIUM FAIL'), 'castgate': (r'^CASTGATE PASS', r'^CASTGATE FAIL'), 'knockcheck': (r'^(PASS|NO KNOCKS)', r'^FAIL')}
@@ -45,7 +45,7 @@ def main():
         if old: os.replace(L, L + '.' + time.strftime('%Y%m%d%H%M%S'))
         d = dict(video=a[0], last=e, docs={}, files={}, results={}, scenes=sc, looks={}, waivers=[], owner={})
         for k in ('docs', 'files', 'owner'): d[k] = old.get(k, {})
-        d['results'] = {k: v for k, v in old.get('results', {}).items() if k in VOICE}; json.dump(d, open(L, 'w'), indent=1); print('ledger ready:', len(sc), 'scenes'); return 0
+        d['results'] = {k: v for k, v in old.get('results', {}).items() if k in VOICE or k in PLAN and not old.get('scenes')}; json.dump(d, open(L, 'w'), indent=1); print('ledger ready:', len(sc), 'scenes'); return 0
     if not os.path.exists(L): die('no RELEASE.json here, run init first')
     d = json.load(open(L)); code = 0
     if cmd == 'doc':

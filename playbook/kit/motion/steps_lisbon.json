@@ -453,7 +453,7 @@
   },
   {
    "shot": "S21",
-   "action": "toss the hot tart and bite",
+   "action": "hold up the hot tart, look at it, show it",
    "f0": 1509,
    "f1": 1584,
    "steps": [
@@ -463,22 +463,9 @@
      "what": "tart in one hand",
      "at": "S21_monk_h31_hand|_h31_hand",
      "dist": 0.1
-    },
-    {
-     "do": "near",
-     "obj": "tart_S21",
-     "what": "tart in the other hand",
-     "at": "_h3-1_hand",
-     "dist": 0.1
-    },
-    {
-     "do": "near",
-     "obj": "tart_S21",
-     "what": "tart at the mouth",
-     "at": "_d_",
-     "dist": 0.12
     }
-   ]
+   ],
+   "why": "toss cut Dec 23 00:49Z, passed by Q and the verifier"
   },
   {
    "shot": "S24",
@@ -552,17 +539,10 @@
   },
   {
    "shot": "S25",
-   "action": "offer the best tart",
+   "action": "hold out the plate",
    "f0": 1876,
    "f1": 1945,
    "steps": [
-    {
-     "do": "turn",
-     "obj": "S25_plate$",
-     "what": "plate turns round",
-     "min": 120,
-     "hand": "S25_shopman"
-    },
     {
      "do": "move",
      "obj": "S25_plate$",
@@ -570,7 +550,8 @@
      "min": 0.08,
      "hand": "S25_shopman"
     }
-   ]
+   ],
+   "why": "plate turn cut Dec 23 00:37Z, passed by Q"
   }
  ],
  "flights": [
@@ -584,15 +565,6 @@
    "ends": "rest",
    "from": "S06_shopman_btop",
    "cue": "J2_.*thread"
-  },
-  {
-   "shot": "S21",
-   "prop": "^tart_S21$",
-   "what": "hot tart",
-   "f0": 1509,
-   "f1": 1545,
-   "kind": "toss",
-   "ends": "hand"
   },
   {
    "shot": "S02",

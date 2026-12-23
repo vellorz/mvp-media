@@ -32,6 +32,7 @@ Thresholds marked INFERRED are replaced by track Q's Rick bands (Q3, Q5, Q9a/b) 
 - They read the evaluated scene through the camera (`rigread.py`). They cannot run on a Rick video: limits come from his measured numbers where the header says so, the rest are set by eye.
 - Contacts they need: every hand that holds, pushes or pulls something is an event {shot, char, hand, prop, grab, release, kind}. Extras: `"far": true` (a far arm that must show in a push),
   `"light": true` (a push without body weight), `"into": name` (a hand working inside something), kind `"pull"` (the hand must be on the handle).
+- A line FRAMES + NOT RUN means the scene property "shots" does not cover 90 % of the frames of the blend (left over from an older scene): correct it, then run again.
 - FAIL = seen on screen. NOT RUN = nothing of that kind in the blend, or a person the checks could not read. Neither is a pass.
 
 ## Videokit people (rig.py, new videos)

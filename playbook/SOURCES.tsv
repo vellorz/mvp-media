@@ -2,6 +2,7 @@
 # media = vellorz/mvp-media: copied into kit/ by sync.sh. bridge = artemiyzakorchemnyy/mvp-bridge (private): never copied here, getkit.sh fetches it into bridge/
 motion	media	claude/project-thread-kbeb2u	mockrun/motion	\.(py|sh|json|md|patch)$	/out/|\.gitignore
 legs	media	claude/project-thread-htvdl7	mockrun/motion/legs	\.(py|md|json)$	pycache
+acting	media	claude/project-thread-htvdl7	mockrun/motion/acting	\.(py|md|json)$	pycache
 camfollow	media	claude/project-thread-nomqq7	camfollow	^camfollow/[^/]*\.(py|md)$|^camfollow/(rick7|rick35)/.*\.(json|csv)$|^camfollow/plan/camera_plan.json$	/out/
 rickaudio	media	claude/project-thread-uo0yy6	mockrun-2026-12-19/audio/rickaudio	\.(py|sh|md|json|npz)$	final_takes|example_
 videokit	media	claude/project-thread-b1ly67	videokit	\.(py|json|txt|md)$	/t[01]\.py$|j1_test

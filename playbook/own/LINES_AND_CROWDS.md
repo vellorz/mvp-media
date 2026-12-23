@@ -1,7 +1,7 @@
 # How Rick stages lines, crowds and bystanders
-7 full Rick videos looked through (every 24th frame), 7 moments read closely, one reader, by eye. INFERRED = not seen in Rick.
+7 full Rick videos looked through (every 24th frame), 7 moments read closely, one reader, by eye. Pictures beside this file. INFERRED = not seen in Rick.
 
-## The one real line: #10 f1178-1205, "He owed money to half the town"
+## The one real line: #10 f1178-1205, "He owed money to half the town" (rick10_f1200_line.jpg)
 | What | Rick |
 |---|---|
 | Shape | One file on a curved path, near to far, bending away; it goes on to the horizon, about 27 people |

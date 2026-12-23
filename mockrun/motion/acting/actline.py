@@ -5,10 +5,11 @@ LINES.json: {"chars": {"boss": {"dir": -1}, ...}, "props": {"loaf": "baker"}  wh
   "lines": [{"text", "w": frame of the trigger word, "type": row, "who", "other", "why": what he wants and why he moves,
              "thing": the thing in the line, "after": {"loaf": "boss"} who holds it when the line ends (only when it changes),
              "joke": what the picture adds that the words leave out, "rest": {"name": "why he stays still"},
-             "tune": {"who": {"face": [...], ...}, "other": {...}}   replaces single tracks of the row}]}
+             "tune": {"who": {"face": [...], ...}, "other": {...}}   replaces single tracks of the row}],
+  "pace": {...} or the name of a file: words, places and framings of the whole video or sample, see rickpace.py; without it the check fails}
 In a scene: `tracks(plan, f0, f1)` gives perf.py-ready keys per person."""
 import json, sys, os, random, zlib
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from acttable import R, CLOCK
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from acttable import R, CLOCK; import rickpace
 # hand spots of the near arm: x forward from the body axis, z above the lean pivot (perf.py space; shoulder .285, chin .36, head centre .40)
 SPOT = dict(hang=None, hip=None, chest=(.19, .17), half=(.27, .24), palm=(.31, .20), offer=(.35, .27), point=(.42, .30), fist=(.26, .46), high=(.27, .52), up=(.17, .64), mouth=(.17, .37), eyes=(.25, .40),
             pocket=(.06, .03), belly=(.11, .10), guard=(.10, .20), behind=(-.17, .03), cheek=(.13, .41))
@@ -73,7 +74,7 @@ def perform(P, T, cam, f0, f1, kit=None):
             s.feet[d] += [(a, a + 6, X(b) + d * .06, v['y'])]; s.feet[-d] += [(a + 5, a + 11, X(b) - d * .06, v['y'])]
         s.arm[-d] = [(a[0], spot(a[1])) + tuple(a[2:]) for a in t['arm']]; out[c] = s
     return out
-def check(P):
+def check(P, base='.'):
     bad, note = [], []; hold = dict(P.get('props', {})); L = P['lines']; prev = None
     for i, l in enumerate(L):
         w = 'line %d "%s"' % (i + 1, l['text'][:32]); r = R.get(l['type'])
@@ -95,6 +96,9 @@ def check(P):
             if not [x for x in B if c0 + 4 <= x <= c0 + 24] or [x for x in B if x < c0 + 4]: bad.append('%s: %s must answer 4 to 24 frames after the cause starts (cause %d, answers %s)' % (w, l['other'], c0, B))
         prev = l['type']
     if L and not any(l.get('joke') for l in L): bad.append('no line shows something the words leave out (Rick: one in six)')
+    K = P.get('pace')                                      # as quick as Rick, samples too (owner, Dec 23)
+    if isinstance(K, str): base = os.path.join(base, os.path.dirname(K)); K = json.load(open(os.path.join(base, os.path.basename(K))))
+    bad += ['pace: ' + x for x in (rickpace.pace(K, base) if K else ['missing, nobody looked whether this is as quick as Rick'])]
     return bad, note
 def contacts(P, f1):
     """who holds what and when, for limbchecks.sh. chars need rig= (object name); "objects": {"loaf": ["bread0", "bread1"]} when the prop is called something else in the blend"""
@@ -113,13 +117,15 @@ def page():
     o = ["""# ACTING: from a script line to a move
 Written by `actline.py page` from acttable.py, change it there. Rick column = video + frame (263 moments, 18 videos, 7 crowd scenes, one reader). Works on the videokit people (rig.py) and on finished Lisbon scenes (perf.py).
 
-## 1. Per line, before building: LINES.json (example: demo_bakery.py)
+## 1. Per line, before building: LINES.json (example for the actions only: demo_bakery.py, its pace is refused)
 1. **Change**: who gets, loses, learns or feels something? That person acts. Nobody: row `fact`, move the camera or the thing instead.
 2. **Row** (`type`): fits the change, not the verb. None fits: add a row, do not bend one.
 3. **Why**: "he wants ..., so he ...". No sentence, no move.
 4. **Thing**: the body turns to it and touches it. It stays with its holder until a line hands it on.
 5. **Other one**: answers 4 to 24 frames after the cause and looks at it. Everyone else: a reason to be still.
 6. **Joke**: one line in six shows a result the words leave out, on the thing itself.
+
+7. **Pace** (`pace`), from Rick's measurements only: 3.4 to 4.1 words a second, no pauses added between lines. 10 to 21 places a minute, middle one 3 s, 9 in 10 under 9 s, the first left within 10 s. One framing 7 s at most, 7 or more framings in the first 15 s. A story in one place gets short cutaways to other places. An action that needs longer than its words is cut down to its key poses; the voice never waits for it.
 
 ## 2. Rows
 | type | line says | he does | the other one | clock | Rick |
@@ -148,7 +154,8 @@ Written by `actline.py page` from acttable.py, change it there. Rick column = vi
 ## 5. Must pass, in this order
 | Rule | Caught by |
 |---|---|
-| change, why and thing per line; a job or a reason for everyone; answer after its cause; no row twice running; one joke; things stay with their holder | actline.py check |
+| change, why and thing per line; a job or a reason for everyone; answer after its cause; no row twice running; one joke; things stay with their holder; as quick as Rick | actline.py check (rickpace.py; `--rick` = his own 7 videos pass) |
+| the voice is the finished narrator, never the raw take | $PB/own/pipeline/narratorcheck.py |
 | nobody freezes over 24 frames, no arm moves alone or stays put over 48, steps not hops, elbows, leg openings, held things, nothing through a body | limbchecks.sh (it also times the answers in the blend) |
 | every step of a job is there | stepcheck.py (STEPS table) |
 | "No sound, no plan: what does this person want and why do they move?" Every person. No sentence, or another one than the line = FAIL | viewer |
@@ -156,9 +163,9 @@ Written by `actline.py page` from acttable.py, change it there. Rick column = vi
 | the one who reacts looks at the cause; a thing from one shot is still there in the next | viewer |
 | the six bold rules of section 3 | viewer, first on stills of every contact, then on every 4th frame |
 
-Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all seven pass."""]
+Viewer = somebody who gets frames and the spoken line only. The owner sees nothing before all eight pass."""]
     return '\n'.join(o)
 if __name__ == '__main__':
     if sys.argv[1] == 'page': print(page())
     else:
-        P = json.load(open(sys.argv[2])); bad, note = check(P); print('ACTLINE %s, %d lines' % ('FAIL' if bad else 'OK', len(P['lines']))); [print('  FAIL', x) for x in bad]; [print('  note', x) for x in note]; sys.exit(bool(bad))
+        P = json.load(open(sys.argv[2])); bad, note = check(P, os.path.dirname(os.path.abspath(sys.argv[2]))); print('ACTLINE %s, %d lines' % ('FAIL' if bad else 'OK', len(P['lines']))); [print('  FAIL', x) for x in bad]; [print('  note', x) for x in note]; sys.exit(bool(bad))

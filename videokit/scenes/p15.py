@@ -1,13 +1,13 @@
 from places import *
 import rk, food
 from rk import Pieces, paint
-CLD = T.at(20, 'cloud'); A0, A1 = T.line(20)[0] - 4, CLD + 25
+CLD = T.at(20, 'cloud'); A0, A1 = T.line(20)[0] - 4, CLD + 52
 
 
 @seg('p15', A0, A1)
 def p15(a, b):
     """the travel club has turned its chairs from the sky to the poster; the same cloud sneaks up to that one too, the lady with the vacuum cleaner is ready; last look: poster clear, the cloud sulks and rains in the bell"""
-    courtyard(); on, gone, pop = CLD - 12, CLD - 2, CLD + 5; cam = Cam().shot(a, b, [(a, (.42, -3.05, 1.42), (-.04, 1.6, 1.62), 30), (on, (.34, -2.95, 1.44), (-.06, 1.6, 1.64), 30), (b - 12, (.11, -1.36, 1.56), (.07, 1.6, 1.86), 30), (b, (.10, -1.24, 1.57), (.07, 1.6, 1.88), 30)])
+    courtyard(); on, gone, pop = CLD - 12, CLD - 2, CLD + 5; cam = Cam().shot(a, b, [(a, (.42, -3.05, 1.42), (-.04, 1.6, 1.62), 30), (on, (.34, -2.95, 1.44), (-.06, 1.6, 1.64), 30), (pop + 4, (.36, -2.75, 1.40), (.06, 1.6, 1.56), 30), (b, (.30, -2.05, 1.42), (.17, 1.6, 1.60), 30)])
     v = vacuum((.66, .62, 0), -.15, 1.0); swing(v, a, b, lambda f: ((0, ring(f, pop, 5, 9, 7) + 1.2 * math.sin(f * 2.2) * (on <= f < pop), -8), (.66, .62, .012 * abs(math.sin(f * 1.6)) * (on <= f < pop))))
     s = Actor('vac', 'mum', 'rose', size=1.0); s.set(x=[(a, -.98)], y=[(a, 1.05)], yaw=[(a, 45)], face=[(a, 'side_eye'), (CLD - 9, 'determined'), (on, 'angry_teeth'), (gone, 'squeeze'), (pop, 'proud'), (pop + 16, 'smug_grin')], lean=[(a, 0), (on - 8, -3), (on, -9, 'over'), (gone, -4), (pop + 6, 2)], hip=[(on - 8, 0), (on - 3, -.07), (on + 2, .02, 'over'), (gone, -.04), (pop, 0)], head=[(a, (0, 0, -3)), (on, (-.01, .01, -9)), (pop, (0, 0, 4))]); TIP = [(a, Vector((-.55, 1.0, .95))), (on - 7, Vector((-.55, 1.0, .95))), (on, Vector((-.60, 1.05, 1.74))), (gone + 3, Vector((-.60, 1.05, 1.70))), (pop + 10, Vector((-.78, .95, .42)))]
     def tip(f):

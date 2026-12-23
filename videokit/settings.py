@@ -6,6 +6,9 @@ from rk import Pieces, paint
 _H = {}
 
 
+CHALK = [False]      # the chalk hopscotch reads as a wire object from a low lens: off
+
+
 def houses(night=False, kind='wien'):
     P = (('w1', 2.5, 2.0, 3, (.80, .62, .34), (.07, .20, .16), (.33, .115, .06)), ('w2', 2.2, 2.0, 4, (.74, .52, .42), (.26, .10, .05), (.30, .105, .055)), ('w3', 2.9, 2.0, 3, (.62, .66, .50), (.52, .48, .36), (.16, .17, .20)), ('w4', 2.3, 2.0, 3, (.82, .76, .62), (.10, .16, .30), (.36, .13, .07)), ('w5', 2.6, 2.0, 4, (.66, .60, .66), (.34, .05, .05), (.17, .18, .22))) if kind == 'wien' else (('p1', 2.5, 1.9, 4, (.68, .58, .43), (.30, .33, .33), (.12, .15, .22)), ('p2', 2.2, 1.9, 4, (.74, .65, .50), (.10, .18, .22), (.11, .14, .21)), ('p3', 2.9, 1.9, 3, (.60, .50, .38), (.34, .30, .22), (.13, .16, .23)))
     return [rk.housemesh(k + ('n' if night else ''), w, d, f, c, s, r, i + 3, lit=.42 if night else .04, door=(i + 1) % 3, fh=1.05) for i, (k, w, d, f, c, s, r) in enumerate(P)]
@@ -65,7 +68,7 @@ def vienna(y=2.6, seed=0, night=False, ang=.40, gap=.45, side=None, church_=True
         for i in range(90): cx_, cy_ = ((-1.35, .2), (1.45, 1.0), (-1.1, 2.4))[i % 3]; x_, y_ = cx_ + R_.gauss(0, .30), cy_ + R_.gauss(0, .18); q_ = R_.uniform(0, 3.14); l_ = R_.uniform(.05, .11); tube([(x_ - l_ * math.cos(q_), y_ - l_ * math.sin(q_), .012), (x_, y_, .020), (x_ + l_ * math.cos(q_), y_ + l_ * math.sin(q_), .012)], .004, sw, order=2, res=1)
         for x_, y_, r_ in ((-.95, .55, .20), (1.25, -.10, .16)): bm = bmesh.new(); bm.faces.new([bm.verts.new((x_ + r_ * 1.5 * (1 + .12 * math.sin(3 * t_ + x_)) * math.cos(t_), y_ + r_ * .62 * (1 + .12 * math.sin(3 * t_ + x_)) * math.sin(t_), .0125)) for t_ in (6.283 * k_ / 30 for k_ in range(30))]); obj('puddle', bm, flora.stillwater('streetpuddle', (.13, .12, .11), (.27, .32, .36), 2.0, 5.0))
         import rick_tree; rick_tree.grass('joints%d' % seed, [(-2.6, 1.55, -1.5, 1.75), (1.5, 1.5, 2.6, 1.7), (-2.4, -.35, -1.7, -.2), (1.6, .35, 2.3, .5)], 0, 60, (.03, .07), seed + 9)
-        for j_ in range(5): z0_ = -.75 + .27 * j_; [tube([(.85 + a_[0], z0_ + a_[1], .013), (.85 + b_[0], z0_ + b_[1], .013)], .006, ch, order=2, res=1) for a_, b_ in (((0, 0), (.25, .01)), ((.25, .01), (.255, .26)), ((.255, .26), (0, .255)), ((0, .255), (0, 0)))]
+        for j_ in range(5 if CHALK[0] else 0): z0_ = -.75 + .27 * j_; [tube([(.85 + a_[0], z0_ + a_[1], .013), (.85 + b_[0], z0_ + b_[1], .013)], .006, ch, order=2, res=1) for a_, b_ in (((0, 0), (.25, .01)), ((.25, .01), (.255, .26)), ((.255, .26), (0, .255)), ((0, .255), (0, 0)))]
     if signs:
         for j, (q, kd) in enumerate(((gap - .35, 'pretzel'), (gap - 3.3, 'mug'), (gap - 5.6, 'boot'))): hangsign(O + U * q + Vector((0, 0, 2.02)), rz, kd)
     if props:

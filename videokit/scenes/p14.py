@@ -24,7 +24,9 @@ def toy(par=None):
 WR = dict(head='crowd4', body='navy')
 
 
-NIB = lambda f: Vector((.04 + .16 * (((f * .9) % 14) / 14.), .83 - .018 * (int(f * .9 / 14) % 3), .684 + .006 * abs(math.sin(f * 1.5))))      # the nib runs along the lines and jumps back
+def NIB(f):      # along the line in 11 frames, lifted back to the next one in 7
+    q = (f * .9) % 17; n = int(f * .9 / 17); u = min(1, q / 10.); w = sm((q - 10) / 7.); r = n % 3; r1 = (n + 1) % 3
+    return Vector((.04 + .13 * (u - w), .83 - .018 * (r + (r1 - r) * w), .684 + .006 * abs(math.sin(f * 1.5)) + .03 * math.sin(math.pi * w)))      # the nib runs along the lines and jumps back
 
 
 def quill(s, a, b, g):

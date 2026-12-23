@@ -16,10 +16,10 @@ def grips(a, b, xs, z, shake, y=-.028):
 def p01a(a, b):
     """tight on the bars: he shakes them and yells into the lens, hair flying, straw dust jumping off the bars"""
     cell(a, b, SHK); cam = Cam().shot(a, b, [(a, (.05, -1.36, 1.12), (0, .4, 1.06), 32), (Y[2] - 2, (.02, -1.55, 1.10), (0, .4, 1.02), 32), (Y[2] + 3, (.0, -1.36, 1.12), (0, .4, 1.05), 32, 'out'), (b, (.0, -1.42, 1.12), (0, .4, 1.04), 32)])
-    s = beet(); s.set(x=[(a, -.12)], y=[(a, .34)], face=[(a, 'shout')], head=[(a, (0, 0, 0))] + [k for y in Y[:3] for k in ((y - 3, (0, -.02, -5)), (y + 2, (0, .02, 7), 'out'), (y + 9, (0, 0, 0)))], lean=[(a, 0)] + [k for y in Y[:3] for k in ((y - 3, -5), (y + 2, 6, 'out'), (y + 9, 0))], hip=[(a, 0)] + [k for y in Y[:3] for k in ((y - 3, -.03), (y + 2, .03, 'out'), (y + 9, 0))]); yell(s, [(a + 1, Y[1] - 2), (Y[1], Y[2] - 1), (Y[2], b)])
+    s = beet(); s.set(x=[(a, -.065)], y=[(a, .34)], face=[(a, 'shout')], head=[(a, (0, 0, 0))] + [k for y in Y[:3] for k in ((y - 3, (0, -.02, -5)), (y + 2, (0, .02, 7), 'out'), (y + 9, (0, 0, 0)))], lean=[(a, 0)] + [k for y in Y[:3] for k in ((y - 3, -5), (y + 2, 6, 'out'), (y + 9, 0))], hip=[(a, 0)] + [k for y in Y[:3] for k in ((y - 3, -.03), (y + 2, .03, 'out'), (y + 9, 0))]); yell(s, [(a + 1, Y[1] - 2), (Y[1], Y[2] - 1), (Y[2], b)])
     s.arm = {k: [(a, ('w', lambda f, k=k: (k * .405 + SHK(f), 0, .84)))] for k in (1, -1)}; s.bake(a, b, cam.pos); grips(a, b, (-.405, .405), .84, SHK); dm = mats.flat('vk_straw', (.72, .50, .14), .9); R = random.Random(2)
-    for y in Y[:3]:
-        for i in range(9): x = R.choice((-1, 1)) * R.uniform(.26, .6); v = R.uniform(-.004, .004); o = tube([(-.03, 0, 0), (.03, 0, .006)], .004, dm, order=2, res=2); hold(o, a, b, lambda f, x=x, v=v, y=y: Matrix.Translation((x + v * (f - y), -.06, 1.82 - .0016 * max(0, f - y) ** 2 - .006 * max(0, f - y))) @ Matrix.Rotation(.2 * (f - y) + x * 9, 4, 'Y')); show(o, set(range(y, min(b, y + 22))), a, b)
+    for y0 in Y[:3]:
+        for i in range(9): x = R.choice((-1, 1)) * R.uniform(.26, .6); v = R.uniform(-.004, .004); y = y0 + R.randint(0, 9); z0 = R.uniform(1.62, 1.86); fr = R.uniform(.7, 1.4); o = tube([(-.03, 0, 0), (.03, 0, .006)], .004, dm, order=2, res=2); hold(o, a, b, lambda f, x=x, v=v, y=y, z0=z0, fr=fr: Matrix.Translation((x + v * (f - y), -.06, z0 - .0016 * fr * max(0, f - y) ** 2 - .006 * max(0, f - y))) @ Matrix.Rotation(.2 * fr * (f - y) + x * 9, 4, 'Y')); show(o, set(range(y, min(b, y + 22))), a, b)
     cam.bake()
 
 

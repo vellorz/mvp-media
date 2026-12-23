@@ -220,6 +220,7 @@ class Actor:
         s.T.update(k); return s
 
     hops, hopt = (), None
+    ground = None      # f(x, y): height of the ground under each foot (a slope)
 
     def hopat(s, f):
         """hops = [(take-off frame, height, frames in the air)]: crouch, push-off, knees tucked in the air, soft landing. Returns lift, hip change, foot tuck"""
@@ -365,12 +366,20 @@ class Actor:
                 else:
                     if s.rel: fx = pos + X * (k * .055 * s.size); fx, fy, h, u = fx.x, fx.y, 0.0, None
                     else: fx, fy, h, u = s.foot(k, f)
-                    tx = fwd or k * .55; ank = Vector((fx, fy, g0 + h)) + Yb * (.040 if k != nr else .032); t = ank + X * tx * .085 * s.size + up * (-.03 * math.sin(math.pi * u) if u and u < .6 else .02 * math.sin(math.pi * u) if u else 0); t.z = max(t.z, g0)
+                    tx = fwd or k * .55; g0 = (s.ground(fx, fy) if s.ground else pos.z) + .016; ank = Vector((fx, fy, g0 + h)) + Yb * (.040 if k != nr else .032); t = ank + X * tx * .085 * s.size + up * (-.03 * math.sin(math.pi * u) if u and u < .6 else .02 * math.sin(math.pi * u) if u else 0); t.z = max(t.z, g0)
                     if tuck[f]: ank.z += tuck[f] * s.size; t = ank + X * tx * .07 * s.size - up * .05 * s.size * min(1, tuck[f] * 12)      # toes hang in the air
                     elif u is None and ank.z < g0 + .001 and (hipP - ank).length > LG0 * 1.015: ank.z += min(.075 * s.size, (hipP - ank).length - LG0 * 1.015)      # up on the toes, not a longer leg
                     d = ank - hipP; dl = d.length; LG = LG0 if fwd else min(LG0, dl * 1.012 + max(0.0, LG0 - dl - .015 * s.size) * .8); bend = .5 * math.sqrt(max(0.0, LG * LG - dl * dl)) if dl < LG else 0.0; sd = X * (fwd or k * .8); dn = d.normalized(); kn = hipP.lerp(ank, .5) + (sd - dn * sd.dot(dn)).normalized() * min(bend, .34)
                     if dl > LG0 * 1.10: s.warn.append((f, 'leg', k, round(dl / LG0, 2)))
                 legs[k][f] = (hipP, hipP.lerp(kn, .72), kn, kn.lerp(ank, .28), ank, t)
+        for k in (1, -1):      # no hand jumps: a move of more than .16 in one frame is spread over 7 to 9 frames
+            q = RAW[k]; J = [f for f in range(a + 1, b) if (q[f][1] - q[f][0] - q[f - 1][1] + q[f - 1][0]).length > .16]; G = []
+            for f in J:
+                if G and f - G[-1][1] <= 4: G[-1][1] = f
+                else: G.append([f, f])
+            for x, y in G:
+                u0, u1 = max(a, x - 4), min(b - 1, y + 3); h0, h1 = q[u0][1].copy(), q[u1][1].copy()
+                for f in range(u0 + 1, u1): S, h, e, yw = q[f]; h = h0.lerp(h1, sm((f - u0) / float(u1 - u0))); q[f] = (S, h, e, yw); H[k][f] = tuple(h); s.HW[k][f] = s.M[f] @ h
         for k in (1, -1):
             sd = s.sides({f: v[2:] for f, v in RAW[k].items()})
             for x0, x1, v_ in getattr(s, 'side', {}).get(k, ()): sd.update({f: v_ for f in sd if x0 <= f < x1})      # s.side = {arm: [(from, to, +1/-1)]} pins the elbow to one side

@@ -16,7 +16,7 @@ def p03(a, b):
         for q, w in zip((-1, 1), W): keyxyz(w, 'rotation_euler', {f: (0, 0, q * 1.1 * math.sin(f * 2.2 + i)) for f in range(a, b)})
         def P(f, i=i, f0=f0): t = max(0, f - f0); return s.M[f] @ Vector((.09 * (1, -1, 1)[i], -.07, .05)) + Vector(((1, -1, 1)[i] * (.27 * sm(t / 9.) + .02 * i + .004 * max(0, t - 9)) + .03 * math.sin(t * .22 + i * 2) * sm(t / 9.), 0, .021 * t + .02 * math.sin(t * .4)))
         hold(m, a, b, lambda f, P=P: Matrix.Translation(P(f)) @ Matrix.Rotation(.4 * math.sin(f * .3), 4, 'Y') @ Matrix.Scale(max(.02, sm((f - f0) / 5.)), 4)); show_all(m, set(range(f0, b)), a, b)
-    btn = lathe([(.029, 0), (.030, .006), (.026, .012), (0, .010)], mats.flat('b_btn', (.86, .60, .16), .3), seg=20, name='btn'); b0 = ol + 2; 
+    btn = lathe([(.019, 0), (.020, .005), (.017, .010), (0, .008)], mats.flat('b_btn', (.86, .60, .16), .3), seg=20, name='btn'); b0 = ol + 2; 
     def BT(f):      # strains on its thread, snaps off spinning, bounces twice on the stones and rattles flat
         if f <= b0: u = max(0, f - b0 + 9) / 9.; return s.M[f] @ Matrix.Translation((.004 * math.sin(f * 2.4) * u, -.05 - .022 * u * u, .02)) @ Matrix.Rotation(1.57 + .16 * math.sin(f * 2.1) * u, 4, 'X')
         p = s.M[b0] @ Vector((0, -.072, .02)); t = f - b0; g = .0062; vz = .062; fl = .012; t1 = (vz + math.sqrt(vz * vz + 4 * g * (p.z - fl))) / (2 * g); h = p.z + vz * t - g * t * t; tb = t1

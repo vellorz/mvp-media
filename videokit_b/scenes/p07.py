@@ -34,7 +34,7 @@ def p08(a, b):
 
 
 def two(a, b, zoom=1.0):
-    town(3.2, seed=3, lit={2: {(0, 0), (1, 1)}, 1: {(1, 0), (0, 2)}, 3: {(1, 1)}}, doors=False); lamp_post((-.86, 2.45, 0), 2.6, watt=85)
+    town(3.2, seed=3, signs=False, lit={2: {(0, 0), (1, 1)}, 1: {(1, 0), (0, 2)}, 3: {(1, 1)}}, doors=False); lamp_post((-.86, 2.45, 0), 2.6, watt=85)
 
 
 @seg('p09a', S[9], T.at(9, 'youre') - 3)

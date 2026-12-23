@@ -20,9 +20,10 @@ def table(ORBIT, EXTRA, JOINS):
             off = k if isinstance(k, (list, tuple)) else (0, 0, 0)      # B's set stands at A's set + off
             m = lambda i: [(p + q + o) / 2 for p, q, o in zip(u[i], v[i], off)]; e, l, z = m(0), m(1), (u[2] + v[2]) / 2
             C[A]['leave'] = (n, (e, l, z), 2); C[B]['enter'] = (n, ([p - q for p, q in zip(e, off)], [p - q for p, q in zip(l, off)], z), 2)
-        else:
-            if ka: C[A]['leave'] = (n, ka, k)
-            if kb: C[B]['enter'] = (n, kb, k)
+        else:      # strength: one number for both sides, or (leaving, arriving)
+            k0, k1 = k if isinstance(k, (list, tuple)) else (k, k)
+            if ka: C[A]['leave'] = (n, ka, k0)
+            if kb: C[B]['enter'] = (n, kb, k1)
     return C
 
 

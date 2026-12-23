@@ -4,7 +4,7 @@ from setb2 import *
 import rk, food, rooms
 from rk import Pieces, paint
 from rooms import inwall, paper
-T_ = T; S = {i: T.line(i)[0] - 4 for i in range(1, 21)}; S2, S3, S4 = S[2], S[3] + 1, S[4] + 3; M2 = T.at(2, 'and') - 3; END = 2081
+T_ = T; S = {i: T.line(i)[0] - 4 for i in range(1, 21)}; S2, S3, S4 = S[2], S[3] + 1, S[4] + 3; M2 = T.at(2, 'and') - 3; END = 2100
 
 
 def heart():

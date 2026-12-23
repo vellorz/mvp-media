@@ -171,6 +171,9 @@ def disc(r, mat, p, name, seg=64):
     o = lathe([(r, 0), (0, .001)], mat, p, seg=seg, name=name); o.rotation_euler = (Vector((0, 0, 1)) - Vector(p)).to_track_quat('Z', 'Y').to_euler(); noshadow(o); return o
 
 
+NPALM = [2]      # how many of the two palms stand there
+
+
 def africa(a, b, moon=None, day=1.0, dark=None, green=False):
     """dry hill over a white town and the sea; the sun hangs in front of the lens. moon = [(frame, -1 far .. 0 centred)], the light goes down with it"""
     if moon is None: moon = [(a, -3.0)]
@@ -187,7 +190,7 @@ def africa(a, b, moon=None, day=1.0, dark=None, green=False):
         if abs(x) < 1.7 and y < 4: x += math.copysign(1.9, x)
         s = R.uniform(.05, .17) * (1 + y * .12); o = lathe([(0, 0), (1.0, .1), (1.1, .5), (.6, .95), (0, 1.05)], rk, (x, y, hillz(x, y) - .03), (R.uniform(-.2, .2), 0, R.uniform(0, 6)), seg=7, name='rock', smooth=25); o.scale = (s * 1.3, s, s)
     rick_tree.grass('af_gr', [(-4.5, -1.2, 4.5, 6)], 0.0, per_m2=5, height=(.05, .13), seed=2, avoid=[(-1.4, 0, 1.4, 2.6)])
-    for x, y, s in ((-2.35, 3.4, 1.0), (2.75, 4.4, 1.2)): palm((x, y, hillz(x, y) - .02), 2.1 * s, int(x * 7) + 30)
+    for x, y, s in ((-2.35, 3.4, 1.0), (2.75, 4.4, 1.2))[:NPALM[0]]: palm((x, y, hillz(x, y) - .02), 2.1 * s, int(x * 7) + 30)
     sea = mats.water('af_sea', (.03, .20, .36)); ground((900, 600), sea, (0, 330, -6.0)); town = [mats.plaster('af_t%d' % i, c) for i, c in enumerate(((.80, .74, .62), (.72, .62, .48), (.84, .80, .72)))]; dk = mats.flat('af_win', (.05, .06, .10), .5)
     for i in range(46):
         x, y = R.uniform(-26, 26), R.uniform(24, 46); wd, h = R.uniform(1.6, 3.0), R.uniform(1.4, 3.4); z = -4.6 + (46 - y) * .05; box((wd, wd * .8, h + 1), town[i % 3], (x, y, z - 1), bev=.05, name='house'); [box((.26, .05, .45), dk, (x + (k - .5) * wd * .45, y - wd * .4, z + h * .5), bev=0) for k in (0, 1)]

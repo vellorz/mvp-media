@@ -7,7 +7,7 @@ Numbers marked (eye) are my counts on one picture per caption, about 390 faces; 
 | One expression stays on, middle | 21 frames (353 spans, 9 videos, checks thread) | lead 12, everybody else 26 | lead 6, everybody else 28 |
 | Longest | 173, 90 % under 63 | lead 50, others 139 | lead 70, others 87 |
 | Lead's share of time in one family of faces (eye for Rick) | 40-97 %, middle 62 | 29 % | 25 % |
-| Frames from the last caption to the end of the film | 13-23 | 48 | 37 (Lisbon 38) |
+| Frames from the last caption to the end of the film (Rick has no poster scene) | 13-23 | 48 | 37 (Lisbon 38) |
 
 Rick changes OFTEN, but keeps coming BACK to the same home face: calm, smirk, calm, shock, calm. The owner's point 7 (faces stay too long) stands: it is the people around our leads who freeze. `facehold.py` is the gate for that. The home face never excuses a longer hold.
 Not comparable, don't quote: "Rick 2 to 9 faces, ours 27 to 30". Rick's was counted by eye in coarse groups, ours by card names.
@@ -21,7 +21,10 @@ Not comparable, don't quote: "Rick 2 to 9 faces, ours 27 to 30". Rick's was coun
 6. **Open mouths belong to whoever speaks or screams.** In a quoted line the mouth changes on every caption. While the narrator talks, mouths stay shut.
 7. **Last face change on the last word:** widow smirks on "hers", archer on "misses", boss's eyes pop on "nobody".
 
-## Endings: the joke lands ON the last word, then the film is over
+## Endings: advice for the story's last beat
+The poster payoff is our own promotional scene, which Rick doesn't have (owner, Dec 23 09:48Z). His ending times and camera numbers are no standard for it: it may stay as long as it needs. Use this section for the last beat of the story before it.
+
+In Rick's films the joke lands ON the last word, then the film is over.
 Kinds seen, one or two each, so pick a different one every time:
 | Kind | Rick's example in our words |
 |---|---|
@@ -33,9 +36,9 @@ Kinds seen, one or two each, so pick a different one every time:
 | Loser who never finds out | officer fumes, steam from the ears |
 | New habit | the careless driver now sits as straight as a pole |
 Shared by all 7: it happens in the story's own place, the last line gives NEW information, a big face or a big event fills the last picture, the camera still travels in the last 2 seconds (busiest 10 frames move or zoom 8 to 70 % of the width in 7 of 7; balloon and Beethoven 1) and settles for about the last 20 frames.
-**For our poster:** hang it in the story's own place, whole and readable while the last line is spoken, and let the joke happen in front of it on the last word. Balloon and Beethoven both end on the same beige wall, same two lamps, small people under a poster: never build that picture again.
+**For our poster (ideas, no limits from Rick):** hang it in the story's own place, whole and readable, and give it a new funny payoff each time. Balloon and Beethoven both end on the same beige wall, same two lamps, small people under a poster: never build that picture again.
 
 ## Checks
 - `facehold.py` (checks thread) is the gate for how long a face stays.
 - `python3.11 -I ownface.py FOLDER_OF_BLENDS`: advice only, says whether each lead has a home face. Never blocks.
-- `python3 -I endcheck.py FILM.mp4` on sample and final: over 26 frames after the last caption, or a camera that stands still for the last 2 seconds, fails. OK on 7 of 7 Rick films, fails on our three.
+- `python3 -I endcheck.py FILM.mp4`: advice only, never blocks, not in the gate. It says how a film's last 2 seconds compare with Rick's story endings; a poster payoff may differ.

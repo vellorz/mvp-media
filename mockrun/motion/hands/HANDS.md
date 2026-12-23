@@ -41,7 +41,7 @@ Good places: telescope, letter, lock and key, food coming closer, steering, a do
 
 ## Use
 `import use` in the scene. Before `bake`: `rifle`, `two_hands`, `Ink.arm`. After `bake`: `place`, `in_hand`, `hangs`, `hug`, `Ink.pen`. First person: `Pov(cam, a, b).hand / .M / .mask`, `zoom`, `blur`. Things with working parts: `Telescope`, `Padlock`, `watch` (plain shapes: put the video's own detailed ones over them, same origins).
-Last line of the scene: `use.audit(a, b)`. It prints FAR ARM, LOOSE GRIP, BENT WRIST or `USE OK`. RIG WARN arm = the thing is out of reach: bring it closer, never stretch.
+Last line of the scene: `use.audit(a, b)`. It prints FAR ARM, OUT OF REACH, LOOSE GRIP, BENT WRIST or `USE OK (n holds)`; n must be the number you placed. Out of reach: bring the thing closer, never stretch.
 Look at the film, not at stills: every 3rd frame of every use of a thing.
 
 ## For the checks (what can be measured on a scene file)

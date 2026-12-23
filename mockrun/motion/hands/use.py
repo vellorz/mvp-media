@@ -3,7 +3,7 @@ A prop is built with its grip at the origin, its long axis along +x, its face to
   before s.bake():  body(s, cam, a, b) = where body, head and eye will be;  two_hands(...), rifle(...) and Ink.arm() write the arm keys
   after  s.bake():  in_hand(...) turns a thing with the forearm;  hangs(...) lets it hang and swing;  hug(...) lays an arm round a soft thing
   first person:     Pov(cam) puts hands, things and the round eyepiece window in front of the lens;  zoom, blur
-  audit(a, b)       prints FAR ARM / LOOSE GRIP / BENT WRIST lines; the scene is ready when it prints USE OK
+  audit(a, b)       prints FAR ARM / OUT OF REACH / LOOSE GRIP / BENT WRIST lines; ready when it prints USE OK with the number of holds you expect
 Where the numbers come from: HANDS.md."""
 import bpy, bmesh, math
 from mathutils import Vector, Matrix
@@ -166,7 +166,7 @@ class Ink:
         if miss > .02: print('INK: the hand does not reach the line, %.3f off; move the page or the person' % miss)
         def M(f): h = G[f]; x = s.off(f).normalized(); y = s.page(f).to_3x3().normalized() @ Vector((0, 1, 0)); z = x.cross(y).normalized(); return Matrix.Translation(h - s.off(f)) @ Matrix((x, z.cross(x), z)).transposed().to_4x4()
         for l in s.L: hold(l['o'], s.f0 - 2, b, lambda f, l=l: s.page(f) @ Matrix.Translation(l['org']), False)
-        hold(o, s.f0, b, M); return M
+        hold(o, s.f0, b, M); HELD.append((a_, k, o.name, s.f0, b, 'pen', None)); return M
 
 
 # ---- first person ---------------------------------------------------------------------------------------------------------------------------------
@@ -180,7 +180,7 @@ class Pov:
     def M(s, at, rot=None, size=1.0): return lambda f: Matrix.Translation(s.pt(f, at(f) if callable(at) else track(at, f))) @ s.base(f)[0].to_3x3().to_4x4() @ (rot(f) if rot else Matrix()) @ Matrix.Scale(size, 4)
     def hand(s, k, at, size=.15, a=None, b=None, cuff=None, root=None, name='pov'):
         """k = 1 right, -1 left; at = keys or fn(f) -> (u, v, d) or a world point; size = dot as a share of the picture's width; cuff = colour of the sleeve's end; root = (u, v, d) where the arm leaves the picture"""
-        a, b = a or s.a, b or s.b; ink = rig.flatmat('RK_ink', rig.INK); c = rig.coll('CAST'); me = bpy.data.meshes.new('d'); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=18, radius=1); bm.to_mesh(me); bm.free(); me.materials.append(ink); [setattr(p, 'use_smooth', True) for p in me.polygons]
+        a, b = a or s.a, b or s.b; HELD.append((None, k, name, a, b, 'pov', None)); ink = rig.flatmat('RK_ink', rig.INK); c = rig.coll('CAST'); me = bpy.data.meshes.new('d'); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=18, radius=1); bm.to_mesh(me); bm.free(); me.materials.append(ink); [setattr(p, 'use_smooth', True) for p in me.polygons]
         o = bpy.data.objects.new(f'{name}_hand{k:+d}', me); c.objects.link(o); P, r = {}, {}
         for f in range(a, b):
             q = at(f) if callable(at) else track(at, f); P[f] = q if isinstance(q, Vector) else s.pt(f, q); B, z = s.base(f); L = B.inverted() @ P[f]; r[f] = size * s.width(f, L.y) / 2
@@ -315,10 +315,15 @@ def audit(a, b, every=1):
                     q = s.M[f].inverted() @ Vector(dict.__getitem__(s.HW[k], f)); fw = 1 if n == -1 else -1
                     if q.x * fw < .135 * s.girth and -.02 < q.z < .30: bad.add(f)
             for x, y in runs(bad): out.append(f'FAR ARM {s.n} {k:+d} {x}-{y}: the far hand is over the body, it must reach past the outline or change hands')
+    for s in rig.ACT:
+        for k in (1, -1):
+            for x, y in runs({w[0] for w in s.warn if w[1] == 'arm' and w[2] == k and a <= w[0] < b and w[0] in s.AON[k] and w[0] in s.on}): out.append(f'OUT OF REACH {s.n} {k:+d} {x}-{y}: the thing is further away than the arm is long, bring it closer')
     for s, k, n, x, y, kind, D in HELD:
+        if s is None: continue
         F = [f for f in range(max(a, x), min(b, y)) if f in s.HW[k]]
         if kind == 'two' and D:
             m = {f for f in F if (Vector(dict.__getitem__(s.HW[k], f)) - D[f][0](f) @ Vector(D[f][1](f))).cross((s.M[f].to_3x3() @ Vector((0, 1, 0))).normalized()).length > .035 * s.size}
             for p, q in runs(m): out.append(f'LOOSE GRIP {s.n} {k:+d} {n} {p}-{q}: the hand does not reach its place on the thing')
         if kind == 'arm' and D and max(D.values()) - min(D.values()) > 70: out.append(f'BENT WRIST {s.n} {k:+d} {n}: the thing turns {max(D.values()) - min(D.values()):.0f} degrees against the forearm, 70 at most')
-    [print(l) for l in out]; print('USE OK' if not out else 'USE FAIL %d' % len(out), flush=True); return out
+    [print(l) for l in out]; n = len({(getattr(h[0], 'n', 'pov'), h[1], h[2], h[3]) for h in HELD}); t = f'({n} holds looked at, {len(rig.ACT)} people)'
+    print(f'USE NOT RUN nothing was held through use.py {t}' if not n and not out else f'USE OK {t}' if not out else f'USE FAIL {len(out)} {t}', flush=True); return out

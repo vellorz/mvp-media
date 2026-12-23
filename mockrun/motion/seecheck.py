@@ -6,7 +6,7 @@ People and loose things are drawn into a small picture (240 x 426) with their di
   THROUGH   a loose thing cuts through a sleeve, arm, body or head: part of it in front, part behind, and the two meet (2 frames or more). The back edge of a tray against its bearer's coat: a NOTE
   SUNK      more than 35 % of a thing the contacts say a hand holds is hidden by the sleeve of that same arm, bits of it showing (over 2 frames). Not in the contacts: a NOTE to look at
   OVERFACE  a loose thing covers more than FACE (6 %) of somebody's eyes and mouth, or HEAD (1.8 %) of the face around them, for more than 2 frames. Food and spoons: a NOTE
-  ARMFACE   somebody else's arm or hand covers more than FACE of a person's eyes and mouth for more than 3 frames
+  ARMFACE   somebody else's arm or hand covers more than FACE of a person's eyes and mouth for more than 3 frames. Soldiers aiming in a row overlap: a note while less than a quarter is covered
   FACESWAP  a person's drawings within one shot don't show the same person: a moustache, black or brown, on and off (hair, hats and glasses are not tested)
 Allowed where the story wants it: "see_ok" in STEPS.json (or scene property see_ok) = [{"kind": .., "thing": .., "who": .., "frames": [a, b], "why": ..}], all five needed. Flights in STEPS.json are never NOHAND.
 Limits by eye, on the scenes the verifier failed (they fail here too). It cannot run on a Rick video. Result line: SEECHECK OK / FAIL / NOT RUN."""
@@ -47,6 +47,7 @@ def main():
     sc = bpy.context.scene; O = bpy.data.objects; st = sc.get('gate_steps'); tab = json.loads(st) if isinstance(st, str) else json.load(open([x for x in js[1:] if x != c_][0])) if [x for x in js[1:] if x != c_] else {}
     so = sc.get('see_ok'); OK = tab.get('see_ok', []) + (json.loads(so) if isinstance(so, str) else []); FLY = tab.get('flights', []); f0, f1 = [int(x) for x in os.environ['FR'].split()] if 'FR' in os.environ else (sc.frame_start, sc.frame_end); S = rr.shots(); starts = {v[0] for v in S.values()} | set(tab.get('scene_starts', []))
     EV = [e for e in (rr.events(c_) if c_ else rr.events_in()) if e.get('grab') is not None and e.get('release') is not None]; names = rr.people()[0]; ppl = tuple(n + '_' for n in names) + tuple(o.name + '_' for o in O if o.type == 'EMPTY' and (o.get('kind') or O.get(o.name + '_whole')))
+    armed = lambda n, f: any(e['char'] == n and re.match('RIFLE|MUSKET|GUN', str(e.get('prop')), re.I) and e['grab'] <= f <= e['release'] for e in EV)
     owner = lambda n: next((p for p in names if n.startswith(p + '_')), None)
     def up(o):
         while o: yield o; o = o.parent
@@ -202,7 +203,7 @@ def main():
             if n not in ELL: continue
             for (_, q, sd), M_ in [(k, v) for k, v in mask.items() if k[0] == 'limb' and k[1] != n]:
                 v = (M_ & ELL[n][0]).sum() / max(1, ELL[n][0].sum())
-                if v > FACE: rec('ARMFACE', 'arm %s of %s' % (sd, q), n, f, v)
+                if v > FACE: rec('NOTE arm over a face in a firing row' if v < .25 and armed(q, f) and armed(n, f) else 'ARMFACE', 'arm %s of %s' % (sd, q), n, f, v)
         B0 = {g: (p.min(0), p.max(0)) for g, p in PT.items()}; ok, air = set(), []
         for g, p in PT.items():
             key = ('thing', g); D = L[key]; m = np.isfinite(D); tested += 1; c = p.mean(0); T_ = track.setdefault(g, {}); T_[f] = c
@@ -266,7 +267,7 @@ def main():
     for (k, t, w), F in sorted(log.items()):
         r = {f: v for f, v in F.items()}; runs = []
         for f in sorted(r): runs.append([f]) if not runs or f > runs[-1][-1] + 1 else runs[-1].append(f)
-        need = {'NOTE sunk': 3, 'NOTE back edge in the coat': 3, 'NOTE at the mouth': 3, 'NOTE bird in the air': 4, **dict(NOHAND=4, OVERFACE=3, ARMFACE=4, THROUGH=2, SUNK=3)}.get(k, 1); fr_ = [f for q in runs if len(q) >= need for f in q]
+        need = {'NOTE sunk': 3, 'NOTE back edge in the coat': 3, 'NOTE at the mouth': 3, 'NOTE bird in the air': 4, 'NOTE arm over a face in a firing row': 4, **dict(NOHAND=4, OVERFACE=3, ARMFACE=4, THROUGH=2, SUNK=3)}.get(k, 1); fr_ = [f for q in runs if len(q) >= need for f in q]
         free = [x for x in OK if all(x.get(z) for z in ('kind', 'thing', 'who', 'frames', 'why')) and x['kind'] == k and re.search(x['thing'], t + ' ' + w)]; left = [f for f in fr_ if not any(x['frames'][0] <= f <= x['frames'][1] for x in free)]
         if len(left) < len(fr_): waived.append((k, t, w, rr.spans(sorted(set(fr_) - set(left))), free[0]['why']))
         if left: rows.append(dict(kind=k, thing=t, who=w, frames=left, worst=round(float(max(r[f] for f in left)), 3), at=max(left, key=lambda f: r[f])))

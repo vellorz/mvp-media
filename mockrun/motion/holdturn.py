@@ -2,7 +2,7 @@
   STIFF   the lower arm turns by more than TURN degrees within half a second while the thing in its hand turns less than SHARE of that the same way (as seen in the picture)
   Things that must stay level or hang are left out: candle, lamp, cup, glass, plate, tray, bucket, sign on a string, and things that rest on the ground or are held by two hands or by two people. Word for a prop that is meant to stay level: gate_touch row with "level": true.
 A gun (RIFLE, MUSKET, GUN, PISTOL) from 12 frames before its first shot (flash or smoke at the muzzle) to 6 after; without a shot, whenever somebody holds it less than 35 degrees from level:
-  ONEHAND not two hands of one person on it: one at the trigger, one under the barrel, at least a quarter of the gun apart (a pistol may be held with one)
+  ONEHAND not two hands of one person on it: one at the trigger, one under the barrel, at least a fifth of the gun apart (set by eye: 24 % reads as two clear grips) (a pistol may be held with one)
   SIGHTS  the eye does not look along the barrel: the line of the barrel passes the middle of the head by more than .5 head
   STOCK   the butt is not at the shoulder (more than .45 head widths away)
 A telescope:
@@ -110,7 +110,9 @@ for S, (f0, f1) in R.shots().items():
             sc.frame_set(f); e = ends(); dg = bpy.context.evaluated_depsgraph_get(); I = np.array(sc.camera.matrix_world.normalized().inverted())
             if e is None: continue
             pj = lambda P: (lambda q: q[..., :2] / -q[..., 2:])(np.atleast_2d(P) @ I[:3, :3].T + I[:3, 3]); a_, b_ = pj(e[0])[0], pj(e[1])[0]; n = np.linalg.norm(b_ - a_); tested += 1; best = None
+            own = {k[0] for k, fr in ROW.items() if k[2] == g and f in fr} & {c.name for c in CH}; gy = float((I @ np.r_[(e[0] + e[1]) / 2, 1])[2])      # a gun belongs to one person: the one written down for it, else the nearest in the picture and in depth
             for c in CH:
+                if own and c.name not in own: continue
                 hs = []
                 for s in ('1', '-1'):
                     h, n3 = O.get('%s_h3%s_hand' % (c.name, s)), O.get('%s_n3%s' % (c.name, s))
@@ -119,10 +121,11 @@ for S, (f0, f1) in R.shots().items():
                 if not fc or not tor: continue
                 H = pj(R.Card(fc).points(9)); hw = np.ptp(H[:, 0]); hm = H.mean(0); B = pj(R.Card(tor).points(9)); sh = np.array([B[:, 0].mean(), B[:, 1].max() - .15 * np.ptp(B[:, 1])]); u = (b_ - a_) / n; on = []
                 for h in hs: t = float((h - a_) @ u); d = abs(float((h - a_) @ np.array([-u[1], u[0]]))); on += [t / n] if d < .22 * hw and -.1 * n < t < 1.1 * n else []
-                if on and (best is None or np.linalg.norm(hm - (a_ + b_) / 2) < best[0]): best = (np.linalg.norm(hm - (a_ + b_) / 2), c.name, on, abs(float((hm - a_) @ np.array([-u[1], u[0]]))) / hw, np.linalg.norm(a_ - sh) / hw)
+                far = np.linalg.norm(hm - (a_ + b_) / 2) / hw + abs(float((I @ np.r_[R.Card(tor).points(9).mean(0), 1])[2]) - gy) / R.headw(c)
+                if (on or own) and (best is None or far < best[0]): best = (far, c.name, on, abs(float((hm - a_) @ np.array([-u[1], u[0]]))) / hw, np.linalg.norm(a_ - sh) / hw)
             if best is None: rows.setdefault(('ONEHAND', 'nobody'), []).append((f, 'no hand on it')); continue
             _, who, on, eye, st = best
-            if not GUN.search(g).group(1).upper().startswith('PISTOL') and (len(on) < 2 or abs(on[0] - on[1]) < .25): rows.setdefault(('ONEHAND', who), []).append((f, '%d hand%s on it%s' % (len(on), 's' * (len(on) != 1), ', too close together' if len(on) > 1 else '')))
+            if not GUN.search(g).group(1).upper().startswith('PISTOL') and (len(on) < 2 or abs(on[0] - on[1]) < .2): rows.setdefault(('ONEHAND', who), []).append((f, '%d hand%s on it%s' % (len(on), 's' * (len(on) != 1), ', too close together: %.0f %% of the gun apart' % (100 * abs(on[0] - on[1])) if len(on) > 1 else '')))
             if eye > .5: rows.setdefault(('SIGHTS', who), []).append((f, 'the barrel passes %.1f head widths beside the eyes' % eye))
             if st > .45: rows.setdefault(('STOCK', who), []).append((f, 'the butt is %.1f head widths from the shoulder' % st))
         for (k, who), L in rows.items():

@@ -30,8 +30,10 @@ A new version gets all three looks on every part, not only on changed frames. Mu
 | 11 | Do clothes, dirt and props carry on from the scene before? | they change without a cause |
 | 12 | Does the picture show what the words say at that word? | it contradicts them, or lands late |
 | 13 | Which idea of its own does this scene have? | you can't name it, or it was in the scene before or in an earlier video |
-| 14 | Is each joke understood at phone size without explaining? | it can be read as a mistake (upside-down book) |
-| 15 | Sample and film: every join, sign, caption; is the ending funny and new? | cut inside one place; no quotation marks on a spoken line; caption on a face; poster cut or under 4 s |
+| 14 | Why is each person there, how did he get there, is the reason still true now? A gag shown again has a new reason | he only stands beside the thing; the first joke is over |
+| 15 | Animals walk with all legs, vehicles have parts that work, windows show life, lettering adds something | a cat hops; a sign repeats the narrator |
+| 16 | Is each joke understood at phone size without explaining? | it can be read as a mistake (upside-down book) |
+| 17 | Sample and film: every join, sign, caption; is the ending funny and new? | cut inside one place; no quotation marks on a spoken line; caption on a face; poster cut or under 4 s |
 
 ## Who catches what
 | Fault | videokit scene | Lisbon-rig scene |
@@ -51,5 +53,5 @@ A new version gets all three looks on every part, not only on changed frames. Mu
 | Another narrator voice, raw take, pace | narratorcheck, pace | the same |
 | Arms inward or both alike, folded, too long, two people in one pose | armcheck, armbend | armbend |
 | Body or prop in chair, table, window; loose wheels or heads; loose grip; face held too long; small, upside-down or empty lettering and frames; eyes past dark glasses | setclip, partjoin, touchcheck, facehold, signcheck; if it reads right: eyes (look 2) | the same |
-| Funny? A new ending? | payoffcheck compares with earlier ones; funny: **eyes** (15) | the same |
+| Funny? A new ending? | payoffcheck compares with earlier ones; funny: **eyes** (17) | the same |
 | No reason to move, not like Rick, dull or odd acting | **eyes only** (1, 2) | **eyes only** (1, 2) |

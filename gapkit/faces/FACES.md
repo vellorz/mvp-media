@@ -1,20 +1,22 @@
 # Faces and endings, from 7 Rick films looked at caption by caption (Q, Dec 23)
 Numbers marked (eye) are my counts on one picture per caption, about 390 faces; the rest is measured. Pictures are private: /mnt/project-files/mock-run-2026-12-22/gapkit/faces/.
 
-## Why ours felt wrong although faces changed often enough
+## How often a face changes, and which faces: two different things
 | | Rick | Balloon | Beethoven |
 |---|---|---|---|
-| Lead's share of time in one family of faces | 40-97 %, middle 62 (eye) | 29 % | 25 % |
-| Different faces the lead wears | 2-9, middle 7 (eye) | 27 | 30 |
+| One expression stays on, middle | 21 frames (353 spans, 9 videos, checks thread) | lead 12, everybody else 26 | lead 6, everybody else 28 |
+| Longest | 173, 90 % under 63 | lead 50, others 139 | lead 70, others 87 |
+| Lead's share of time in one family of faces (eye for Rick) | 40-97 %, middle 62 | 29 % | 25 % |
 | Frames from the last caption to the end of the film | 13-23 | 48 | 37 (Lisbon 38) |
 
-A face that changes mood on every phrase has no character. Rick's 30-frame change is mostly SMALL: a brow tilts, the look moves, a blink, the mouth.
+Rick changes OFTEN, but keeps coming BACK to the same home face: calm, smirk, calm, shock, calm. The owner's point 7 (faces stay too long) stands: it is the people around our leads who freeze. `facehold.py` is the gate for that. The home face never excuses a longer hold.
+Not comparable, don't quote: "Rick 2 to 9 faces, ours 27 to 30". Rick's was counted by eye in coarse groups, ours by card names.
 
 ## Method for the plan
 1. **Give each lead one own face, written in the cast list, that IS the joke.** The cook stays bored through storm and pirates. The widow never blinks at the bell. The boss grins while he ruins people. Default if nothing better: half-closed lids, short shut mouth off centre.
-2. **At least half of the lead's time in that family.** Inside it, change something small every 25 to 35 frames: brow, look, blink, mouth, a sweat drop that slides down.
+2. **At least half of the lead's time in that family.** Inside it the expression still changes about every 21 frames (Rick's middle): brow, look, mouth, a sweat drop that slides down. Side people too.
 3. **Leave it a handful of times a film (INFERRED: 4 to 7), on the word that turns the story** ("dead", "nobody", "worse"), for 15 to 45 frames, then go back.
-4. **Hold on purpose:** when everyone panics and the lead does not care, keep the same face for 5 to 8 captions with a blink in between. Sign it `face_ok` with that reason.
+4. **Hold on purpose:** when everyone panics and the lead does not care, Rick keeps one face for 5 to 8 captions with a blink in between. Rare, at most once a film, signed `face_ok` with that reason.
 5. **Opposites in one picture:** lead flat, the others wide-eyed. Round white eyes are rare, about 1 face in 8 (eye), so they still shock.
 6. **Open mouths belong to whoever speaks or screams.** In a quoted line the mouth changes on every caption. While the narrator talks, mouths stay shut.
 7. **Last face change on the last word:** widow smirks on "hers", archer on "misses", boss's eyes pop on "nobody".
@@ -34,5 +36,6 @@ Shared by all 7: it happens in the story's own place, the last line gives NEW in
 **For our poster:** hang it in the story's own place, whole and readable while the last line is spoken, and let the joke happen in front of it on the last word. Balloon and Beethoven both end on the same beige wall, same two lamps, small people under a poster: never build that picture again.
 
 ## Checks
-- `python3.11 -I ownface.py FOLDER_OF_BLENDS` before the sample: lead under 35 % in one family, or over 14 faces, fails. Fails on balloon and Beethoven. Reads videokit people only.
+- `facehold.py` (checks thread) is the gate for how long a face stays.
+- `python3.11 -I ownface.py FOLDER_OF_BLENDS`: advice only, says whether each lead has a home face. Never blocks.
 - `python3 -I endcheck.py FILM.mp4` on sample and final: over 26 frames after the last caption, or a camera that stands still for the last 2 seconds, fails. OK on 7 of 7 Rick films, fails on our three.

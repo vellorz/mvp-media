@@ -1,0 +1,40 @@
+ARMLAYER OK 2 people, 123 person-frames, 0 faults 
+ARMJUMP OK 2 people, 122 person-frames, 0 faults 
+WHOLEBODY OK 2 tested 
+ARMSWING NOT RUN 0 tested (nothing of this kind in the blend)
+SELFMOVE OK 2 tested 
+BRACECHECK NOT RUN 0 tested (nothing of this kind in the blend)
+GRIPCHECK OK 2 tested 
+FOOTLEVEL OK 40 tested 
+WALKBOUNCE OK 1 tested 
+LOOSEPARTS NOT RUN 0 tested (nothing of this kind in the blend)
+   NOTE S25_shopman: hard move at f1928 (0.39 HW), nothing loose on this person
+MOVECHECK OK | fail: - | nothing to test: armswing, bracecheck, looseparts | ok: wholebody, selfmove, gripcheck, footlevel, walkbounce
+   NOTE plain coat S25_monk monk_btop_y-075.png shows no direction f1910-1911
+   NOTE plain coat S25_monk monk_btop_y-090.png shows no direction f1876-1909
+   NOTE toes point outward or at us on a turned body S25_shopman f1879-1918 f1923-1937
+FACEDIR OK 125 person-frames, 125 turned, 0 faults 
+HEADJOIN OK 2 people, 124 person-frames, 0 faults 
+   smallest join: S25_shopman 0.08/0.37, S25_monk 0.10/0.31
+INSERTCHECK NOT RUN 0 pairs tested 
+TWOHAND OK 2 moving props
+HIPOVER OK 2 people, 121 person-frames, 0 faults 
+   NOTE sunk in the building S2_PAY_floor & S2_sack.003 lying there 41 mm at f1876
+PROPCLIP OK 143 things in the picture, 11 move, 474 tests, 0 faults 
+CURBFEET OK 60 person-frames, 1 ground pieces, 0 faults 
+  gripzone nothing to test 0 tested
+  restarms ok 124 tested
+  keyleft nothing to test 0 tested
+   NOTE no holding spot known (name it in scene grip): S25_plate, S25_spoon
+HANDRULES OK | fail: none | nothing to test: gripzone, keyleft 
+   NODETAIL S25 detail | he turns the plate and offers the best tart | not named: write it into scene property details
+PLANNEEDS FAIL 2 rows tested, 1 faults 
+LEGTOP OK 2 people, 8 coat pictures, 0 faults 
+   step | S25 | offer the best tart, step 2 plate goes to the monk | f1888-1891
+   NOTE unlisted |  | S25_monk | moves f1888-1936 and no action lists its steps
+   SKIPPED S25 | offer the best tart, step 1 plate turns round | the most it does is 11.46 of 120.00 degrees
+STEPCHECK FAIL 1 actions, 2 steps tested, 1 faults 
+JUMPSTEP OK 2 people, 117 person-frames, 0 faults 
+PROPFLY NOT RUN 0 flights tested, 0 faults (nothing of this kind in the blend)
+details: /home/user/tmp/v5/lc
+LIMBCHECKS FAIL

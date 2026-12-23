@@ -119,24 +119,40 @@ def flat(o, facing=None, n=90, step=.002):
     return at(x0, x1, y0, y1, z), at(lo[0], hi[0], lo[1], hi[1], float(np.nanmax(D)))
 
 
+def _colour(o, M):
+    "the middle colour of the thing where the words go (0..255): its paint, its picture, its colour ramp"
+    dg = bpy.context.evaluated_depsgraph_get(); m = None; n = M.col[2].to_3d().normalized(); p = M.translation + n * .02
+    for q in [o] + list(o.children_recursive):
+        if q.type != 'MESH' or not len(q.data.polygons): continue
+        i = q.matrix_world.inverted(); ok, _, _, k = q.evaluated_get(dg).ray_cast(i @ p, (i.to_3x3() @ -n).normalized())
+        if ok and q.material_slots: m = q.material_slots[min(q.data.polygons[k].material_index if k < len(q.data.polygons) else 0, len(q.material_slots) - 1)].material; break
+    if m is None: m = next((s.material for q in [o] + list(o.children_recursive) for s in getattr(q, 'material_slots', []) if s.material), None)
+    if m is None or not m.use_nodes: return [min(255, max(0, q) ** (1 / 2.2) * 255) for q in m.diffuse_color[:3]] if m else (200, 180, 150)
+    P = next((q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'), None); s = P and P.inputs['Base Color']
+    if s and not s.is_linked: return [min(255, max(0, q) ** (1 / 2.2) * 255) for q in s.default_value[:3]]
+    C, todo, seen = [], [s.links[0].from_node] if s else list(m.node_tree.nodes), set()
+    while todo:
+        k = todo.pop()
+        if k.name in seen: continue
+        seen.add(k.name)
+        if k.type == 'TEX_IMAGE' and k.image and len(k.image.pixels): a = np.empty(len(k.image.pixels), np.float32); k.image.pixels.foreach_get(a); a = a.reshape(-1, k.image.channels)[:, :3]; return np.median(a, 0) * 255
+        if k.type == 'VALTORGB': C += [e.color[:3] for e in k.color_ramp.elements]
+        C += [i.default_value[:3] for i in k.inputs if i.type == 'RGBA' and not i.is_linked and i.enabled]; todo += [l.from_node for i in k.inputs for l in i.links]
+    return [min(255, max(0, q) ** (1 / 2.2) * 255) for q in np.mean(C, 0)] if C else (200, 180, 150)
+
+
 def fit(text, o, facing=None, col=None, font='serif', plate='auto', plate_col=(238, 224, 186), raised=.006, margin=MARGIN, seed=0):
     "see the top. col None: dark or light, whichever stands out from the plate or board"
     (M, w, h), (MW, W, H) = flat(o, facing); area = lambda a, b: min(s for _, s, *_ in layout(text, a - 2 * margin * min(a, b), b - 2 * margin * min(a, b), font))
-    if plate is True or (plate == 'auto' and area(w, h) < .72 * area(W * .86, H * .72)):
+    back = _colour(o, M); light, dark = (246, 238, 214), (46, 30, 24); pick = col or max((light, dark), key=lambda q: abs(_L(q) - _L(back))); mid = M.inverted() @ MW.translation
+    off = abs(mid.x) / W > .08 or abs(mid.y) / H > .08                        # the clean part lies to one side
+    if plate is True or (plate == 'auto' and (area(w, h) < .72 * area(W * .86, H * .72) or off or abs(_L(pick) - _L(back)) < 25)):
         w, h = W * .86, H * .72; M = MW; t = min(.02, .03 * max(W, H)); p = wp._box('plate', w, t, h, (0, 0, 0), None, .004); bpy.context.view_layer.update(); wp.dress(p, 'plaster', plate_col, seed=seed, w=max(1, w), h=max(1, h), wear=.35)
         z0 = min(v.co.z for v in p.data.vertices); c = Vector((0, 0, z0 + h / 2)); p.matrix_world = M @ Matrix.Rotation(-math.pi / 2, 4, 'X') @ Matrix.Translation(-c); bpy.context.view_layer.update()
         q = np.array([(M.inverted() @ p.matrix_world @ v.co)[2] for v in p.data.vertices]); p.matrix_world = M @ Matrix.Translation((0, 0, -q.min() - .002)) @ M.inverted() @ p.matrix_world; m = p.matrix_world.copy(); p.parent = o; p.matrix_parent_inverse = o.matrix_world.inverted(); p.matrix_world = m
-        M = M @ Matrix.Translation((0, 0, q.max() - q.min() - .002)); _screws(M, w, h, p, (92, 80, 66)); back = plate_col
-    else: back = None
-    if col is None:
-        if back is None:
-            m = next((s.material for s in o.material_slots if s.material and s.material.use_nodes), None); p = m and m.node_tree.nodes.get('Principled BSDF'); back = (200, 180, 150)
-            if p and not p.inputs['Base Color'].is_linked: back = [min(255, max(0, q) ** (1 / 2.2) * 255) for q in p.inputs['Base Color'].default_value[:3]]
-            elif p:
-                n = p.inputs['Base Color'].links[0].from_node
-                while n.type != 'TEX_IMAGE' and any(i.is_linked for i in n.inputs): n = next(i.links[0].from_node for i in n.inputs if i.is_linked and i.type in ('RGBA', 'VECTOR', 'VALUE'))
-                if n.type == 'TEX_IMAGE' and n.image and n.image.has_data: a = np.empty(len(n.image.pixels), np.float32); n.image.pixels.foreach_get(a); back = a.reshape(-1, 4)[:, :3].mean(0) * 255
-        col = (46, 30, 24) if _L(back) > 52 else (246, 238, 214)
+        M = M @ Matrix.Translation((0, 0, q.max() - q.min() - .002)); _screws(M, w, h, p, (92, 80, 66)); pick = col if col and abs(_L(col) - _L(plate_col)) >= 25 else max((light, dark), key=lambda q: abs(_L(q) - _L(plate_col)))
+    elif abs(_L(pick) - _L(back)) < 25: raise ValueError(f'letters {pick} on {o.name}: only {abs(_L(pick) - _L(back)):.0f} steps of lightness apart (25 needed). Other col, or plate=True')
+    col = pick
     e = margin * min(w, h); return write(text, w - 2 * e, h - 2 * e, M @ Matrix.Translation((0, 0, raised * .4)), col, font, raised, o)
 
 

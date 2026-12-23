@@ -6,13 +6,15 @@ Rick, 60 feet in 14 videos (study N1): a dark strip about 7 pixels thick at the 
     stand.settle(column, 'pillar'); stand.settle(pole, 'post'); stand.settle(crate, 'box'); stand.settle(rock, 'rock')
     stand.settle_all({'ft': 'tree', 'column': 'pillar', 'crate': 'box'})        # by the beginning of the name, for a whole scene
 Returns how far the thing was moved. Raises an error when there is no ground under it: then build the ground first. After every move of a thing in the plan: settle it again.
-kinds: tree, pillar, post, box, rock, bush. dress=False: only let down."""
-import bpy, math, os, sys, random
+kinds: tree, pillar, post, box, rock, bush. dress=False: only let down. On a paved floor (by its name or its material's) no soil and no grass; tufts=16 forces grass."""
+import bpy, math, os, re, sys, random
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 AIR = ('haze', 'cloud', 'sky', 'smoke', 'puff', 'fx_', 'rl_shadow', 'light', 'glow', 'blade', 'grass_tuft', 'leaf', 'leaves', 'bird')
+
+PAVED = re.compile(r'floor|paving|pavement|street|road|kerb|quay|slab|cobble|tile|plank|brick|stone|deck|calcada|plaza|board|concrete|marble', re.I)
 
 
 def _parts(o): return [q for q in [o] + list(o.children_recursive) if q.type in ('MESH', 'CURVE', 'SURFACE') and not q.hide_render]
@@ -39,14 +41,14 @@ def _obj(name, V, F, mats, idx=None, par=None, smooth=False):
 
 
 def _ground(skip, near, dg, ground=None):
-    V, T, n = [], [], 0; lo, hi = near
+    V, T, W, n = [], [], [], 0; lo, hi = near
     for o in (ground or bpy.context.scene.objects):
         if o in skip or o.type not in ('MESH', 'CURVE', 'SURFACE') or o.hide_render or any(k in o.name.lower() for k in AIR) or o.name.startswith('foot_'): continue
         b = [o.matrix_world @ Vector(c) for c in o.bound_box]
         if o.type == 'MESH' and (max(p.x for p in b) < lo[0] or min(p.x for p in b) > hi[0] or max(p.y for p in b) < lo[1] or min(p.y for p in b) > hi[1]): continue
         v, t = _mesh(o, dg)
-        if len(t): V.append(v); T.append(t + n); n += len(v)
-    return BVHTree.FromPolygons(np.vstack(V).tolist(), np.vstack(T).tolist()) if V else None
+        if len(t): V.append(v); T.append(t + n); n += len(v); W += [o.name + ' ' + ' '.join(m.material.name for m in o.material_slots if m.material)] * len(t)
+    return (BVHTree.FromPolygons(np.vstack(V).tolist(), np.vstack(T).tolist()) if V else None), W
 
 
 def settle(o, kind='box', ground=None, dress=True, seed=0, sink=None, soil=(104, 74, 48), grass=(74, 122, 44), stone=(176, 162, 140), tufts=None):
@@ -54,7 +56,7 @@ def settle(o, kind='box', ground=None, dress=True, seed=0, sink=None, soil=(104,
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); P = _parts(o)
     if not P: raise ValueError(o.name + ' has no shape')
     A = np.vstack([_mesh(q, dg)[0] for q in P]); z0, z1 = A[:, 2].min(), A[:, 2].max(); low = A[A[:, 2] < z0 + max(.01, .03 * (z1 - z0))]; c = (low.max(0) + low.min(0))[:2] / 2; r = float(max(.02, np.hypot(*(low[:, :2] - c).T).max()))
-    pad = r * 3 + .5; tree = _ground(set(P) | {o}, (c - pad, c + pad), dg, ground)
+    pad = r * 3 + .5; tree, own = _ground(set(P) | {o}, (c - pad, c + pad), dg, ground)
     if tree is None: raise RuntimeError(f'{o.name}: no ground under it. Build the ground first')
     top = z1 + 30
     def g(x, y, frm=None):
@@ -63,15 +65,16 @@ def settle(o, kind='box', ground=None, dress=True, seed=0, sink=None, soil=(104,
     F = [g(c[0] + a * r, c[1] + b * r, start) for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7))]; F = [q for q in F if q is not None]
     if not F: F = [q for q in [g(*c)] if q is not None]
     if not F: raise RuntimeError(f'{o.name}: no ground under it. Build the ground first')
+    h = tree.ray_cast(Vector((*c, start)), Vector((0, 0, -1))); under = own[h[2]] if h[0] is not None else ''
     s = sink if sink is not None else max(.01, .02 * (z1 - z0)) if kind != 'box' else .006
     want = (min(F) if kind != 'box' or max(F) - min(F) < .04 else (min(F) + max(F)) / 2) - s; dz = want - z0
     M = o.matrix_world.copy(); M.translation.z += dz; o.matrix_world = M; bpy.context.view_layer.update()
     if abs(o.matrix_world.translation.z - M.translation.z) > 1e-3: raise RuntimeError(f'{o.name} is held by keys or a constraint: move the keys by {dz:.3f} m')
-    if dress: _foot(o, kind, c, r, g, z0 + dz + s, z1 - z0, seed, soil, grass, stone, tufts)
+    if dress: _foot(o, kind, c, r, g, z0 + dz + s, z1 - z0, seed, soil, grass, stone, tufts, bool(PAVED.search(under)))
     return dz
 
 
-def _foot(o, kind, c, r, g, frm, H, seed, soil, grass, stone, tufts):
+def _foot(o, kind, c, r, g, frm, H, seed, soil, grass, stone, tufts, paved=False):
     # frm: height of the ground at the foot; what hangs or stands higher (a washing line, a fence) is not ground
     R = random.Random(seed + 5); lim = max(.12, .9 * r); at = lambda x, y: (lambda z: z if z is not None and z > frm - lim else frm)(g(x, y, frm + lim)); mats = [m for q in _parts(o) for m in q.data.materials if m]
     if kind == 'tree':                                                      # roots that run out into the ground
@@ -90,7 +93,7 @@ def _foot(o, kind, c, r, g, frm, H, seed, soil, grass, stone, tufts):
             for k in range(n):
                 t = i / m; w = 2 * math.pi * k / n; q = a_ + (b_ - a_) * t * (1 + .22 * math.sin(3 * w + seed) * t + .12 * math.sin(7 * w + 2 * seed) * t); x, y = c[0] + q * math.cos(w), c[1] + q * math.sin(w); V.append((x, y, at(x, y) + hh * (1 - t) ** .8 * (1 + .25 * math.sin(5 * w)) - (.012 if i == m else 0)))
         F = [(i * n + k, (i + 1) * n + k, (i + 1) * n + (k + 1) % n, i * n + (k + 1) % n) for i in range(m) for k in range(n)]
-        if kind != 'pillar': _obj('foot_soil', V, F, [_mat('foot_soil_%d_%d_%d' % tuple(soil), soil)], None, o, True)
+        if kind != 'pillar' and not (paved and kind != 'tree'): _obj('foot_soil', V, F, [_mat('foot_soil_%d_%d_%d' % tuple(soil), soil)], None, o, True)
     if kind == 'pillar':                                                    # two worn slabs and some rubble
         z = min(at(c[0] + a * r, c[1] + b * r) for a, b in ((1, 1), (1, -1), (-1, 1), (-1, -1), (0, 0))); import wallpaint as wp
         for w, h, d in ((r * 3.0, .12 * r + .05, 0), (r * 2.45, .12 * r + .04, .12 * r + .05)): q = wp._box('foot_slab', w, w, h + .10 * (d == 0), (*c, z + d - .10 * (d == 0)), None, .012); bpy.context.view_layer.update(); wp.dress(q, 'plaster', stone, seed=seed, w=2, h=2, wear=.3, px=160); q.parent = o; q.matrix_parent_inverse = o.matrix_world.inverted()
@@ -104,7 +107,7 @@ def _foot(o, kind, c, r, g, frm, H, seed, soil, grass, stone, tufts):
     for k in range(14):
         w = R.uniform(0, 6.28); d = b_ * R.uniform(.85, 1.5); x, y = c[0] + d * math.cos(w), c[1] + d * math.sin(w); s = R.uniform(.010, .030) * (1 + min(1.2, r)); z = at(x, y); b = len(V); V += [(x + s * math.cos(q), y + s * math.sin(q) * .8, z - .004) for q in [i * 1.047 for i in range(6)]] + [(x + s * .5 * math.cos(q), y + s * .4 * math.sin(q), z + s * .75) for q in [i * 1.047 for i in range(6)]]; F += [(b + i, b + (i + 1) % 6, b + 6 + (i + 1) % 6, b + 6 + i) for i in range(6)] + [tuple(b + 6 + i for i in range(6))]
     _obj('foot_pebbles', V, F, [_mat('foot_stone_%d_%d_%d' % tuple(stone), stone)], None, o)
-    n = tufts if tufts is not None else 16
+    n = tufts if tufts is not None else 0 if paved else 16
     if not n: return
     V, F, I = [], [], []
     for k in range(n):

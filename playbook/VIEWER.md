@@ -53,6 +53,7 @@ A new version gets all three looks on every part, not only on changed frames. **
 | Skipped step, missing clothes or prop, flying prop | limbchecks with this video's tables; ropes and props the hands follow by eye (3, 4, 8, 11) | the same |
 | The other person doesn't react in time | limbchecks (answercheck); if the reaction fits: eyes (1) | the same |
 | Set, prop and plant detail, colour | setmatch (numbers), setscan (ball plants, flat lawns, flicker), viewcheck, viewscene, setfilm (far distance, wall filmed straight on, one-coloured ground). setmatch alone passed two films the owner rejected; richness: **eyes** (look 1) | the same |
+| Wall, floor, coin or cloth without visible grain | graincheck; if it looks good: **eyes** (look 1) | the same |
 | Dull props (few colours, flat light) | propcheck on crops; recognisable: **eyes** (look 2) | the same |
 | Dotted or plain clothes | outfitcheck; beside Rick: **eyes** (look 2) | the same |
 | Reused prop or set; the same prop in three rooms of one film | propbook | propbook |
@@ -61,6 +62,6 @@ A new version gets all three looks on every part, not only on changed frames. **
 | Another narrator voice, raw take, pace | narratorcheck, pace | the same |
 | Arms inward or both alike, folded, too long, two people in one pose | armcheck, armbend | armbend |
 | Body or prop in chair, table, window; loose wheels or heads; loose grip; face held too long; small, upside-down or empty lettering and frames; eyes past dark glasses | setclip, partjoin, touchcheck, facehold, signcheck; if it reads right: eyes (look 2) | the same |
-| Far arm over the body; arm or leg through a held thing; set parts through each other; tree or pillar in the air; held thing that doesn't turn; gun or telescope with one hand; closed lock going in; ink that is there already; end of the set in view | limbchecks, lines that begin with HARD (armlayer, armthrough, setpair, groundcheck, holdturn, stepcheck, inkcheck, viewcheck). By eye: a foot hidden by an edge, weak grain, the pull on a rope, apron, watch, sign on a door (looks 1 and 2) | the same |
+| Far arm over the body; arm or leg through a held thing; set parts through each other; tree or pillar in the air; held thing that doesn't turn; gun or telescope with one hand; closed lock going in; ink that is there already; end of the set in view | limbchecks, lines that begin with HARD (armlayer, armthrough, setpair, groundcheck, holdturn, stepcheck, inkcheck, viewcheck). By eye: a foot hidden by an edge, the pull on a rope, apron, watch, sign on a door (looks 1 and 2) | the same |
 | Funny? A new ending? | payoffcheck compares with earlier ones; funny: **eyes** (17) | the same |
 | No reason to move, not like Rick, dull or odd acting | **eyes only** (1, 2) | **eyes only** (1, 2) |

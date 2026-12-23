@@ -24,3 +24,8 @@ Tried on Beethoven p04b: 5 trees were 1.0 to 1.2 m up; after one call groundchec
 
 ## Words, letter.py (owner: "2E class" too small, box text across seams)
 `letter.sign(text, w, h, loc, rot, style)` a whole sign (enamel, wood, stone, brass, paper, chalk); `letter.fit(text, thing)` on a door, crate, book, cart. It picks the split into lines with the biggest letters, stays inside the frame, keeps off every gap (planks get a nailed plate) and refuses letters with less than 25 steps of lightness from the board. Never set the size of letters by hand. Give the board the shape of the words: one long word wants a long board. Then `signcheck.py`.
+
+## Can the grain be seen? graincheck.py
+`python3.11 -I graincheck.py SCENE.blend OUT.json` (or through bpyrun.py), about 20 seconds a picture, no people, no blur. BARE: a wall, floor or other big thing where more than 60 % has no visible grain (Rick's plainest measured wall 52 %, middle one 12 %). COIN: a coin's face with less than 16 steps of lightness. CLOTH: more than 60 % of a garment is one even colour (INFERRED, the owner's wish). viewcheck PLAIN only asks whether a pattern exists.
+It fails the Lisbon kitchen wall (80 % bare), house front (85 %) and three plain coats in the queue; the parts on this page pass. Not proved on Lisbon's own coins: in that scene file they lie hidden.
+Smooth on purpose: scene property grain_ok with a reason.

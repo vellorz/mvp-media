@@ -5,7 +5,7 @@ R2 arms, hands, legs, props pass through things	lesson	Nothing passes through an
 R3 grip like a real person, held things turn with the arm	lesson	Hold it as a real person would, and it turns with the hand	Held things turn with the arm	touchcheck GRIP NOROW, holdturn STIFF ONEHAND, use.audit LOOSE GRIP BENT WRIST
 R4 trees, pillars and everything else on the ground	lesson	Nothing floats: trees, pillars, posts, houses and props stand in the ground	a gap or missing foot shadow	groundcheck HOVER NOBASE; standing.py sets things down at the build; made with stand.py
 R5 lettering fills its sign, never over a seam	lesson	Lettering fills its sign	never over a seam or gap	signcheck FILL LOW SEAM SMALL; made with letter.py
-R6 grain on walls, coins, clothing, props	lesson	No bare wall: grain, joints, stains	A bare wall without grain, joints or stains	viewcheck PLAIN PROP (no pattern at all); weak grain: look 1 beside Rick; made with wallpaint.py
+R6 grain on walls, coins, clothing, props	lesson	No bare wall: grain, joints, stains	A bare wall without grain, joints or stains	viewcheck PLAIN PROP (no pattern at all); grain that can't be seen: graincheck BARE COIN CLOTH; made with wallpaint.py
 R7 terrain and set never end in the picture	lesson	The set never ends in the picture	the ground or the street ends in view	viewcheck END; made with closer.py
 R8 locks, latches, telescopes, pens work step by step	lesson	the way the real object works	does the thing work as the real one does	stepcheck SHUT ORDER TEMPLATE, inkcheck DRY AWAY UP
 R9 more and better first-person shots	lesson	one or more first-person views	a first-person view that starts and ends in first person	step 9 names the shot; review question 13
@@ -30,7 +30,7 @@ B 0:39 candle man's far arm through his body	lesson	the arm on the far side is d
 B policeman's far hand shows the thing	lesson	What must be seen goes into the near hand	it shows only past the outline of the body	armlayer FAROVER, armthrough PIERCE
 L 0:03 DO MORE: door handle breaks off and rolls past the monk	lesson	At least one new one like it in every video	one thing that breaks or comes loose with a consequence	step 7; review question 13
 L 0:42 terrain and set end in the picture	lesson	The set never ends in the picture	the ground or the street ends in view	viewcheck END; made with closer.py
-L bare walls, coins without texture	lesson	a coin has a rim, a head or number and worn edges	Coins, cloth and wood show grain	eyes: look 1 beside Rick, setmatch; made with wallpaint.py, coin.py
+L bare walls, coins without texture	lesson	a coin has a rim, a head or number and worn edges	Coins, cloth and wood show grain	graincheck BARE COIN, look 1 beside Rick; made with wallpaint.py, coin.py
 L 0:47 closed latch goes through the slot	lesson	open shackle through the slot, close the shackle, turn the key	a closed lock goes through the slot	stepcheck SHUT ORDER TEMPLATE (proven on a test scene); made with use.Padlock
 L 0:54 arms in the line, above all the person with the camera	lesson	Hold it as a real person would, and it turns with the hand	limbchecks	touchcheck BESIDE; a camera without a hand on it: look 2
 L 0:54 lamp runs into the blue sign	lesson	Nothing in the set runs into anything else	limbchecks	setpair CROSS

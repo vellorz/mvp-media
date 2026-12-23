@@ -1,9 +1,9 @@
 {"seconds": 20, "scenes": [
- {"id": "1", "f0": 0, "f1": 90, "place": "city wall"},
- {"id": "2", "f0": 90, "f1": 180, "place": "city wall", "travels": [[130, 152]]},
- {"id": "3", "f0": 180, "f1": 300, "place": "kitchen"},
- {"id": "4", "f0": 300, "f1": 420, "place": "launch yard"},
- {"id": "5", "f0": 420, "f1": 600, "place": "sky"}],
+ {"id": "1", "f0": 0, "f1": 90, "place": "city wall", "view": {"far": "fields and a river behind the army", "angle": 30, "cover": "legs behind the wall", "big": "cannon"}},
+ {"id": "2", "f0": 90, "f1": 180, "place": "city wall", "travels": [[130, 152]], "view": {"far": "the city roofs", "angle": 40, "cover": "behind the cannon wheel", "big": "cannon"}},
+ {"id": "3", "f0": 180, "f1": 300, "place": "kitchen", "view": {"far": null, "angle": 35, "cover": "sits at the table", "big": "laid table"}},
+ {"id": "4", "f0": 300, "f1": 420, "place": "launch yard", "view": {"far": "hills and a church", "angle": null, "cover": null, "big": "balloon basket"}},
+ {"id": "5", "f0": 420, "f1": 600, "place": "sky", "view": {"far": "clouds and fields far below", "angle": null, "cover": "legs in the basket", "big": "balloon"}}],
  "joins": [
  {"f": 90, "link": "travel", "frames": 28, "via": "over the wall", "follows": "the cannonball"},
  {"f": 180, "link": "through:kitchen window"},

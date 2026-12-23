@@ -42,7 +42,7 @@ A new version gets all three looks on every part, not only on changed frames. Mu
 | Face covered, two mouths, body through things | check, armface, seecheck, mouthcheck | seecheck, propclip |
 | Skipped step, missing clothes or prop, flying prop | limbchecks with this video's tables; ropes and props the hands follow by eye (3, 4, 8, 11) | the same |
 | The other person doesn't react in time | limbchecks (answercheck); if the reaction fits: eyes (1) | the same |
-| Set, prop and plant detail, colour | setmatch (numbers), setscan (ball plants, flat lawns, flicker); richness: **eyes** (look 1) | the same |
+| Set, prop and plant detail, colour | setmatch (numbers), setscan (ball plants, flat lawns, flicker), viewcheck, viewscene, setfilm (far distance, wall filmed straight on, one-coloured ground). setmatch alone passed two films the owner rejected; richness: **eyes** (look 1) | the same |
 | Reused prop or set | propbook | propbook |
 | Camera cuts inside one place, dead camera | linkcheck, travelcheck, camplan, camgate; if a travel makes sense: eyes | the same |
 | Missing words or quotation marks in captions | capcheck | capcheck |

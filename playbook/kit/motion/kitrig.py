@@ -9,6 +9,7 @@ def kit_people(): O = bpy.data.objects; return [o.name[:-5] for o in O if o.type
 def adopt():
     """rename the kit's people, once; returns {short name: full name}"""
     sc, O = bpy.context.scene, bpy.data.objects; P = kit_people()
+    if not P and not sc.get('shots') and not any(o.name.endswith('_whole') for o in O): sc['shots'] = json.dumps({re.sub(r'[^A-Za-z0-9]', '', os.path.basename(bpy.data.filepath).split('.')[0].split('_')[0]) or 'S': [sc.frame_start, sc.frame_end + 1]})      # a view without people is still one shot
     if not P: ALIAS.update(json.loads(sc.get('kit_people', '{}'))); return ALIAS
     if not sc.get('shots'): sc['shots'] = json.dumps({re.sub(r'[^A-Za-z0-9]', '', os.path.basename(bpy.data.filepath).split('.')[0].split('_')[0]) or 'S': [sc.frame_start, sc.frame_end + 1]})
     s = sc['shots']; S = next(iter(json.loads(s) if isinstance(s, str) else dict(s)))

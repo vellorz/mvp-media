@@ -9,4 +9,4 @@
 | 6 | Limits marked "by eye" in the scripts are not measured on Rick | a reviewer decides on doubt | checks thread |
 | 7 | Nobody on our side can hear a mix | numbers only, say so to the owner | |
 | 8 | TikTok and Instagram can't be searched without a login | the owner waives per video | owner |
-| 9 | Rifles (p02) still hide the holding hands: hold() measures the whole prop's box 1.6-1.7 in front of the hand, over its limit of .12, and moves nothing | GRIPCHECK HANDHID catches it on any prop; no render until it is quiet or signed | builder of the balloon video |
+| 9 | Hands now grip in front of held props. On the raised rifle (p02 f165) the forearm goes behind the butt and comes out again as a dark wedge | ARMLAYER and close crops catch it | builder of the balloon video |

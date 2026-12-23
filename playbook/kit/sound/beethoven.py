@@ -56,4 +56,4 @@ H('big_scroll_3', 1945, -10, max_s=.5); steps(1955, 1982, 7, -17); k('A/pigeon.m
 # p20 band, sign
 d('det_chime_2', 2022, -14, max_s=.7); k('B/ducks.mp3', 2030, -14, align='start', max_s=.6); H('det_rattle_2', 2043, -10, max_s=.35); d('A/creak.mp3', 2050, -13, max_s=.4); H('impact_wood_1', 2079, -7, max_s=.4); d('put_down_wood_3', 2087, -15, max_s=.2); d('B/ducks.mp3', 2084, -13, max_s=.5)
 if __name__ == '__main__':
-    go(W + 'B/mix/' + os.environ.get('NAME', 'v10'), os.environ.get('VO', '/home/user/voB/vo.wav'), 2095 / 30, W + 'B/mus3.mp3', L, bed_eq=BX[:9] + [[4000, 7], [8000, 6], [12000, 5], [16000, 2]], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=3.5))
+    go(W + 'B/mix/' + os.environ.get('NAME', 'v10'), os.environ.get('VO', '/home/user/voB/vo.wav'), 2095 / 30, W + 'B/mus3.mp3', L, bed_eq=BX[:9] + [[4000, 1.5], [8000, 2.5], [12000, 2.5], [16000, 1]], pm=dict(ceil=-1.9, lim_trim=.2, bass_move=.1, bass_db=-1.5, sheen_db=2.5))

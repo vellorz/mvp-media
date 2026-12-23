@@ -7,6 +7,9 @@ wood = lambda: mats.planks('b_wood', (.30, .15, .06), .16, 'X')
 NIGHT = Vector((-.55, -.55, .62)).normalized()
 
 
+Actor.OWN['lud'] = dict(sleepy='annoyed', sigh='annoyed', content='annoyed', whistle='annoyed', dazed='annoyed', smug='annoyed', proud='determined', look_down='deadpan', worried='deadpan', look_up='side_eye', skeptical='side_eye', sad='angry', fired_up='angry', panic='angry_teeth', happy='smug_grin', smile='smug_grin', ring_blush_smile='smug_grin', cheesy_grin='happy', laugh='happy')      # Beethoven is cross whatever happens; he leaves it only on the big words
+
+
 def beet(name='lud', body='oldcoat', size=1.0, a=0, b=99999, back=()):
     """the composer: wild hair is a card that wobbles after the head; back = frames on which we see him from behind"""
     s = Actor(name, 'extra2', body, size=size); cuts = sorted(back); fr = []; q = a - 5
@@ -90,12 +93,9 @@ def facade(x, w, h, y, col, seed=1, lit=(), door=None, floors=3, cols=3, shut=(.
 COL = ((.72, .52, .26), (.70, .40, .30), (.42, .52, .46), (.66, .60, .46), (.50, .46, .58), (.74, .62, .40))
 
 
-def street(y=2.6, lit=None, seed=0, n=5, doors=True, floors=3, flowers=True):
-    """a closed row of Viennese fronts; lit: dict house -> set of windows"""
-    x = -5.6; H = []; R = random.Random(seed)
-    for i in range(n):
-        w = (2.5, 2.1, 2.7, 2.2, 2.6)[(i + seed) % 5]; h = (4.6, 5.3, 4.9, 5.6, 4.4)[(i + 2 * seed) % 5]; H.append(facade(x + w / 2, w, h, y + .10 * (i % 2), COL[(i + seed) % 6], i + seed, (lit or {}).get(i, ()), door=(i + seed) % 3 if doors else None, floors=floors, flowers=flowers)); x += w
-    return H
+def street(y=2.6, lit=None, seed=0, n=5, doors=True, floors=3, flowers=True, **k):
+    """old name, new place: the angled street with square, church and hills"""
+    import settings; return settings.vienna(y, seed, bool(lit is not None), **k)
 
 
 def cell(a, b, shake=None, gate=None, day=False):

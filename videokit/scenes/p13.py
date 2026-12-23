@@ -4,18 +4,6 @@ A0, A1 = T.line(16)[0] - 4, T.line(17)[0] - 4
 MID = T.at(16, 'because') - 4
 
 
-def station(a, b, go=None):
-    """Nantes platform: a dark green carriage, iron columns, glass roof, clock, trunks; the name sign hangs in front"""
-    sky((.05, .14, .40), (.80, .76, .72), 1.0, fill=(.66, .66, .78), fill_strength=.75); d = Vector((-.55, -.62, .56)); sun(d, 3.2, (1, .86, .64), .03); light(0, d, (1.05, .99, .91), (.55, .53, .60), (.83, .81, .87)); fl = mats.setts('st_fl', (.40, .34, .30)) if hasattr(mats, 'setts') else mats.plaster('st_fl', (.46, .40, .36)); box((14, 5, .3), fl, (0, -.4, 0), base=False).location.z = -.15; box((14, .16, .05), mats.flat('st_edge', (.80, .72, .50), .7), (0, 2.02, -.005)); gn = mats.flat('st_gn', (.035, .15, .095), .35); cr = mats.flat('st_cr', (.80, .68, .42), .5); ir = mats.flat('st_ir', (.05, .17, .20), .4); gl = mats.flat('st_gl', (.10, .15, .20), .12); W = empty('TRAIN')
-    box((13, .9, .95), gn, (0, 2.75, .12), par=W, bev=.02, name='car'); box((13, .9, .42), gn, (0, 2.75, 1.86), par=W, bev=.02, name='car2'); box((13, .05, .05), cr, (0, 2.29, .98), par=W); box((13, .05, .05), cr, (0, 2.29, 1.92), par=W); box((13, 1.1, .12), mats.flat('st_rf', (.16, .15, .17), .7), (0, 2.75, 2.28), par=W, bev=.05); box((13, .7, .8), gl, (0, 2.85, 1.07), par=W, bev=0)
-    for i in range(14): box((.20, .8, .80), gn, (-6.2 + i * .95, 2.70, 1.07), par=W, bev=.01, name='mull')
-    for x in (-1.1, 1.75): box((.62, .06, 1.9), mats.flat('st_dr', (.30, .06, .045), .4), (x, 2.28, .16), par=W, bev=.02, name='tdoor'); box((.40, .07, .62), gl, (x, 2.27, 1.22), par=W, bev=.01); box((.09, .05, .03), mats.flat('vk_brass', (.72, .40, .08), .28, .5), (x + .20, 2.23, 1.0), par=W); box((.66, .30, .05), mats.planks('vk_crate', (.44, .25, .10), .11, 'Z'), (x, 2.16, .05), par=W)
-    for x in (-1.75, 1.42): lathe([(.13, 0), (.13, .12), (.07, .18), (.055, .5), (.05, 2.5), (.09, 2.6), (.11, 2.7)], ir, (x, .95, 0), seg=20, name='col', smooth=50); [tube([(x, .95, 2.45), (x + s * .28, .95, 2.75), (x + s * .62, .95, 2.86)], .022, ir, None, 'brace') for s in (-1, 1)]
-    box((9, .12, .16), ir, (0, .95, 2.84)); [box((.05, 4, .07), ir, (-3.2 + .8 * i, .2, 3.0), (.10, 0, 0)) for i in range(9)]; pic('nantes_sign', 1.30, .483, None, (-.05, .86, 2.30)); [tube([(x, .87, 2.84), (x, .87, 2.52)], .008, ir, None, 'chain', order=2) for x in (-.55, .45)]
-    c = empty('CLOCK', (1.42, .78, 2.0)); lathe([(0, 0), (.19, 0), (.20, .03), (.17, .05), (.17, .035), (0, .035)], ir, (0, 0, 0), (math.pi / 2, 0, 0), c, 36, 'clock'); lathe([(.17, .037), (0, .038)], mats.flat('vk_white', (.90, .88, .82)), (0, 0, 0), (math.pi / 2, 0, 0), c, 36, 'cdial'); k = mats.flat('rp_blk', (.01, .01, .01)); box((.014, .006, .13), k, (0, -.045, 0), par=c, bev=0); box((.016, .006, .09), k, (0, -.047, 0), (0, 1.9, 0), par=c, bev=0)
-    crate((.62, .42, .44), (-.98, 1.45, 0), .25, label='OPTIQUE'); crate((.42, .32, .28), (-1.0, 1.47, .44), -.15, label='FRAGILE'); return W
-
-
 def hay3(s, a, b):
     m = mats.flat('vk_straw', (.80, .58, .18), .8)
     for i, (x, z, r) in enumerate(((-.20, .30, -.9), (.16, .33, .7), (-.05, .31, .15))): o = box((.012, .005, .15), m, bev=0, name='strawh'); noshadow(o); hold(o, a, b, lambda f, x=x, z=z, r=r: s.HM[f] @ Matrix.Translation((x, -.045, z)) @ Matrix.Rotation(r + .06 * math.sin(f * .3 + x * 9), 4, 'Y'))

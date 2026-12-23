@@ -338,3 +338,17 @@ def show_all(e, on, a, b):
 
 
 def flatpuff(i): o = lathe([(0, -1), (.7, -.7), (1, 0), (.7, .7), (0, 1)], mats.emit('vk_steam', (.95, .93, .90), .9), seg=14, name='steam', smooth=80); noshadow(o); return o
+
+
+def grip(s, k, f0, f1, prop, d=.05):
+    """a real fist: hand k of actor s closes in front of prop on frames f0..f1 (hand and wrist are drawn d metres nearer than the prop) and the contact is logged for the checks"""
+    from rig import forward, CONTACTS
+    K = s.__dict__.setdefault('fk', {}).setdefault(k, {}); T_ = range(max(s.a, f0), min(s.b, f1)); [K.__setitem__(f, max(K.get(f, 0.), d * min(1, (f - f0 + 1) / 3. if f0 > s.a else 1, (f1 - f) / 3. if f1 < s.b else 1))) for f in T_]; forward(s, k, K); CONTACTS.setdefault((prop if isinstance(prop, str) else prop.name, s.n, k), set()).update(T_)
+
+
+import up      # noqa: replaces flat materials, sheets and old clothes with the Rick-look parts
+from up import box, ground, sky, cloud, crate, field
+try:
+    from sets_a import *      # noqa: the balloon film's places with depth
+except ModuleNotFoundError as e:
+    if e.name != 'sets_a': raise

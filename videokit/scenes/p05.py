@@ -8,9 +8,8 @@ SM = lambda f, s, d: sm((f - s) / float(d))
 @seg('p05a', A0, A1)
 def p05a(a, b):
     """two friends beg with flowers and cake; the general sniffs, stamps the pass, points at the road; the pass comes back as a paper plane and sticks in his helmet"""
-    dawnsky(); field(((.16, .22, .06), (.24, .27, .10)), loc=(0, 34, 0)); en, fine, walk = T.at(4, 'enemy', 1), T.at(4, 'fine'), T.at(4, 'walk')
-    tent((.95, 5.2, 0), 1.7, 0, (.62, .58, .46), (.42, .10, .08)); tent((-3.4, 8.5, 0), 1.2, .4); tent((4.6, 9.5, 0), 1.2, -.4); campfire((-1.9, 4.2, 0), .8); rick_tree.grass('gr', [(-3, -2.0, 3.6, 5)], 0.0, per_m2=60, height=(.05, .12), seed=5, avoid=[(-.1, .5, 1.6, 2.6)])
-    for x, y, h in ((-6, 22, 4.8), (4.5, 26, 5.4), (-1.5, 30, 5)): rick_tree.street_tree('t%d' % x, (x, y, 0), h, 3.0, seed=int(x + 20), green=(.10, .19, .04))
+    siege(avoid=[(-.1, .5, 1.6, 2.6)], path=-1.3, cityx=-4.5, seed=5, tents=False); en, fine, walk = T.at(4, 'enemy', 1), T.at(4, 'fine'), T.at(4, 'walk')
+    tent((.95, 5.2, 0), 1.7, 0, (.62, .58, .46), (.42, .10, .08)); tent((-3.4, 8.5, 0), 1.2, .4); tent((4.6, 9.5, 0), 1.2, -.4); campfire((-1.9, 4.2, 0), .8);
     fp = cyl(.025, 2.6, mats.flat('vk_pole', (.30, .16, .06), .7), (2.05, 3.6, 0)); bm = bmesh.new(); V = [[bm.verts.new((-.95 * i / 12, .05 * math.sin(i * .9), .55 * j)) for j in (0, 1)] for i in range(13)]; [bm.faces.new((V[i][0], V[i + 1][0], V[i + 1][1], V[i][1])) for i in range(12)]; obj('flag', bm, stripes('g_flag1870', ((.03, .03, .035), (.50, .035, .04), (.80, .77, .70)), 5.4, 'Z'), (2.04, 3.6, 1.98), smooth=60)
     tw = mats.planks('g_table', (.36, .19, .08), .16, 'Y'); box((1.15, .62, .05), tw, (.72, .98, .60), bev=.01); [box((.06, .06, .60), tw, (.72 + sx * .50, .98 + sy * .24, 0)) for sx in (-1, 1) for sy in (-1, 1)]; [box((.20, .26, .012), mats.flat('g_paper', (.86, .82, .70), .8), (1.08, .98, .65 + i * .013), (0, 0, .08 * math.sin(i * 2)), bev=0, name='papers') for i in range(9)]; lathe([(.035, 0), (.04, .01), (.03, .05), (.018, .055), (.018, .06), (0, .06)], mats.flat('g_ink', (.04, .06, .16), .2), (.22, 1.16, .65), seg=16, name='inkpot')
     box((1.06, .02, .50), stripes('g_cloth', ((.36, .04, .07), (.30, .03, .06)), 9, 'X'), (.72, .675, .11), bev=.004, name='tablecloth'); box((1.07, .025, .04), mats.flat('vk_brass', (.72, .40, .08), .28, .5), (.72, .674, .13), bev=.004)

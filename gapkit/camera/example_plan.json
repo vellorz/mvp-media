@@ -1,0 +1,11 @@
+{"seconds": 20, "scenes": [
+ {"id": "1", "f0": 0, "f1": 90, "place": "city wall"},
+ {"id": "2", "f0": 90, "f1": 180, "place": "city wall", "travels": [[130, 152]]},
+ {"id": "3", "f0": 180, "f1": 300, "place": "kitchen"},
+ {"id": "4", "f0": 300, "f1": 420, "place": "launch yard"},
+ {"id": "5", "f0": 420, "f1": 600, "place": "sky"}],
+ "joins": [
+ {"f": 90, "link": "travel", "frames": 28, "via": "over the wall", "follows": "the cannonball"},
+ {"f": 180, "link": "through:kitchen window"},
+ {"f": 300, "link": "same:the soup pot turns into the balloon basket"},
+ {"f": 420, "link": "none"}]}

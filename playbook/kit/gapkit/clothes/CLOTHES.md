@@ -1,0 +1,24 @@
+# Clothes like Rick (Dec 23)
+17 people in Rick's videos 22, 24, 34, 35, looked at close up by one reader, against our 19 outfit cards for balloon and Beethoven.
+
+| | Rick | Ours |
+|---|---|---|
+| One repeated pattern over the whole body | 3 of 17 (scale armour, studs, quilting) | 13 of 19, mostly dots |
+| Kinds of sewing on one person | 4 (3 to 6) | often only a belt or straps |
+
+## Rules
+1. **One calm colour** for the garment, a second for collar, belt or trim, metal for buttons and buckle. No dots. A pattern only where the garment really has one (armour, quilt, tartan), at most 1 person in 4.
+2. **At least 4 kinds of sewing that tell the job:** collar, button row, pockets with flap and button, belt with buckle, pouches, strap, seam with stitches, apron, medal, patch, piping.
+3. **They sit on a round body:** in a side view the button row moves to the edge and the pocket turns with it. All six views are drawn from the same outfit.
+4. **Light:** a soft bright strip down one side, darker on the other side and below.
+5. **Change the outline** for robes, coats and skirts: a hem that flares below the body (Rick's armies in video 22).
+6. **Hats** get the same care: brim, band, badge, two seam lines, one highlight.
+7. Two people of one group share the uniform and differ in one thing (patch, medal, bent collar, missing button). INFERRED.
+
+## Tools and check
+- `tailor.py`: an outfit in 5 to 10 lines, drawn for all six views on the body shape of an existing card. Use the card of the same person as the blank, or the width changes.
+- `redress.py IN.blend OUT.blend CARDS OLD=NEW`: changes clothes in a finished scene file, motion untouched. Tested on Beethoven scene p14a.
+- `outfitcheck.py FOLDER`: front cards of the cast; fails one-pattern casts and outfits with fewer than 7 drawn pieces. The 7 is our own limit: Rick's cards can't be measured alone.
+
+## Limits
+Hats aren't in the tool yet. A skirt covers the upper legs; look at walking frames, it doesn't swing.

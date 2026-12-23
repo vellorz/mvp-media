@@ -16,7 +16,7 @@ import argparse, hashlib, json, os, re, subprocess, sys, time
 L = 'RELEASE.json'; DOCS = ['place', 'unique', 'evidence', 'shown', 'script']; PLANDOCS = ['plan', 'costumes']
 # id: (words that mean PASS, words that never pass). The exit code must be 0 too, unless the script has none
 VOICE = {'pace': (r'^PACE PASS', r'^PACE FAIL'), 'words': (r'', None), 'voicecheck': (r'^PASS', r'^FAIL'), 'narrator': (r'^NARRATORCHECK OK', r'^NARRATORCHECK FAIL')}
-PLAN = {'lines': (r'^ACTLINE OK, [1-9]', r'^ACTLINE FAIL'), 'plan_checks': (r'== plan check .*: PASS', r'== plan check .*: (FAIL|NOT RUN)'), 'links': (r'^LINKS OK', r'^LINKS (FAIL(?! \d+$)|NOT)'), 'view': (r'^VIEW OK', r'^VIEW (FAIL(?! \d+$)|NOT)'), 'camplan': (r'^camplan_check: PASS', r'FAIL$'), 'payoff': (r'^PAYOFFCHECK OK', r'^PAYOFFCHECK FAIL')}
+PLAN = {'lines': (r'^ACTLINE OK, [1-9]', r'^ACTLINE FAIL'), 'plan_checks': (r'== plan check .*: PASS', r'== plan check .*: (FAIL|NOT RUN)'), 'links': (r'^LINKS OK', r'^LINKS (FAIL(?! \d+$)|NOT)'), 'view': (r'^VIEW OK', r'^VIEW (FAIL(?! \d+$)|NOT)'), 'camplan': (r'^camplan_check: PASS', r'FAIL$'), 'outfits': (r'^OUTFITS OK', r'^OUTFITS (FAIL(?! \d+$)|NOT)'), 'payoff': (r'^PAYOFFCHECK OK', r'^PAYOFFCHECK FAIL')}
 SET = {'setmatch': (r'^set of ([3-9]|\d\d)', r'^ *FAIL ')}
 WHOLE = {'propbook': (r'^PROPBOOK OK', r'^PROPBOOK (FAIL|NOT)')}
 KIT = {'check': (r'^== ', r'^ +(JUMP|STRETCH|CUT|FACE|THROUGH|ZOOM)\b|FLOATING PROP|BAD IMAGE'), 'armface': (r'^done', r'^ARMFACE'), 'hopcheck': (r'^HOP .* OK [1-9]', r'^HOP .* (FAIL|OK 0)'), 'popcheck': (r'^POPS \S+ 0\b', r'^POPS \S+ [1-9]'), 'socketcheck': (r'^SOCKET .* OK [1-9]', r'^SOCKET .* (FAIL|OK 0)')}

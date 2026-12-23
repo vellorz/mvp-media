@@ -10,7 +10,7 @@ Why it is this strict: on Dec 23 two films with about 40 faults passed 18 checks
 - Arms, both, in every pose: the curve goes away from the body or down. Bent inward, or both the same way = FAIL.
 - Chair, table, window, box, plants, water: look at the edge where they touch. Sunk in or passing through = FAIL. Sitting = ON the seat.
 - Feet keep their shape, also in throws and falls. Glasses, hats and blindfolds sit where they do their job.
-- Costume: pattern, seams, buttons, folds, one accent, as on Rick's people.
+- Costume: one calm colour, a second for trim, 4 or more kinds of sewing, hat with the same care. Dots or one pattern all over = FAIL, unless the garment really has it (armour, quilt).
 **3. Motion, every frame at 700 pixels or wider.** Small first for the flow, then large.
 
 A new version gets all three looks on every part, not only on changed frames. Must-fix = frames, what a viewer sees, the smallest fix. "Minor" is a FAIL.
@@ -44,6 +44,7 @@ A new version gets all three looks on every part, not only on changed frames. Mu
 | The other person doesn't react in time | limbchecks (answercheck); if the reaction fits: eyes (1) | the same |
 | Set, prop and plant detail, colour | setmatch (numbers), setscan (ball plants, flat lawns, flicker), viewcheck, viewscene, setfilm (far distance, wall filmed straight on, one-coloured ground). setmatch alone passed two films the owner rejected; richness: **eyes** (look 1) | the same |
 | Dull props (few colours, flat light) | propcheck on crops; recognisable: **eyes** (look 2) | the same |
+| Dotted or plain clothes | outfitcheck; beside Rick: **eyes** (look 2) | the same |
 | Reused prop or set | propbook | propbook |
 | Camera cuts inside one place, dead camera | linkcheck, travelcheck, camplan, camgate; if a travel makes sense: eyes | the same |
 | Missing words or quotation marks in captions | capcheck | capcheck |

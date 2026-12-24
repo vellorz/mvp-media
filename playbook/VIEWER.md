@@ -21,6 +21,8 @@ Why it is this strict: on Dec 23 two films with about 40 faults passed 18 checks
 - Costume: one calm colour, a second for trim, 4 or more kinds of sewing, hat with the same care. Dots or one pattern all over = FAIL, unless the garment really has it (armour, quilt).
 **3. Motion, every frame at 700 pixels or wider.** Small first for the flow, then large.
 
+If `logs/framecheck/faults.tsv` is there: do your own looks first, then open every frame it names at full size and answer each line. A line it missed counts as much as one it found.
+
 A new version gets all three looks on every part, not only on changed frames. **Every repaired, waived or measured point is looked at again in the final picture; a number never closes it** (that is how the floating trees got through). Must-fix = frames, what a viewer sees, the smallest fix. "Minor" is a FAIL.
 
 | # | Ask, sound off. One NO = FAIL, with frames | FAIL when |

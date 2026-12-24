@@ -1,6 +1,6 @@
 """holdturn.py -- OUT.json [--contacts C.json] : held things follow the hand, and a gun is held like a gun (owner Dec 23 21:05Z, rule 3: "held objects rotate with the arm"; balloon 0:54 drumstick, 0:30 soldiers).
   STIFF   the lower arm turns by more than TURN degrees within half a second while the thing in its hand turns less than SHARE of that the same way (as seen in the picture)
-  Things that must stay level or hang are left out: candle, lamp, cup, glass, plate, tray, bucket, sign on a string, and things that rest on the ground or are held by two hands or by two people. Word for a prop that is meant to stay level: gate_touch row with "level": true.
+  Things that must stay level or hang are left out: candle, lamp, cup, glass, plate, tray, bucket, bread, apple, sign on a string, and things that rest on the ground or are held by two hands or by two people. Word for a prop that is meant to stay level: gate_touch row with "level": true.
 A gun (RIFLE, MUSKET, GUN, PISTOL) from 12 frames before its first shot (flash or smoke at the muzzle) to 6 after; without a shot, whenever somebody holds it less than 35 degrees from level:
   ONEHAND not two hands of one person on it: one at the trigger, one under the barrel, at least a fifth of the gun apart (set by eye: 24 % reads as two clear grips) (a pistol may be held with one)
   SIGHTS  the eye does not look along the barrel: the line of the barrel passes the middle of the head by more than .5 head
@@ -13,7 +13,7 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitrig, rigread as R
 kitrig.adopt(); sc = bpy.context.scene; O = bpy.data.objects; TURN, SHARE, WIN = 45., .4, 15
-LEVEL = re.compile(r'(candle|lamp|lantern|cup|mug|glass|beer|bottle|plate|tray|bucket|basket|sign|note|paper|page|book|pic_|umbrella|watch|rope|line|guy|key)', re.I); GUN = re.compile(r'^(RIFLE|MUSKET|GUN|PISTOL)', re.I); TEL = re.compile(r'^(TB|TELE|SPY|scope)', re.I); SHOT = re.compile(r'^(flash|smoke|muzzle)', re.I)
+LEVEL = re.compile(r'(candle|lamp|lantern|cup|mug|glass|beer|bottle|plate|tray|bucket|basket|sign|note|paper|page|book|pic_|umbrella|watch|rope|line|guy|key|bread|loaf|apple)', re.I); GUN = re.compile(r'^(RIFLE|MUSKET|GUN|PISTOL)', re.I); TEL = re.compile(r'^(TB|TELE|SPY|scope)', re.I); SHOT = re.compile(r'^(flash|smoke|muzzle)', re.I)
 a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]; EV = R.events_in() or R.events(a[a.index('--contacts') + 1] if '--contacts' in a else None)
 T = sc.get('gate_touch'); T = kitrig.full(json.loads(T)) if isinstance(T, str) else []; OKS = [w for w in json.loads(sc.get('turn_ok', '[]')) if all(w.get(k) for k in ('kind', 'who', 'what', 'why'))]
 F, tested, LEFT = [], 0, {}      # LEFT: held, but not measured, and why

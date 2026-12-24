@@ -1,6 +1,6 @@
 # PLAYBOOK: one video from idea to delivery (DRAFT 2, Dec 23 2026)
 Read this page only. Open a linked file when its step comes. Newer lines here win over every older guide. Owner's words win over this page.
-Setup, once per machine: `playbook/getkit.sh` must end with **KIT READY**. Then `PB=/home/user/pb P=$PB/bpyenv/bin/python R="python3 $PB/release.py"`. Work in one folder per video, start with `$R init NAME`; `$R --help` lists the ledger commands.
+Setup, once per machine: `playbook/getkit.sh` must end with **KIT READY**. It takes 5 to 12 minutes: start it in the background with its output in a file, and look at the last line. Then `PB=/home/user/pb P=$PB/bpyenv/bin/python R="python3 $PB/release.py"`. Work in one folder per video, start with `$R init NAME`; `$R --help` lists the ledger commands.
 
 **Four roles, four different people:** LEAD (runs this page), BUILDER (makes scenes), CHECKER (first review, knows the plan and the owner's notes), VIEWER (second review, a fresh session that gets only the frames, the spoken words and [VIEWER.md](VIEWER.md)).
 **Who is the model for what (owner, Dec 23 22:35Z):** Rick for people, clothes, acting, pace, camera and for what stands in a setting; Segment Zero for how settings LOOK: realistic, worn, warm light, blue shade, soft background behind people. The step that does it is the last line of 17 ([LOOK.md](kit/szlook/LOOK.md)). Never his or Rick's footage, sets or lines.

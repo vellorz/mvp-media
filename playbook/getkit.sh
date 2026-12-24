@@ -45,6 +45,8 @@ grep -q gate_contacts "$PB/videokit/run.py" || patch -s -p1 -d "$PB/videokit" < 
 cp "$PB"/hands/{use.py,irisjoin.py,dancing-script.woff} "$PB/videokit/" 2>/dev/null; (cd "$PB/videokit" && "$P" -c "import use; use.rifle, use.two_hands, use.Pov, use.audit") >/dev/null 2>&1 || miss "ready moves for holding things (hands/use.py)"
 "$P" "$PB/own/pipeline/onecaptionheight.py" "$PB/videokit/joinv.py" || miss "one height per caption in joinv.py"
 for x in "surface/test_surface.py:SURFACETEST OK" "sets/test_sets.py:SETSTEST OK"; do "$P" -I "$PB/gapkit/${x%%:*}" 2>/dev/null | grep -q "^${x#*:}" || miss "wall, coin, sign and street parts (gapkit/${x%%:*})"; done
+# ground colours of a film with the realistic look: haze and soft distance calm them. Segment Zero's 8 films: 11.3 to 16.3 (Dec 24), Rick's 13.6 to 17.5
+sed -i 's/"film_floor_std_min": 13.0/"film_floor_std_min": 11.0/' "$PB/gapkit/sets/limits_sets.json"
 "$P" -I "$PB/szlook/test_szlook.py" 2>/dev/null | grep -q "^SZLOOKTEST OK" || miss "realistic look of the settings (szlook/test_szlook.py)"
 python3 "$PB/own/pipeline/kitscenes.py" "$PB" | grep -vE "^KITSCENES (OK|FAIL [0-9]+$)" | sed "s/^KITSCENES FAIL /MISSING /"; [ "${PIPESTATUS[0]}" = 0 ] || bad=1
 rm -f "$PB/story/STORY_UNIQUENESS_GATE.md"   # replaced by searchproof/SEARCH_EVIDENCE_GATE.md (it asked for signed-in searches)

@@ -60,7 +60,7 @@ def smooth_angle(D, n=2):
 
 # ---- one hand --------------------------------------------------------------------------------------------------------------------------
 def in_hand(o, s, k, a, b, tilt=0.0, at=(0, 0, 0), fist=True, size=1.0):
-    """the thing is locked to the forearm: tilt = angle between them (number or fn(f); a wrist gives 35 degrees at most round its middle). A drumstick in a bent arm that swings down ends up pointing down by itself.
+    """the thing is locked to the forearm: tilt = angle between them (number or fn(f); 80 degrees of change at most; a swung tool closes from a wide angle to about 15 at the top, Rick 23 f787). A drumstick in a bent arm that swings down ends up pointing down by itself.
     at = grip point in the thing's own space. Things that must stay level (cup, plate, candle) use hangs(level=True)"""
     t = tilt if callable(tilt) else (lambda f: tilt); A = smooth_angle({f: forearm(s, k, f) for f in range(a, b)})
     hold(o, a, b, lambda f: Matrix.Translation(s.HW[k][f]) @ upright(s.M[f]) @ R_(-math.radians(A[f] + t(f)), 4, 'Y') @ Matrix.Scale(size, 4) @ Matrix.Translation(-Vector(at)), fist); HELD.append((s, k, o.name, a, b, 'arm', {f: t(f) for f in range(a, b)})); return o
@@ -324,6 +324,6 @@ def audit(a, b, every=1):
         if kind == 'two' and D:
             m = {f for f in F if (Vector(dict.__getitem__(s.HW[k], f)) - D[f][0](f) @ Vector(D[f][1](f))).cross((s.M[f].to_3x3() @ Vector((0, 1, 0))).normalized()).length > .035 * s.size}
             for p, q in runs(m): out.append(f'LOOSE GRIP {s.n} {k:+d} {n} {p}-{q}: the hand does not reach its place on the thing')
-        if kind == 'arm' and D and max(D.values()) - min(D.values()) > 70: out.append(f'BENT WRIST {s.n} {k:+d} {n}: the thing turns {max(D.values()) - min(D.values()):.0f} degrees against the forearm, 70 at most')
+        if kind == 'arm' and D and max(D.values()) - min(D.values()) > 80: out.append(f'BENT WRIST {s.n} {k:+d} {n}: the thing turns {max(D.values()) - min(D.values()):.0f} degrees against the forearm, 80 at most')
     [print(l) for l in out]; n = len({(getattr(h[0], 'n', 'pov'), h[1], h[2], h[3]) for h in HELD}); t = f'({n} holds looked at, {len(rig.ACT)} people)'
     print(f'USE NOT RUN nothing was held through use.py {t}' if not n and not out else f'USE OK {t}' if not out else f'USE FAIL {len(out)} {t}', flush=True); return out

@@ -79,8 +79,12 @@ def sett(rgb, wet, scale=1.0):
     ro = g.m_('ADD', g.rng(a, .3, .75, .50, .74), g.m_('MULTIPLY', wetm, -.46), clamp=True); return g.end(c, ro, g.bump(g.m_('ADD', a, g.m_('MULTIPLY', f, .22)), .006, .75), spec=.5)
 
 @once
-def joint(wet):
-    g = G('sz_joint'); a = g.noise(g.pos, 24.0, 5, .7); w = g.rng(g.noise(g.pos, .9, 4, .55, .4), .60 - .22 * wet, .72 - .20 * wet); c = g.mix(a, (.060, .046, .031), (.170, .132, .088)); return g.end(g.mix(g.m_('MULTIPLY', w, wet), c, (.012, .010, .009)), g.m_('ADD', .9, g.m_('MULTIPLY', g.m_('MULTIPLY', w, wet), -.75)), g.bump(a, .01), spec=.4)
+def joint(wet, rgb=(.34, .29, .235)):
+    """earth between the setts; further off than the single setts reach it carries their pattern itself, dry, so that the end of the street is no mirror for the sky"""
+    g = G('sz_joint'); a = g.noise(g.pos, 24.0, 5, .7); w = g.rng(g.noise(g.pos, .9, 4, .55, .4), .60 - .22 * wet, .72 - .20 * wet); near = g.mix(g.m_('MULTIPLY', w, wet), g.mix(a, (.060, .046, .031), (.170, .132, .088)), (.012, .010, .009)); far = g.rng(g.n('CameraData').outputs['View Distance'], 9.0, 13.5)
+    v = g.n('TexVoronoi'); g.set(v.inputs['Vector'], g.pos); v.inputs['Scale'].default_value = 10.5; e = g.n('TexVoronoi', feature='DISTANCE_TO_EDGE'); g.set(e.inputs['Vector'], g.pos); e.inputs['Scale'].default_value = 10.5; one = g.xyz(v.outputs['Color'])[0]; big = g.noise(g.pos, .5, 4)
+    st = g.hsv(rgb, .5, .9, g.m_('MULTIPLY', g.rng(one, 0, 1, .60, 1.15), g.rng(big, .3, .7, .72, 1.05))); st = g.mix(g.rng(e.outputs[0], .10, .02), st, tuple(x * .28 for x in rgb))
+    return g.end(g.mix(far, near, st), g.m_('MAXIMUM', g.m_('ADD', .9, g.m_('MULTIPLY', g.m_('MULTIPLY', w, wet), -.75)), g.m_('MULTIPLY', far, .92)), g.bump(a, .01), spec=.25)
 
 @once
 def wood(rgb, paint=1):
@@ -220,7 +224,8 @@ def paving(spots, area, other, wet, rgb, seed=1, size=.092, reach=7.6):
     a = np.arctan(P[:, 2]) * .55 * 0 + np.arctan(-2 * .085 * (((P[:, 0] / 1.3) % 1) * 2 - 1) * 2 / 1.3) + R.normal(0, .05, N); sx = size / 2 * R.uniform(.94, .995, N); sy = size / 2 * R.uniform(.92, .985, N) * np.cos(np.arctan(np.tan(a))) ** .5; tx, ty = R.normal(0, .035, N), R.normal(0, .035, N); hz = R.normal(-.008, .0026, N) + .006 * np.sin(P[:, 0] * 2.1) * np.sin(P[:, 1] * 1.7)
     bx, by, bz = base[:, 0][None] * sx[:, None], base[:, 1][None] * sy[:, None], base[:, 2][None]; V = np.stack([bx * np.cos(a)[:, None] - by * np.sin(a)[:, None] + P[:, 0][:, None], bx * np.sin(a)[:, None] + by * np.cos(a)[:, None] + P[:, 1][:, None], bz + bx * tx[:, None] + by * ty[:, None] + hz[:, None]], -1).reshape(-1, 3)
     A = (F[None] + (np.arange(N) * nb)[:, None, None]).reshape(-1, 4); me = bpy.data.meshes.new('sz_setts'); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.astype('f').ravel()); me.loops.add(A.size); me.loops.foreach_set('vertex_index', A.astype('i').ravel()); me.polygons.add(len(A)); me.polygons.foreach_set('loop_start', np.arange(0, A.size, 4, dtype='i')); me.polygons.foreach_set('use_smooth', np.ones(len(A), bool)); me.update(calc_edges=True); me.validate(); me.materials.append(sett(rgb, wet)); link(bpy.data.objects.new('sz_setts', me))
-    v = [q for i, (x0, y0, x1, y1) in enumerate(sorted(set(tuple(round(k, 2) for k in a) for a in area))) for q in ((x0, y0, -.0115 - i * .0006), (x1, y0, -.0115 - i * .0006), (x1, y1, -.0115 - i * .0006), (x0, y1, -.0115 - i * .0006))]      # never two beds at one height: they would shade each other black; me = bpy.data.meshes.new('sz_joint'); me.from_pydata(v, [], [(i, i + 1, i + 2, i + 3) for i in range(0, len(v), 4)]); me.materials.append(joint(wet)); link(bpy.data.objects.new('sz_joint', me))
+    v = [q for i, (x0, y0, x1, y1) in enumerate(sorted(set(tuple(round(k, 2) for k in a) for a in area))) for q in ((x0, y0, -.0115 - i * .0006), (x1, y0, -.0115 - i * .0006), (x1, y1, -.0115 - i * .0006), (x0, y1, -.0115 - i * .0006))]      # never two beds at one height: they would shade each other black
+    me = bpy.data.meshes.new('sz_joint'); me.from_pydata(v, [], [(i, i + 1, i + 2, i + 3) for i in range(0, len(v), 4)]); me.materials.append(joint(wet, rgb)); link(bpy.data.objects.new('sz_joint', me))
 
 def link(o): bpy.context.scene.collection.objects.link(o); return o
 
@@ -410,6 +415,29 @@ def scale(l, path, q):
             if c.data_path == path:
                 for k in c.keyframe_points: k.co.y *= q; k.handle_left.y *= q; k.handle_right.y *= q
 
+def looks(sc, xs, ys):
+    """what the lens meets on a grid of picture points (-1..1 from the middle, 1 = edge): [(distance, material)]"""
+    dg = bpy.context.evaluated_depsgraph_get(); M = sc.camera.matrix_world; q = M.to_quaternion(); o = M.translation; c = sc.camera.data; tx = c.sensor_width / 2 / c.lens; ty = tx; w, h = sc.render.resolution_x, sc.render.resolution_y; tx, ty = (tx * w / h, ty) if h > w else (tx, ty * h / w); out = []
+    for x in xs:
+        for y in ys:
+            d = q @ Vector((x * tx, y * ty, -1)); d.normalize(); p = o; ob = None
+            for _ in range(6):      # through panes, veils and glows to the thing behind
+                ok, at, n, i, ob, _m = sc.ray_cast(dg, p, d)
+                if not ok: break
+                me = ob.evaluated_get(dg).data; m = me.materials[me.polygons[i].material_index] if hasattr(me, 'polygons') and i < len(me.polygons) and len(me.materials) else None
+                if m and (m.name.startswith(('af_glow', 'haze', 'fl_halo')) or 'glass' in m.name): p = at + d * .002; continue
+                out.append(((at - o).length, m)); break
+    return out
+
+def middle(sc):
+    """no person in the picture: the distance of the thing in the middle"""
+    v = sorted(a for a, _ in looks(sc, (-.3, -.15, 0, .15, .3), (-.24, -.12, 0, .12, .24))); return v[len(v) // 4] if v else 60.0
+
+def pale(sc):
+    """how much less sun a light ground needs (sand, bare boards, snow): 1 = none"""
+    v = [sum(a * b for a, b in zip(base(m), (.21, .72, .07))) for _, m in looks(sc, (-.8, -.4, 0, .4, .8), (-.9, -.7, -.5)) if m and m.use_nodes and not m.name.startswith(('RKC_', 'RK_ink')) and any(n.type == 'BSDF_PRINCIPLED' for n in m.node_tree.nodes) and kind(m.name) in ('land', 'wood', 'thing', 'stone')]
+    return min(1.0, max(.5, .15 / sorted(v)[len(v) // 2])) if len(v) > 5 else 1.0
+
 def hour_of(sc):
     """read the time of day and place from the scene's own lamps"""
     dg = bpy.context.evaluated_depsgraph_get(); c = sc.camera.matrix_world.translation; f = sc.camera.matrix_world.to_quaternion() @ Vector((0, 0, -1)); hits = sum(sc.ray_cast(dg, c + f * q, Vector((0, 0, 1)), distance=7)[0] for q in (.05, 1.2, 2.4)); suns = [o.data for o in sc.objects if o.type == 'LIGHT' and o.data.type == 'SUN' and not o.hide_render]
@@ -452,6 +480,7 @@ def apply(hour='auto'):
             squared(o, stone(tuple(v * .70 for v in base(o.data.materials[0]))), .010)
         elif b.endswith('_boards'): squared(o, o.data.materials[0], .003)
         elif 'clump' in mn and 'leaf' not in b: leafy(o, .046 if 'far' in mn else .030, 2.6)
+    sun = pale(sc) if hour == 'day' and not area else 1.0
     if hour in ('day', 'dusk') and not any(a[0] < x + dx * 2.5 < a[2] and a[1] < y + dy * 2.5 < a[3] and min(a[2] - a[0], a[3] - a[1]) > 5 for a in area for x, y, dx, dy in spots): A = AIR[{'day': 'land', 'dusk': 'duskland'}[hour]]      # open country: clear near air, haze only far off
     for o in under:      # the dark bed under the old setts; a bed under flagstones stays
         a = box2(o); o.hide_render = any(min(a[2], q[2]) - max(a[0], q[0]) > .8 * (a[2] - a[0]) and min(a[3], q[3]) - max(a[1], q[1]) > .8 * (a[3] - a[1]) for q in area)
@@ -471,7 +500,7 @@ def apply(hour='auto'):
             if l.type == 'SUN':
                 if A['sun'] and not moving(l, 'color'): l.color = A['sun']
                 scale(l, 'energy', A['e'] / l.energy if A['sun'] and not moving(l, 'energy') else {'night': 2.4, 'roomnight': 2.4, 'eclipse': 1.35}.get(hour, 2.0))
-                l.angle = .03; scale(l, 'energy', float(OPT.get('sun', 1)))      # sun=.6 where pale ground (sand, snow) comes out too bright
+                l.angle = .03; scale(l, 'energy', float(OPT.get('sun', sun)))
                 if A['el']: o.rotation_euler[0] = math.radians(90 - A['el']) if o.rotation_euler[0] >= 0 else -math.radians(90 - A['el'])
             elif l.type == 'AREA': scale(l, 'energy', A.get('key', 1.45) if o.name.startswith('key') else 1.0)
             elif l.energy > 2: scale(l, 'energy', 1.45); r, g, b = l.color; l.color = (r, g * .90, b * .78)
@@ -487,7 +516,11 @@ def apply(hour='auto'):
         px = np.empty(im.size[0] * im.size[1] * 4, 'f'); im.pixels.foreach_get(px); px = px.reshape(im.size[1], -1, 4); q = px[int(im.size[1] * .52):int(im.size[1] * .60), ::16, :3].reshape(-1, 3).mean(0); q = q if im.is_float or im.colorspace_settings.name == 'Non-Color' else ((q + .055) / 1.055) ** 2.4
     if hour == 'room' and tall: A = dict(A, haze=tuple(float(v) * .85 for v in q), h0=5, h1=18, hmax=.42, pow=.8)
     print('WORN', weather()); world(sc, A); haze(A)
-    who = lead(sc); f = float(OPT['focus']) if 'focus' in OPT else who[2] if who else 2.6; print('LEAD', who and who[1].name, round(f, 2)); air(sc, A, f)
+    who = lead(sc); f = float(OPT['focus']) if 'focus' in OPT else who[2] if who else middle(sc); print('LEAD', who[1].name if who else 'nobody, focus on the middle', round(f, 2), 'SUN x', round(sun, 2)); air(sc, A if who else dict(A, fstop=max(8, A['fstop'])), f)
+    if not who and 'focus' not in OPT:      # the focus follows whatever is in the middle, softly
+        f0 = sc.frame_current; d = sc.camera.data.dof
+        for q in sorted(set(list(range(sc.frame_start, sc.frame_end, 12)) + [f0, sc.frame_end])): sc.frame_set(q); d.focus_distance = middle(sc); d.keyframe_insert('focus_distance', frame=q)
+        sc.frame_set(f0)
     if who and 'focus' not in OPT:      # the focus walks with the lead
         e = link(bpy.data.objects.new('sz_focus', None)); e.parent = who[1]; e.location = (0, 0, .9); sc.camera.data.dof.focus_object = e
     c = sc.cycles; c.samples = int(OPT.get('samples', 16)); c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.use_denoising = True; c.sample_clamp_indirect = 4

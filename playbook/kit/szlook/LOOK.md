@@ -12,11 +12,11 @@ Render `PART_look.blend`. Run it once on a scene, always from the plain blend. I
 | Pillow-shaped blocks, slabs, boards become cut stone and sawn wood | `..._blocks`, `..._slabs`, `..._boards`, `tower`, `yardwall`, `quoins` |
 | Green balls become leaves | material with `clump` in its name |
 | Wear on everything else: uneven tone, specks, dirt where things meet, rubbed edges, changing shine | kind read from the material name (`KIND` table: wood, stone, metal, cloth, paper, land, leaf, food, water) |
-| Sharp lead, soft background; the focus walks with the lead | nearest person near the middle, `..._root`; other person: `focus=METRES` |
+| Sharp lead, soft background; the focus walks with the lead | nearest person near the middle, `..._root`; other person: `focus=METRES`. Nobody in the picture: the thing in the middle, followed through the scene, with a deeper sharp zone |
 
 **Name materials for what they are**, or they get the plain kind `thing`. A flat painted lawn, a one-colour wall or a blank prop stays poor: build the shape first (steps 14, 15), this pass gives it surface and light, not form.
 
-Pale ground (sand, snow) comes out too bright and SETLOOK says so: `sun=.5`.
+Pale ground (sand, snow) by day gets less sun by itself; the log line shows `SUN x`. Still too bright: `sun=.5`.
 
 Checks: `setlook.py STILL.png...` (light, colour, blue shade, soft distance against 5 of his films) must end SETLOOK OK, and `test_szlook.py` SZLOOKTEST OK after every change of the tool. Then look at the still at full size:
 - faces near-white (L 85 or more), the lead's face sharp, everybody who speaks readable

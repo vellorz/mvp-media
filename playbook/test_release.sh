@@ -34,4 +34,11 @@ echo c >> a.blend; no $R gate render S01; no $R gate deliver; printf a'\n' > a.b
 ok python3 -B -c "import sys; p=sys.argv[1]; sys.path.insert(0, p); import release; b=release.gaps(p+'/OWNER_NOTES.tsv'); print(*b, sep='\n'); sys.exit(bool(b))" "$(dirname "${R#python3 }")"
 # every script a step starts directly ($R run ID -- $PB/own/x.sh) can be started on a fresh install
 D="$(dirname "${R#python3 }")"; for s in $(grep -ohE -- '-- \$PB/own/[A-Za-z0-9_/]+\.(sh|py)' "$D"/*.md | sed 's#.*\$PB/##' | sort -u); do ok test -x "$D/$s"; done
+# frames for the join: whole scenes, one side each, one size
+mkdir jc jp; python3 -c "
+import struct
+for f in range(6): open(f'jc/f{f:05d}.png','wb').write(b'\\x89PNG\\r\\n\\x1a\\n'+struct.pack('>I',13)+b'IHDR'+struct.pack('>II',1440,2560))
+for f in range(3,6): open(f'jp/f{f:05d}.jpg','wb').write(b'\\xff\\xd8\\xff\\xc0'+struct.pack('>HBHH',17,8,2560,1440)+bytes(20))
+open('parts.json','w').write('{\"a\":[0,3],\"b\":[3,6]}')"
+J="python3 $D/own/joinframes.py parts.json jo"; ok $J ALL=jc; ok $J ALL=jc b=jp; no $J ALL=jp; no $J ALL=jc c=jp; rm jp/f00004.jpg; no $J ALL=jc b=jp; cp jc/f00004.png jp/; no $J ALL=jc b=jp
 echo "$n cases, $f wrong"; [ $f = 0 ]

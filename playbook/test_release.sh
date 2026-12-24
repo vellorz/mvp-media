@@ -32,4 +32,6 @@ no $R gate deliver; ok look film first Q 0-9; ok look film second V 0-9; no $R g
 echo c >> a.blend; no $R gate render S01; no $R gate deliver; printf a'\n' > a.blend; ok $R gate deliver; echo >> logs/hopcheck_S01.txt; no $R gate deliver; echo g >> f.mp4; no $R gate post
 # every note of the owner still has its build step and its check, whoever edits the pages
 ok python3 -B -c "import sys; p=sys.argv[1]; sys.path.insert(0, p); import release; b=release.gaps(p+'/OWNER_NOTES.tsv'); print(*b, sep='\n'); sys.exit(bool(b))" "$(dirname "${R#python3 }")"
+# every script a step starts directly ($R run ID -- $PB/own/x.sh) can be started on a fresh install
+D="$(dirname "${R#python3 }")"; for s in $(grep -ohE -- '-- \$PB/own/[A-Za-z0-9_/]+\.(sh|py)' "$D"/*.md | sed 's#.*\$PB/##' | sort -u); do ok test -x "$D/$s"; done
 echo "$n cases, $f wrong"; [ $f = 0 ]

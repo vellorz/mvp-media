@@ -1,8 +1,19 @@
-"""test_framecheck.py: framecheck.py against a stand-in for the API, nothing is sent. Last line FRAMECHECKTEST OK"""
+"""test_framecheck.py: framecheck.py against a stand-in for the API, nothing is sent. Last line FRAMECHECKTEST OK
+--live: one real question with 5 drawn pictures (a few cents, needs MVP_CLAUDE_KEY); the 4th picture has two heads, so the last line must be FRAMECHECK FAIL"""
 import json, os, sys, tempfile, types, contextlib, io
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import framecheck as F
 from PIL import Image
 NS = types.SimpleNamespace; d = tempfile.mkdtemp(); os.chdir(d); os.mkdir('fr'); [Image.new('RGB', (1080, 1920)).save(f'fr/f{f:05d}.jpg') for f in range(60)]
+if '--live' in sys.argv:
+    from PIL import ImageDraw
+    for f in range(5):
+        im = Image.new('RGB', (1080, 1920), (120, 160, 210)); g = ImageDraw.Draw(im); g.rectangle((0, 1500, 1080, 1920), fill=(110, 90, 60)); x = 400 + 20 * f
+        g.ellipse((x, 900, x + 260, 1300), fill=(150, 60, 50), outline=(0, 0, 0), width=10); [g.line((x + q, 1290, x + q, 1600), fill=(0, 0, 0), width=16) for q in (90, 170)]
+        for hx in (x, x + 330) if f == 3 else (x,): g.ellipse((hx, 620, hx + 280, 900), fill=(250, 250, 250), outline=(0, 0, 0), width=10); [g.ellipse((hx + e, 730, hx + e + 24, 754), fill=(0, 0, 0)) for e in (80, 170)]
+        im.save(f'fr/f{f:05d}.jpg')
+    json.dump({'a': [0, 5]}, open('p.json', 'w')); json.dump([['He', 0, .1], ['walks.', .1, .2]], open('w.json', 'w'))
+    try: sys.exit(F.main(['fr', 'p.json', 'w.json', 'out', '--every', '1']))
+    except F.NotRun as e: print('FRAMECHECK NOT RUN', e); sys.exit(2)
 json.dump({'a': [0, 40], 'b': [40, 60]}, open('p.json', 'w')); json.dump([['hello', 0, .5], ['there', 1.4, 1.9]], open('w.json', 'w')); seen = []
 class Batches:
     def __init__(s, script): s.script = script; s.n = 0

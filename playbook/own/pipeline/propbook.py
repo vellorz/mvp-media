@@ -71,7 +71,7 @@ def main():
         elif len(r[3].split()) < 6: bad.append(w + ': no reason from the story')
         elif CHEAP.search(r[3]): bad.append(w + f': "{r[3]}" is ease or cost, not the story')
     # the same thing standing in room after room of ONE film (Lisbon: the same jars and sugar cones in nearly every room, 1830s and today)
-    led = json.load(open('RELEASE.json')) if os.path.exists('RELEASE.json') else {}; where = {}
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); import release; led = release.load() if os.path.exists('RELEASE.json') else {}; where = {}
     for n_, q in led.get('places', {}).items():
         for s in q['scenes']: where[led['scenes'].get(s, {}).get('blend')] = n_
     if not where: print('NOTE no settings in RELEASE.json here: the same prop in several rooms was not compared')

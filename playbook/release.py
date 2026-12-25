@@ -13,8 +13,8 @@
   release.py waive ID [S01] --line "the failing line" --who NAME --frames 12-40 --why "..." [--crop PICTURE]      by somebody who looked, never the builder. A line that begins with HARD or FLOATS (limbchecks, moves, floating, floatset) is signed one at a time and only with the picture that was looked at, 700 pixels wide or more
   release.py owner voice|sample|film "their own words" --at 2026-12-24T18:00Z [--fix S03,S07]      only what the owner wrote about THIS file.  --fix = scenes they want changed while approving the rest of the sample
   release.py gate voice|build|sample|render|deliver|post [S01 ...]      GO (exit 0) or REFUSED with every gap (exit 1)"""
-import argparse, hashlib, json, os, re, subprocess, sys, time
-L = 'RELEASE.json'; DOCS = ['place', 'unique', 'evidence', 'shown', 'script']; PLANDOCS = ['plan', 'costumes']
+import argparse, copy, hashlib, json, os, re, subprocess, sys, time
+L, J = 'RELEASE.json', 'RELEASE.d'; DOCS = ['place', 'unique', 'evidence', 'shown', 'script']; PLANDOCS = ['plan', 'costumes']
 # id: (words that mean PASS, words that never pass). The exit code must be 0 too, unless the script has none
 VOICE = {'pace': (r'^PACE PASS', r'^PACE FAIL'), 'words': (r'', None), 'voicecheck': (r'^PASS', r'^FAIL'), 'narrator': (r'^NARRATORCHECK OK', r'^NARRATORCHECK FAIL')}
 PLAN = {'lines': (r'^ACTLINE OK, [1-9]', r'^ACTLINE FAIL'), 'plan_checks': (r'== plan check .*: PASS', r'== plan check .*: (FAIL|NOT RUN)'), 'links': (r'^LINKS OK', r'^LINKS (FAIL(?! \d+$)|NOT)'), 'zooms': (r'^CAMERA OK', r'^CAMERA (FAIL(?! \d+$)|NOT)'), 'view': (r'^VIEW OK', r'^VIEW (FAIL(?! \d+$)|NOT)'), 'camplan': (r'^camplan_check: PASS', r'FAIL$'), 'outfits': (r'^OUTFITS OK', r'^OUTFITS (FAIL(?! \d+$)|NOT)'), 'payoff': (r'^PAYOFFCHECK OK', r'^PAYOFFCHECK FAIL')}
@@ -58,6 +58,52 @@ def gaps(p, what='film'):
         elif r[3] not in ALL and not said(r[3], page): bad.append(n + ': no check or reviewer question catches it, add it now')
     return bad
 def die(m): sys.exit('REFUSED: ' + m)
+# Several sessions on several machines write to one ledger at once, and the shared folder shows a new file to the others only after about 10 s. A lock file can't be trusted there: two machines would both get it.
+# So every command also leaves what it changed as a file of its own in RELEASE.d, which nobody else ever writes to. RELEASE.json is the sum of them ("merged" = the entries in it). When two write at
+# the same moment and one RELEASE.json replaces the other, the next command finds the entry that is missing from it and puts it back. Never delete RELEASE.d.
+def steps(a, b, path=()):
+    """what turns ledger a into b: [path, how, value]. A record (result, review, document: it has a time or a checksum) is always written whole"""
+    out = []
+    for k, v in b.items():
+        p = [*path, k]
+        if k in a and a[k] == v or p == ['merged']: continue
+        if isinstance(v, dict) and not ('at' in v or 'sha' in v): out += [[p, 'make', None]] * (k not in a) + steps(a[k] if isinstance(a.get(k), dict) else {}, v, p)
+        elif p == ['waivers']: out += [[p, 'add', w] for w in v if w not in a.get(k, [])]
+        else: out.append([p, 'set', v])
+    return out
+def replay(d, S):
+    for p, how, v in S:
+        if p[0] == 'scenes' and p[1] not in d['scenes']: continue      # a scene of an older plan
+        t = d
+        for k in p[:-1]: t = t.setdefault(k, {})
+        if how == 'add': t.setdefault(p[-1], []).append(v) if v not in t.get(p[-1], []) else None
+        elif how == 'make': t.setdefault(p[-1], {})
+        else: t[p[-1]] = v
+def read(p):
+    """a json file on the shared folder; it can be missing or half there for a moment while somebody replaces it"""
+    for i in range(8):
+        try: return json.load(open(p, encoding='utf-8'))
+        except (OSError, ValueError):
+            if i == 7: die(f'{p} can\'t be read, try again in a minute')
+            time.sleep(2)
+def write(p, x):
+    t = f'{p}.{os.getpid()}{os.urandom(3).hex()}.tmp'; s = json.dumps(x, indent=1)
+    with open(t, 'w', encoding='utf-8') as f: f.write(s); f.flush(); os.fsync(f.fileno())
+    os.replace(t, p); return s
+def load():
+    """RELEASE.json with every entry of RELEASE.d that isn't in it"""
+    d = read(L); d.setdefault('places', {}); d.setdefault('sample', dict(results={}, looks={})); born = d.get('born', ''); N = sorted(x for x in (os.listdir(J) if os.path.isdir(J) else []) if x.endswith('.json') and x > born)
+    new = [x for x in N if x not in set(d.get('merged', []))]
+    for x in [x for x in N if x >= new[0]] if new else []: replay(d, read(os.path.join(J, x)))      # from the first missing one on, in the order they were made
+    if new: d['merged'] = N; write(L, d)      # put back what got lost, for everybody who only reads
+    d['merged'] = N; return d
+stamp = lambda: f'{time.time():.3f}-{os.urandom(4).hex()}.json'
+def save(d, was):
+    S = steps(was, d)
+    if S:
+        os.makedirs(J, exist_ok=True); n = stamp(); p = os.path.join(J, n)
+        if write(p, S) != open(p, encoding='utf-8').read(): die('the entry could not be written, try again')
+        fresh = load(); write(L, fresh)      # with what others wrote meanwhile
 def rng(t): m = re.fullmatch(r'(\d+)-(\d+)', t or ''); return (int(m[1]), int(m[2])) if m else die('frames must look like 0-112')
 def target(d, cid, scene):
     """what a result belongs to: (record that keeps it, file it was measured on)"""
@@ -81,14 +127,14 @@ def main():
             if s['first'] != e + 1 or s['last'] < s['first']: die(f'{n} starts at {s["first"]}, expected {e + 1}')
             e = s['last']
         if e != int(a[1]): die(f'scenes end at {e}, the video at {a[1]}')
-        old = json.load(open(L)) if os.path.exists(L) else {}
+        old = load() if os.path.exists(L) else {}
         if old and old['video'] != a[0]: die('this folder belongs to ' + old['video'])
         if old: os.replace(L, L + '.' + time.strftime('%Y%m%d%H%M%S'))
         d = dict(video=a[0], last=e, docs={}, files={}, results={}, scenes=sc, places={}, sample=dict(results={}, looks={}), looks={}, waivers=[], owner={})
         for k in ('docs', 'files', 'owner', 'gaps') + (() if sc and old.get('scenes') else ('places',)): d[k] = old.get(k, {})
-        d['results'] = {k: v for k, v in old.get('results', {}).items() if k in VOICE or k in PLAN and not old.get('scenes')}; json.dump(d, open(L, 'w'), indent=1); print('ledger ready:', len(sc), 'scenes'); return 0
-    if not os.path.exists(L): die('no RELEASE.json here, run init first')
-    d = json.load(open(L)); code = 0; d.setdefault('places', {}); d.setdefault('sample', dict(results={}, looks={}))
+        d['results'] = {k: v for k, v in old.get('results', {}).items() if k in VOICE or k in PLAN and not old.get('scenes')}; d['born'] = stamp(); d['merged'] = []; write(L, d); print('ledger ready:', len(sc), 'scenes'); return 0
+    if not os.path.exists(L) and not os.path.isdir(J): die('no RELEASE.json here, run init first')
+    d = load(); code = 0; was = copy.deepcopy(d)
     if cmd == 'doc':
         if a[0] not in DOCS + PLANDOCS: die('unknown document ' + a[0])
         if not re.search(r'^\W*VERDICT:\W*PASS\b', open(a[1], encoding='utf-8').read(), re.M): die(a[1] + ' has no line VERDICT: PASS')
@@ -117,7 +163,7 @@ def main():
         r = subprocess.run(c, capture_output=True, text=True, errors='replace'); out = r.stdout + r.stderr; yes, no = ALL[cid]
         os.makedirs('logs', exist_ok=True); log = f'logs/{cid}{"_" + scene if scene else ""}.txt'; open(log, 'w').write(f'$ {" ".join(c)}\nfile {f} {before}\nexit {r.returncode}\n{out}')
         good = r.returncode == 0 and bool(re.search(yes, out, re.M)) and not (no and re.search(no, out, re.M)) and 'Traceback' not in out and bool(out.strip() or cid == 'words')
-        d = json.load(open(L)); t, _ = target(d, cid, scene)      # another check may have written meanwhile
+        d = load(); was = copy.deepcopy(d); t, _ = target(d, cid, scene)      # another check may have written meanwhile
         t['results'][cid] = dict(ok=good, sha=before, log=log, log_sha=sha(log), at=now()); print(out[-1500:]); print(cid, scene or '', 'PASS' if good else 'NOT PASSED', log); code = 0 if good else 1
     elif cmd == 'look':
         p = argparse.ArgumentParser(); p.add_argument('scene'); p.add_argument('which', choices=['first', 'second']); p.add_argument('--verdict', choices=['PASS', 'FAIL'], required=True)
@@ -137,9 +183,9 @@ def main():
     elif cmd == 'waive':
         p = argparse.ArgumentParser(); p.add_argument('id'); p.add_argument('scene', nargs='?')
         for k in ('line', 'who', 'frames', 'why'): p.add_argument('--' + k, required=True)
-        p.add_argument('--crop'); o = p.parse_args(a); rng(o.frames); t, f = target(d, o.id, o.scene) if o.id in ALL else die('unknown check')
+        p.add_argument('--crop'); o = p.parse_args(a); rng(o.frames); o.line = o.line.strip(); t, f = target(d, o.id, o.scene) if o.id in ALL else die('unknown check')
         if o.who == t.get('builder') or len(o.why) < 12 or o.id in ('hopcheck', 'plan_checks', 'narrator', 'propbook', 'captions'): die('not by the builder, not without a reason, and never for hopcheck, plan_checks, narrator, propbook or captions')
-        if o.id not in t['results'] or o.line not in open(t['results'][o.id]['log'], encoding='utf-8').read(): die('that line is not in the check output')
+        if o.id not in t['results'] or not o.line or not any(o.line in l.strip() for l in open(t['results'][o.id]['log'], encoding='utf-8').read().splitlines()[3:] if ALL[o.id][1] and re.search(ALL[o.id][1], l)): die('that is no line of the check output that needs a signature')
         hard = {l.strip() for l in open(t['results'][o.id]['log'], encoding='utf-8') if o.line in l and re.match(r' +(HARD|FLOATS|WAIVED WITHOUT A PICTURE) ', l)} if o.id in ('limbchecks', 'moves', 'floating', 'floatset') else set()
         if hard and (len(hard) > 1 or width(o.crop or '') < 700): die('a HARD or FLOATS line is signed one at a time (--line must fit only that one) and with --crop, the picture you looked at, 700 pixels wide or more')
         d['waivers'].append(dict(id=o.id, scene=o.scene, line=o.line, who=o.who, frames=o.frames, why=o.why, crop=sha(o.crop) if o.crop else None, sha=sha(f), at=now()))
@@ -172,6 +218,7 @@ def main():
                 if not r: bad.append(f'{n}: {w} review missing')
                 elif r['verdict'] != 'PASS': bad.append(f'{n}: {w} review says FAIL')
                 elif r['sha'] != sha(f): bad.append(f'{n}: file changed since the {w} review')
+            if len(k) == 2 and k['first']['who'] == k['second']['who']: bad.append(f'{n}: both reviews are by the same person')
         def known(what):
             g = d.get('gaps', {}).get(what)
             if not g: bad.append(f'{what}: no list of known faults (release.py gaps)')
@@ -206,7 +253,7 @@ def main():
         if ph == 'post' and (d['owner'].get('film') or {}).get('sha') != (sha(d['files'].get('film')) or 'none'): bad.append("film: the owner's yes to this file is missing")
         print('\n'.join(['REFUSED ' + ph] + ['  ' + b for b in bad]) if bad else f'GO {ph} {" ".join(names) or "all"}'); return 1 if bad else 0
     else: die('unknown command, see --help')
-    json.dump(d, open(L + '.tmp', 'w'), indent=1); os.replace(L + '.tmp', L)
+    save(d, was)
     if cmd != 'run': print('noted', cmd, *a[:2])
     return code
 if __name__ == '__main__': sys.exit(main())

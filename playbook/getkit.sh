@@ -11,9 +11,13 @@ url=$(git -C "$M" remote get-url origin | sed -E 's#[^/:]+/mvp-media(\.git)?/?$#
 [ -d "$B/.git" ] && { "$H/sync.sh" bridge "$B" "$PB" | grep MISSING && bad=1; }
 git -C "$B" fetch -q --depth 1 origin claude/project-thread-fsb6xs && mkdir -p "$PB/sfx/full" && git -C "$B" archive FETCH_HEAD sfx-catalog/richfx_layers 2>/dev/null | tar -x --strip-components=1 -C "$PB/sfx/full" || miss "sound takes richfx_layers"
 mkdir -p "$PB/own/pipeline"; git -C "$B" show FETCH_HEAD:pipeline/narrator.json > "$PB/own/pipeline/narrator.json" 2>/dev/null; [ -s "$PB/own/pipeline/narrator.json" ] || miss "voice print of the approved narrator"
+# repeatcheck and ideacheck with the limits measured on Rick's 7 full films (Dec 25; where each number comes from: research/mockrun-2026-12-19/out/Q18/LIMITS.md at this commit of mvp-bridge)
+L=691c7d6404da4d51da46febcb690f38163df1d17; sed -i -E "/'(repeatcheck|ideacheck)\.py'/s/'bridge', '[0-9a-f]{40}'/'bridge', '$L'/" "$PB/checks/plan_checks.py"; [ "$(grep -c "$L" "$PB/checks/plan_checks.py")" = 2 ] || miss "Rick limits for repeatcheck and ideacheck"
 # commits that checks/plan_checks.py reads
 for c in $(grep -ohE "'media', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev/null | cut -d"'" -f4 | sort -u); do git -C "$M" fetch -q --depth 1 --filter=blob:none origin $c || miss "plan check commit $c"; done
 for c in $(grep -ohE "'bridge', '[0-9a-f]{40}" "$PB"/checks/plan_checks.py 2>/dev/null | cut -d"'" -f4 | sort -u); do git -C "$B" fetch -q --depth 1 --filter=blob:none origin $c || miss "plan check commit $c"; done
+git -C "$B" archive $L research/mockrun-2026-12-19/tools/repeatcheck.py research/mockrun-2026-12-19/tools/ideacheck.py 2>/dev/null | tar -x --strip-components=3 -C "$PB/plan" || miss "repeatcheck and ideacheck in plan/"
+git -C "$B" archive $L research/mockrun-2026-12-19/out/Q18 2>/dev/null | tar -x --strip-components=2 -C "$PB"; [ -s "$PB/out/Q18/looks/35.json" ] || miss "Rick's 7 films as read for repeatcheck (out/Q18)"
 # cast cards, sets and Blender side by side (about 2 minutes the first time)
 MD=$PB/models; U=https://github.com/k2-fsa/sherpa-onnx/releases/download; mkdir -p "$MD"
 [ -s "$MD/sherpa-onnx-whisper-small.en/small.en-tokens.txt" ] || { curl -fsSL "$U/asr-models/sherpa-onnx-whisper-small.en.tar.bz2" | tar -xj -C "$MD" --wildcards '*int8.onnx' '*tokens.txt'; } &

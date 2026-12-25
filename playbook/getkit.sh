@@ -51,6 +51,7 @@ cp "$PB"/hands/{use.py,irisjoin.py,dancing-script.woff} "$PB/videokit/" 2>/dev/n
 [ -s "$PB/moves/moves.py" ] && cp "$PB/moves/moves.py" "$PB/videokit/" && bash "$PB/moves/test_moves.sh" > "$PB/.test_moves.txt" 2>&1; grep -q "^MOVESTEST OK" "$PB/.test_moves.txt" 2>/dev/null || miss "ready whole actions (moves/test_moves.sh, output in .test_moves.txt)"
 "$P" "$PB/own/pipeline/onecaptionheight.py" "$PB/videokit/joinv.py" || miss "one height per caption in joinv.py"
 for x in "surface/test_surface.py:SURFACETEST OK" "sets/test_sets.py:SETSTEST OK" "clothes/test_clothes.py:CLOTHESTEST OK"; do "$P" -I "$PB/gapkit/${x%%:*}" 2>/dev/null | grep -q "^${x#*:}" || miss "wall, coin, sign, street and clothes parts (gapkit/${x%%:*})"; done
+"$P" "$PB/own/test_floating.py" 2>/dev/null | grep -q "^FLOATINGTEST OK" || miss "check for things that hang in the air (own/test_floating.py)"
 # ground colours of a film with the realistic look: haze and soft distance calm them. Segment Zero's 8 films: 11.3 to 16.3 (Dec 24), Rick's 13.6 to 17.5
 sed -i 's/"film_floor_std_min": 13.0/"film_floor_std_min": 11.0/' "$PB/gapkit/sets/limits_sets.json"
 "$P" -m pip install -q "anthropic>=2.25,<3" 2>/dev/null; "$P" "$PB/own/test_framecheck.py" 2>/dev/null | grep -q "^FRAMECHECKTEST OK" || miss "frame reader for the API credits (own/framecheck.py)"

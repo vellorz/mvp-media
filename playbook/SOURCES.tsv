@@ -20,6 +20,7 @@ film	bridge	claude/project-thread-c24n6t	research/yt-workflow-2026-12-18/tools	/
 sfx	bridge	claude/project-thread-uo0yy6	work/sfx-catalog	.	NONE
 finalq	bridge	claude/project-thread-c24n6t	final_q	/(hop|farlegs|blisterdown|hem_clean|hipsocket)\.py$	NONE
 join	bridge	mockrun-r-queue	join	/(assemble|captions_rick|xfade)\.py$|\.ttf$	pycache
+moves	bridge	claude/project-thread-qett0m	moves	\.(py|sh|md)$	pycache
 pcscene	bridge	mockrun-r-queue	pcscene	/(README\.md|pcscene\.py|config\.json)$	NONE
 # asset = same repo as media, too big to copy: getkit.sh puts it straight into the work folder
 charfix	asset	claude/project-thread-8lsacm	charfix	.	NONE

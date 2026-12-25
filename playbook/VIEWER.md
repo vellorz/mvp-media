@@ -58,6 +58,7 @@ A new version gets all three looks on every part, not only on changed frames. **
 | Wall, floor, coin or cloth without visible grain | graincheck; if it looks good: **eyes** (look 1) | the same |
 | Dull props (few colours, flat light) | propcheck on crops; recognisable: **eyes** (look 2) | the same |
 | Dotted or plain clothes | outfitcheck; beside Rick: **eyes** (look 2) | the same |
+| Clothes that look the other way than head and shoes when somebody turns; a strap or waistcoat that stops halfway round | outfitcheck (turned cards); straps and backs: **eyes** (look 2) | the same |
 | Reused prop or set; the same prop in three rooms of one film | propbook | propbook |
 | Camera cuts inside one place, dead camera | linkcheck, cameracheck (zooms planned, then the film), camplan; if a travel makes sense: eyes | the same |
 | Missing words or quotation marks in captions | capcheck | capcheck |

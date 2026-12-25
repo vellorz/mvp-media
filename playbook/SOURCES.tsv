@@ -11,6 +11,7 @@ videokit_b	media	claude/project-thread-b1ly67	videokit_b	\.(py|json|txt|md)$	NON
 sound	media	claude/project-thread-b1ly67	videokit_sound	\.(py|sh)$	NONE
 lead	media	claude/project-thread-rnzi6r	mockrun-2026-12-19/lead	(IDEA_PASS\.md|SCRIPT_GATE\.md|wordsnap\.py|readgate\.py|plans_v2/SCENE_PLANS_v2\.md|plans_v3/FINAL_PLAN\.md)$	STORY_GATE/
 setlook	media	claude/project-thread-08p9yu	rick-set-look	\.(py|md|json|sh|ttf|txt)$	pycache|/s24_|/gate_
+# gapkit/clothes was repaired here on Dec 25 (tailor.py turned the wrong way): a sync from the branch below must keep that, clothes/test_clothes.py says so
 gapkit	media	claude/project-thread-c24n6t	gapkit	\.(py|md|json|sh)$	pycache
 szlook	media	claude/project-thread-wv2p8r	segment-zero-look	\.(py|md|json)$	PLAYBOOK_TEXT|RECIPE
 story	media	live-docs-2026-12-18	live-docs/research/rick-style-spec	/(STORY_UNIQUENESS_GATE|SCRIPT_HUMOUR_RULES)\.md$	/versions/

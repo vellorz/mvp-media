@@ -119,8 +119,8 @@ class Outfit:
     def draw(s, shape, yaw):
         """shape = BGRA card whose outline is used; returns RGBA picture of the same size"""
         H, W = shape.shape[:2]; al = shape[..., 3]; big = cv2.GaussianBlur(cv2.resize(al, (W * S, H * S), interpolation=cv2.INTER_CUBIC), (0, 0), W * S / 420) > 127; n, lab, st, _ = cv2.connectedComponentsWithStats(big.astype(np.uint8)); big = lab == 1 + np.argmax(st[1:, 4]); ys = np.where(big.any(1))[0]; y0, y1 = ys[0], ys[-1]; bh = y1 - y0; u = bh / 45.; rows = [np.where(big[y])[0] for y in range(y0, y1 + 1)]; mid = np.array([(r[0] + r[-1]) / 2 for r in rows]); hw = np.array([(r[-1] - r[0]) / 2 for r in rows]); hw = np.convolve(np.pad(hw, 9, 'edge'), np.ones(19) / 19, 'valid')
-        def P(a, h): i = int(np.clip(h * bh, 0, bh)); d = math.radians(a - yaw); return (mid[i] + (hw[i]) * math.sin(d), y0 + h * bh - math.cos(d) * bh * .012), math.cos(d)
-        def edge(a, h): i = int(np.clip(h * bh, 0, bh)); return (mid[i] + (hw[i] + 2) * (1 if math.sin(math.radians(a - yaw)) > 0 else -1), y0 + h * bh)
+        def P(a, h): i = int(np.clip(h * bh, 0, bh)); d = math.radians(a + yaw); return (mid[i] + (hw[i]) * math.sin(d), y0 + h * bh - math.cos(d) * bh * .012), math.cos(d)
+        def edge(a, h): i = int(np.clip(h * bh, 0, bh)); return (mid[i] + (hw[i] + 2) * (1 if math.sin(math.radians(a + yaw)) > 0 else -1), y0 + h * bh)
         def dense(q, close):
             q = list(q) + ([q[0]] if close else []); out = []
             for (a, h), (b, k) in zip(q, q[1:]): m = max(1, int(max(abs(b - a) / 4, abs(k - h) / .03))); out += [(a + (b - a) * i / m, h + (k - h) * i / m) for i in range(m)]

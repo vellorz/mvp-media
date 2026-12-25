@@ -18,7 +18,7 @@
 ## Tools and check
 - `tailor.py`: an outfit in 5 to 10 lines, drawn for all six views on the body shape of an existing card. Use the card of the same person as the blank, or the width changes.
 - `redress.py IN.blend OUT.blend CARDS OLD=NEW`: changes clothes in a finished scene file, motion untouched. Tested on Beethoven scene p14a.
-- `outfitcheck.py FOLDER`: front cards of the cast; fails one-pattern casts and outfits with fewer than 7 drawn pieces. The 7 is our own limit: Rick's cards can't be measured alone.
+- `outfitcheck.py FOLDER`: all cards of the cast; fails one-pattern casts, outfits with fewer than 7 drawn pieces, missing views and clothes that turn the other way than head and shoes (`test_clothes.py` proves it). The 7 is our own limit: Rick's cards can't be measured alone.
 
 ## Limits
 Hats and swinging skirts have their own tools, see the last section.
